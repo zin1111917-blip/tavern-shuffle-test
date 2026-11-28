@@ -16484,7 +16484,15 @@ var __webpack_modules__ = {
           });
 
          case "撤销":
-          return 试(async () => `已撤销：${await (0, ___WEBPACK_IMPORTED_MODULE_6__["撤销"])()}`);
+          return 试(async () => {
+            const 撤的 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取撤销"])()?.说明;
+            const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_6__["撤销"])();
+            if (牌局 && !牌局.局.完 && 牌局.扣款记号 && 撤的 === 牌局.扣款记号) {
+              牌局 = null;
+              return `已撤销：${说明}（这手 21 点作废，本金已退回）`;
+            }
+            return `已撤销：${说明}`;
+          });
 
          case "选取向":
           return 改({
@@ -17658,7 +17666,8 @@ var __webpack_modules__ = {
                   已翻: {
                     闲: 0,
                     庄: 0
-                  }
+                  },
+                  扣款记号: (0, ___WEBPACK_IMPORTED_MODULE_6__["读取撤销"])()?.说明 ?? ""
                 };
               }
               return 演一局("21点");
@@ -17720,7 +17729,8 @@ var __webpack_modules__ = {
               状态.赌场流水.push(牌局.结果);
             } else 牌局 = {
               局: 新局,
-              已翻
+              已翻,
+              扣款记号: 牌局.扣款记号
             };
             return 演一局("21点");
           }
