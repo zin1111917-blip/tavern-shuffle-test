@@ -4753,7 +4753,7 @@ var __webpack_modules__ = {
       return Number(配[1]) + Number(配[2]) / 60 + Number(配[3] ?? 0) / 3600;
     }
     function 时刻倒计时(文) {
-      const 配 = String(文 ?? "").match(/(?:倒计时|还剩|剩余|距[^0-9\n]{0,12}?)\s*[:：]?\s*(\d+\s*[:：]\s*\d+(?:\s*[:：]\s*\d+)?)/);
+      const 配 = String(文 ?? "").match(/(?:倒计时|还剩|剩余|距)[^0-9\n]{0,12}?(\d+\s*[:：]\s*\d+(?:\s*[:：]\s*\d+)?)/);
       return 配 ? 剩余小时(配[1]) : null;
     }
     function 排名快照自(状态, 变量, 资产表, 楼层) {
