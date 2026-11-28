@@ -141,7 +141,10 @@ var __webpack_modules__ = {
         至楼层: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number(),
         内容: zod__WEBPACK_IMPORTED_MODULE_0__.z.string(),
         主题: zod__WEBPACK_IMPORTED_MODULE_0__.z.string().optional()
-      })).catch([]).prefault([])
+      })).catch([]).prefault([]),
+      _组队申请: zod__WEBPACK_IMPORTED_MODULE_0__.z.record(zod__WEBPACK_IMPORTED_MODULE_0__.z.string().describe("人名"), zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
+        至: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number()
+      })).catch({}).prefault({})
     });
     const 玩家结构 = zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
       姓名: zod__WEBPACK_IMPORTED_MODULE_0__.z.string().prefault("未知"),
@@ -2255,7 +2258,7 @@ var __webpack_modules__ = {
       return [ "<本副本的幕后设定>", "这个副本还没有保存幕后骨架。请在这次回复的正文之后、<UpdateVariable> 之前补上（要和已经发生的剧情一致；玩家看不到）。这段附在正文之后的内容不算正文字数：正文该写多长照常写多长，不要因为要附这段就把正文写短。", (0, 
       ___WEBPACK_IMPORTED_MODULE_2__["提示"])("副本.骨架格式", 骨架格式默认), "</本副本的幕后设定>" ].join("\n");
     }
-    const 多花色扩展玩法默认 = "多花色的副本（异变、花色融合、联合主持）要在原副本（或原题材）的基础上大幅扩展玩法：加进新的规则机制、新的阶段、新的互动方式，不要只是换个皮、多一条规则；也可以整体换一个题材。和原副本的联系可紧可松，由你按戏剧效果定，但叠加进来的每一种花色的元素（场景、怪物、致死方式）都要让人一眼看得出来。";
+    const 多花色扩展玩法默认 = "多花色的副本（异变、联合主持）要在原副本（或原题材）的基础上大幅扩展玩法：加进新的规则机制、新的阶段、新的互动方式，不要只是换个皮、多一条规则；也可以整体换一个题材。和原副本的联系可紧可松，由你按戏剧效果定，但叠加进来的每一种花色的元素（场景、怪物、致死方式）都要让人一眼看得出来。";
     const 符号转花色 = {
       "♠": "黑桃",
       "♤": "黑桃",
@@ -2958,6 +2961,7 @@ var __webpack_modules__ = {
       记下发现: () => 记下发现,
       记下已带入组织资料: () => 记下已带入组织资料,
       记下已带入自带人物: () => 记下已带入自带人物,
+      记下成员变动: () => 记下成员变动,
       记下成就: () => 记下成就,
       记下结局: () => 记下结局,
       记下迁移标记: () => 记下迁移标记,
@@ -2982,6 +2986,7 @@ var __webpack_modules__ = {
       读取待用副本: () => 读取待用副本,
       读取忽略认识: () => 读取忽略认识,
       读取意向: () => 读取意向,
+      读取成员变动: () => 读取成员变动,
       读取成就: () => 读取成就,
       读取战绩: () => 读取战绩,
       读取排行: () => 读取排行,
@@ -3022,9 +3027,10 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./组织 */ "./src/洗牌/脚本/核心/组织.ts");
     var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./论坛 */ "./src/洗牌/脚本/核心/论坛.ts");
     var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./场景条 */ "./src/洗牌/脚本/核心/场景条.ts");
-    var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./存取 */ "./src/洗牌/脚本/核心/存取.ts");
-    var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
-    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
+    var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./通知行 */ "./src/洗牌/脚本/核心/通知行.ts");
+    var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./存取 */ "./src/洗牌/脚本/核心/存取.ts");
+    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
+    var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
     function 读格() {
       const 格 = _.get(getVariables({
         type: "chat"
@@ -3057,7 +3063,7 @@ var __webpack_modules__ = {
         ..._.isPlainObject(原始.题材) ? 原始.题材 : {}
       };
       return {
-        登场频率: ___WEBPACK_IMPORTED_MODULE_9__["登场频率列表"].includes(原始.登场频率) ? 原始.登场频率 : "中",
+        登场频率: ___WEBPACK_IMPORTED_MODULE_10__["登场频率列表"].includes(原始.登场频率) ? 原始.登场频率 : "中",
         命运骰: 原始.命运骰 !== false,
         行动检定: 原始.行动检定 !== false,
         自动建档: 原始.自动建档 === true,
@@ -3067,7 +3073,7 @@ var __webpack_modules__ = {
         骨架补写: 原始.骨架补写 !== false,
         异变骰: 原始.异变骰 !== false,
         事件骰: 原始.事件骰 !== false,
-        难度: ___WEBPACK_IMPORTED_MODULE_9__["难度列表"].includes(原始.难度) ? 原始.难度 : "普通",
+        难度: ___WEBPACK_IMPORTED_MODULE_10__["难度列表"].includes(原始.难度) ? 原始.难度 : "普通",
         商店自动刷新: 原始.商店自动刷新 === true,
         亲密发送: 原始.亲密发送 === "NSFW 模式时" || 原始.亲密发送 === "NSFW 文风时" ? "NSFW 模式时" : "总是",
         工坊预设条目: 文字清单(原始.工坊预设条目),
@@ -3154,13 +3160,13 @@ var __webpack_modules__ = {
       });
     }
     async function 收录人物(档案, 定位, 可攻略, 选项 = {}) {
-      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
+      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读取当前"])();
       const 轮次 = Number(当前?.变量.世界?.当前洗牌轮次) || 0;
       const 姓名 = 档案.姓名.trim();
-      const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_7__["执行改动"])({
+      const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_8__["执行改动"])({
         类型: "收录人物",
         姓名,
-        状态: (0, ___WEBPACK_IMPORTED_MODULE_9__["初始短状态"])(档案, 定位, 可攻略, 0, 轮次)
+        状态: (0, ___WEBPACK_IMPORTED_MODULE_10__["初始短状态"])(档案, 定位, 可攻略, 0, 轮次)
       }, undefined, 选项);
       await 写格(格 => {
         if (!_.isPlainObject(格.人物档案)) 格.人物档案 = {};
@@ -3213,7 +3219,7 @@ var __webpack_modules__ = {
       });
     }
     async function 改回未相识(姓名, 定位) {
-      await (0, ___WEBPACK_IMPORTED_MODULE_7__["执行改动"])({
+      await (0, ___WEBPACK_IMPORTED_MODULE_8__["执行改动"])({
         类型: "改回未相识",
         姓名
       });
@@ -3227,7 +3233,7 @@ var __webpack_modules__ = {
       });
     }
     async function 移除人物(姓名) {
-      const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_7__["执行改动"])({
+      const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_8__["执行改动"])({
         类型: "移除人物",
         姓名
       });
@@ -3238,16 +3244,16 @@ var __webpack_modules__ = {
     }
     function 建档剩余() {
       const 设置 = 读取设置();
-      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
+      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读取当前"])();
       if (!设置.自动建档 || !当前) return 0;
       const 记录 = 读格().自动建档;
-      const 已用 = 记录?.分段 === (0, ___WEBPACK_IMPORTED_MODULE_9__["建档分段"])(当前.变量) ? Number(记录.次数) || 0 : 0;
+      const 已用 = 记录?.分段 === (0, ___WEBPACK_IMPORTED_MODULE_10__["建档分段"])(当前.变量) ? Number(记录.次数) || 0 : 0;
       return Math.max(0, 设置.自动建档上限 - 已用);
     }
     async function 记一次建档() {
-      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
+      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读取当前"])();
       if (!当前) return;
-      const 分段 = (0, ___WEBPACK_IMPORTED_MODULE_9__["建档分段"])(当前.变量);
+      const 分段 = (0, ___WEBPACK_IMPORTED_MODULE_10__["建档分段"])(当前.变量);
       await 写格(格 => {
         const 记录 = 格.自动建档;
         格.自动建档 = {
@@ -3343,7 +3349,7 @@ var __webpack_modules__ = {
       return _.isPlainObject(项) && Array.isArray(项.玩家榜) ? 项 : null;
     }
     async function 写入排行(项) {
-      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
+      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读取当前"])();
       const 快照 = 当前 ? (0, ___WEBPACK_IMPORTED_MODULE_6__["排名快照自"])(项, 当前.变量, _.mapValues(读取组织资料(), 资料 => 资料.资产), 当前.楼层) : null;
       await 写格(格 => {
         格.排行 = 快照 ? {
@@ -3474,7 +3480,7 @@ var __webpack_modules__ = {
       });
     }
     async function 执行并记录(一条) {
-      const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_7__["执行改动"])(一条, 对局 => 追加对局(对局));
+      const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_8__["执行改动"])(一条, 对局 => 追加对局(对局));
       if (一条.类型 === "组织成员" || 一条.类型 === "建组织" || 一条.类型 === "删组织" || 一条.类型 === "改势力") await 追加组织记录(结果);
       return 结果;
     }
@@ -3503,10 +3509,20 @@ var __webpack_modules__ = {
           }
         }
         留("组织记录", 项 => !(项.楼层 === 楼层 && String(项.内容 ?? "").startsWith("剧情里")));
+        if (Array.isArray(格.成员变动)) {
+          const 这楼 = 格.成员变动.filter(项 => 项.楼层 === 楼层);
+          if (这楼.length) {
+            for (const 项 of [ ...这楼 ].reverse()) {
+              if (项.旧所属 !== undefined && _.isPlainObject(格.人物档案?.[项.人])) 格.人物档案[项.人].所属组织 = 项.旧所属;
+            }
+            格.成员变动 = 格.成员变动.filter(项 => 项.楼层 !== 楼层);
+            撤了.push(`组织成员变动 ${这楼.length} 条`);
+          }
+        }
         if (Array.isArray(格.名声记录)) {
           const 这楼 = 格.名声记录.filter(项 => 项.楼层 === 楼层);
           if (这楼.length) {
-            const 值 = (0, ___WEBPACK_IMPORTED_MODULE_8__["整理名声"])(格.名声);
+            const 值 = (0, ___WEBPACK_IMPORTED_MODULE_9__["整理名声"])(格.名声);
             for (const 项 of 这楼) 值[项.方向] = Math.max(0, 值[项.方向] - 项.加);
             格.名声 = 值;
             格.名声记录 = 格.名声记录.filter(项 => 项.楼层 !== 楼层);
@@ -3736,13 +3752,13 @@ var __webpack_modules__ = {
     function 读取名声() {
       const 格 = 读格();
       return {
-        值: (0, ___WEBPACK_IMPORTED_MODULE_8__["整理名声"])(格.名声),
+        值: (0, ___WEBPACK_IMPORTED_MODULE_9__["整理名声"])(格.名声),
         记录: Array.isArray(格.名声记录) ? 格.名声记录 : []
       };
     }
     async function 清空名声() {
       await 写格(格 => {
-        格.名声 = (0, ___WEBPACK_IMPORTED_MODULE_8__["空名声"])();
+        格.名声 = (0, ___WEBPACK_IMPORTED_MODULE_9__["空名声"])();
         格.名声记录 = [];
       });
     }
@@ -3771,7 +3787,7 @@ var __webpack_modules__ = {
       return Array.isArray(列) ? 列 : [];
     }
     async function 追加组织记录(内容, 轮次) {
-      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
+      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读取当前"])();
       const 这轮 = 轮次 ?? (Number(当前?.变量?.世界?.当前洗牌轮次) || 1);
       await 写格(格 => {
         const 列 = Array.isArray(格.组织记录) ? 格.组织记录 : [];
@@ -3873,6 +3889,35 @@ var __webpack_modules__ = {
         格.组织资料变更 = 格.组织资料变更.slice(-100);
       });
       return 结果;
+    }
+    function 读取成员变动() {
+      const 列 = 读格().成员变动;
+      return Array.isArray(列) ? 列.filter(项 => _.isPlainObject(项) && typeof 项.楼层 === "number" && 项.组织 && 项.人) : [];
+    }
+    async function 记下成员变动(变动们, 自建) {
+      if (!变动们.length) return;
+      await 写格(格 => {
+        if (!Array.isArray(格.成员变动)) 格.成员变动 = [];
+        for (const 变 of 变动们) {
+          const 档案 = 格.人物档案?.[变.人];
+          let 旧所属;
+          if (!自建.includes(变.组织) && _.isPlainObject(档案)) {
+            const 原 = String(档案.所属组织 ?? "");
+            const 新 = (0, ___WEBPACK_IMPORTED_MODULE_7__["改所属"])(原, 变.组织, 变.加入, 变.开除 === true);
+            if (新 !== 原) {
+              旧所属 = 原;
+              档案.所属组织 = 新;
+            }
+          }
+          格.成员变动.push({
+            ...变,
+            ...旧所属 !== undefined ? {
+              旧所属
+            } : {}
+          });
+        }
+        格.成员变动 = 格.成员变动.slice(-100);
+      });
     }
     function 读取赌场账(楼层) {
       const 账 = 读格().赌场账;
@@ -4563,7 +4608,8 @@ var __webpack_modules__ = {
       时长文字: () => 时长文字,
       比较场景: () => 比较场景,
       现实分钟: () => 现实分钟,
-      画场景组: () => 画场景组
+      画场景组: () => 画场景组,
+      通知事件: () => 通知事件
     });
     var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./排行 */ "./src/洗牌/脚本/核心/排行.ts");
     const 字 = 值 => String(值 ?? "").trim();
@@ -4788,6 +4834,19 @@ var __webpack_modules__ = {
         文字: `${这次 - 上次}名`
       };
     }
+    function 通知事件(行们) {
+      return 行们.map(行 => ({
+        类: "通知",
+        题: "",
+        段: [],
+        标: 行.标,
+        行,
+        ...行.跳 ? {
+          跳: 行.跳,
+          名: 行.名 ?? ""
+        } : {}
+      }));
+    }
     const 花色符号 = {
       黑桃: "♠",
       红心: "♥",
@@ -4958,9 +5017,15 @@ var __webpack_modules__ = {
       const 签 = 事.签们?.length ? `<span class="xp-事-签组">${事.签们.map(一 => `<span class="xp-事-签">${转义(一)}</span>`).join("")}</span>` : "";
       return `<div class="xp-事件" data-类="结算"${事.标 ? ` data-标="${转义(事.标)}"` : ""}${可点}>${级}<span class="xp-结-身"><span class="xp-事-题">${转义(事.题)}</span>${评}${签}</span></div>`;
     }
+    function 画通知(事, 可点) {
+      const 行 = 事.行;
+      const 段们 = [ `<span class="xp-通-主">${转义(行.主)}</span>`, `<span class="xp-通-动">${转义(行.动)}</span>`, 行.宾 ? `<span class="xp-通-宾">${转义(行.宾)}</span>${行.尾 ? `<span class="xp-通-动">${转义(行.尾)}</span>` : ""}` : "" ].filter(Boolean);
+      return `<div class="xp-事件" data-类="通知" data-标="${转义(行.标)}"${可点}>${段们.join(" ")}</div>`;
+    }
     function 画事件(事) {
       const 可点 = 事.跳 ? ` role="button" tabindex="0" data-跳="${事.跳}" data-名="${转义(事.名 ?? "")}" title="在面板里看"` : "";
       if (事.类 === "结算") return 画结算(事, 可点);
+      if (事.类 === "通知" && 事.行) return 画通知(事, 可点);
       const 段 = 事.段.map(一 => `<span class="xp-事-文">${转义(一.文字)}${差签(一.差)}</span>`).join("");
       const 签 = 事.签们?.length ? `<span class="xp-事-签组">${事.签们.map(一 => `<span class="xp-事-签">${转义(一)}</span>`).join("")}</span>` : "";
       return `<div class="xp-事件" data-类="${事.类}"${事.标 ? ` data-标="${转义(事.标)}"` : ""}${可点}><span class="xp-事-题">${转义(事.题)}</span>${段}${事.注 ? `<span class="xp-事-注">${转义(事.注)}</span>` : ""}${签}</div>`;
@@ -4981,6 +5046,8 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./图库 */ "./src/洗牌/脚本/核心/图库.ts");
     var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
     var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./场景条 */ "./src/洗牌/脚本/核心/场景条.ts");
+    var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./通知行 */ "./src/洗牌/脚本/核心/通知行.ts");
+    var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./势力 */ "./src/洗牌/脚本/核心/势力.ts");
     const 最近楼数 = 30;
     const 回看楼数 = 20;
     const 顶 = () => window.parent.document;
@@ -4993,6 +5060,8 @@ var __webpack_modules__ = {
       上: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4 21 18H3Z"/></svg>',
       下: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20 3 6h18Z"/></svg>',
       旗: 线条('<path d="M5 21V4h11l-2 4 2 4H5"/>'),
+      进: 线条('<path d="M14 4h5v16h-5"/><path d="M3 12h11M10 8l4 4-4 4"/>'),
+      出: 线条('<path d="M10 4H5v16h5"/><path d="M9 12h12M17 8l4 4-4 4"/>'),
       榜: 线条('<path d="M8 21V11H3v10M15 21V5h-5v16M21 21v-7h-5v7"/>')
     };
     const 面板图标 = 名 => ___WEBPACK_IMPORTED_MODULE_4__["图标"][名].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
@@ -5000,7 +5069,8 @@ var __webpack_modules__ = {
     const 图形 = (svg, 大小 = "1em") => `content: ""; display: inline-block; flex: none; width: ${大小}; height: ${大小}; background: currentColor; -webkit-mask: ${遮罩(svg)} center / contain no-repeat; mask: ${遮罩(svg)} center / contain no-repeat;`;
     const 组 = "#chat .xp-场景组";
     const 场景样式 = `\n${组} {\n  --xp-acc: #9c8a62; --xp-ink: #f3ead8; --xp-bg: #111114; --xp-bg-2: #19191e; --xp-line: #2c2c33; --xp-text: #e9e4da; --xp-mute: #9a958c;\n  --xp-升: #7fa86a; --xp-降: #d0564b; --xp-纹: rgba(255,255,255,.035);\n}\nbody[${配色属性}="日"] ${组} {\n  --xp-acc: #8a7440; --xp-bg: #f7f4ee; --xp-bg-2: #ffffff; --xp-line: #ddd5c8; --xp-text: #23201b; --xp-mute: #6d675e;\n  --xp-升: #3f7a32; --xp-降: #b23427; --xp-纹: rgba(0,0,0,.035);\n}\n/* 状态栏的配色 (覆盖上面的日夜两套) */\n#chat .xp-场景组, body[${配色属性}="日"] #chat .xp-场景组 {\n  --xp-acc: hsl(0,90%,50%); --xp-ink: #fff; --xp-bg: hsl(0,0%,2%); --xp-bg-2: hsla(0,100%,5%,.85); --xp-line: hsla(0,100%,30%,.45);\n  --xp-text: hsl(0,0%,82%); --xp-mute: hsl(0,5%,58%); --xp-升: hsl(120,40%,48%); --xp-降: hsl(0,95%,58%); --xp-纹: hsla(0,100%,50%,.05); --xp-光: hsl(0,95%,25%);\n}\n#chat .xp-场景组[data-路线="考官"], body[${配色属性}="日"] #chat .xp-场景组[data-路线="考官"] {\n  --xp-acc: hsl(0,0%,85%); --xp-line: hsla(0,0%,35%,.5); --xp-bg-2: hsla(0,0%,4%,.9); --xp-纹: hsla(0,0%,60%,.06); --xp-光: hsl(0,0%,35%);\n}\n${组} {\n  display: grid; gap: 4px; margin: 0 0 10px; box-sizing: border-box;\n  font-family: var(--mainFontFamily, inherit); font-variant-numeric: tabular-nums; font-size: 1.06em; line-height: 1.55;\n  font-style: normal; font-weight: 400; text-align: left; color: var(--xp-text);\n}\n/* 场景条: 一行, 窄屏折行, 不截断 */\n${组} .xp-场景条 {\n  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; overflow: hidden;\n  padding: 9px 12px; border: 2px solid var(--xp-line); border-left: 5px solid var(--xp-acc); border-radius: 0;\n  background: var(--xp-bg-2); box-shadow: inset 0 0 18px #000, 4px 4px 0 #000, 0 0 14px color-mix(in srgb, var(--xp-光) 45%, transparent);\n}\n${组} .xp-场景条 .xp-场-字 { color: var(--xp-text); }\n/* 带颜色的项 (倒计时冰蓝/转红/血红、死亡血红、变了的高亮): 字跟着项的颜色, 不只是图标 */\n${组} .xp-场景条 .xp-场-项[data-色] .xp-场-字, ${组} .xp-场景条 .xp-场-项[data-变="是"] .xp-场-字, ${组} .xp-场景条 .xp-场-项[data-醒目="是"] .xp-场-字 { color: inherit; }\n${组} .xp-场-项[data-键="地点"] .xp-场-字, ${组} .xp-场-项[data-键="阶段"] .xp-场-字 { color: var(--xp-acc); text-shadow: 0 0 6px color-mix(in srgb, var(--xp-acc) 60%, transparent); }\n/* 老电视的扫描线 (静态) */\n${组} .xp-场景条::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, var(--xp-纹) 0 1px, transparent 1px 3px); }\n${组} .xp-场-项 { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 5px; min-width: 0; padding: 2px 8px; border-radius: 0; letter-spacing: .04em; overflow-wrap: anywhere; }\n${组} .xp-场-项::before { color: var(--xp-acc); opacity: .9; }\n${组} .xp-场-项[data-键="地点"]::before { ${图形(面板图标("地图"), "1.05em")} }\n${组} .xp-场-项[data-键="时间"]::before { ${图形(自带图标.钟, "1.05em")} }\n${组} .xp-场-项[data-键="阶段"]::before { ${图形(自带图标.旗, "1.05em")} }\n${组}[data-副本="是"] .xp-场-项[data-键="阶段"]::before { ${图形(面板图标("副本"), "1.05em")} }\n${组} .xp-场-项[data-键="倒计时"]::before { ${图形(自带图标.沙漏, "1.05em")} }\n${组} .xp-场-项[data-键="存活"]::before { ${图形(面板图标("人物"), "1.05em")} }\n${组} .xp-场-项[data-键="轮次"]::before { ${图形(自带图标.牌, "1.05em")} }\n${组} .xp-场-项[data-键="地点"] .xp-场-字 { font-weight: 700; }\n${组} .xp-场-附 { color: var(--xp-mute); font-size: .92em; }\n/* 跟上一条回复比变了: 高亮; 阶段变了更醒目; 存活减少标红 */\n${组} .xp-场-项[data-变="是"] { color: var(--xp-acc); background: color-mix(in srgb, var(--xp-acc) 16%, transparent); font-weight: 700; }\n${组} .xp-场-项[data-醒目="是"] { color: var(--xp-ink); background: var(--xp-acc); box-shadow: 0 0 0 1px var(--xp-acc), 0 0 10px color-mix(in srgb, var(--xp-acc) 55%, transparent); }\n${组} .xp-场-项[data-醒目="是"]::before { color: var(--xp-ink); }\n${组} .xp-场-项[data-键="存活"][data-向="降"] { color: var(--xp-降); background: color-mix(in srgb, var(--xp-降) 15%, transparent); }\n${组} .xp-场-项[data-键="存活"][data-向="降"]::before { color: var(--xp-降); }\n${组} .xp-场-项[data-键="存活"][data-向="升"] { color: var(--xp-升); background: color-mix(in srgb, var(--xp-升) 14%, transparent); }\n/* 右边的箭头和变化量 */\n${组} .xp-场-差 { display: inline-flex; align-items: center; gap: 1px; margin-left: 2px; font-size: .9em; font-weight: 700; white-space: nowrap; }\n${组} .xp-场-差[data-向="升"]::before { ${图形(自带图标.上, ".8em")} }\n${组} .xp-场-差[data-向="降"]::before { ${图形(自带图标.下, ".8em")} }\n${组} .xp-场-项[data-键="时间"] .xp-场-差::before, ${组} .xp-场-项[data-键="轮次"] .xp-场-差::before { display: none; }\n${组} .xp-事-文 .xp-场-差[data-向="升"] { color: var(--xp-升); }\n${组} .xp-事-文 .xp-场-差[data-向="降"] { color: var(--xp-降); }\n\n/* 沉浸: 倒计时冰蓝全息, 最后 24 小时转红在跳, 归零血红; 死亡人数血红 */\n${组} { --xp-冰: hsl(195,100%,62%); --xp-血: hsl(0,95%,48%); }\n${组} .xp-场-项[data-键="倒计时"][data-色="冰"] { color: var(--xp-冰); text-shadow: 0 0 6px color-mix(in srgb, var(--xp-冰) 70%, transparent); }\n${组} .xp-场-项[data-键="倒计时"][data-色="冰"]::before { color: var(--xp-冰); }\n${组} .xp-场-项[data-键="倒计时"][data-色="冰"][data-醒目="是"] { color: #e8fbff; background: color-mix(in srgb, var(--xp-冰) 22%, transparent); box-shadow: 0 0 0 1px var(--xp-冰), 0 0 14px color-mix(in srgb, var(--xp-冰) 60%, transparent); }\n${组} .xp-场-项[data-色="紧"] { color: var(--xp-血); text-shadow: 0 0 6px color-mix(in srgb, var(--xp-血) 70%, transparent); animation: xp-场-跳 1.4s ease-in-out infinite; }\n${组} .xp-场-项[data-色="血"] { color: #fff; background: color-mix(in srgb, var(--xp-血) 55%, #000); box-shadow: 0 0 0 1px var(--xp-血), 0 0 16px color-mix(in srgb, var(--xp-血) 70%, transparent); text-shadow: 0 0 4px #000; }\n${组} .xp-场-项[data-色="血"]::before, ${组} .xp-场-项[data-色="紧"]::before { color: inherit; }\n${组} .xp-场-项[data-键="死亡"]::before { ${图形((0, 
-    ___WEBPACK_IMPORTED_MODULE_3__["图"])("副本.死亡").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '), "1.05em")} }\n${组} .xp-场-项[data-键="死亡"] .xp-场-差 { color: #fff; }\n${组} .xp-场-项[data-键="倒计时"][data-色="血"] { animation: xp-场-闪 .9s steps(2) 3; }\n@keyframes xp-场-跳 { 50% { opacity: .55; } }\n@keyframes xp-场-闪 { 50% { filter: brightness(1.8); } }\n/* ---- 压迫感 (学开局页: 字距拉开、红青两色硬错位阴影、方角、偶尔一下“撕屏”; 不用像素字体, 跟随酒馆正文字体) ---- */\n${组} .xp-场-项[data-键="地点"] .xp-场-字, ${组} .xp-场-项[data-键="阶段"] .xp-场-字 {\n  letter-spacing: .1em; text-shadow: 1px 1px 0 hsl(180,70%,14%), 0 0 6px color-mix(in srgb, var(--xp-acc) 45%, transparent);\n}\n${组}[data-路线="考官"] .xp-场-项[data-键="地点"] .xp-场-字, ${组}[data-路线="考官"] .xp-场-项[data-键="阶段"] .xp-场-字 { text-shadow: 2px 2px 0 #000, 0 0 6px hsla(0,0%,80%,.35); }\n${组} .xp-场-项[data-醒目="是"] { box-shadow: 0 0 0 2px var(--xp-acc), 3px 3px 0 2px #000, 0 0 14px color-mix(in srgb, var(--xp-acc) 55%, transparent); }\n/* 倒计时: 离归零越近越大; 剩 2 天起单独占一整行居中, 像倒数牌 */\n${组} .xp-场-项[data-键="倒计时"] { font-weight: 800; }\n${组} .xp-场-项[data-键="倒计时"][data-级="2"] { font-size: 1.1em; }\n${组} .xp-场-项[data-键="倒计时"][data-级="3"] { font-size: 1.24em; letter-spacing: .08em; }\n${组} .xp-场-项[data-键="倒计时"][data-级="4"], ${组} .xp-场-项[data-键="倒计时"][data-级="5"], ${组} .xp-场-项[data-键="倒计时"][data-级="6"] {\n  order: 10; flex-basis: 100%; justify-content: center; text-align: center; padding: 6px 10px; letter-spacing: .14em;\n  border-top: 1px dashed color-mix(in srgb, currentColor 45%, transparent); border-bottom: 1px dashed color-mix(in srgb, currentColor 45%, transparent);\n}\n${组} .xp-场-项[data-键="倒计时"][data-级="4"] { font-size: min(1.45em, 6vw); }\n${组} .xp-场-项[data-键="倒计时"][data-级="5"] { font-size: min(1.75em, 6.6vw); text-shadow: 3px 3px 0 hsl(180,60%,16%), -2px -2px 0 hsl(0,80%,25%), 0 0 12px var(--xp-血); }\n${组} .xp-场-项[data-键="倒计时"][data-级="6"] { font-size: min(2.1em, 7vw); letter-spacing: .14em; text-shadow: 3px 3px 0 hsl(180,60%,16%), -3px -3px 0 hsl(0,80%,22%), 0 0 18px var(--xp-血); animation: xp-场-撕 2.4s steps(1) 2; }\n${组} .xp-场-项[data-键="倒计时"][data-级="4"][data-色="冰"] { text-shadow: 2px 2px 0 hsl(205,80%,14%), 0 0 10px var(--xp-冰); }\n${组} .xp-场-项[data-键="死亡"] { font-weight: 800; letter-spacing: .08em; text-shadow: 2px 2px 0 #000, 0 0 10px var(--xp-血); }\n${组} .xp-事件 { border-radius: 0; }\n@keyframes xp-场-撕 {\n  0%, 88%, 100% { clip-path: inset(0 0 0 0); transform: none; }\n  90% { clip-path: inset(12% 0 60% 0); transform: translateX(-6px); }\n  93% { clip-path: inset(55% 0 18% 0); transform: translateX(8px); }\n  96% { clip-path: inset(80% 0 4% 0); transform: translateX(-4px); }\n}\n@media (prefers-reduced-motion: reduce) { ${组} .xp-场-项 { animation: none !important; } }\n\n/* 事件条: 场景条下面一行一行 */\n${组} .xp-事件组 { display: grid; gap: 3px; }\n${组} .xp-事件 {\n  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 3px 10px; border-radius: 6px; overflow-wrap: anywhere;\n  border: 1px dashed color-mix(in srgb, var(--xp-acc) 40%, var(--xp-line)); background: color-mix(in srgb, var(--xp-acc) 6%, var(--xp-bg));\n}\n${组} .xp-事件[data-跳] { cursor: pointer; }\n${组} .xp-事件[data-跳]:hover { border-style: solid; border-color: var(--xp-acc); }\n${组} .xp-事件[data-跳]:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 1px; }\n${组} .xp-事件[data-跳]::after { ${图形(面板图标("箭头"), "12px")} margin-left: auto; color: var(--xp-mute); transform: rotate(-90deg); }\n${组} .xp-事-题 { display: inline-flex; align-items: center; gap: 5px; flex: none; color: var(--xp-acc); font-weight: 700; font-size: .92em; letter-spacing: .08em; }\n${组} .xp-事件[data-类="人物"] .xp-事-题::before { ${图形(面板图标("人物"), "13px")} }\n${组} .xp-事件[data-类="组织"] .xp-事-题::before { ${图形(面板图标("队伍"), "13px")} }\n${组} .xp-事件[data-类="地点"] .xp-事-题::before { ${图形(面板图标("地图"), "13px")} }\n${组} .xp-事件[data-类="帖子"] .xp-事-题::before { ${图形(面板图标("评论"), "13px")} }\n${组} .xp-事件[data-类="排行"] .xp-事-题::before { ${图形(自带图标.榜, "13px")} }\n${组} .xp-事件[data-类="副本"] .xp-事-题::before { ${图形(面板图标("副本"), "14px")} }\n${组} .xp-事-文 { min-width: 0; }\n${组} .xp-事件[data-类="人物"] .xp-事-文, ${组} .xp-事件[data-类="组织"] .xp-事-文 { font-weight: 700; }\n${组} .xp-事-文 + .xp-事-文::before { content: "、"; color: var(--xp-mute); font-weight: 400; }\n${组} .xp-事件[data-类="排行"] .xp-事-文 + .xp-事-文::before { content: "· "; }\n${组} .xp-事-注 { color: var(--xp-mute); font-size: .92em; }\n/* 刚进副本: 一张小卡 */\n${组} .xp-事件[data-类="副本"] {\n  padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--xp-acc) 60%, var(--xp-line)); border-left: 3px solid var(--xp-acc);\n  background: linear-gradient(90deg, color-mix(in srgb, var(--xp-acc) 22%, var(--xp-bg-2)), var(--xp-bg-2) 80%);\n}\n${组} .xp-事件[data-类="副本"] .xp-事-文 { font-size: 1.08em; font-weight: 800; letter-spacing: .04em; }\n${组} .xp-事-签组 { display: flex; flex-wrap: wrap; gap: 4px; flex-basis: 100%; }\n${组} .xp-事-签 { padding: 0 7px; border-radius: 999px; border: 1px solid var(--xp-line); background: var(--xp-bg); color: var(--xp-text); font-size: .92em; white-space: nowrap; }\n\n/* 副本里的发现: 彩蛋 (金)、隐藏路线 (绿)、破局 (青色, 实线加光, 最醒目) */\n${组} { --xp-金: hsl(45,95%,58%); --xp-破: hsl(178,90%,50%); }\n${组} .xp-事件[data-类="发现"] .xp-事-文 { font-weight: 700; }\n${组} .xp-事件[data-类="发现"][data-标="彩蛋"] { border-color: color-mix(in srgb, var(--xp-金) 55%, var(--xp-line)); }\n${组} .xp-事件[data-类="发现"][data-标="彩蛋"] .xp-事-题 { color: var(--xp-金); }\n${组} .xp-事件[data-类="发现"][data-标="彩蛋"] .xp-事-题::before { ${图形(面板图标("收藏"), "13px")} }\n${组} .xp-事件[data-类="发现"][data-标="隐藏路线"] { border-color: color-mix(in srgb, var(--xp-升) 60%, var(--xp-line)); }\n${组} .xp-事件[data-类="发现"][data-标="隐藏路线"] .xp-事-题 { color: var(--xp-升); }\n${组} .xp-事件[data-类="发现"][data-标="隐藏路线"] .xp-事-题::before { ${图形(面板图标("地图"), "13px")} }\n${组} .xp-事件[data-类="发现"][data-标="破局"] {\n  border: 1px solid var(--xp-破); border-left: 3px solid var(--xp-破);\n  background: linear-gradient(90deg, color-mix(in srgb, var(--xp-破) 20%, var(--xp-bg-2)), var(--xp-bg-2) 85%);\n  box-shadow: 0 0 10px color-mix(in srgb, var(--xp-破) 35%, transparent);\n}\n${组} .xp-事件[data-类="发现"][data-标="破局"] .xp-事-题 { color: var(--xp-破); text-shadow: 0 0 6px color-mix(in srgb, var(--xp-破) 70%, transparent); }\n${组} .xp-事件[data-类="发现"][data-标="破局"] .xp-事-题::before { ${图形(面板图标("魔杖"), "13px")} }\n\n/* 副本结算卡: 左边评级大字, 右边标题、评语、战绩; S 及以上金色发光 */\n${组} .xp-事件[data-类="结算"] {\n  --xp-级色: var(--xp-acc);\n  position: relative; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 10px; padding: 8px 10px; overflow: hidden;\n  border: 1px solid color-mix(in srgb, var(--xp-级色) 65%, var(--xp-line)); border-left: 3px solid var(--xp-级色); border-radius: 2px;\n  background: linear-gradient(100deg, color-mix(in srgb, var(--xp-级色) 22%, var(--xp-bg-2)), var(--xp-bg-2) 70%);\n  box-shadow: inset 0 0 14px #000, 0 0 12px color-mix(in srgb, var(--xp-级色) 35%, transparent);\n}\n${组} .xp-事件[data-类="结算"]::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, var(--xp-纹) 0 1px, transparent 1px 3px); }\n${组} .xp-事件[data-类="结算"][data-跳]::after { position: absolute; right: 8px; top: 8px; }\n${组} .xp-事件[data-类="结算"][data-标="B"], ${组} .xp-事件[data-类="结算"][data-标="C"] { --xp-级色: color-mix(in srgb, var(--xp-acc) 55%, var(--xp-mute)); }\n${组} .xp-事件[data-类="结算"][data-标="D"] { --xp-级色: var(--xp-mute); }\n${组} .xp-事件[data-类="结算"][data-标="S"], ${组} .xp-事件[data-类="结算"][data-标="SS"], ${组} .xp-事件[data-类="结算"][data-标="SSS"] { --xp-级色: var(--xp-金); }\n${组} .xp-结-级 {\n  position: relative; display: grid; place-items: center; flex: none; min-width: 2.6em; padding: 0 6px;\n  border: 1px solid var(--xp-级色); border-radius: 2px; background: color-mix(in srgb, var(--xp-级色) 14%, #000);\n  color: var(--xp-级色); font-size: 1.9em; font-weight: 900; font-style: italic; line-height: 1.1; letter-spacing: -.02em;\n  text-shadow: 0 0 8px color-mix(in srgb, var(--xp-级色) 70%, transparent);\n}\n${组} .xp-事件[data-类="结算"][data-标="SS"] .xp-结-级, ${组} .xp-事件[data-类="结算"][data-标="SSS"] .xp-结-级 { font-size: 1.6em; }\n${组} .xp-事件[data-类="结算"][data-标^="S"] .xp-结-级 {\n  color: #fff6d6; text-shadow: 0 0 4px var(--xp-金), 0 0 12px var(--xp-金), 0 0 22px color-mix(in srgb, var(--xp-金) 60%, transparent);\n  box-shadow: 0 0 0 1px var(--xp-金), 0 0 16px color-mix(in srgb, var(--xp-金) 55%, transparent); animation: xp-结-光 2.4s ease-in-out infinite;\n}\n@keyframes xp-结-光 { 50% { filter: brightness(1.35); } }\n${组} .xp-结-身 { position: relative; display: grid; gap: 3px; min-width: 0; align-content: center; padding-right: 16px; }\n${组} .xp-事件[data-类="结算"] .xp-事-题 { color: var(--xp-级色); }\n${组} .xp-事件[data-类="结算"] .xp-事-题::before { ${图形(面板图标("奖杯"), "13px")} }\n${组} .xp-结-评 { color: var(--xp-ink); font-size: 1.04em; font-weight: 700; font-style: italic; overflow-wrap: anywhere; }\n@media (prefers-reduced-motion: reduce) { ${组} .xp-结-级 { animation: none !important; } }\n`;
+    ___WEBPACK_IMPORTED_MODULE_3__["图"])("副本.死亡").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '), "1.05em")} }\n${组} .xp-场-项[data-键="死亡"] .xp-场-差 { color: #fff; }\n${组} .xp-场-项[data-键="倒计时"][data-色="血"] { animation: xp-场-闪 .9s steps(2) 3; }\n@keyframes xp-场-跳 { 50% { opacity: .55; } }\n@keyframes xp-场-闪 { 50% { filter: brightness(1.8); } }\n/* ---- 压迫感 (学开局页: 字距拉开、红青两色硬错位阴影、方角、偶尔一下“撕屏”; 不用像素字体, 跟随酒馆正文字体) ---- */\n${组} .xp-场-项[data-键="地点"] .xp-场-字, ${组} .xp-场-项[data-键="阶段"] .xp-场-字 {\n  letter-spacing: .1em; text-shadow: 1px 1px 0 hsl(180,70%,14%), 0 0 6px color-mix(in srgb, var(--xp-acc) 45%, transparent);\n}\n${组}[data-路线="考官"] .xp-场-项[data-键="地点"] .xp-场-字, ${组}[data-路线="考官"] .xp-场-项[data-键="阶段"] .xp-场-字 { text-shadow: 2px 2px 0 #000, 0 0 6px hsla(0,0%,80%,.35); }\n${组} .xp-场-项[data-醒目="是"] { box-shadow: 0 0 0 2px var(--xp-acc), 3px 3px 0 2px #000, 0 0 14px color-mix(in srgb, var(--xp-acc) 55%, transparent); }\n/* 倒计时: 离归零越近越大; 剩 2 天起单独占一整行居中, 像倒数牌 */\n${组} .xp-场-项[data-键="倒计时"] { font-weight: 800; }\n${组} .xp-场-项[data-键="倒计时"][data-级="2"] { font-size: 1.1em; }\n${组} .xp-场-项[data-键="倒计时"][data-级="3"] { font-size: 1.24em; letter-spacing: .08em; }\n${组} .xp-场-项[data-键="倒计时"][data-级="4"], ${组} .xp-场-项[data-键="倒计时"][data-级="5"], ${组} .xp-场-项[data-键="倒计时"][data-级="6"] {\n  order: 10; flex-basis: 100%; justify-content: center; text-align: center; padding: 6px 10px; letter-spacing: .14em;\n  border-top: 1px dashed color-mix(in srgb, currentColor 45%, transparent); border-bottom: 1px dashed color-mix(in srgb, currentColor 45%, transparent);\n}\n${组} .xp-场-项[data-键="倒计时"][data-级="4"] { font-size: min(1.45em, 6vw); }\n${组} .xp-场-项[data-键="倒计时"][data-级="5"] { font-size: min(1.75em, 6.6vw); text-shadow: 3px 3px 0 hsl(180,60%,16%), -2px -2px 0 hsl(0,80%,25%), 0 0 12px var(--xp-血); }\n${组} .xp-场-项[data-键="倒计时"][data-级="6"] { font-size: min(2.1em, 7vw); letter-spacing: .14em; text-shadow: 3px 3px 0 hsl(180,60%,16%), -3px -3px 0 hsl(0,80%,22%), 0 0 18px var(--xp-血); animation: xp-场-撕 2.4s steps(1) 2; }\n${组} .xp-场-项[data-键="倒计时"][data-级="4"][data-色="冰"] { text-shadow: 2px 2px 0 hsl(205,80%,14%), 0 0 10px var(--xp-冰); }\n${组} .xp-场-项[data-键="死亡"] { font-weight: 800; letter-spacing: .08em; text-shadow: 2px 2px 0 #000, 0 0 10px var(--xp-血); }\n${组} .xp-事件 { border-radius: 0; }\n@keyframes xp-场-撕 {\n  0%, 88%, 100% { clip-path: inset(0 0 0 0); transform: none; }\n  90% { clip-path: inset(12% 0 60% 0); transform: translateX(-6px); }\n  93% { clip-path: inset(55% 0 18% 0); transform: translateX(8px); }\n  96% { clip-path: inset(80% 0 4% 0); transform: translateX(-4px); }\n}\n@media (prefers-reduced-motion: reduce) { ${组} .xp-场-项 { animation: none !important; } }\n\n/* 事件条: 场景条下面一行一行 */\n${组} .xp-事件组 { display: grid; gap: 3px; }\n${组} .xp-事件 {\n  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 3px 10px; border-radius: 6px; overflow-wrap: anywhere;\n  border: 1px dashed color-mix(in srgb, var(--xp-acc) 40%, var(--xp-line)); background: color-mix(in srgb, var(--xp-acc) 6%, var(--xp-bg));\n}\n${组} .xp-事件[data-跳] { cursor: pointer; }\n${组} .xp-事件[data-跳]:hover { border-style: solid; border-color: var(--xp-acc); }\n${组} .xp-事件[data-跳]:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 1px; }\n${组} .xp-事件[data-跳]::after { ${图形(面板图标("箭头"), "12px")} margin-left: auto; color: var(--xp-mute); transform: rotate(-90deg); }\n${组} .xp-事-题 { display: inline-flex; align-items: center; gap: 5px; flex: none; color: var(--xp-acc); font-weight: 700; font-size: .92em; letter-spacing: .08em; }\n${组} .xp-事件[data-类="人物"] .xp-事-题::before { ${图形(面板图标("人物"), "13px")} }\n${组} .xp-事件[data-类="组织"] .xp-事-题::before { ${图形(面板图标("队伍"), "13px")} }\n${组} .xp-事件[data-类="地点"] .xp-事-题::before { ${图形(面板图标("地图"), "13px")} }\n${组} .xp-事件[data-类="帖子"] .xp-事-题::before { ${图形(面板图标("评论"), "13px")} }\n${组} .xp-事件[data-类="排行"] .xp-事-题::before { ${图形(自带图标.榜, "13px")} }\n${组} .xp-事件[data-类="副本"] .xp-事-题::before { ${图形(面板图标("副本"), "14px")} }\n${组} .xp-事-文 { min-width: 0; }\n${组} .xp-事件[data-类="人物"] .xp-事-文, ${组} .xp-事件[data-类="组织"] .xp-事-文 { font-weight: 700; }\n${组} .xp-事-文 + .xp-事-文::before { content: "、"; color: var(--xp-mute); font-weight: 400; }\n${组} .xp-事件[data-类="排行"] .xp-事-文 + .xp-事-文::before { content: "· "; }\n${组} .xp-事-注 { color: var(--xp-mute); font-size: .92em; }\n/* 刚进副本: 一张小卡 */\n${组} .xp-事件[data-类="副本"] {\n  padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--xp-acc) 60%, var(--xp-line)); border-left: 3px solid var(--xp-acc);\n  background: linear-gradient(90deg, color-mix(in srgb, var(--xp-acc) 22%, var(--xp-bg-2)), var(--xp-bg-2) 80%);\n}\n${组} .xp-事件[data-类="副本"] .xp-事-文 { font-size: 1.08em; font-weight: 800; letter-spacing: .04em; }\n${组} .xp-事-签组 { display: flex; flex-wrap: wrap; gap: 4px; flex-basis: 100%; }\n${组} .xp-事-签 { padding: 0 7px; border-radius: 999px; border: 1px solid var(--xp-line); background: var(--xp-bg); color: var(--xp-text); font-size: .92em; white-space: nowrap; }\n\n/* 通知行: 像游戏系统通知一样一行字 (名字加粗、动词灰、对象强调色), 方角硬阴影暗底; 窄屏照常折行, 折下来的字和第一行对齐 */\n${组} .xp-事件[data-类="通知"] {\n  position: relative; display: block; padding: 4px 10px 4px 30px; border: 1px solid var(--xp-line); border-left: 3px solid var(--xp-acc); border-radius: 0;\n  background: var(--xp-bg-2); box-shadow: 3px 3px 0 #000; letter-spacing: .04em; line-height: 1.5; overflow-wrap: anywhere;\n}\n${组} .xp-事件[data-类="通知"]::before { position: absolute; left: 9px; top: calc(4px + .25em); color: var(--xp-acc); ${图形(自带图标.进, "1em")} }\n${组} .xp-事件[data-类="通知"][data-跳]::after { content: none; }\n${组} .xp-通-主 { color: var(--xp-ink); font-weight: 700; }\n${组} .xp-通-动 { color: var(--xp-mute); }\n${组} .xp-通-宾 { color: var(--xp-acc); font-weight: 700; text-shadow: 0 0 6px color-mix(in srgb, var(--xp-acc) 45%, transparent); }\n${组} .xp-事件[data-类="通知"][data-标="离开"]::before { ${图形(自带图标.出, "1em")} color: var(--xp-mute); }\n${组} .xp-事件[data-类="通知"][data-标="离开"], ${组} .xp-事件[data-类="通知"][data-标="离队"] { border-left-color: var(--xp-mute); }\n${组} .xp-事件[data-类="通知"][data-标="组队"]::before { ${图形(面板图标("队伍"), "1.05em")} color: var(--xp-升); }\n${组} .xp-事件[data-类="通知"][data-标="组队"] { border-left-color: var(--xp-升); }\n${组} .xp-事件[data-类="通知"][data-标="离队"]::before { ${图形(面板图标("队伍"), "1.05em")} color: var(--xp-mute); }\n${组} .xp-事件[data-类="通知"][data-标="首领"]::before { ${图形(面板图标("皇冠"), "1.05em")} color: var(--xp-金, hsl(45,95%,58%)); }\n${组} .xp-事件[data-类="通知"][data-标="首领"] { border-left-color: var(--xp-金, hsl(45,95%,58%)); }\n/* 死亡: 整行血红 */\n${组} .xp-事件[data-类="通知"][data-标="死亡"] {\n  border-color: color-mix(in srgb, var(--xp-血) 60%, var(--xp-line)); border-left-color: var(--xp-血);\n  background: linear-gradient(90deg, color-mix(in srgb, var(--xp-血) 26%, var(--xp-bg-2)), var(--xp-bg-2) 80%);\n}\n${组} .xp-事件[data-类="通知"][data-标="死亡"]::before { ${图形((0, 
+    ___WEBPACK_IMPORTED_MODULE_3__["图"])("副本.死亡").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '), "1.05em")} color: var(--xp-血); }\n${组} .xp-事件[data-类="通知"][data-标="死亡"] .xp-通-主 { color: #fff; text-shadow: 0 0 6px var(--xp-血); }\n${组} .xp-事件[data-类="通知"][data-标="死亡"] .xp-通-动 { color: var(--xp-血); font-weight: 800; letter-spacing: .12em; }\n\n/* 副本里的发现: 彩蛋 (金)、隐藏路线 (绿)、破局 (青色, 实线加光, 最醒目) */\n${组} { --xp-金: hsl(45,95%,58%); --xp-破: hsl(178,90%,50%); }\n${组} .xp-事件[data-类="发现"] .xp-事-文 { font-weight: 700; }\n${组} .xp-事件[data-类="发现"][data-标="彩蛋"] { border-color: color-mix(in srgb, var(--xp-金) 55%, var(--xp-line)); }\n${组} .xp-事件[data-类="发现"][data-标="彩蛋"] .xp-事-题 { color: var(--xp-金); }\n${组} .xp-事件[data-类="发现"][data-标="彩蛋"] .xp-事-题::before { ${图形(面板图标("收藏"), "13px")} }\n${组} .xp-事件[data-类="发现"][data-标="隐藏路线"] { border-color: color-mix(in srgb, var(--xp-升) 60%, var(--xp-line)); }\n${组} .xp-事件[data-类="发现"][data-标="隐藏路线"] .xp-事-题 { color: var(--xp-升); }\n${组} .xp-事件[data-类="发现"][data-标="隐藏路线"] .xp-事-题::before { ${图形(面板图标("地图"), "13px")} }\n${组} .xp-事件[data-类="发现"][data-标="破局"] {\n  border: 1px solid var(--xp-破); border-left: 3px solid var(--xp-破);\n  background: linear-gradient(90deg, color-mix(in srgb, var(--xp-破) 20%, var(--xp-bg-2)), var(--xp-bg-2) 85%);\n  box-shadow: 0 0 10px color-mix(in srgb, var(--xp-破) 35%, transparent);\n}\n${组} .xp-事件[data-类="发现"][data-标="破局"] .xp-事-题 { color: var(--xp-破); text-shadow: 0 0 6px color-mix(in srgb, var(--xp-破) 70%, transparent); }\n${组} .xp-事件[data-类="发现"][data-标="破局"] .xp-事-题::before { ${图形(面板图标("魔杖"), "13px")} }\n\n/* 副本结算卡: 左边评级大字, 右边标题、评语、战绩; S 及以上金色发光 */\n${组} .xp-事件[data-类="结算"] {\n  --xp-级色: var(--xp-acc);\n  position: relative; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 10px; padding: 8px 10px; overflow: hidden;\n  border: 1px solid color-mix(in srgb, var(--xp-级色) 65%, var(--xp-line)); border-left: 3px solid var(--xp-级色); border-radius: 2px;\n  background: linear-gradient(100deg, color-mix(in srgb, var(--xp-级色) 22%, var(--xp-bg-2)), var(--xp-bg-2) 70%);\n  box-shadow: inset 0 0 14px #000, 0 0 12px color-mix(in srgb, var(--xp-级色) 35%, transparent);\n}\n${组} .xp-事件[data-类="结算"]::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, var(--xp-纹) 0 1px, transparent 1px 3px); }\n${组} .xp-事件[data-类="结算"][data-跳]::after { position: absolute; right: 8px; top: 8px; }\n${组} .xp-事件[data-类="结算"][data-标="B"], ${组} .xp-事件[data-类="结算"][data-标="C"] { --xp-级色: color-mix(in srgb, var(--xp-acc) 55%, var(--xp-mute)); }\n${组} .xp-事件[data-类="结算"][data-标="D"] { --xp-级色: var(--xp-mute); }\n${组} .xp-事件[data-类="结算"][data-标="S"], ${组} .xp-事件[data-类="结算"][data-标="SS"], ${组} .xp-事件[data-类="结算"][data-标="SSS"] { --xp-级色: var(--xp-金); }\n${组} .xp-结-级 {\n  position: relative; display: grid; place-items: center; flex: none; min-width: 2.6em; padding: 0 6px;\n  border: 1px solid var(--xp-级色); border-radius: 2px; background: color-mix(in srgb, var(--xp-级色) 14%, #000);\n  color: var(--xp-级色); font-size: 1.9em; font-weight: 900; font-style: italic; line-height: 1.1; letter-spacing: -.02em;\n  text-shadow: 0 0 8px color-mix(in srgb, var(--xp-级色) 70%, transparent);\n}\n${组} .xp-事件[data-类="结算"][data-标="SS"] .xp-结-级, ${组} .xp-事件[data-类="结算"][data-标="SSS"] .xp-结-级 { font-size: 1.6em; }\n${组} .xp-事件[data-类="结算"][data-标^="S"] .xp-结-级 {\n  color: #fff6d6; text-shadow: 0 0 4px var(--xp-金), 0 0 12px var(--xp-金), 0 0 22px color-mix(in srgb, var(--xp-金) 60%, transparent);\n  box-shadow: 0 0 0 1px var(--xp-金), 0 0 16px color-mix(in srgb, var(--xp-金) 55%, transparent); animation: xp-结-光 2.4s ease-in-out infinite;\n}\n@keyframes xp-结-光 { 50% { filter: brightness(1.35); } }\n${组} .xp-结-身 { position: relative; display: grid; gap: 3px; min-width: 0; align-content: center; padding-right: 16px; }\n${组} .xp-事件[data-类="结算"] .xp-事-题 { color: var(--xp-级色); }\n${组} .xp-事件[data-类="结算"] .xp-事-题::before { ${图形(面板图标("奖杯"), "13px")} }\n${组} .xp-结-评 { color: var(--xp-ink); font-size: 1.04em; font-weight: 700; font-style: italic; overflow-wrap: anywhere; }\n@media (prefers-reduced-motion: reduce) { ${组} .xp-结-级 { animation: none !important; } }\n`;
     function 指纹(文字) {
       let 值 = 0;
       for (let 序 = 0; 序 < 文字.length; 序++) 值 = Math.imul(值, 31) + 文字.charCodeAt(序) | 0;
@@ -5019,7 +5089,8 @@ var __webpack_modules__ = {
         组织资料: (0, ___WEBPACK_IMPORTED_MODULE_1__["读取组织资料"])(),
         排行公布: (0, ___WEBPACK_IMPORTED_MODULE_1__["读取排行公布"])(),
         战绩: (0, ___WEBPACK_IMPORTED_MODULE_1__["读取全部战绩"])(),
-        对局: (0, ___WEBPACK_IMPORTED_MODULE_1__["读取对局"])()
+        对局: (0, ___WEBPACK_IMPORTED_MODULE_1__["读取对局"])(),
+        成员变动: (0, ___WEBPACK_IMPORTED_MODULE_1__["读取成员变动"])()
       };
     }
     function 注册场景条(打开) {
@@ -5029,21 +5100,27 @@ var __webpack_modules__ = {
       const 缓存 = new Map;
       const 待重读 = new Set;
       let 全部重读 = true;
-      const 读 = 号 => {
+      const 读全 = 号 => {
         if (!缓存.has(号)) {
-          let 场 = null;
+          let 项 = {
+            场: null,
+            料: null
+          };
           try {
-            场 = (0, ___WEBPACK_IMPORTED_MODULE_5__["场景自"])(_.get(getVariables({
+            const 变量 = _.get(getVariables({
               type: "message",
               message_id: 号
-            }), "stat_data"));
-          } catch {
-            场 = null;
-          }
-          缓存.set(号, 场);
+            }), "stat_data");
+            项 = {
+              场: (0, ___WEBPACK_IMPORTED_MODULE_5__["场景自"])(变量),
+              料: (0, ___WEBPACK_IMPORTED_MODULE_6__["通知原料自"])(变量)
+            };
+          } catch {}
+          缓存.set(号, 项);
         }
-        return 缓存.get(号) ?? null;
+        return 缓存.get(号);
       };
+      const 读 = 号 => 读全(号).场;
       const 前AI楼 = 号 => {
         for (let 序 = 号 - 1; 序 >= Math.max(0, 号 - 回看楼数); 序--) if (是AI楼(序)) return 序;
         return -1;
@@ -5058,8 +5135,14 @@ var __webpack_modules__ = {
         }
         const 前号 = 前AI楼(号);
         const 前 = 前号 >= 0 ? 读(前号) : null;
-        const 页 = (0, ___WEBPACK_IMPORTED_MODULE_5__["画场景组"])(今, (0, ___WEBPACK_IMPORTED_MODULE_5__["比较场景"])(今, 前), (0, 
-        ___WEBPACK_IMPORTED_MODULE_5__["收集事件"])(号, 前号, 账, 今, 前));
+        const 已知组织 = _.uniq([ ...___WEBPACK_IMPORTED_MODULE_7__["全部势力"].map(势 => 势.名), ...Object.keys(账.组织资料) ]);
+        const 通知们 = (0, ___WEBPACK_IMPORTED_MODULE_5__["通知事件"])((0, ___WEBPACK_IMPORTED_MODULE_6__["比较通知"])(读全(号).料, 前号 >= 0 ? 读全(前号).料 : null, {
+          成员变动: (账.成员变动 ?? []).filter(项 => 项.楼层 === 号),
+          首领: (0, ___WEBPACK_IMPORTED_MODULE_6__["首领变动"])(账.组织变更, 号, 账.组织资料),
+          已知组织
+        }));
+        const 页 = (0, ___WEBPACK_IMPORTED_MODULE_5__["画场景组"])(今, (0, ___WEBPACK_IMPORTED_MODULE_5__["比较场景"])(今, 前), [ ...通知们, ...(0, 
+        ___WEBPACK_IMPORTED_MODULE_5__["收集事件"])(号, 前号, 账, 今, 前) ]);
         const 签 = 指纹(页);
         if (有的?.dataset.签 === 签) return;
         const 正文 = 楼.querySelector(".mes_text");
@@ -5501,8 +5584,9 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../接口 */ "./src/洗牌/接口.ts");
     var _schema__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../schema */ "./src/洗牌/schema.ts");
     var ___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./改动 */ "./src/洗牌/脚本/核心/改动.ts");
-    var zod__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! zod */ "zod");
-    var zod__WEBPACK_IMPORTED_MODULE_3___default = __webpack_require__.n(zod__WEBPACK_IMPORTED_MODULE_3__);
+    var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./组队 */ "./src/洗牌/脚本/核心/组队.ts");
+    var zod__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! zod */ "zod");
+    var zod__WEBPACK_IMPORTED_MODULE_4___default = __webpack_require__.n(zod__WEBPACK_IMPORTED_MODULE_4__);
     const 撤销路径 = "洗牌.撤销";
     function 读楼层(楼层) {
       const 数据 = _.get(getVariables({
@@ -5535,6 +5619,10 @@ var __webpack_modules__ = {
       const 是回复 = getChatMessages(最新)[0]?.role === "assistant";
       const 截止 = (0, ___WEBPACK_IMPORTED_MODULE_2__["通知截止楼层"])(最新, 是回复);
       const 目标 = 是回复 && 最新 > 0 && !选项.仅最新 ? [ 最新, 最新 - 1 ] : [ 最新 ];
+      if (一条.类型 === "组队申请" && !一条.撤回) 一条 = {
+        ...一条,
+        至: (0, ___WEBPACK_IMPORTED_MODULE_3__["申请有效至"])(截止)
+      };
       const 待写 = [];
       let 说明 = "";
       let 对局记录 = [];
@@ -5559,7 +5647,7 @@ var __webpack_modules__ = {
         const 检查 = _schema__WEBPACK_IMPORTED_MODULE_1__.Schema.safeParse(结果.变量);
         if (!检查.success) {
           if (楼层 !== 最新) continue;
-          throw new Error(`改完以后的内容没通过变量检查，没有保存：\n${zod__WEBPACK_IMPORTED_MODULE_3__.z.prettifyError(检查.error)}`);
+          throw new Error(`改完以后的内容没通过变量检查，没有保存：\n${zod__WEBPACK_IMPORTED_MODULE_4__.z.prettifyError(检查.error)}`);
         }
         if (楼层 === 最新) {
           说明 = 结果.说明;
@@ -6097,7 +6185,7 @@ var __webpack_modules__ = {
       const 现状 = 现状自(变量);
       const 回复 = await 工坊请求({
         名称: "设计一个副本",
-        条目: [ "世界观", "副本体系", "副本入口与运行", "副本生成与场景库" ],
+        条目: [ "世界观", "副本体系", "副本入口与运行", "副本生成与场景库", "花色副本特色_通用" ],
         任务: (0, ___WEBPACK_IMPORTED_MODULE_11__["副本设计任务"])(参数, 现状),
         活,
         用途: "副本"
@@ -7777,7 +7865,7 @@ var __webpack_modules__ = {
     }, {
       键: "副本.多花色扩展玩法",
       名: "副本：多花色副本怎么扩展",
-      说明: "异变、花色融合、联合主持的副本发给正文 AI 的一句：在原副本上大幅扩展玩法、可以换题材、叠加的花色要看得出来。",
+      说明: "异变、联合主持的副本发给正文 AI 的一句：在原副本上大幅扩展玩法、可以换题材、叠加的花色要看得出来。",
       默认: ___WEBPACK_IMPORTED_MODULE_0__["多花色扩展玩法默认"]
     }, {
       键: "副本.骨架交还规则",
@@ -8021,6 +8109,7 @@ var __webpack_modules__ = {
       建组织: false,
       删组织: false,
       组织成员: false,
+      组队申请: false,
       撤回通知: false,
       黑市账目: false,
       结账: false,
@@ -8569,6 +8658,37 @@ var __webpack_modules__ = {
           };
         }
 
+       case "组队申请":
+        {
+          const 名 = String(一条.姓名 ?? "").trim();
+          const 表 = _.isPlainObject(变量.系统._组队申请) ? 变量.系统._组队申请 : 变量.系统._组队申请 = {};
+          if (一条.撤回) {
+            if (!表[名]) return {
+              变量,
+              通知,
+              说明: "没有这份组队申请"
+            };
+            delete 表[名];
+            return {
+              变量,
+              通知,
+              说明: `撤回了对「${名}」的组队申请`
+            };
+          }
+          const 人 = 变量.人物?.[名];
+          if (!_.isPlainObject(人)) throw new Error(`名册里没有「${名}」。`);
+          if (人.存活 === false) throw new Error(`「${名}」已经死了。`);
+          if (人.组队 === true) throw new Error(`「${名}」已经是你的队友了。`);
+          表[名] = {
+            至: Number(一条.至) || 0
+          };
+          return {
+            变量,
+            通知,
+            说明: `已向「${名}」发出组队申请，下回合由 TA 在剧情里决定答不答应`
+          };
+        }
+
        case "组织成员":
         {
           const 组织 = 变量.组织?.[一条.组织];
@@ -8583,7 +8703,7 @@ var __webpack_modules__ = {
             };
           }
           if (一条.加入) 组织.成员[一条.人] = true; else delete 组织.成员[一条.人];
-          通知.push(`「${一条.人}」${一条.加入 ? "加入了" : "离开了"}玩家的组织「${一条.组织}」`);
+          if (!一条.静默) 通知.push(`「${一条.人}」${一条.加入 ? "加入了" : "离开了"}玩家的组织「${一条.组织}」`);
           return {
             变量,
             通知,
@@ -8824,7 +8944,7 @@ var __webpack_modules__ = {
       放大: 线条('<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>'),
       钱币: 线条('<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.5 5.8 4.3 0 1.3-1.3 2.1-3 2.1-1.4 0-2.5-.6-3-1.6"/><path d="M12 6.2v1.6"/><path d="M12 16.3v1.5"/>')
     };
-    const 样式 = `\n.xp-fab, .xp-mask {\n  --xp-acc: #9c8a62; --xp-acc-2: #5c5038; --xp-ink: #f3ead8;\n  --xp-bg: #111114; --xp-bg-2: #19191e; --xp-line: #2c2c33; --xp-text: #e9e4da; --xp-mute: #9a958c;\n  --xp-in-bg: #0b0b0d; --xp-foot-bg: #0d0d10;\n  font-family: var(--mainFontFamily, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);\n}\n.xp-fab[data-路线="玩家"], .xp-mask[data-路线="玩家"] { --xp-acc: #d0283c; --xp-acc-2: #6d0c18; --xp-ink: #fff1e6; }\n.xp-fab[data-路线="考官"], .xp-mask[data-路线="考官"] { --xp-acc: #a9aeb6; --xp-acc-2: #3d4046; --xp-ink: #f1f2f4; }\n\n/* ---- 悬浮的小王牌 ---- */\n.xp-fab {\n  position: fixed; z-index: 9980; width: 44px; height: 60px; box-sizing: border-box;\n  border-radius: 6px; border: 1px solid color-mix(in srgb, var(--xp-ink) 55%, transparent);\n  background: linear-gradient(155deg, var(--xp-acc) 0%, var(--xp-acc-2) 78%);\n  color: var(--xp-ink); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;\n  box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.18);\n  display: flex; align-items: center; justify-content: center;\n  transition: transform .2s ease, box-shadow .15s ease, background .3s ease, opacity .2s ease;\n}\n.xp-fab:hover { transform: translateY(-2px) rotate(-3deg); }\n/* 贴边: 斜着收进去一半, 鼠标移上去探出来 (触屏没有悬停, 点露出来的那半张就能打开) */\n.xp-fab[data-贴边="右"]:not(:hover):not(:focus-visible):not(.xp-拖动中) { transform: translateX(52%) rotate(-16deg); opacity: .9; }\n.xp-fab[data-贴边="左"]:not(:hover):not(:focus-visible):not(.xp-拖动中) { transform: translateX(-52%) rotate(16deg); opacity: .9; }\n.xp-fab[data-贴边="右"]:hover { transform: translateX(-4px) rotate(-6deg); }\n.xp-fab[data-贴边="左"]:hover { transform: translateX(4px) rotate(6deg); }\n.xp-fab.xp-拖动中 { transition: none; transform: scale(1.06) rotate(-4deg); box-shadow: 0 10px 24px rgba(0,0,0,.6); }\n.xp-fab:focus-visible { outline: 2px solid var(--xp-ink); outline-offset: 2px; }\n.xp-fab svg { width: 26px; height: 26px; }\n.xp-fab::before, .xp-fab::after {\n  content: "J"; position: absolute; font: 700 9px/1 "Courier New", monospace; letter-spacing: 0; opacity: .9;\n}\n.xp-fab::before { top: 4px; left: 5px; }\n.xp-fab::after { bottom: 4px; right: 5px; transform: rotate(180deg); }\n.xp-fab .xp-fab-点 {\n  position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%;\n  background: #ffd54a; border: 2px solid #111; display: none;\n}\n.xp-fab[data-作弊="是"] .xp-fab-点 { display: block; }\n\n/* ---- 面板 ---- */\n.xp-mask {\n  position: fixed; inset: 0; z-index: 9985; background: rgba(0,0,0,.62);\n  display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box;\n  color: var(--xp-text); font-size: 14px; line-height: 1.55; text-align: left;\n}\n.xp-panel {\n  width: min(540px, 100%); max-height: min(760px, 100%);\n  display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;\n  background: var(--xp-bg); border: 1px solid var(--xp-line); border-top: 3px solid var(--xp-acc);\n  border-radius: 10px; box-shadow: 0 18px 60px rgba(0,0,0,.7);\n}\n.xp-panel * { box-sizing: border-box; }\n.xp-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px 10px; }\n.xp-head-牌 {\n  flex: none; width: 34px; height: 46px; border-radius: 5px; color: var(--xp-ink);\n  background: linear-gradient(155deg, var(--xp-acc) 0%, var(--xp-acc-2) 78%);\n  border: 1px solid color-mix(in srgb, var(--xp-ink) 45%, transparent);\n  display: flex; align-items: center; justify-content: center;\n}\n.xp-head-牌 svg { width: 20px; height: 20px; }\n.xp-head-字 { flex: 1 1 9em; min-width: min(9em, 100%); }\n/* 窄屏放不下时: 名字那块至少 9 个字宽, 筹码和按钮整组换到下一行靠右 (不再把名字挤成一字一行) */\n.xp-head { flex-wrap: wrap; row-gap: 6px; }\n.xp-head-具 { display: flex; align-items: center; gap: 12px; margin-left: auto; flex: none; }\n.xp-head-名 { font-size: 17px; font-weight: 700; letter-spacing: .04em; overflow-wrap: anywhere; }\n.xp-head-副 { color: var(--xp-mute); font-size: 12px; overflow-wrap: anywhere; }\n.xp-关闭, .xp-日夜, .xp-说明钮 {\n  flex: none; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; color: var(--xp-mute);\n  display: flex; align-items: center; justify-content: center;\n}\n.xp-关闭 svg, .xp-日夜 svg, .xp-说明钮 svg { width: 18px; height: 18px; }\n.xp-关闭:hover, .xp-日夜:hover, .xp-说明钮:hover { background: var(--xp-bg-2); color: var(--xp-text); }\n.xp-日夜, .xp-说明钮 { width: 34px; }\n.xp-说明钮[aria-pressed="true"] { color: var(--xp-acc); }\n\n.xp-tabs { display: flex; border-bottom: 1px solid var(--xp-line); padding: 0 4px; }\n.xp-tab {\n  flex: 1; min-width: 0; min-height: 50px; padding: 5px 0 4px; position: relative;\n  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;\n  cursor: pointer; color: var(--xp-mute); border-bottom: 2px solid transparent; margin-bottom: -1px; overflow-wrap: anywhere; text-align: center;\n}\n.xp-tab svg { width: 21px; height: 21px; }\n.xp-tab span { font-size: 10.5px; letter-spacing: .08em; }\n.xp-tab[data-选中="是"] { color: var(--xp-text); border-bottom-color: var(--xp-acc); }\n.xp-tab[data-选中="是"] svg { color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-tab[data-选中="是"] svg { color: #fff; }\n.xp-tab .xp-点 { position: absolute; top: 6px; left: calc(50% + 9px); width: 7px; height: 7px; border-radius: 50%; background: #ffd54a; }\n\n.xp-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px 14px 16px; overscroll-behavior: contain; touch-action: pan-y; }\n.xp-head { min-width: 0; }\n.xp-顶筹码 { flex-shrink: 1; min-width: 0; overflow: hidden; }\n.xp-节 { margin: 14px 0 6px; font-size: 12px; letter-spacing: .12em; color: var(--xp-mute); display: flex; align-items: center; gap: 8px; }\n.xp-节:first-child { margin-top: 0; }\n.xp-节::after { content: ""; flex: 1; height: 1px; background: var(--xp-line); }\n.xp-提示 { color: var(--xp-mute); font-size: 12px; margin: 6px 0; }\n.xp-空 { color: var(--xp-mute); text-align: center; padding: 28px 8px; }\n\n.xp-格 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.xp-块 { background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-radius: 8px; padding: 8px 10px; min-width: 0; }\n.xp-块-名 { font-size: 11px; color: var(--xp-mute); letter-spacing: .08em; display: flex; justify-content: space-between; align-items: center; gap: 6px; }\n.xp-块-值 { font: 700 20px/1.3 "Courier New", monospace; overflow-wrap: anywhere; }\n.xp-块-值.xp-字 { font: 700 16px/1.5 inherit; }\n.xp-条 { height: 4px; border-radius: 2px; background: var(--xp-line); margin-top: 6px; overflow: hidden; }\n.xp-条 > i { display: block; height: 100%; background: var(--xp-acc); }\n\n.xp-行 { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--xp-line); }\n.xp-行:last-child { border-bottom: 0; }\n.xp-行-名 { flex: none; width: 5.5em; color: var(--xp-mute); font-size: 13px; }\n.xp-行-值 { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }\n\n.xp-钮 {\n  display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px;\n  border: 1px solid var(--xp-line); border-radius: 7px; background: var(--xp-bg-2); color: var(--xp-text);\n  cursor: pointer; font-size: 13px; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none;\n}\n.xp-钮:hover { border-color: var(--xp-acc); }\n.xp-钮.xp-主 { background: var(--xp-acc); border-color: var(--xp-acc); color: #111; font-weight: 700; }\n.xp-mask[data-路线="玩家"] .xp-钮.xp-主 { color: #fff; }\n.xp-钮.xp-小 { min-height: 28px; padding: 0 9px; font-size: 12px; }\n.xp-钮 svg { flex: none; width: 15px; height: 15px; }\n.xp-钮 svg + span { margin-left: 6px; }\n.xp-钮.xp-图 { width: 32px; min-height: 32px; padding: 0; color: var(--xp-mute); }\n.xp-钮.xp-图:hover { color: var(--xp-text); }\n.xp-钮[data-选中="是"] { border-color: var(--xp-acc); color: var(--xp-acc); font-weight: 700; }\n.xp-mask[data-路线="考官"] .xp-钮[data-选中="是"] { color: #fff; }\n.xp-钮组 { display: flex; flex-wrap: wrap; gap: 6px; }\n.xp-编辑 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }\n\n.xp-panel .xp-in {\n  flex: 1; min-width: 0; width: 100%; min-height: 36px; padding: 6px 9px; margin: 0;\n  border-radius: 7px; font: inherit; font-size: 14px; outline: none; box-shadow: none;\n}\n/* 颜色单独抬高优先级 (:not(#xp-无) 只为这个): 有的酒馆美化主题用 textarea:not(#send_textarea) 把输入框刷成深色底.\n   尺寸不放这里, 否则会压过 .xp-高 这类加高规则 */\n.xp-panel .xp-in:not(#xp-无) { background: var(--xp-in-bg); color: var(--xp-text); border: 1px solid var(--xp-line); }\n.xp-panel .xp-in:not(#xp-无):focus { border-color: var(--xp-acc); }\n.xp-panel textarea.xp-in { min-height: 60px; resize: vertical; }\n.xp-表单 { display: grid; gap: 6px; margin-top: 8px; }\n.xp-表单 label { font-size: 12px; color: var(--xp-mute); display: grid; gap: 3px; }\n\n.xp-物 { background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-radius: 8px; padding: 10px; margin-bottom: 8px; }\n.xp-物-头 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }\n.xp-物-名 { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }\n.xp-物-量 { font: 700 13px/1 "Courier New", monospace; color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-物-量 { color: #fff; }\n.xp-货 { border-top: 1px dashed var(--xp-line); margin-top: 8px; padding-top: 8px; }\n.xp-摊 > .xp-物-头 .xp-物-名 { display: inline-flex; align-items: center; gap: 6px; }\n.xp-摊 > .xp-物-头 svg { width: 16px; height: 16px; color: var(--xp-acc); }\n.xp-拍[data-状态="成交"], .xp-拍[data-状态="流拍"] { opacity: .72; }\n.xp-物-量 s { opacity: .55; font-weight: 400; margin-right: 4px; }\n.xp-签 { font-size: 11px; border: 1px solid var(--xp-line); border-radius: 10px; padding: 1px 8px; color: var(--xp-mute); }\n.xp-物-述 { margin: 4px 0 0; overflow-wrap: anywhere; }\n.xp-物-效 { margin: 4px 0 0; font-size: 13px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-物 .xp-钮组 { margin-top: 8px; }\n\n/* 开关型按钮: 亮着表示"是" */\n.xp-钮[data-开="否"] { opacity: .55; }\n.xp-钮[data-开="是"] { border-color: var(--xp-acc); color: var(--xp-text); }\n.xp-钮[data-开="是"] svg { color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-钮[data-开="是"] svg { color: #fff; }\n.xp-panel select.xp-in.xp-窄 { flex: none; width: auto; min-width: 5.5em; min-height: 32px; padding: 3px 8px; font-size: 13px; }\n.xp-panel textarea.xp-in.xp-高 { min-height: 240px; resize: vertical; }\n.xp-panel textarea.xp-in.xp-特高 { min-height: 320px; }\n.xp-小题 { font-size: 12px; color: var(--xp-mute); margin: 10px 0 4px; }\n\n/* 下一步怎么升、要付什么 */\n.xp-提 { background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-left: 3px solid var(--xp-acc); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }\n.xp-提-题 { font-weight: 700; display: flex; align-items: center; gap: 6px; }\n.xp-提-题 svg { width: 16px; height: 16px; flex: none; }\n.xp-提-文 { font-size: 13px; color: var(--xp-mute); margin-top: 2px; overflow-wrap: anywhere; }\n.xp-提[data-警告="是"] { border-left-color: #ffb300; background: #2a2000; }\n.xp-提[data-警告="是"] .xp-提-题 { color: #ffd54a; }\n.xp-提[data-警告="是"] .xp-提-文 { color: #f0dca0; }\n.xp-提-点[role="button"] { cursor: pointer; border-radius: 6px; }\n.xp-提-点[role="button"]:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 2px; }\n.xp-提:has(.xp-提-点[role="button"]):hover { border-color: color-mix(in srgb, var(--xp-acc) 60%, var(--xp-line)); }\n.xp-提[data-选中="是"] { border-color: var(--xp-acc); background: color-mix(in srgb, var(--xp-acc) 12%, var(--xp-bg-2)); box-shadow: inset 0 0 0 1px var(--xp-acc); }\n.xp-提[data-紧急="是"] { border-left-color: #d0283c; }\n.xp-提[data-紧急="是"] .xp-提-题 { color: #ff8a8a; }\n.xp-签.xp-急 { color: #fff; background: #d0283c; border-color: #d0283c; }\n.xp-提 > .xp-钮组 { margin-top: 6px; }\n\n/* 折起来的内容: 角色还不知道的、会剧透的 */\n/* 设置页的大块: 收起时一行 (标题 + 现在的状态), 整行都能点 */\n.xp-节折 { border-bottom: 1px solid var(--xp-line); }\n.xp-节折 > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 2px; user-select: none; -webkit-user-select: none; }\n.xp-节折 > summary::-webkit-details-marker { display: none; }\n.xp-节折 > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 3px auto; border-right: 2px solid var(--xp-mute); border-bottom: 2px solid var(--xp-mute); transform: rotate(45deg); transition: transform .15s ease; }\n.xp-节折[open] > summary::after { transform: rotate(-135deg); margin-bottom: -3px; }\n.xp-节折-题 { font-size: 13px; font-weight: 700; letter-spacing: .06em; flex: none; }\n.xp-节折-要 { flex: 1; min-width: 0; color: var(--xp-mute); font-size: 12px; text-align: right; overflow-wrap: anywhere; }\n.xp-节折 > summary:hover .xp-节折-题 { color: var(--xp-acc); }\n.xp-节折-身 { padding: 2px 0 14px; }\n.xp-折 { margin-top: 6px; border: 1px dashed var(--xp-line); border-radius: 8px; padding: 0 10px; }\n.xp-折 > summary { cursor: pointer; padding: 8px 0; color: var(--xp-mute); font-size: 13px; display: flex; align-items: center; gap: 6px; list-style: none; }\n.xp-折 > summary::-webkit-details-marker { display: none; }\n.xp-折 > summary svg { width: 16px; height: 16px; flex: none; }\n.xp-折[open] > summary { color: var(--xp-text); border-bottom: 1px dashed var(--xp-line); }\n\n/* 工坊请求进行中 */\n.xp-忙 { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 10px; border-radius: 8px; background: var(--xp-bg-2); border: 1px solid var(--xp-acc); }\n.xp-忙 > svg { width: 18px; height: 18px; flex: none; color: var(--xp-acc); animation: xp-闪 1.2s ease-in-out infinite; }\n.xp-忙 > span { flex: 1; min-width: 0; }\n@keyframes xp-闪 { 50% { opacity: .35; } }\n.xp-待 { border-color: var(--xp-acc); }\n.xp-带图 { display: flex; align-items: flex-start; gap: 6px; }\n.xp-带图 svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }\n\n.xp-开关 { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; border-bottom: 1px dashed var(--xp-line); }\n.xp-开关:last-of-type { border-bottom: 0; }\n.xp-开关 input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--xp-acc); }\n.xp-开关 small { display: block; color: var(--xp-mute); font-size: 12px; }\n.xp-开关组 { border-bottom: 1px dashed var(--xp-line); padding-bottom: 4px; }\n.xp-开关组 > .xp-开关 { border-bottom: 0; padding-bottom: 2px; }\n/* 详细说明: 默认收着, 点开看全文 */\n.xp-细 { margin-top: 2px; font-size: 12px; color: var(--xp-mute); }\n.xp-细 > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 28px; padding: 0 8px 0 0; color: var(--xp-acc); list-style: none; user-select: none; -webkit-user-select: none; }\n.xp-细 > summary::-webkit-details-marker { display: none; }\n.xp-细 > summary::after { content: "▾"; margin-left: 4px; font-size: 10px; }\n.xp-细[open] > summary::after { content: "▴"; }\n.xp-细 > div { padding: 2px 0 4px; line-height: 1.6; overflow-wrap: anywhere; }\n.xp-开关组 > .xp-细 { padding-left: 28px; }\n\n.xp-检 { display: flex; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--xp-bg-2); border: 1px solid var(--xp-line); margin-bottom: 6px; }\n.xp-检 b { flex: none; font-size: 12px; padding: 1px 7px; border-radius: 9px; height: fit-content; }\n.xp-检[data-级="问题"] b { background: #b3261e; color: #fff; }\n.xp-检[data-级="提醒"] b { background: #7a5b00; color: #ffe9a8; }\n.xp-检[data-级="正常"] b { background: #1f5f33; color: #d6f5df; }\n.xp-码 { font: 12px/1.5 "Courier New", monospace; color: var(--xp-mute); overflow-wrap: anywhere; white-space: pre-wrap; }\n\n.xp-foot {\n  display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-top: 1px solid var(--xp-line);\n  font-size: 12px; color: var(--xp-mute); background: var(--xp-foot-bg);\n}\n.xp-foot span { flex: 1; min-width: 0; overflow-wrap: anywhere; }\n.xp-作弊条 { background: #3a2c00; color: #ffe08a; font-size: 12px; padding: 4px 14px; }\n\n/* ---- 新部件 ---- */\n.xp-注 { font-size: 11.5px; color: var(--xp-mute); margin-top: 3px; line-height: 1.5; font-weight: 400; }\n.xp-块 .xp-注 { margin-top: 5px; }\n.xp-panel input.xp-in.xp-数 { flex: none; width: 4.2em; min-height: 32px; padding: 3px 6px; text-align: center; }\n.xp-可点 { cursor: pointer; user-select: none; -webkit-user-select: none; }\n.xp-可点:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 2px; border-radius: 6px; }\n.xp-格子 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 8px; }\n.xp-货格 { display: flex; flex-direction: column; background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-radius: 8px; overflow: hidden; }\n.xp-货格[data-在车="是"] { border-color: var(--xp-acc); box-shadow: 0 0 0 1px var(--xp-acc) inset; }\n.xp-货格-身 { flex: 1; padding: 10px 10px 6px; display: flex; flex-direction: column; gap: 4px; min-height: 64px; }\n.xp-货格-名 { font-weight: 700; overflow-wrap: anywhere; }\n.xp-货格-签 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }\n.xp-货格-效 { font-size: 12px; color: var(--xp-mute); overflow-wrap: anywhere; }\n/* 货格的效果说明全文显示, 不截字 */\n.xp-货格-底 { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 10px 8px; border-top: 1px dashed var(--xp-line); }\n.xp-货格-底 .xp-钮 { min-height: 32px; padding: 2px 8px; }\n.xp-货格-余 { font-size: 12px; color: var(--xp-mute); }\n.xp-步进 { display: inline-flex; align-items: center; gap: 4px; }\n.xp-步进 > span { min-width: 1.6em; text-align: center; font-weight: 700; }\n.xp-结算 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; border-radius: 8px; border: 1px solid var(--xp-line); }\n.xp-结算-字 { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; }\n.xp-结算-字 svg { width: 20px; height: 20px; color: var(--xp-acc); flex: none; }\n.xp-结算[data-够="否"] { border-color: #c0392b; }\n.xp-缺 { color: #c0392b; }\n.xp-价值 { display: flex; align-items: center; gap: 5px; margin-top: 4px; }\n.xp-价值 svg { width: 14px; height: 14px; flex: none; }\n.xp-顶筹码 { cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 32px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--xp-line); border-radius: 999px; font: 700 13px/1.2 "Courier New", monospace; color: var(--xp-acc); white-space: nowrap; }\n.xp-顶筹码 svg { width: 15px; height: 15px; }\n.xp-顶筹码 small { font: 400 11px/1 inherit; color: var(--xp-mute); margin-left: 2px; }\n.xp-卡头 { margin: -10px -10px 0; padding: 10px 10px 8px; border-radius: 8px; min-height: 44px; }\n.xp-卡头:hover { background: color-mix(in srgb, var(--xp-acc) 6%, transparent); }\n.xp-卡头:active { background: color-mix(in srgb, var(--xp-acc) 12%, transparent); }\n.xp-箭 { margin-left: auto; display: inline-flex; color: var(--xp-mute); transition: transform .15s ease; }\n.xp-箭 svg { width: 18px; height: 18px; }\n.xp-箭[data-开="是"] { transform: rotate(180deg); }\n.xp-筛 { margin: 6px 0 10px; }\n.xp-签[data-亮="是"] { border-color: var(--xp-acc); color: var(--xp-text); }\n.xp-panel select[multiple].xp-in { min-height: 70px; }\n\n.xp-分页 { position: sticky; top: -12px; z-index: 2; margin: -12px -14px 12px; padding: 10px 14px; background: var(--xp-bg); border-bottom: 1px solid var(--xp-line); }\n.xp-分页 .xp-钮 { flex: 1 1 auto; }\n/* 分页按钮的字不拆开; 放不下时整个按钮换行 */\n.xp-分页 .xp-钮 > span { white-space: nowrap; }\n/* 席位表: 每个花色一行三格 (J Q K), 最上面两个王座 */\n.xp-席组 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 10px; }\n.xp-席组.xp-王座 { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.xp-席 { border: 1px solid var(--xp-line); border-radius: 8px; padding: 8px; background: var(--xp-bg-2); min-width: 0; overflow-wrap: anywhere; }\n.xp-席[data-空="是"] { border-style: dashed; opacity: .8; }\n.xp-席[data-你="是"] { border-color: var(--xp-acc); box-shadow: 0 0 0 1px var(--xp-acc) inset; }\n.xp-席[data-花色="红心"] .xp-席-头 svg, .xp-席[data-花色="方块"] .xp-席-头 svg { color: #d0283c; }\n.xp-席-头 { display: flex; align-items: center; gap: 6px; }\n.xp-席-头 > svg { width: 16px; height: 16px; flex: none; }\n.xp-席-头 b { flex: 1; font-size: 15px; }\n.xp-席-头 .xp-钮 { min-height: 30px; min-width: 30px; padding: 0; }\n.xp-席-人 { margin-top: 4px; font-weight: 600; }\n/* 头像: 圆形, 没图时显示首字; 不用 .avatar 类名 (酒馆和美化主题会改它的样式) */\n.xp-像圈 { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--xp-acc-2) center / cover no-repeat; color: var(--xp-ink, #fff); font-weight: 700; font-size: 17px; border: 2px solid var(--xp-acc); overflow: hidden; }\n.xp-像圈.xp-像小 { width: 30px; height: 30px; font-size: 13px; border-width: 1px; margin-right: 6px; }\n/* 关系图: 正方形画布, 连线用 SVG, 节点是绝对定位的块 */\n.xp-网图 { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 8px auto; border: 1px solid var(--xp-line); border-radius: 12px; background: var(--xp-bg-2); }\n.xp-网图 > svg { position: absolute; inset: 0; width: 100%; height: 100%; }\n.xp-网点 { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; width: 19%; text-align: center; }\n.xp-网点[role="button"] { cursor: pointer; }\n.xp-网点[role="button"]:hover .xp-像圈, .xp-网点[role="button"]:focus-visible .xp-像圈 { box-shadow: 0 0 0 3px color-mix(in srgb, var(--xp-acc) 40%, transparent); }\n.xp-网心 .xp-像圈 { width: 64px; height: 64px; font-size: 24px; border-width: 3px; }\n.xp-网名 { font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; background: color-mix(in srgb, var(--xp-bg) 80%, transparent); border-radius: 4px; padding: 0 3px; }\n.xp-网例 { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--xp-mute); margin-right: 8px; }\n.xp-网例 i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }\n/* 地图: 框里放一层可缩放、可拖动的画布 (底图 + 地点标记) */\n.xp-地图框 { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--xp-line); border-radius: 12px; background: #15161a; touch-action: none; margin: 8px 0; cursor: grab; }\n.xp-地图框[data-放置="是"] { cursor: crosshair; outline: 2px dashed var(--xp-acc); outline-offset: -2px; }\n.xp-地图层 { position: absolute; inset: 0; transform-origin: 50% 50%; }\n.xp-地图层 > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; user-select: none; -webkit-user-drag: none; pointer-events: none; }\n.xp-地图空 { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 10% 10%; }\n.xp-标 { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #23252b; color: #e9e4da; border: 2px solid var(--xp-标色, #9c8a62); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.5); }\n.xp-标 svg { width: 17px; height: 17px; }\n.xp-标[data-知道="传闻"] { border-style: dashed; opacity: .75; }\n.xp-标[data-选中="是"] { width: 38px; height: 38px; z-index: 2; box-shadow: 0 0 0 3px color-mix(in srgb, var(--xp-acc) 55%, transparent); }\n.xp-标[data-大概="是"]::after { content: "?"; position: absolute; right: -6px; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--xp-acc); color: #111; font: 700 10px/14px system-ui, sans-serif; text-align: center; }\n.xp-标名 { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; white-space: nowrap; font-size: 11px; color: #f3ead8; background: rgba(0,0,0,.65); padding: 0 4px; border-radius: 4px; pointer-events: none; }\n.xp-你在 { position: absolute; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 50%; background: #3fa4ff; border: 2px solid #fff; box-shadow: 0 0 0 6px rgba(63,164,255,.25); pointer-events: none; z-index: 3; }\n.xp-地图钮 { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 4; }\n.xp-地图钮 .xp-钮 { background: rgba(20,20,24,.85); }\n\n/* 死亡页上的结局 */\n.xp-结局 { margin: 8px 0; padding: 10px; border: 1px solid var(--xp-acc); border-radius: 8px; background: color-mix(in srgb, var(--xp-acc) 10%, transparent); overflow-wrap: anywhere; }\n.xp-结局 b { font-size: 16px; }\n\n/* 档案页 · 角色卡 */\n.xp-英雄 { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 14px; margin: 4px 0 12px; border-radius: 14px; border: 1px solid var(--xp-line);\n  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--xp-acc) 22%, transparent), transparent 60%), var(--xp-bg-2); }\n.xp-英雄-像位 { position: relative; }\n.xp-英雄-像 { position: relative; width: 96px; height: 96px; cursor: pointer; border-radius: 16px; }\n.xp-英雄-像:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 3px; }\n/* 点头像浮出的菜单: 盖在下面的内容上, 不把内容往下挤 */\n.xp-像菜单 { position: absolute; z-index: 5; top: calc(100% + 14px); left: 0; display: grid; gap: 4px; min-width: 150px; padding: 6px; border-radius: 10px;\n  background: var(--xp-bg); border: 1px solid var(--xp-line); border-top: 2px solid var(--xp-acc); box-shadow: 0 10px 30px rgba(0,0,0,.45); }\n.xp-像菜单::before { content: ""; position: absolute; top: -8px; left: 38px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--xp-acc); }\n.xp-像菜单 .xp-钮 { justify-content: flex-start; width: 100%; box-sizing: border-box; white-space: nowrap; }\n.xp-像圈.xp-像英雄 { width: 96px; height: 96px; border-radius: 16px; font-size: 36px; border-width: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }\n/* 牌面缩成头像右下角的角标 */\n.xp-英雄-角 { position: absolute; right: -10px; bottom: -10px; transform: scale(.9); transform-origin: bottom right; }\n.xp-英雄-字 { min-width: 0; display: grid; gap: 6px; }\n.xp-英雄-名 { font-size: 22px; font-weight: 800; letter-spacing: .04em; overflow-wrap: anywhere; }\n.xp-英雄-钱 { display: flex; align-items: baseline; gap: 6px; color: var(--xp-acc); }\n.xp-英雄-钱 svg { width: 18px; height: 18px; align-self: center; }\n.xp-英雄-钱 b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }\n.xp-英雄-钱 span { color: var(--xp-mute); font-size: 12px; }\n.xp-英雄-处境 { font-size: 13px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-状态条组 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; margin: 0 0 12px; }\n.xp-状态条-头 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }\n.xp-状态条-头 b { font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-align: right; }\n.xp-状态条-槽 { height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--xp-text) 10%, transparent); overflow: hidden; margin-top: 4px; }\n.xp-状态条-槽 i { display: block; height: 100%; border-radius: 6px; transition: width .4s ease; }\n.xp-状态条-注 { font-size: 11px; color: var(--xp-mute); margin-top: 2px; overflow-wrap: anywhere; }\n.xp-红字 { color: #d0283c; }\n.xp-绿字 { color: #5aa86b; }\n.xp-砖组 { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0 0 12px; }\n.xp-砖 { padding: 10px 8px; border-radius: 10px; border: 1px solid var(--xp-line); background: var(--xp-bg-2); text-align: center; min-width: 0; }\n.xp-砖-值 { font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }\n.xp-砖-名 { font-size: 11px; color: var(--xp-mute); margin-top: 2px; }\n.xp-异能卡 { border: 1px solid var(--xp-acc); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; background: color-mix(in srgb, var(--xp-acc) 8%, transparent); }\n.xp-异能-代价 { color: #d0283c; font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }\n@media (prefers-reduced-motion: reduce) { .xp-状态条-槽 i { transition: none; } }\n\n/* 成就格子 */\n.xp-成就组 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }\n.xp-成就 { display: flex; gap: 8px; align-items: flex-start; padding: 8px; border: 1px solid var(--xp-line); border-radius: 8px; min-width: 0; overflow-wrap: anywhere; }\n.xp-成就 > svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }\n.xp-成就[data-得="是"] { border-color: var(--xp-acc); }\n.xp-成就[data-得="是"] > svg { color: var(--xp-acc); }\n.xp-成就[data-得="否"] { opacity: .6; }\n/* 能点的人名、组织名 (跳到对应的卡片) */\n.xp-链 { color: var(--xp-acc); cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; overflow-wrap: anywhere; }\n.xp-链:hover, .xp-链:focus-visible { text-decoration-style: solid; outline: none; }\n/* 跳过来的目标亮一下 */\n.xp-闪 { animation: xp-闪 1.6s ease-out; border-radius: 8px; }\n@keyframes xp-闪 { 0%, 30% { box-shadow: 0 0 0 2px var(--xp-acc); background: color-mix(in srgb, var(--xp-acc) 18%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }\n@media (prefers-reduced-motion: reduce) { .xp-闪 { animation: none; box-shadow: 0 0 0 2px var(--xp-acc); } }\n/* 开局前的空页: 直播间无信号、档案未登记、背包空着 (纯色和细横线, 不用密集图案) */\n.xp-无信号 { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 10px; padding: 28px 16px; margin: 4px 0 10px; border: 1px solid var(--xp-line); color: var(--xp-mute); }\n.xp-无信号[data-样="屏"] { aspect-ratio: 16 / 9; padding: 16px; background: radial-gradient(ellipse at center, #1b1c20 0%, #08080a 75%); color: #c9ccd3; border-color: #2a2b30; }\n.xp-无信号[data-样="屏"]::after { content: ""; position: absolute; left: 0; right: 0; height: 22%; top: -25%; background: linear-gradient(to bottom, transparent, rgba(255,255,255,.06), transparent); animation: xp-扫 4.5s linear infinite; pointer-events: none; }\n@keyframes xp-扫 { to { top: 105%; } }\n.xp-mask[data-省电="是"] .xp-无信号::after { animation: none; display: none; }\n@media (prefers-reduced-motion: reduce) { .xp-无信号::after { animation: none; display: none; } }\n.xp-无信号[data-样="牌"] { background: var(--xp-bg-2); }\n.xp-无信号 svg { width: 30px; height: 30px; opacity: .55; }\n.xp-无信号-大 { font-size: 22px; font-weight: 800; letter-spacing: .18em; }\n.xp-无信号[data-样="屏"] .xp-无信号-大 { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .3em; }\n.xp-无信号-小 { font-size: 13px; letter-spacing: .06em; overflow-wrap: anywhere; }\n.xp-无信号-注 { color: var(--xp-mute); font-size: 12px; text-align: center; overflow-wrap: anywhere; }\n/* 上面还有别的内容 (比如开局前的提示) 时不往上收, 否则会压住它的上半截 */\n.xp-分页:not(:first-child) { margin-top: 0; }\n.xp-池组 { margin: 4px 0 12px; }\n.xp-池组 .xp-小题 { display: flex; justify-content: space-between; margin: 8px 0 6px; }\n.xp-池组 .xp-小题 span { font: 11px/1 "Courier New", monospace; }\n.xp-池 { gap: 7px 6px; }\n.xp-池 .xp-钮.xp-小 { min-height: 30px; padding: 0 10px; border-radius: 15px; }\n\n.xp-块[data-危险="是"] { border-color: #e0353f; background: color-mix(in srgb, #e0353f 14%, var(--xp-bg-2)); }\n.xp-块[data-危险="是"] .xp-块-值, .xp-块[data-危险="是"] .xp-注 { color: #ff5a64; }\n.xp-mask[data-配色="日"] .xp-块[data-危险="是"] .xp-块-值, .xp-mask[data-配色="日"] .xp-块[data-危险="是"] .xp-注 { color: #c4141f; }\n\n.xp-物[data-覆灭="是"] { opacity: .6; }\n\n.xp-提示[data-测试="好"] { color: #3f9d5a; }\n.xp-提示[data-测试="坏"] { color: #d0283c; }\n/* 说明一律全文显示 (用户: 严格禁止任何字的截断), 前面一个圆圈感叹号 */\n.xp-提示, .xp-注 { display: block; position: relative; padding-left: 20px; overflow-wrap: anywhere; }\n.xp-提示::before, .xp-注::before {\n  content: "!"; position: absolute; left: 0; top: .15em; width: 14px; height: 14px; border-radius: 50%;\n  border: 1.5px solid currentColor; font: 700 10px/12px system-ui, sans-serif; text-align: center; box-sizing: border-box; opacity: .8;\n}\n\n.xp-行[data-你="是"] { background: color-mix(in srgb, var(--xp-acc) 16%, transparent); border-radius: 6px; padding-left: 6px; }\n\n/* ---- 日间配色 ---- */\n.xp-mask[data-配色="日"] {\n  --xp-bg: #f7f4ee; --xp-bg-2: #ffffff; --xp-line: #ddd5c8; --xp-text: #23201b; --xp-mute: #6d675e;\n  --xp-in-bg: #ffffff; --xp-foot-bg: #efebe3;\n  background: rgba(30,25,20,.35);\n}\n.xp-mask[data-配色="日"][data-路线="考官"] { --xp-acc: #5b616a; --xp-acc-2: #2f3338; }\n.xp-mask[data-配色="日"][data-路线="无"] { --xp-acc: #8a7440; }\n.xp-mask[data-配色="日"] .xp-panel { box-shadow: 0 18px 50px rgba(0,0,0,.25); }\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-钮[data-选中="是"],\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-物-量,\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-tab[data-选中="是"] svg,\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-钮[data-开="是"] svg { color: var(--xp-acc); }\n.xp-mask[data-配色="日"] .xp-钮.xp-主 { color: #fff; }\n.xp-mask[data-配色="日"] .xp-作弊条 { background: #fff1c2; color: #6a4b00; }\n.xp-mask[data-配色="日"] .xp-提[data-警告="是"] { background: #fff4d6; }\n.xp-mask[data-配色="日"] .xp-提[data-警告="是"] .xp-提-题 { color: #8a5a00; }\n.xp-mask[data-配色="日"] .xp-提[data-警告="是"] .xp-提-文 { color: #6a5530; }\n.xp-mask[data-配色="日"] .xp-检[data-级="提醒"] b { background: #f5d98a; color: #4d3800; }\n\n@media (max-width: 420px) {\n  .xp-body { padding: 10px 10px 14px; }\n  /* 分页条贴边的负外边距跟着窄屏的内边距 (原来 -14px 比 10px 内边距多出 4px, 整页能横着拖) */\n  .xp-分页 { top: -10px; margin: -10px -10px 12px; padding: 8px 10px; }\n  .xp-行-名 { width: 4.6em; }\n}\n@media (prefers-reduced-motion: reduce) { .xp-fab { transition: none; } .xp-忙 > svg { animation: none; } }\n\n/* ---- 直播间 ---- */\n.xp-播 { position: relative; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--xp-line); }\n.xp-播-媒 { display: block; width: 100%; max-height: 48vh; object-fit: contain; background: #000; }\n.xp-播-空 { aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #8a8a93; font-size: 12px; background: radial-gradient(circle at 50% 40%, #1d1d24, #050506 70%); }\n.xp-播-空 svg { width: 44px; height: 44px; opacity: .25; }\n.xp-播-空 .xp-人头像 { width: 40px; height: 68px; }\n.xp-播-顶 { position: absolute; z-index: 2; top: 8px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; font-size: 11px; color: #fff; pointer-events: none; }\n.xp-播-顶 > span { background: rgba(0,0,0,.55); border-radius: 999px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 4px; max-width: 60%; overflow-wrap: anywhere;  }\n.xp-播-顶 svg { width: 12px; height: 12px; }\n.xp-播-标 { font-weight: 700; letter-spacing: .1em; }\n.xp-播[data-开播="是"] .xp-播-标 { background: #c62f3a !important; }\n.xp-播-幕 { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }\n.xp-幕 {\n  position: absolute; left: 100%; white-space: nowrap; font-size: 13px; color: #fff; font-weight: 600;\n  text-shadow: 0 0 3px #000, 0 1px 2px #000; animation: xp-幕飘 12s linear infinite both;\n}\n.xp-幕-系统 { color: #9aa0aa; font-style: italic; }\n@keyframes xp-幕飘 { from { left: 100%; transform: translateX(0); } to { left: 0; transform: translateX(-100%); } }\n.xp-飘 { position: absolute; bottom: 8%; color: #ff5d73; opacity: 0; animation: xp-心飘 5.2s ease-out infinite; }\n.xp-飘 svg { width: var(--心, 18px); height: var(--心, 18px); fill: currentColor; }\n@keyframes xp-心飘 { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-160px) translateX(-14px) scale(1.15); opacity: 0; } }\n.xp-赏飘 {\n  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); padding: 4px 12px; border-radius: 999px;\n  background: linear-gradient(90deg, #d4a63a, #f3d27a); color: #2a1d05; font-weight: 700; font-size: 13px;\n  animation: xp-赏 3.2s ease-out 1 both;\n}\n@keyframes xp-赏 { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -110%); } }\n.xp-播-翻 { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 2px; font-size: 12px; color: var(--xp-mute); }\n.xp-播-翻 .xp-左 svg { transform: rotate(90deg); }\n.xp-播-翻 .xp-右 svg { transform: rotate(-90deg); }\n.xp-播-数 { margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }\n.xp-弹幕区 { max-height: 34vh; overflow-y: auto; border: 1px solid var(--xp-line); border-radius: 8px; padding: 4px 0; background: var(--xp-bg-2); }\n.xp-弹幕 { padding: 4px 10px; font-size: 13px; line-height: 1.5; border-bottom: 1px dashed color-mix(in srgb, var(--xp-line) 60%, transparent); }\n.xp-弹幕:last-child { border-bottom: none; }\n.xp-弹幕-楼 { display: inline-block; min-width: 2.2em; margin-right: 6px; color: var(--xp-mute); font-size: 11px; }\n@media (prefers-reduced-motion: reduce) { .xp-幕, .xp-飘, .xp-赏飘 { display: none; } }\n.xp-回炉 { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 8px; }\n.xp-幕-赏 { color: #ffd76a; font-weight: 800; font-size: 14px; text-shadow: 0 0 6px rgba(255,190,60,.8), 0 1px 2px #000; }\n.xp-弹幕-赏 { color: #b7861a; font-weight: 700; border-left: 3px solid #d4a63a; background: color-mix(in srgb, #d4a63a 12%, transparent); }\n.xp-mask[data-配色="夜"] .xp-弹幕-赏 { color: #f3d27a; }\n.xp-幕-异变 { color: #ff4d5e; font-weight: 900; font-size: 15px; text-shadow: 0 0 8px rgba(255,40,60,.9), 0 1px 2px #000; }\n.xp-弹幕-异变 { color: #c4141f; font-weight: 800; border-left: 3px solid #e0283a; background: color-mix(in srgb, #e0283a 12%, transparent); }\n.xp-mask[data-配色="夜"] .xp-弹幕-异变 { color: #ff6b78; }\n/* 展开的卡片里, 底部那排操作按钮贴住面板底部, 资料再长也不用滑到底去找 */\n.xp-贴底 { position: sticky; bottom: -16px; z-index: 1; background: var(--xp-bg-2); margin: 8px -10px -10px; padding: 8px 10px; border-top: 1px solid var(--xp-line); border-radius: 0 0 8px 8px; }\n/* 页签和内容: 竖屏上下排; 横屏够宽时页签竖排在左边一列 */\n.xp-中 { flex: 1; min-height: 0; display: flex; flex-direction: column; }\n@media (orientation: landscape) and (min-width: 820px) {\n  .xp-panel { width: min(960px, 100%); }\n  .xp-中 { flex-direction: row; }\n  .xp-tabs { flex-direction: column; flex: none; width: 78px; padding: 6px 0; border-bottom: 0; border-right: 1px solid var(--xp-line); overflow-y: auto; }\n  .xp-tab { flex: none; min-height: 60px; margin: 0; border-bottom: 0; border-left: 3px solid transparent; }\n  .xp-tab[data-选中="是"] { border-left-color: var(--xp-acc); }\n  .xp-body { min-width: 0; }\n}\n/* 打赏按金额分档: 越贵越醒目 */\n.xp-幕-赏.xp-赏档2 { font-size: 15px; text-shadow: 0 0 10px rgba(255,200,70,1), 0 1px 2px #000; }\n.xp-幕-赏.xp-赏档3, .xp-幕-赏.xp-赏档4, .xp-弹幕-赏.xp-赏档3, .xp-弹幕-赏.xp-赏档4 {\n  background-image: linear-gradient(90deg, #c39bff, #ffd76a, #c39bff); background-size: 200% 100%;\n  -webkit-background-clip: text; background-clip: text; color: transparent; animation: xp-流光 2.4s linear infinite;\n}\n.xp-幕-赏.xp-赏档3 { font-size: 16px; text-shadow: none; filter: drop-shadow(0 0 4px rgba(190,140,255,.9)); animation: xp-幕飘 12s linear infinite both, xp-流光 2.4s linear infinite; }\n.xp-幕-赏.xp-赏档4 { font-size: 19px; font-weight: 900; text-shadow: none; background-image: linear-gradient(90deg, #ff4d5e, #ffd76a, #ff4d5e); filter: drop-shadow(0 0 6px rgba(255,80,60,1)); animation: xp-幕飘 12s linear infinite both, xp-流光 1.6s linear infinite; }\n.xp-弹幕-赏.xp-赏档2 { border-left-width: 4px; font-size: 14px; }\n.xp-弹幕-赏.xp-赏档3 { border-left: 4px solid #a77bf0; background-color: color-mix(in srgb, #a77bf0 12%, transparent); }\n.xp-弹幕-赏.xp-赏档4 { border-left: 5px solid #e0283a; font-size: 15px; background-color: color-mix(in srgb, #e0283a 14%, transparent); }\n.xp-赏飘.xp-赏档2 { font-size: 15px; box-shadow: 0 0 14px rgba(255,200,70,.8); }\n.xp-赏飘.xp-赏档3 { font-size: 17px; background: linear-gradient(90deg, #a77bf0, #ffd76a); box-shadow: 0 0 18px rgba(190,140,255,.9); }\n.xp-赏飘.xp-赏档4 { font-size: 21px; color: #fff; background: linear-gradient(90deg, #e0283a, #ffb13b); box-shadow: 0 0 26px rgba(255,80,60,1); animation: xp-赏 3.2s ease-out 1 both, xp-脉冲 .5s ease-in-out 6 alternate; }\n@keyframes xp-流光 { from { background-position: 0% 0; } to { background-position: 200% 0; } }\n@keyframes xp-脉冲 { from { filter: brightness(1); } to { filter: brightness(1.5); } }\n@media (prefers-reduced-motion: reduce) { .xp-弹幕-赏.xp-赏档3, .xp-弹幕-赏.xp-赏档4 { animation: none; } }\n/* 生成队列: 面板顶上一条, 悬浮牌上一个数字 */\n.xp-队列:empty { display: none; }\n.xp-队列 { padding: 6px 14px; border-bottom: 1px solid var(--xp-line); background: var(--xp-bg-2); display: flex; flex-direction: column; gap: 4px; max-height: 30vh; overflow-y: auto; }\n.xp-队列项 { display: flex; align-items: center; gap: 8px; font-size: 13px; }\n.xp-队列项 > svg { width: 16px; height: 16px; flex: none; color: var(--xp-acc); }\n.xp-队列项[data-状态="进行中"] > svg { animation: xp-转 1.6s linear infinite; }\n.xp-队列项[data-状态="排队"] { color: var(--xp-mute); }\n.xp-队列项[data-状态="排队"] > svg { transform: rotate(-90deg); }\n.xp-队列项[data-状态="攒着"] { color: var(--xp-mute); font-style: italic; }\n.xp-队列 > .xp-钮组 { margin-top: 2px; }\n.xp-队列项 span { flex: 1; min-width: 0; overflow-wrap: anywhere; }\n.xp-队列项 .xp-钮 { min-height: 30px; padding: 2px 8px; }\n@keyframes xp-转 { to { transform: rotate(360deg); } }\n.xp-fab-忙 { display: none; position: absolute; bottom: -6px; left: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #ffd54a; color: #111; font: 700 11px/18px system-ui, sans-serif; text-align: center; border: 2px solid #111; }\n.xp-fab[data-忙="是"] .xp-fab-忙 { display: block; }\n@media (prefers-reduced-motion: reduce) { .xp-队列项[data-状态="进行中"] > svg { animation: none; } }\n.xp-池 .xp-钮[data-抽中="是"] { box-shadow: 0 0 0 2px var(--xp-acc); font-weight: 700; }\n.xp-中签 { font-style: normal; font-size: 10px; margin-left: 4px; padding: 0 4px; border-radius: 4px; background: var(--xp-acc); color: #fff; }\n.xp-待发:empty { display: none; }\n.xp-待发 { flex: none; padding: 4px 14px; border-bottom: 1px solid var(--xp-line); background: color-mix(in srgb, var(--xp-acc) 10%, var(--xp-bg)); max-height: 30vh; overflow-y: auto; }\n.xp-待发 .xp-折 { margin: 0; border: 0; }\n/* 面板上下排列时, 这几条不许被压扁 (用户实测提醒条被截断) */\n.xp-head, .xp-作弊条, .xp-队列, .xp-foot { flex: none; }\n\n/* ================= 牌面主题 =================\n   玩家是牌面: 牌纸、牌角索引、花色水印; 考官是牌背: 菱格底纹、内框.\n   花色定主色 (按原卡: 黑桃黑曜石、红心玫瑰、梅花深紫、方块暗金); 阶级 / 点数定装饰多少.\n   会动的只有人头牌的金光和空白牌的镭射, 都很慢, 省电或系统要求减少动态时停掉. */\n.xp-mask, .xp-fab { --xp-纹: ${纸纹}; --xp-牌色: #8a7440; --xp-金: linear-gradient(90deg, #7a5a18, #f3d98a 22%, #b8892c 45%, #fff0b8 62%, #9c7424 82%, #e9c86c); }\n.xp-mask[data-花色="黑桃"], .xp-fab[data-花色="黑桃"] { --xp-acc: #8fa6c9; --xp-acc-2: #18202e; --xp-ink: #eef3fb; --xp-牌色: #1d2433; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].黑桃)}; }\n.xp-mask[data-花色="红心"], .xp-fab[data-花色="红心"] { --xp-acc: #e0384b; --xp-acc-2: #5e0a15; --xp-ink: #fff1ee; --xp-牌色: #c4141f; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].红心)}; }\n.xp-mask[data-花色="梅花"], .xp-fab[data-花色="梅花"] { --xp-acc: #ad84ec; --xp-acc-2: #2c1750; --xp-ink: #f6f0ff; --xp-牌色: #5b2ea0; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].梅花)}; }\n.xp-mask[data-花色="方块"], .xp-fab[data-花色="方块"] { --xp-acc: #dcb04c; --xp-acc-2: #563d0c; --xp-ink: #fff8e6; --xp-牌色: #9a6e0e; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].方块)}; }\n/* 未觉醒的玩家: 素牌, 旧牌纸的暗金 */\n.xp-mask[data-路线="玩家"][data-花色="无"], .xp-fab[data-路线="玩家"][data-花色="无"] { --xp-acc: #c2a46a; --xp-acc-2: #4a3b20; --xp-ink: #fff6e4; }\n/* 空白牌: 珍珠白 */\n.xp-mask[data-路线="玩家"][data-牌级="空白牌"], .xp-fab[data-路线="玩家"][data-牌级="空白牌"] { --xp-acc: #cfd9ea; --xp-acc-2: #5d6880; --xp-ink: #ffffff; --xp-牌色: #7b8aa3; }\n.xp-mask[data-配色="日"][data-花色="黑桃"] { --xp-acc: #2f3d57; --xp-acc-2: #141b28; }\n.xp-mask[data-配色="日"][data-花色="红心"] { --xp-acc: #c4141f; --xp-acc-2: #5e0a15; }\n.xp-mask[data-配色="日"][data-花色="梅花"] { --xp-acc: #6b3fb0; --xp-acc-2: #2c1750; }\n.xp-mask[data-配色="日"][data-花色="方块"] { --xp-acc: #94690f; --xp-acc-2: #4a3408; }\n.xp-mask[data-配色="日"][data-路线="玩家"][data-花色="无"] { --xp-acc: #8a7440; }\n.xp-mask[data-配色="日"][data-路线="玩家"][data-牌级="空白牌"] { --xp-acc: #6f7f9c; --xp-acc-2: #3a4458; }\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-钮[data-选中="是"],\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-物-量,\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-tab[data-选中="是"] svg { color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-tab[data-选中="是"] svg, .xp-mask[data-路线="考官"] .xp-物-量 { color: var(--xp-acc); }\n\n/* 整张面板是一张牌: 牌纸颗粒、内框细线、顶上一道花色色带 */\n.xp-panel { position: relative; background-color: var(--xp-bg); background-image: var(--xp-纹); border-top-width: 1px; }\n.xp-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 3; background: var(--xp-acc); pointer-events: none; }\n.xp-panel::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--xp-acc) 18%, transparent); border-radius: 7px; pointer-events: none; z-index: 3; }\n.xp-物 { box-shadow: inset 0 0 0 3px var(--xp-bg-2), inset 0 0 0 4px color-mix(in srgb, var(--xp-acc) 13%, transparent); }\n\n/* 抬头 */\n.xp-head { position: relative; overflow: hidden; isolation: isolate; }\n.xp-head > * { position: relative; z-index: 1; }\n.xp-head::after { content: ""; position: absolute; z-index: 0; pointer-events: none; }\n/* 玩家 (牌面): 有花色就在右边压一枚大水印 */\n.xp-mask[data-路线="玩家"] .xp-head { background: linear-gradient(180deg, color-mix(in srgb, var(--xp-acc) 11%, transparent), transparent 85%); }\n.xp-mask[data-路线="玩家"]:not([data-花色="无"]) .xp-head::after {\n  right: -14px; top: 50%; width: 96px; height: 96px; transform: translateY(-50%) rotate(-14deg);\n  background: var(--xp-acc); opacity: .14; -webkit-mask: var(--xp-花) center / contain no-repeat; mask: var(--xp-花) center / contain no-repeat;\n}\n/* 二阶、三阶: 抬头加一圈花色色的双线内框 (不铺小图案, 免得密) */\n.xp-mask[data-牌级="二阶"] .xp-head, .xp-mask[data-牌级="三阶"] .xp-head { box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px color-mix(in srgb, var(--xp-acc) 45%, transparent), inset 0 0 0 8px var(--xp-bg), inset 0 0 0 9px color-mix(in srgb, var(--xp-acc) 22%, transparent); }\n/* 三阶: 烫金色带 */\n.xp-mask[data-牌级="三阶"] .xp-panel::before { background: var(--xp-金); height: 4px; }\n.xp-mask[data-牌级="三阶"] .xp-panel::after { border-color: color-mix(in srgb, #d8b25a 45%, transparent); }\n\n/* 考官 (牌背): 菱格底纹 + 内框 */\n.xp-mask[data-路线="考官"] .xp-head {\n  background:\n    repeating-linear-gradient(45deg, color-mix(in srgb, var(--xp-acc) 11%, transparent) 0 1px, transparent 1px 18px),\n    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--xp-acc) 11%, transparent) 0 1px, transparent 1px 18px),\n    linear-gradient(165deg, color-mix(in srgb, var(--xp-acc-2) 60%, var(--xp-bg)), var(--xp-bg));\n  box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px color-mix(in srgb, var(--xp-acc) 45%, transparent);\n}\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-head { background:\n    repeating-linear-gradient(45deg, color-mix(in srgb, var(--xp-acc) 10%, transparent) 0 1px, transparent 1px 18px),\n    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--xp-acc) 10%, transparent) 0 1px, transparent 1px 18px),\n    linear-gradient(165deg, color-mix(in srgb, var(--xp-acc) 12%, var(--xp-bg)), var(--xp-bg)); }\n/* 人头牌 (J/Q/K): 金箔边框和纹章点阵, 一道很慢的金光扫过 */\n.xp-mask[data-牌级="人头"] .xp-panel::before { background: var(--xp-金); height: 4px; }\n.xp-mask[data-牌级="人头"] .xp-panel::after { border-color: color-mix(in srgb, #d8b25a 55%, transparent); }\n.xp-mask[data-牌级="人头"] .xp-head {\n  background:\n    linear-gradient(165deg, color-mix(in srgb, var(--xp-acc-2) 70%, var(--xp-bg)), var(--xp-bg));\n  box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px #c9a14a, inset 0 0 0 8px var(--xp-bg), inset 0 0 0 9px color-mix(in srgb, #c9a14a 50%, transparent);\n}\n.xp-mask[data-牌级="人头"] .xp-head::after, .xp-mask[data-牌级="空白牌"] .xp-head::after { inset: 0; background-size: 300% 100%; animation: xp-光 9s ease-in-out infinite; }\n.xp-mask[data-牌级="人头"] .xp-head::after { background-image: linear-gradient(105deg, transparent 38%, rgba(255,236,180,.18) 50%, transparent 62%); }\n/* 空白牌: 镭射光泽, 小牌没有花色也没有字 */\n.xp-mask[data-牌级="空白牌"] .xp-head { background: linear-gradient(180deg, color-mix(in srgb, #eef3ff 22%, transparent), color-mix(in srgb, #eef3ff 4%, transparent)); }\n.xp-mask[data-配色="日"][data-牌级="空白牌"] .xp-head { background: linear-gradient(180deg, #ffffff, color-mix(in srgb, #eef3ff 60%, transparent)); }\n.xp-mask[data-牌级="空白牌"] .xp-head::after { background-image: linear-gradient(115deg, transparent 10%, rgba(255,160,220,.30) 25%, rgba(150,215,255,.34) 40%, rgba(180,255,210,.30) 55%, rgba(255,236,160,.30) 70%, transparent 85%); }\n.xp-mask[data-牌级="空白牌"] .xp-panel::before { background: linear-gradient(90deg, #ffb3df, #9fd8ff, #b6ffd3, #ffe9a6, #ffb3df); }\n@keyframes xp-光 { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }\n.xp-mask[data-省电="是"] .xp-head::after, .xp-fab[data-省电="是"]::after { animation: none !important; }\n@media (prefers-reduced-motion: reduce) { .xp-head::after { animation: none !important; } }\n\n/* 左上角的小牌: 一张真牌 (白牌纸、牌角索引、中间花色) */\n.xp-head-牌 {\n  position: relative; width: 38px; height: 52px; border-radius: 5px; color: var(--xp-牌色);\n  background: #fbf8f1 var(--xp-纹); border: 1px solid rgba(0,0,0,.28);\n  box-shadow: 0 2px 6px rgba(0,0,0,.35), inset 0 0 0 2px #fbf8f1, inset 0 0 0 3px color-mix(in srgb, var(--xp-牌色) 30%, transparent);\n}\n.xp-牌心 { display: flex; align-items: center; justify-content: center; }\n.xp-牌心 svg { width: 20px; height: 20px; }\n.xp-牌角 { position: absolute; display: flex; flex-direction: column; align-items: center; font: 700 9px/1 Georgia, "Times New Roman", serif; letter-spacing: -.5px; }\n.xp-牌角 svg { width: 7px; height: 7px; margin-top: 1px; }\n.xp-牌角-上 { top: 3px; left: 3px; }\n.xp-牌角-下 { bottom: 3px; right: 3px; transform: rotate(180deg); }\n.xp-mask[data-路线="考官"] .xp-head-牌 { box-shadow: 0 2px 6px rgba(0,0,0,.45), inset 0 0 0 2px #fbf8f1, inset 0 0 0 3px var(--xp-牌色); }\n.xp-mask[data-牌级="人头"] .xp-head-牌, .xp-mask[data-牌级="三阶"] .xp-head-牌 { border: 1.5px solid transparent; background: linear-gradient(#fbf8f1, #fbf8f1) padding-box, var(--xp-金) border-box; }\n.xp-mask[data-牌级="空白牌"] .xp-head-牌 { border: 1.5px solid transparent; background: linear-gradient(#fdfdff, #fdfdff) padding-box, linear-gradient(135deg, #ffb3df, #9fd8ff, #b6ffd3, #ffe9a6) border-box; }\n.xp-mask[data-牌级="空白牌"] .xp-牌心 { visibility: hidden; }\n.xp-mask[data-路线="无"] .xp-head-牌 { color: #8a7440; }\n\n/* 悬浮牌: 玩家是白色牌面, 考官是深色牌背; 牌角写阶级或点数 */\n.xp-fab[data-路线="玩家"] { background: #fbf8f1 var(--xp-纹); color: var(--xp-牌色); border-color: rgba(0,0,0,.3); box-shadow: 0 4px 14px rgba(0,0,0,.5), inset 0 0 0 3px #fbf8f1, inset 0 0 0 4px color-mix(in srgb, var(--xp-牌色) 35%, transparent); }\n.xp-fab[data-路线="考官"] {\n  color: var(--xp-acc);\n  background:\n    repeating-linear-gradient(45deg, color-mix(in srgb, var(--xp-acc) 18%, transparent) 0 1px, transparent 1px 11px),\n    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--xp-acc) 18%, transparent) 0 1px, transparent 1px 11px),\n    var(--xp-acc-2);\n  box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 3px var(--xp-acc-2), inset 0 0 0 4px color-mix(in srgb, var(--xp-acc) 60%, transparent);\n}\n.xp-fab[data-牌级="人头"] { box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 3px var(--xp-acc-2), inset 0 0 0 4px #d6af55; }\n.xp-fab[data-牌级="空白牌"] { background: #fdfdff; color: #7b8aa3; box-shadow: 0 4px 14px rgba(0,0,0,.45), inset 0 0 0 3px #fdfdff, inset 0 0 0 4px #b9c6e0; }\n.xp-fab[data-路线="玩家"]::before, .xp-fab[data-路线="玩家"]::after, .xp-fab[data-路线="考官"]::before, .xp-fab[data-路线="考官"]::after { content: attr(data-角); font-family: Georgia, "Times New Roman", serif; }\n.xp-fab .xp-fab-心 { display: flex; }\n.xp-fab .xp-fab-心 svg { width: 24px; height: 24px; }\n.xp-fab[data-牌级="空白牌"] .xp-fab-心 { opacity: .25; }\n\n/* ---- 人像: 人头牌画 J/Q/K, 加冕后的红王画大王、黑王画小王 (用户提供的图) ---- */\n.xp-人头像 { display: block; }\n.xp-牌心 .xp-人头像 { width: 26px; height: 44px; }\n/* 人头牌和王: 小牌放大一号, 人像占满中间 (像真牌一样, 牌角在人像框外) */\n.xp-mask[data-牌级="人头"] .xp-head-牌, .xp-mask[data-牌级="红王"] .xp-head-牌, .xp-mask[data-牌级="黑王"] .xp-head-牌 { width: 46px; height: 64px; }\n.xp-mask[data-牌级="人头"] .xp-牌心 .xp-人头像, .xp-mask[data-牌级="红王"] .xp-牌心 .xp-人头像, .xp-mask[data-牌级="黑王"] .xp-牌心 .xp-人头像 { width: 34px; height: 58px; }\n.xp-fab .xp-fab-心 .xp-人头像 { width: 32px; height: 52px; }\n/* 鬼牌的牌角: 像真牌一样竖着写 JOKER */\n.xp-mask[data-角="JOKER"] .xp-牌角 { writing-mode: vertical-rl; text-orientation: upright; font: 700 5.5px/1 Georgia, "Times New Roman", serif; letter-spacing: -.5px; }\n.xp-mask[data-角="JOKER"] .xp-牌角-上 { top: 3px; left: 2px; }\n.xp-mask[data-角="JOKER"] .xp-牌角-下 { bottom: 3px; right: 2px; }\n.xp-fab[data-角="JOKER"]::before, .xp-fab[data-角="JOKER"]::after { writing-mode: vertical-rl; text-orientation: upright; font-size: 6px; letter-spacing: -.5px; }\n/* 未觉醒: 四个淡淡的花色排成一组, 意思是“花色还没定” */\n.xp-四色 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; opacity: .45; color: #6d675e; }\n.xp-四色 svg { width: 9px; height: 9px; }\n.xp-fab .xp-四色 svg { width: 11px; height: 11px; }\n/* 人头牌和王: 抬头右边压一幅人像水印 (盖过金光那层就放在 ::before) */\n.xp-mask[data-牌级="人头"] .xp-head::before, .xp-mask[data-牌级="红王"] .xp-head::before, .xp-mask[data-牌级="黑王"] .xp-head::before {\n  content: ""; position: absolute; z-index: 0; pointer-events: none; right: 36px; top: -6px; width: 62px; height: 106px;\n  background: var(--xp-acc); opacity: .2; -webkit-mask: var(--xp-像) center / contain no-repeat; mask: var(--xp-像) center / contain no-repeat;\n}\n/* 红王: 深红牌背 + 金框; 黑王: 墨黑牌背 + 银框 */\n.xp-mask[data-牌级="红王"], .xp-fab[data-牌级="红王"] { --xp-acc: #e0384b; --xp-acc-2: #4a0610; --xp-ink: #fff1ee; --xp-牌色: #bc171b; }\n.xp-mask[data-牌级="黑王"], .xp-fab[data-牌级="黑王"] { --xp-acc: #c9cdd6; --xp-acc-2: #0b0b0e; --xp-ink: #f4f5f7; --xp-牌色: #131313; --xp-金: linear-gradient(90deg, #5d6169, #f2f4f8 22%, #8d929c 45%, #ffffff 62%, #6f747d 82%, #d5d8de); }\n.xp-mask[data-配色="日"][data-牌级="红王"] { --xp-acc: #bc171b; }\n.xp-mask[data-配色="日"][data-牌级="黑王"] { --xp-acc: #2a2c31; --xp-acc-2: #0b0b0e; }\n.xp-mask[data-牌级="红王"] .xp-panel::before, .xp-mask[data-牌级="黑王"] .xp-panel::before { background: var(--xp-金); height: 4px; }\n.xp-mask[data-牌级="红王"] .xp-head, .xp-mask[data-牌级="黑王"] .xp-head {\n  background: linear-gradient(165deg, color-mix(in srgb, var(--xp-acc-2) 75%, var(--xp-bg)), var(--xp-bg));\n  box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px color-mix(in srgb, var(--xp-acc) 70%, transparent), inset 0 0 0 8px var(--xp-bg), inset 0 0 0 9px color-mix(in srgb, var(--xp-acc) 35%, transparent);\n}\n.xp-mask[data-牌级="红王"] .xp-head::after, .xp-mask[data-牌级="黑王"] .xp-head::after { inset: 0; background-size: 300% 100%; animation: xp-光 9s ease-in-out infinite; background-image: linear-gradient(105deg, transparent 38%, rgba(255,240,220,.18) 50%, transparent 62%); }\n.xp-mask[data-牌级="红王"] .xp-head-牌, .xp-mask[data-牌级="黑王"] .xp-head-牌 { border: 1.5px solid transparent; background: linear-gradient(#fbf8f1, #fbf8f1) padding-box, var(--xp-金) border-box; }\n.xp-fab[data-牌级="红王"], .xp-fab[data-牌级="黑王"] { box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 3px var(--xp-acc-2), inset 0 0 0 4px var(--xp-acc); }\n.xp-mask[data-省电="是"] .xp-head::before { animation: none !important; }\n\n/* ---- 论坛 ---- */\n.xp-帖计组 { display: flex; gap: 12px; margin-top: 4px; color: var(--xp-mute); font-size: 12px; }\n.xp-帖计 { display: inline-flex; align-items: center; gap: 3px; }\n.xp-帖计 svg { width: 13px; height: 13px; }\n.xp-公告 { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }\n.xp-公告 svg { width: 11px; height: 11px; }\n.xp-公告[data-色="红"] { color: #e0384b; border-color: #e0384b; }\n.xp-公告[data-色="黑"] { color: var(--xp-text); border-color: var(--xp-text); }\n.xp-帖[data-公告="红"] { border-color: color-mix(in srgb, #e0384b 55%, var(--xp-line)); }\n.xp-帖[data-公告="黑"] { border-color: color-mix(in srgb, var(--xp-text) 45%, var(--xp-line)); }\n.xp-评 { border-top: 1px dashed var(--xp-line); padding: 8px 0 4px; }\n.xp-评[data-我="是"] { background: color-mix(in srgb, var(--xp-acc) 7%, transparent); border-radius: 6px; padding-left: 6px; }\n.xp-评-头 { display: flex; align-items: baseline; gap: 8px; font-size: 13px; }\n.xp-评-头 .xp-注 { padding-left: 0; }\n.xp-评-头 .xp-注::before { display: none; }\n.xp-评-文 { margin: 2px 0 4px; overflow-wrap: anywhere; }\n.xp-评-钮 .xp-钮 { min-height: 30px; padding: 2px 8px; font-size: 12px; }\n.xp-评-钮 svg { width: 14px; height: 14px; }\n\n/* 待定人物底栏: 定位、可攻略、收录、删除 排成一行 */\n.xp-收录行 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }\n.xp-收录行 .xp-窄 { width: auto; min-width: 5.5em; flex: none; }\n.xp-勾 { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 40px; padding: 0 4px; }\n.xp-勾 input { width: 18px; height: 18px; margin: 0; accent-color: var(--xp-acc); }\n.xp-收录行 .xp-主 { margin-left: auto; }\n\n/* 输入框旁边浮出的“展开”按钮, 和展开后的大编辑框 (背景虚化) */\n/* 展开按钮长在输入框里 */\n/* 不写死宽度: 在一行里和别的东西并排时按 flex 分, 单独占一行时自然撑满 */\n.xp-可展 { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }\n.xp-panel .xp-可展 > .xp-in { flex: 1 1 auto; padding-right: 36px; }\n.xp-展开 { position: absolute; top: 5px; right: 5px; width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center;\n  color: var(--xp-mute); cursor: pointer; opacity: .55; transition: opacity .15s, background-color .15s, color .15s; }\n.xp-可展[data-种="单行"] > .xp-展开 { top: 50%; transform: translateY(-50%); }\n.xp-可展:hover > .xp-展开, .xp-可展:focus-within > .xp-展开, .xp-展开:focus-visible { opacity: 1; color: var(--xp-acc); background: color-mix(in srgb, var(--xp-acc) 14%, transparent); }\n.xp-展开 svg { width: 15px; height: 15px; }\n.xp-大编辑 { position: fixed; inset: 0; z-index: 9992; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }\n.xp-大编辑-框 { width: min(680px, 100%); height: min(70vh, 640px); display: flex; flex-direction: column; gap: 10px; padding: 14px; box-sizing: border-box; border-radius: 12px; background: var(--xp-bg); border: 1px solid var(--xp-line); border-top: 3px solid var(--xp-acc); box-shadow: 0 18px 60px rgba(0,0,0,.6); color: var(--xp-text); }\n.xp-大编辑-题 { font-size: 13px; color: var(--xp-mute); }\n.xp-大编辑 textarea { flex: 1; width: 100%; resize: none; box-sizing: border-box; font-size: 15px; line-height: 1.6; padding: 10px; }\n.xp-大编辑 .xp-钮组 { justify-content: flex-end; }\n\n/* 死了: 抬头变灰, 小牌翻成背面 (没有花色、没有字) */\n.xp-mask[data-死亡="是"] .xp-head { filter: grayscale(1) brightness(.8); }\n.xp-mask[data-死亡="是"] .xp-panel::before { background: #555 !important; }\n.xp-mask[data-死亡="是"] .xp-head-牌 { background: repeating-linear-gradient(45deg, #3a3a3e 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, #3a3a3e 0 1px, transparent 1px 7px), #1c1c20 !important; border-color: #444 !important; }\n.xp-mask[data-死亡="是"] .xp-head-牌 > * { visibility: hidden; }\n.xp-生涯 { border: 1px solid var(--xp-line); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: color-mix(in srgb, #000 18%, var(--xp-bg-2)); }\n.xp-生涯-题 { font-size: 18px; font-weight: 700; letter-spacing: .08em; margin-bottom: 4px; }\n/* 有头像图时不显示名字首字 (放在最后, 压过各处按尺寸设的字号) */\n.xp-像圈.xp-有图, .xp-像圈.xp-有图.xp-像英雄, .xp-网心 .xp-像圈.xp-有图 { font-size: 0 !important; color: transparent !important; }\n/* 背包 · 批量卖 */\n.xp-批量行 { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--xp-line); }\n.xp-批量行[data-能卖="否"] { opacity: .55; }\n.xp-批量勾 { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }\n.xp-批量勾 input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--xp-acc); }\n.xp-批量名 { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; overflow-wrap: anywhere; }\n.xp-批量名 .xp-注 { flex-basis: 100%; }\n.xp-批量底 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }\n.xp-批量合计 b { color: var(--xp-acc); font-variant-numeric: tabular-nums; }\n.xp-物[data-未出现="是"] { opacity: .6; border-style: dashed; }\n/* 说明文字默认收起 (游戏感): 点标题栏的“？”才显示; 状态提示 (data-要紧) 一直显示 */\n.xp-mask[data-说明="关"] .xp-提示:not([data-要紧]), .xp-mask[data-说明="关"] .xp-细 { display: none; }\n/* 社会 · 势力榜 (公会大厅) */\n.xp-榜 { display: grid; gap: 6px; margin-bottom: 10px; }\n.xp-榜行 { display: grid; grid-template-columns: 28px 40px minmax(8em, 1fr) auto; align-items: center; gap: 4px 10px; padding: 9px 12px; border-radius: 10px; cursor: pointer;\n  border: 1px solid var(--xp-line); background: var(--xp-bg-2); }\n.xp-榜行:hover, .xp-榜行:focus-visible { border-color: var(--xp-acc); outline: none; }\n.xp-榜行[data-暗="是"] { opacity: .45; filter: grayscale(.8); }\n.xp-榜次 { font-size: 18px; font-weight: 900; color: var(--xp-acc); text-align: center; font-variant-numeric: tabular-nums; }\n.xp-榜行:nth-child(-n+3):not([data-暗="是"]) .xp-榜次 { font-size: 22px; }\n.xp-榜名 { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }\n.xp-榜名 b { font-size: 15px; }\n.xp-榜名 > .xp-注 { flex-basis: 100%; overflow-wrap: anywhere; }\n.xp-榜数 { display: grid; justify-items: end; min-width: 3.5em; }\n.xp-榜数 b { font-variant-numeric: tabular-nums; }\n.xp-榜简 { flex-basis: 100%; font-size: 12px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-榜细 { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-榜小 { font-size: 11px; color: var(--xp-mute); }\n.xp-榜你 { grid-column: 3 / -1; display: flex; gap: 6px; align-items: baseline; font-size: 12px; overflow-wrap: anywhere; }\n.xp-徽记 { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px;\n  color: var(--xp-ink); background: linear-gradient(150deg, var(--xp-acc), var(--xp-acc-2)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--xp-ink) 25%, transparent); }\n.xp-徽记[data-自建="是"] { border-radius: 50%; }\n.xp-徽记-大 { width: 72px; height: 72px; font-size: 32px; border-radius: 16px; flex: none; }\n.xp-公会头 { display: flex; gap: 14px; align-items: center; padding: 14px; margin: 6px 0 12px; border-radius: 14px; border: 1px solid var(--xp-line);\n  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--xp-acc) 22%, transparent), transparent 60%), var(--xp-bg-2); }\n.xp-公会字 { min-width: 0; display: grid; gap: 6px; }\n@media (max-width: 480px) {\n  .xp-榜行 { grid-template-columns: 24px 36px minmax(6em, 1fr) auto; gap: 4px 6px; padding: 8px; }\n}\n`;
+    const 样式 = `\n.xp-fab, .xp-mask {\n  --xp-acc: #9c8a62; --xp-acc-2: #5c5038; --xp-ink: #f3ead8;\n  --xp-bg: #111114; --xp-bg-2: #19191e; --xp-line: #2c2c33; --xp-text: #e9e4da; --xp-mute: #9a958c;\n  --xp-in-bg: #0b0b0d; --xp-foot-bg: #0d0d10;\n  font-family: var(--mainFontFamily, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);\n}\n.xp-fab[data-路线="玩家"], .xp-mask[data-路线="玩家"] { --xp-acc: #d0283c; --xp-acc-2: #6d0c18; --xp-ink: #fff1e6; }\n.xp-fab[data-路线="考官"], .xp-mask[data-路线="考官"] { --xp-acc: #a9aeb6; --xp-acc-2: #3d4046; --xp-ink: #f1f2f4; }\n\n/* ---- 悬浮的小王牌 ---- */\n.xp-fab {\n  position: fixed; z-index: 9980; width: 44px; height: 60px; box-sizing: border-box;\n  border-radius: 6px; border: 1px solid color-mix(in srgb, var(--xp-ink) 55%, transparent);\n  background: linear-gradient(155deg, var(--xp-acc) 0%, var(--xp-acc-2) 78%);\n  color: var(--xp-ink); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;\n  box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.18);\n  display: flex; align-items: center; justify-content: center;\n  transition: transform .2s ease, box-shadow .15s ease, background .3s ease, opacity .2s ease;\n}\n.xp-fab:hover { transform: translateY(-2px) rotate(-3deg); }\n/* 贴边: 斜着收进去一半, 鼠标移上去探出来 (触屏没有悬停, 点露出来的那半张就能打开) */\n.xp-fab[data-贴边="右"]:not(:hover):not(:focus-visible):not(.xp-拖动中) { transform: translateX(52%) rotate(-16deg); opacity: .9; }\n.xp-fab[data-贴边="左"]:not(:hover):not(:focus-visible):not(.xp-拖动中) { transform: translateX(-52%) rotate(16deg); opacity: .9; }\n.xp-fab[data-贴边="右"]:hover { transform: translateX(-4px) rotate(-6deg); }\n.xp-fab[data-贴边="左"]:hover { transform: translateX(4px) rotate(6deg); }\n.xp-fab.xp-拖动中 { transition: none; transform: scale(1.06) rotate(-4deg); box-shadow: 0 10px 24px rgba(0,0,0,.6); }\n.xp-fab:focus-visible { outline: 2px solid var(--xp-ink); outline-offset: 2px; }\n.xp-fab svg { width: 26px; height: 26px; }\n.xp-fab::before, .xp-fab::after {\n  content: "J"; position: absolute; font: 700 9px/1 "Courier New", monospace; letter-spacing: 0; opacity: .9;\n}\n.xp-fab::before { top: 4px; left: 5px; }\n.xp-fab::after { bottom: 4px; right: 5px; transform: rotate(180deg); }\n.xp-fab .xp-fab-点 {\n  position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%;\n  background: #ffd54a; border: 2px solid #111; display: none;\n}\n.xp-fab[data-作弊="是"] .xp-fab-点 { display: block; }\n\n/* ---- 面板 ---- */\n.xp-mask {\n  position: fixed; inset: 0; z-index: 9985; background: rgba(0,0,0,.62);\n  display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box;\n  color: var(--xp-text); font-size: 14px; line-height: 1.55; text-align: left;\n}\n.xp-panel {\n  width: min(540px, 100%); max-height: min(760px, 100%);\n  display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;\n  background: var(--xp-bg); border: 1px solid var(--xp-line); border-top: 3px solid var(--xp-acc);\n  border-radius: 10px; box-shadow: 0 18px 60px rgba(0,0,0,.7);\n}\n.xp-panel * { box-sizing: border-box; }\n.xp-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px 10px; }\n.xp-head-牌 {\n  flex: none; width: 34px; height: 46px; border-radius: 5px; color: var(--xp-ink);\n  background: linear-gradient(155deg, var(--xp-acc) 0%, var(--xp-acc-2) 78%);\n  border: 1px solid color-mix(in srgb, var(--xp-ink) 45%, transparent);\n  display: flex; align-items: center; justify-content: center;\n}\n.xp-head-牌 svg { width: 20px; height: 20px; }\n.xp-head-字 { flex: 1 1 9em; min-width: min(9em, 100%); }\n/* 窄屏放不下时: 名字那块至少 9 个字宽, 筹码和按钮整组换到下一行靠右 (不再把名字挤成一字一行) */\n.xp-head { flex-wrap: wrap; row-gap: 6px; }\n.xp-head-具 { display: flex; align-items: center; gap: 12px; margin-left: auto; flex: none; }\n.xp-head-名 { font-size: 17px; font-weight: 700; letter-spacing: .04em; overflow-wrap: anywhere; }\n.xp-head-副 { color: var(--xp-mute); font-size: 12px; overflow-wrap: anywhere; }\n.xp-关闭, .xp-日夜, .xp-说明钮 {\n  flex: none; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; color: var(--xp-mute);\n  display: flex; align-items: center; justify-content: center;\n}\n.xp-关闭 svg, .xp-日夜 svg, .xp-说明钮 svg { width: 18px; height: 18px; }\n.xp-关闭:hover, .xp-日夜:hover, .xp-说明钮:hover { background: var(--xp-bg-2); color: var(--xp-text); }\n.xp-日夜, .xp-说明钮 { width: 34px; }\n.xp-说明钮[aria-pressed="true"] { color: var(--xp-acc); }\n\n.xp-tabs { display: flex; border-bottom: 1px solid var(--xp-line); padding: 0 4px; }\n.xp-tab {\n  flex: 1; min-width: 0; min-height: 50px; padding: 5px 0 4px; position: relative;\n  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;\n  cursor: pointer; color: var(--xp-mute); border-bottom: 2px solid transparent; margin-bottom: -1px; overflow-wrap: anywhere; text-align: center;\n}\n.xp-tab svg { width: 21px; height: 21px; }\n.xp-tab span { font-size: 10.5px; letter-spacing: .08em; }\n.xp-tab[data-选中="是"] { color: var(--xp-text); border-bottom-color: var(--xp-acc); }\n.xp-tab[data-选中="是"] svg { color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-tab[data-选中="是"] svg { color: #fff; }\n.xp-tab .xp-点 { position: absolute; top: 6px; left: calc(50% + 9px); width: 7px; height: 7px; border-radius: 50%; background: #ffd54a; }\n\n.xp-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px 14px 16px; overscroll-behavior: contain; touch-action: pan-y; }\n.xp-head { min-width: 0; }\n.xp-顶筹码 { flex-shrink: 1; min-width: 0; overflow: hidden; }\n.xp-节 { margin: 14px 0 6px; font-size: 12px; letter-spacing: .12em; color: var(--xp-mute); display: flex; align-items: center; gap: 8px; }\n.xp-节:first-child { margin-top: 0; }\n.xp-节::after { content: ""; flex: 1; height: 1px; background: var(--xp-line); }\n.xp-提示 { color: var(--xp-mute); font-size: 12px; margin: 6px 0; }\n.xp-空 { color: var(--xp-mute); text-align: center; padding: 28px 8px; }\n\n.xp-格 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.xp-块 { background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-radius: 8px; padding: 8px 10px; min-width: 0; }\n.xp-块-名 { font-size: 11px; color: var(--xp-mute); letter-spacing: .08em; display: flex; justify-content: space-between; align-items: center; gap: 6px; }\n.xp-块-值 { font: 700 20px/1.3 "Courier New", monospace; overflow-wrap: anywhere; }\n.xp-块-值.xp-字 { font: 700 16px/1.5 inherit; }\n.xp-条 { height: 4px; border-radius: 2px; background: var(--xp-line); margin-top: 6px; overflow: hidden; }\n.xp-条 > i { display: block; height: 100%; background: var(--xp-acc); }\n\n.xp-行 { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--xp-line); }\n.xp-行:last-child { border-bottom: 0; }\n.xp-行-名 { flex: none; width: 5.5em; color: var(--xp-mute); font-size: 13px; }\n.xp-行-值 { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }\n\n.xp-钮 {\n  display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px;\n  border: 1px solid var(--xp-line); border-radius: 7px; background: var(--xp-bg-2); color: var(--xp-text);\n  cursor: pointer; font-size: 13px; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none;\n}\n.xp-钮:hover { border-color: var(--xp-acc); }\n.xp-钮.xp-主 { background: var(--xp-acc); border-color: var(--xp-acc); color: #111; font-weight: 700; }\n.xp-mask[data-路线="玩家"] .xp-钮.xp-主 { color: #fff; }\n.xp-钮.xp-小 { min-height: 28px; padding: 0 9px; font-size: 12px; }\n.xp-钮 svg { flex: none; width: 15px; height: 15px; }\n.xp-钮 svg + span { margin-left: 6px; }\n.xp-钮.xp-图 { width: 32px; min-height: 32px; padding: 0; color: var(--xp-mute); }\n.xp-钮.xp-图:hover { color: var(--xp-text); }\n.xp-钮[data-选中="是"] { border-color: var(--xp-acc); color: var(--xp-acc); font-weight: 700; }\n.xp-mask[data-路线="考官"] .xp-钮[data-选中="是"] { color: #fff; }\n.xp-钮组 { display: flex; flex-wrap: wrap; gap: 6px; }\n.xp-编辑 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }\n\n.xp-panel .xp-in {\n  flex: 1; min-width: 0; width: 100%; min-height: 36px; padding: 6px 9px; margin: 0;\n  border-radius: 7px; font: inherit; font-size: 14px; outline: none; box-shadow: none;\n}\n/* 颜色单独抬高优先级 (:not(#xp-无) 只为这个): 有的酒馆美化主题用 textarea:not(#send_textarea) 把输入框刷成深色底.\n   尺寸不放这里, 否则会压过 .xp-高 这类加高规则 */\n.xp-panel .xp-in:not(#xp-无) { background: var(--xp-in-bg); color: var(--xp-text); border: 1px solid var(--xp-line); }\n.xp-panel .xp-in:not(#xp-无):focus { border-color: var(--xp-acc); }\n.xp-panel textarea.xp-in { min-height: 60px; resize: vertical; }\n.xp-表单 { display: grid; gap: 6px; margin-top: 8px; }\n.xp-表单 label { font-size: 12px; color: var(--xp-mute); display: grid; gap: 3px; }\n\n.xp-物 { background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-radius: 8px; padding: 10px; margin-bottom: 8px; }\n.xp-物-头 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }\n.xp-物-名 { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }\n.xp-物-量 { font: 700 13px/1 "Courier New", monospace; color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-物-量 { color: #fff; }\n.xp-货 { border-top: 1px dashed var(--xp-line); margin-top: 8px; padding-top: 8px; }\n.xp-摊 > .xp-物-头 .xp-物-名 { display: inline-flex; align-items: center; gap: 6px; }\n.xp-摊 > .xp-物-头 svg { width: 16px; height: 16px; color: var(--xp-acc); }\n.xp-拍[data-状态="成交"], .xp-拍[data-状态="流拍"] { opacity: .72; }\n.xp-物-量 s { opacity: .55; font-weight: 400; margin-right: 4px; }\n.xp-签 { font-size: 11px; border: 1px solid var(--xp-line); border-radius: 10px; padding: 1px 8px; color: var(--xp-mute); }\n.xp-物-述 { margin: 4px 0 0; overflow-wrap: anywhere; }\n.xp-物-效 { margin: 4px 0 0; font-size: 13px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-物 .xp-钮组 { margin-top: 8px; }\n\n/* 开关型按钮: 亮着表示"是" */\n.xp-钮[data-开="否"] { opacity: .55; }\n.xp-钮[data-开="是"] { border-color: var(--xp-acc); color: var(--xp-text); }\n.xp-钮[data-开="是"] svg { color: var(--xp-acc); }\n/* 申请中 (组队申请等 TA 答复): 虚线框 */\n.xp-钮[data-开="等"] { border-style: dashed; border-color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-钮[data-开="是"] svg { color: #fff; }\n.xp-panel select.xp-in.xp-窄 { flex: none; width: auto; min-width: 5.5em; min-height: 32px; padding: 3px 8px; font-size: 13px; }\n.xp-panel textarea.xp-in.xp-高 { min-height: 240px; resize: vertical; }\n.xp-panel textarea.xp-in.xp-特高 { min-height: 320px; }\n.xp-小题 { font-size: 12px; color: var(--xp-mute); margin: 10px 0 4px; }\n\n/* 下一步怎么升、要付什么 */\n.xp-提 { background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-left: 3px solid var(--xp-acc); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }\n.xp-提-题 { font-weight: 700; display: flex; align-items: center; gap: 6px; }\n.xp-提-题 svg { width: 16px; height: 16px; flex: none; }\n.xp-提-文 { font-size: 13px; color: var(--xp-mute); margin-top: 2px; overflow-wrap: anywhere; }\n.xp-提[data-警告="是"] { border-left-color: #ffb300; background: #2a2000; }\n.xp-提[data-警告="是"] .xp-提-题 { color: #ffd54a; }\n.xp-提[data-警告="是"] .xp-提-文 { color: #f0dca0; }\n.xp-提-点[role="button"] { cursor: pointer; border-radius: 6px; }\n.xp-提-点[role="button"]:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 2px; }\n.xp-提:has(.xp-提-点[role="button"]):hover { border-color: color-mix(in srgb, var(--xp-acc) 60%, var(--xp-line)); }\n.xp-提[data-选中="是"] { border-color: var(--xp-acc); background: color-mix(in srgb, var(--xp-acc) 12%, var(--xp-bg-2)); box-shadow: inset 0 0 0 1px var(--xp-acc); }\n.xp-提[data-紧急="是"] { border-left-color: #d0283c; }\n.xp-提[data-紧急="是"] .xp-提-题 { color: #ff8a8a; }\n.xp-签.xp-急 { color: #fff; background: #d0283c; border-color: #d0283c; }\n.xp-提 > .xp-钮组 { margin-top: 6px; }\n\n/* 折起来的内容: 角色还不知道的、会剧透的 */\n/* 设置页的大块: 收起时一行 (标题 + 现在的状态), 整行都能点 */\n.xp-节折 { border-bottom: 1px solid var(--xp-line); }\n.xp-节折 > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 2px; user-select: none; -webkit-user-select: none; }\n.xp-节折 > summary::-webkit-details-marker { display: none; }\n.xp-节折 > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 3px auto; border-right: 2px solid var(--xp-mute); border-bottom: 2px solid var(--xp-mute); transform: rotate(45deg); transition: transform .15s ease; }\n.xp-节折[open] > summary::after { transform: rotate(-135deg); margin-bottom: -3px; }\n.xp-节折-题 { font-size: 13px; font-weight: 700; letter-spacing: .06em; flex: none; }\n.xp-节折-要 { flex: 1; min-width: 0; color: var(--xp-mute); font-size: 12px; text-align: right; overflow-wrap: anywhere; }\n.xp-节折 > summary:hover .xp-节折-题 { color: var(--xp-acc); }\n.xp-节折-身 { padding: 2px 0 14px; }\n.xp-折 { margin-top: 6px; border: 1px dashed var(--xp-line); border-radius: 8px; padding: 0 10px; }\n.xp-折 > summary { cursor: pointer; padding: 8px 0; color: var(--xp-mute); font-size: 13px; display: flex; align-items: center; gap: 6px; list-style: none; }\n.xp-折 > summary::-webkit-details-marker { display: none; }\n.xp-折 > summary svg { width: 16px; height: 16px; flex: none; }\n.xp-折[open] > summary { color: var(--xp-text); border-bottom: 1px dashed var(--xp-line); }\n\n/* 工坊请求进行中 */\n.xp-忙 { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 10px; border-radius: 8px; background: var(--xp-bg-2); border: 1px solid var(--xp-acc); }\n.xp-忙 > svg { width: 18px; height: 18px; flex: none; color: var(--xp-acc); animation: xp-闪 1.2s ease-in-out infinite; }\n.xp-忙 > span { flex: 1; min-width: 0; }\n@keyframes xp-闪 { 50% { opacity: .35; } }\n.xp-待 { border-color: var(--xp-acc); }\n.xp-带图 { display: flex; align-items: flex-start; gap: 6px; }\n.xp-带图 svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }\n\n.xp-开关 { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; border-bottom: 1px dashed var(--xp-line); }\n.xp-开关:last-of-type { border-bottom: 0; }\n.xp-开关 input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--xp-acc); }\n.xp-开关 small { display: block; color: var(--xp-mute); font-size: 12px; }\n.xp-开关组 { border-bottom: 1px dashed var(--xp-line); padding-bottom: 4px; }\n.xp-开关组 > .xp-开关 { border-bottom: 0; padding-bottom: 2px; }\n/* 详细说明: 默认收着, 点开看全文 */\n.xp-细 { margin-top: 2px; font-size: 12px; color: var(--xp-mute); }\n.xp-细 > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 28px; padding: 0 8px 0 0; color: var(--xp-acc); list-style: none; user-select: none; -webkit-user-select: none; }\n.xp-细 > summary::-webkit-details-marker { display: none; }\n.xp-细 > summary::after { content: "▾"; margin-left: 4px; font-size: 10px; }\n.xp-细[open] > summary::after { content: "▴"; }\n.xp-细 > div { padding: 2px 0 4px; line-height: 1.6; overflow-wrap: anywhere; }\n.xp-开关组 > .xp-细 { padding-left: 28px; }\n\n.xp-检 { display: flex; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--xp-bg-2); border: 1px solid var(--xp-line); margin-bottom: 6px; }\n.xp-检 b { flex: none; font-size: 12px; padding: 1px 7px; border-radius: 9px; height: fit-content; }\n.xp-检[data-级="问题"] b { background: #b3261e; color: #fff; }\n.xp-检[data-级="提醒"] b { background: #7a5b00; color: #ffe9a8; }\n.xp-检[data-级="正常"] b { background: #1f5f33; color: #d6f5df; }\n.xp-码 { font: 12px/1.5 "Courier New", monospace; color: var(--xp-mute); overflow-wrap: anywhere; white-space: pre-wrap; }\n\n.xp-foot {\n  display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-top: 1px solid var(--xp-line);\n  font-size: 12px; color: var(--xp-mute); background: var(--xp-foot-bg);\n}\n.xp-foot span { flex: 1; min-width: 0; overflow-wrap: anywhere; }\n.xp-作弊条 { background: #3a2c00; color: #ffe08a; font-size: 12px; padding: 4px 14px; }\n\n/* ---- 新部件 ---- */\n.xp-注 { font-size: 11.5px; color: var(--xp-mute); margin-top: 3px; line-height: 1.5; font-weight: 400; }\n.xp-块 .xp-注 { margin-top: 5px; }\n.xp-panel input.xp-in.xp-数 { flex: none; width: 4.2em; min-height: 32px; padding: 3px 6px; text-align: center; }\n.xp-可点 { cursor: pointer; user-select: none; -webkit-user-select: none; }\n.xp-可点:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 2px; border-radius: 6px; }\n.xp-格子 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 8px; }\n.xp-货格 { display: flex; flex-direction: column; background: var(--xp-bg-2); border: 1px solid var(--xp-line); border-radius: 8px; overflow: hidden; }\n.xp-货格[data-在车="是"] { border-color: var(--xp-acc); box-shadow: 0 0 0 1px var(--xp-acc) inset; }\n.xp-货格-身 { flex: 1; padding: 10px 10px 6px; display: flex; flex-direction: column; gap: 4px; min-height: 64px; }\n.xp-货格-名 { font-weight: 700; overflow-wrap: anywhere; }\n.xp-货格-签 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }\n.xp-货格-效 { font-size: 12px; color: var(--xp-mute); overflow-wrap: anywhere; }\n/* 货格的效果说明全文显示, 不截字 */\n.xp-货格-底 { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 10px 8px; border-top: 1px dashed var(--xp-line); }\n.xp-货格-底 .xp-钮 { min-height: 32px; padding: 2px 8px; }\n.xp-货格-余 { font-size: 12px; color: var(--xp-mute); }\n.xp-步进 { display: inline-flex; align-items: center; gap: 4px; }\n.xp-步进 > span { min-width: 1.6em; text-align: center; font-weight: 700; }\n.xp-结算 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; border-radius: 8px; border: 1px solid var(--xp-line); }\n.xp-结算-字 { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; }\n.xp-结算-字 svg { width: 20px; height: 20px; color: var(--xp-acc); flex: none; }\n.xp-结算[data-够="否"] { border-color: #c0392b; }\n.xp-缺 { color: #c0392b; }\n.xp-价值 { display: flex; align-items: center; gap: 5px; margin-top: 4px; }\n.xp-价值 svg { width: 14px; height: 14px; flex: none; }\n.xp-顶筹码 { cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 32px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--xp-line); border-radius: 999px; font: 700 13px/1.2 "Courier New", monospace; color: var(--xp-acc); white-space: nowrap; }\n.xp-顶筹码 svg { width: 15px; height: 15px; }\n.xp-顶筹码 small { font: 400 11px/1 inherit; color: var(--xp-mute); margin-left: 2px; }\n.xp-卡头 { margin: -10px -10px 0; padding: 10px 10px 8px; border-radius: 8px; min-height: 44px; }\n.xp-卡头:hover { background: color-mix(in srgb, var(--xp-acc) 6%, transparent); }\n.xp-卡头:active { background: color-mix(in srgb, var(--xp-acc) 12%, transparent); }\n.xp-箭 { margin-left: auto; display: inline-flex; color: var(--xp-mute); transition: transform .15s ease; }\n.xp-箭 svg { width: 18px; height: 18px; }\n.xp-箭[data-开="是"] { transform: rotate(180deg); }\n.xp-筛 { margin: 6px 0 10px; }\n.xp-签[data-亮="是"] { border-color: var(--xp-acc); color: var(--xp-text); }\n.xp-panel select[multiple].xp-in { min-height: 70px; }\n\n.xp-分页 { position: sticky; top: -12px; z-index: 2; margin: -12px -14px 12px; padding: 10px 14px; background: var(--xp-bg); border-bottom: 1px solid var(--xp-line); }\n.xp-分页 .xp-钮 { flex: 1 1 auto; }\n/* 分页按钮的字不拆开; 放不下时整个按钮换行 */\n.xp-分页 .xp-钮 > span { white-space: nowrap; }\n/* 席位表: 每个花色一行三格 (J Q K), 最上面两个王座 */\n.xp-席组 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 10px; }\n.xp-席组.xp-王座 { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n.xp-席 { border: 1px solid var(--xp-line); border-radius: 8px; padding: 8px; background: var(--xp-bg-2); min-width: 0; overflow-wrap: anywhere; }\n.xp-席[data-空="是"] { border-style: dashed; opacity: .8; }\n.xp-席[data-你="是"] { border-color: var(--xp-acc); box-shadow: 0 0 0 1px var(--xp-acc) inset; }\n.xp-席[data-花色="红心"] .xp-席-头 svg, .xp-席[data-花色="方块"] .xp-席-头 svg { color: #d0283c; }\n.xp-席-头 { display: flex; align-items: center; gap: 6px; }\n.xp-席-头 > svg { width: 16px; height: 16px; flex: none; }\n.xp-席-头 b { flex: 1; font-size: 15px; }\n.xp-席-头 .xp-钮 { min-height: 30px; min-width: 30px; padding: 0; }\n.xp-席-人 { margin-top: 4px; font-weight: 600; }\n/* 头像: 圆形, 没图时显示首字; 不用 .avatar 类名 (酒馆和美化主题会改它的样式) */\n.xp-像圈 { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--xp-acc-2) center / cover no-repeat; color: var(--xp-ink, #fff); font-weight: 700; font-size: 17px; border: 2px solid var(--xp-acc); overflow: hidden; }\n.xp-像圈.xp-像小 { width: 30px; height: 30px; font-size: 13px; border-width: 1px; margin-right: 6px; }\n/* 关系图: 正方形画布, 连线用 SVG, 节点是绝对定位的块 */\n.xp-网图 { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 8px auto; border: 1px solid var(--xp-line); border-radius: 12px; background: var(--xp-bg-2); }\n.xp-网图 > svg { position: absolute; inset: 0; width: 100%; height: 100%; }\n.xp-网点 { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; width: 19%; text-align: center; }\n.xp-网点[role="button"] { cursor: pointer; }\n.xp-网点[role="button"]:hover .xp-像圈, .xp-网点[role="button"]:focus-visible .xp-像圈 { box-shadow: 0 0 0 3px color-mix(in srgb, var(--xp-acc) 40%, transparent); }\n.xp-网心 .xp-像圈 { width: 64px; height: 64px; font-size: 24px; border-width: 3px; }\n.xp-网名 { font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; background: color-mix(in srgb, var(--xp-bg) 80%, transparent); border-radius: 4px; padding: 0 3px; }\n.xp-网例 { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--xp-mute); margin-right: 8px; }\n.xp-网例 i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }\n/* 地图: 框里放一层可缩放、可拖动的画布 (底图 + 地点标记) */\n.xp-地图框 { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--xp-line); border-radius: 12px; background: #15161a; touch-action: none; margin: 8px 0; cursor: grab; }\n.xp-地图框[data-放置="是"] { cursor: crosshair; outline: 2px dashed var(--xp-acc); outline-offset: -2px; }\n.xp-地图层 { position: absolute; inset: 0; transform-origin: 50% 50%; }\n.xp-地图层 > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; user-select: none; -webkit-user-drag: none; pointer-events: none; }\n.xp-地图空 { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 10% 10%; }\n.xp-标 { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #23252b; color: #e9e4da; border: 2px solid var(--xp-标色, #9c8a62); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.5); }\n.xp-标 svg { width: 17px; height: 17px; }\n.xp-标[data-知道="传闻"] { border-style: dashed; opacity: .75; }\n.xp-标[data-选中="是"] { width: 38px; height: 38px; z-index: 2; box-shadow: 0 0 0 3px color-mix(in srgb, var(--xp-acc) 55%, transparent); }\n.xp-标[data-大概="是"]::after { content: "?"; position: absolute; right: -6px; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--xp-acc); color: #111; font: 700 10px/14px system-ui, sans-serif; text-align: center; }\n.xp-标名 { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; white-space: nowrap; font-size: 11px; color: #f3ead8; background: rgba(0,0,0,.65); padding: 0 4px; border-radius: 4px; pointer-events: none; }\n.xp-你在 { position: absolute; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 50%; background: #3fa4ff; border: 2px solid #fff; box-shadow: 0 0 0 6px rgba(63,164,255,.25); pointer-events: none; z-index: 3; }\n.xp-地图钮 { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 4; }\n.xp-地图钮 .xp-钮 { background: rgba(20,20,24,.85); }\n\n/* 死亡页上的结局 */\n.xp-结局 { margin: 8px 0; padding: 10px; border: 1px solid var(--xp-acc); border-radius: 8px; background: color-mix(in srgb, var(--xp-acc) 10%, transparent); overflow-wrap: anywhere; }\n.xp-结局 b { font-size: 16px; }\n\n/* 档案页 · 角色卡 */\n.xp-英雄 { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 14px; margin: 4px 0 12px; border-radius: 14px; border: 1px solid var(--xp-line);\n  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--xp-acc) 22%, transparent), transparent 60%), var(--xp-bg-2); }\n.xp-英雄-像位 { position: relative; }\n.xp-英雄-像 { position: relative; width: 96px; height: 96px; cursor: pointer; border-radius: 16px; }\n.xp-英雄-像:focus-visible { outline: 2px solid var(--xp-acc); outline-offset: 3px; }\n/* 点头像浮出的菜单: 盖在下面的内容上, 不把内容往下挤 */\n.xp-像菜单 { position: absolute; z-index: 5; top: calc(100% + 14px); left: 0; display: grid; gap: 4px; min-width: 150px; padding: 6px; border-radius: 10px;\n  background: var(--xp-bg); border: 1px solid var(--xp-line); border-top: 2px solid var(--xp-acc); box-shadow: 0 10px 30px rgba(0,0,0,.45); }\n.xp-像菜单::before { content: ""; position: absolute; top: -8px; left: 38px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--xp-acc); }\n.xp-像菜单 .xp-钮 { justify-content: flex-start; width: 100%; box-sizing: border-box; white-space: nowrap; }\n.xp-像圈.xp-像英雄 { width: 96px; height: 96px; border-radius: 16px; font-size: 36px; border-width: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }\n/* 牌面缩成头像右下角的角标 */\n.xp-英雄-角 { position: absolute; right: -10px; bottom: -10px; transform: scale(.9); transform-origin: bottom right; }\n.xp-英雄-字 { min-width: 0; display: grid; gap: 6px; }\n.xp-英雄-名 { font-size: 22px; font-weight: 800; letter-spacing: .04em; overflow-wrap: anywhere; }\n.xp-英雄-钱 { display: flex; align-items: baseline; gap: 6px; color: var(--xp-acc); }\n.xp-英雄-钱 svg { width: 18px; height: 18px; align-self: center; }\n.xp-英雄-钱 b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }\n.xp-英雄-钱 span { color: var(--xp-mute); font-size: 12px; }\n.xp-英雄-处境 { font-size: 13px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-状态条组 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; margin: 0 0 12px; }\n.xp-状态条-头 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }\n.xp-状态条-头 b { font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-align: right; }\n.xp-状态条-槽 { height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--xp-text) 10%, transparent); overflow: hidden; margin-top: 4px; }\n.xp-状态条-槽 i { display: block; height: 100%; border-radius: 6px; transition: width .4s ease; }\n.xp-状态条-注 { font-size: 11px; color: var(--xp-mute); margin-top: 2px; overflow-wrap: anywhere; }\n.xp-红字 { color: #d0283c; }\n.xp-绿字 { color: #5aa86b; }\n.xp-砖组 { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0 0 12px; }\n.xp-砖 { padding: 10px 8px; border-radius: 10px; border: 1px solid var(--xp-line); background: var(--xp-bg-2); text-align: center; min-width: 0; }\n.xp-砖-值 { font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }\n.xp-砖-名 { font-size: 11px; color: var(--xp-mute); margin-top: 2px; }\n.xp-异能卡 { border: 1px solid var(--xp-acc); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; background: color-mix(in srgb, var(--xp-acc) 8%, transparent); }\n.xp-异能-代价 { color: #d0283c; font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }\n@media (prefers-reduced-motion: reduce) { .xp-状态条-槽 i { transition: none; } }\n\n/* 成就格子 */\n.xp-成就组 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }\n.xp-成就 { display: flex; gap: 8px; align-items: flex-start; padding: 8px; border: 1px solid var(--xp-line); border-radius: 8px; min-width: 0; overflow-wrap: anywhere; }\n.xp-成就 > svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }\n.xp-成就[data-得="是"] { border-color: var(--xp-acc); }\n.xp-成就[data-得="是"] > svg { color: var(--xp-acc); }\n.xp-成就[data-得="否"] { opacity: .6; }\n/* 能点的人名、组织名 (跳到对应的卡片) */\n.xp-链 { color: var(--xp-acc); cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; overflow-wrap: anywhere; }\n.xp-链:hover, .xp-链:focus-visible { text-decoration-style: solid; outline: none; }\n/* 跳过来的目标亮一下 */\n.xp-闪 { animation: xp-闪 1.6s ease-out; border-radius: 8px; }\n@keyframes xp-闪 { 0%, 30% { box-shadow: 0 0 0 2px var(--xp-acc); background: color-mix(in srgb, var(--xp-acc) 18%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }\n@media (prefers-reduced-motion: reduce) { .xp-闪 { animation: none; box-shadow: 0 0 0 2px var(--xp-acc); } }\n/* 开局前的空页: 直播间无信号、档案未登记、背包空着 (纯色和细横线, 不用密集图案) */\n.xp-无信号 { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 10px; padding: 28px 16px; margin: 4px 0 10px; border: 1px solid var(--xp-line); color: var(--xp-mute); }\n.xp-无信号[data-样="屏"] { aspect-ratio: 16 / 9; padding: 16px; background: radial-gradient(ellipse at center, #1b1c20 0%, #08080a 75%); color: #c9ccd3; border-color: #2a2b30; }\n.xp-无信号[data-样="屏"]::after { content: ""; position: absolute; left: 0; right: 0; height: 22%; top: -25%; background: linear-gradient(to bottom, transparent, rgba(255,255,255,.06), transparent); animation: xp-扫 4.5s linear infinite; pointer-events: none; }\n@keyframes xp-扫 { to { top: 105%; } }\n.xp-mask[data-省电="是"] .xp-无信号::after { animation: none; display: none; }\n@media (prefers-reduced-motion: reduce) { .xp-无信号::after { animation: none; display: none; } }\n.xp-无信号[data-样="牌"] { background: var(--xp-bg-2); }\n.xp-无信号 svg { width: 30px; height: 30px; opacity: .55; }\n.xp-无信号-大 { font-size: 22px; font-weight: 800; letter-spacing: .18em; }\n.xp-无信号[data-样="屏"] .xp-无信号-大 { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .3em; }\n.xp-无信号-小 { font-size: 13px; letter-spacing: .06em; overflow-wrap: anywhere; }\n.xp-无信号-注 { color: var(--xp-mute); font-size: 12px; text-align: center; overflow-wrap: anywhere; }\n/* 上面还有别的内容 (比如开局前的提示) 时不往上收, 否则会压住它的上半截 */\n.xp-分页:not(:first-child) { margin-top: 0; }\n.xp-池组 { margin: 4px 0 12px; }\n.xp-池组 .xp-小题 { display: flex; justify-content: space-between; margin: 8px 0 6px; }\n.xp-池组 .xp-小题 span { font: 11px/1 "Courier New", monospace; }\n.xp-池 { gap: 7px 6px; }\n.xp-池 .xp-钮.xp-小 { min-height: 30px; padding: 0 10px; border-radius: 15px; }\n\n.xp-块[data-危险="是"] { border-color: #e0353f; background: color-mix(in srgb, #e0353f 14%, var(--xp-bg-2)); }\n.xp-块[data-危险="是"] .xp-块-值, .xp-块[data-危险="是"] .xp-注 { color: #ff5a64; }\n.xp-mask[data-配色="日"] .xp-块[data-危险="是"] .xp-块-值, .xp-mask[data-配色="日"] .xp-块[data-危险="是"] .xp-注 { color: #c4141f; }\n\n.xp-物[data-覆灭="是"] { opacity: .6; }\n\n.xp-提示[data-测试="好"] { color: #3f9d5a; }\n.xp-提示[data-测试="坏"] { color: #d0283c; }\n/* 说明一律全文显示 (用户: 严格禁止任何字的截断), 前面一个圆圈感叹号 */\n.xp-提示, .xp-注 { display: block; position: relative; padding-left: 20px; overflow-wrap: anywhere; }\n.xp-提示::before, .xp-注::before {\n  content: "!"; position: absolute; left: 0; top: .15em; width: 14px; height: 14px; border-radius: 50%;\n  border: 1.5px solid currentColor; font: 700 10px/12px system-ui, sans-serif; text-align: center; box-sizing: border-box; opacity: .8;\n}\n\n.xp-行[data-你="是"] { background: color-mix(in srgb, var(--xp-acc) 16%, transparent); border-radius: 6px; padding-left: 6px; }\n\n/* ---- 日间配色 ---- */\n.xp-mask[data-配色="日"] {\n  --xp-bg: #f7f4ee; --xp-bg-2: #ffffff; --xp-line: #ddd5c8; --xp-text: #23201b; --xp-mute: #6d675e;\n  --xp-in-bg: #ffffff; --xp-foot-bg: #efebe3;\n  background: rgba(30,25,20,.35);\n}\n.xp-mask[data-配色="日"][data-路线="考官"] { --xp-acc: #5b616a; --xp-acc-2: #2f3338; }\n.xp-mask[data-配色="日"][data-路线="无"] { --xp-acc: #8a7440; }\n.xp-mask[data-配色="日"] .xp-panel { box-shadow: 0 18px 50px rgba(0,0,0,.25); }\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-钮[data-选中="是"],\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-物-量,\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-tab[data-选中="是"] svg,\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-钮[data-开="是"] svg { color: var(--xp-acc); }\n.xp-mask[data-配色="日"] .xp-钮.xp-主 { color: #fff; }\n.xp-mask[data-配色="日"] .xp-作弊条 { background: #fff1c2; color: #6a4b00; }\n.xp-mask[data-配色="日"] .xp-提[data-警告="是"] { background: #fff4d6; }\n.xp-mask[data-配色="日"] .xp-提[data-警告="是"] .xp-提-题 { color: #8a5a00; }\n.xp-mask[data-配色="日"] .xp-提[data-警告="是"] .xp-提-文 { color: #6a5530; }\n.xp-mask[data-配色="日"] .xp-检[data-级="提醒"] b { background: #f5d98a; color: #4d3800; }\n\n@media (max-width: 420px) {\n  .xp-body { padding: 10px 10px 14px; }\n  /* 分页条贴边的负外边距跟着窄屏的内边距 (原来 -14px 比 10px 内边距多出 4px, 整页能横着拖) */\n  .xp-分页 { top: -10px; margin: -10px -10px 12px; padding: 8px 10px; }\n  .xp-行-名 { width: 4.6em; }\n}\n@media (prefers-reduced-motion: reduce) { .xp-fab { transition: none; } .xp-忙 > svg { animation: none; } }\n\n/* ---- 直播间 ---- */\n.xp-播 { position: relative; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--xp-line); }\n.xp-播-媒 { display: block; width: 100%; max-height: 48vh; object-fit: contain; background: #000; }\n.xp-播-空 { aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #8a8a93; font-size: 12px; background: radial-gradient(circle at 50% 40%, #1d1d24, #050506 70%); }\n.xp-播-空 svg { width: 44px; height: 44px; opacity: .25; }\n.xp-播-空 .xp-人头像 { width: 40px; height: 68px; }\n.xp-播-顶 { position: absolute; z-index: 2; top: 8px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; font-size: 11px; color: #fff; pointer-events: none; }\n.xp-播-顶 > span { background: rgba(0,0,0,.55); border-radius: 999px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 4px; max-width: 60%; overflow-wrap: anywhere;  }\n.xp-播-顶 svg { width: 12px; height: 12px; }\n.xp-播-标 { font-weight: 700; letter-spacing: .1em; }\n.xp-播[data-开播="是"] .xp-播-标 { background: #c62f3a !important; }\n.xp-播-幕 { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }\n.xp-幕 {\n  position: absolute; left: 100%; white-space: nowrap; font-size: 13px; color: #fff; font-weight: 600;\n  text-shadow: 0 0 3px #000, 0 1px 2px #000; animation: xp-幕飘 12s linear infinite both;\n}\n.xp-幕-系统 { color: #9aa0aa; font-style: italic; }\n@keyframes xp-幕飘 { from { left: 100%; transform: translateX(0); } to { left: 0; transform: translateX(-100%); } }\n.xp-飘 { position: absolute; bottom: 8%; color: #ff5d73; opacity: 0; animation: xp-心飘 5.2s ease-out infinite; }\n.xp-飘 svg { width: var(--心, 18px); height: var(--心, 18px); fill: currentColor; }\n@keyframes xp-心飘 { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-160px) translateX(-14px) scale(1.15); opacity: 0; } }\n.xp-赏飘 {\n  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); padding: 4px 12px; border-radius: 999px;\n  background: linear-gradient(90deg, #d4a63a, #f3d27a); color: #2a1d05; font-weight: 700; font-size: 13px;\n  animation: xp-赏 3.2s ease-out 1 both;\n}\n@keyframes xp-赏 { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -110%); } }\n.xp-播-翻 { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 2px; font-size: 12px; color: var(--xp-mute); }\n.xp-播-翻 .xp-左 svg { transform: rotate(90deg); }\n.xp-播-翻 .xp-右 svg { transform: rotate(-90deg); }\n.xp-播-数 { margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }\n.xp-弹幕区 { max-height: 34vh; overflow-y: auto; border: 1px solid var(--xp-line); border-radius: 8px; padding: 4px 0; background: var(--xp-bg-2); }\n.xp-弹幕 { padding: 4px 10px; font-size: 13px; line-height: 1.5; border-bottom: 1px dashed color-mix(in srgb, var(--xp-line) 60%, transparent); }\n.xp-弹幕:last-child { border-bottom: none; }\n.xp-弹幕-楼 { display: inline-block; min-width: 2.2em; margin-right: 6px; color: var(--xp-mute); font-size: 11px; }\n@media (prefers-reduced-motion: reduce) { .xp-幕, .xp-飘, .xp-赏飘 { display: none; } }\n.xp-回炉 { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 8px; }\n.xp-幕-赏 { color: #ffd76a; font-weight: 800; font-size: 14px; text-shadow: 0 0 6px rgba(255,190,60,.8), 0 1px 2px #000; }\n.xp-弹幕-赏 { color: #b7861a; font-weight: 700; border-left: 3px solid #d4a63a; background: color-mix(in srgb, #d4a63a 12%, transparent); }\n.xp-mask[data-配色="夜"] .xp-弹幕-赏 { color: #f3d27a; }\n.xp-幕-异变 { color: #ff4d5e; font-weight: 900; font-size: 15px; text-shadow: 0 0 8px rgba(255,40,60,.9), 0 1px 2px #000; }\n.xp-弹幕-异变 { color: #c4141f; font-weight: 800; border-left: 3px solid #e0283a; background: color-mix(in srgb, #e0283a 12%, transparent); }\n.xp-mask[data-配色="夜"] .xp-弹幕-异变 { color: #ff6b78; }\n/* 展开的卡片里, 底部那排操作按钮贴住面板底部, 资料再长也不用滑到底去找 */\n.xp-贴底 { position: sticky; bottom: -16px; z-index: 1; background: var(--xp-bg-2); margin: 8px -10px -10px; padding: 8px 10px; border-top: 1px solid var(--xp-line); border-radius: 0 0 8px 8px; }\n/* 页签和内容: 竖屏上下排; 横屏够宽时页签竖排在左边一列 */\n.xp-中 { flex: 1; min-height: 0; display: flex; flex-direction: column; }\n@media (orientation: landscape) and (min-width: 820px) {\n  .xp-panel { width: min(960px, 100%); }\n  .xp-中 { flex-direction: row; }\n  .xp-tabs { flex-direction: column; flex: none; width: 78px; padding: 6px 0; border-bottom: 0; border-right: 1px solid var(--xp-line); overflow-y: auto; }\n  .xp-tab { flex: none; min-height: 60px; margin: 0; border-bottom: 0; border-left: 3px solid transparent; }\n  .xp-tab[data-选中="是"] { border-left-color: var(--xp-acc); }\n  .xp-body { min-width: 0; }\n}\n/* 打赏按金额分档: 越贵越醒目 */\n.xp-幕-赏.xp-赏档2 { font-size: 15px; text-shadow: 0 0 10px rgba(255,200,70,1), 0 1px 2px #000; }\n.xp-幕-赏.xp-赏档3, .xp-幕-赏.xp-赏档4, .xp-弹幕-赏.xp-赏档3, .xp-弹幕-赏.xp-赏档4 {\n  background-image: linear-gradient(90deg, #c39bff, #ffd76a, #c39bff); background-size: 200% 100%;\n  -webkit-background-clip: text; background-clip: text; color: transparent; animation: xp-流光 2.4s linear infinite;\n}\n.xp-幕-赏.xp-赏档3 { font-size: 16px; text-shadow: none; filter: drop-shadow(0 0 4px rgba(190,140,255,.9)); animation: xp-幕飘 12s linear infinite both, xp-流光 2.4s linear infinite; }\n.xp-幕-赏.xp-赏档4 { font-size: 19px; font-weight: 900; text-shadow: none; background-image: linear-gradient(90deg, #ff4d5e, #ffd76a, #ff4d5e); filter: drop-shadow(0 0 6px rgba(255,80,60,1)); animation: xp-幕飘 12s linear infinite both, xp-流光 1.6s linear infinite; }\n.xp-弹幕-赏.xp-赏档2 { border-left-width: 4px; font-size: 14px; }\n.xp-弹幕-赏.xp-赏档3 { border-left: 4px solid #a77bf0; background-color: color-mix(in srgb, #a77bf0 12%, transparent); }\n.xp-弹幕-赏.xp-赏档4 { border-left: 5px solid #e0283a; font-size: 15px; background-color: color-mix(in srgb, #e0283a 14%, transparent); }\n.xp-赏飘.xp-赏档2 { font-size: 15px; box-shadow: 0 0 14px rgba(255,200,70,.8); }\n.xp-赏飘.xp-赏档3 { font-size: 17px; background: linear-gradient(90deg, #a77bf0, #ffd76a); box-shadow: 0 0 18px rgba(190,140,255,.9); }\n.xp-赏飘.xp-赏档4 { font-size: 21px; color: #fff; background: linear-gradient(90deg, #e0283a, #ffb13b); box-shadow: 0 0 26px rgba(255,80,60,1); animation: xp-赏 3.2s ease-out 1 both, xp-脉冲 .5s ease-in-out 6 alternate; }\n@keyframes xp-流光 { from { background-position: 0% 0; } to { background-position: 200% 0; } }\n@keyframes xp-脉冲 { from { filter: brightness(1); } to { filter: brightness(1.5); } }\n@media (prefers-reduced-motion: reduce) { .xp-弹幕-赏.xp-赏档3, .xp-弹幕-赏.xp-赏档4 { animation: none; } }\n/* 生成队列: 面板顶上一条, 悬浮牌上一个数字 */\n.xp-队列:empty { display: none; }\n.xp-队列 { padding: 6px 14px; border-bottom: 1px solid var(--xp-line); background: var(--xp-bg-2); display: flex; flex-direction: column; gap: 4px; max-height: 30vh; overflow-y: auto; }\n.xp-队列项 { display: flex; align-items: center; gap: 8px; font-size: 13px; }\n.xp-队列项 > svg { width: 16px; height: 16px; flex: none; color: var(--xp-acc); }\n.xp-队列项[data-状态="进行中"] > svg { animation: xp-转 1.6s linear infinite; }\n.xp-队列项[data-状态="排队"] { color: var(--xp-mute); }\n.xp-队列项[data-状态="排队"] > svg { transform: rotate(-90deg); }\n.xp-队列项[data-状态="攒着"] { color: var(--xp-mute); font-style: italic; }\n.xp-队列 > .xp-钮组 { margin-top: 2px; }\n.xp-队列项 span { flex: 1; min-width: 0; overflow-wrap: anywhere; }\n.xp-队列项 .xp-钮 { min-height: 30px; padding: 2px 8px; }\n@keyframes xp-转 { to { transform: rotate(360deg); } }\n.xp-fab-忙 { display: none; position: absolute; bottom: -6px; left: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #ffd54a; color: #111; font: 700 11px/18px system-ui, sans-serif; text-align: center; border: 2px solid #111; }\n.xp-fab[data-忙="是"] .xp-fab-忙 { display: block; }\n@media (prefers-reduced-motion: reduce) { .xp-队列项[data-状态="进行中"] > svg { animation: none; } }\n.xp-池 .xp-钮[data-抽中="是"] { box-shadow: 0 0 0 2px var(--xp-acc); font-weight: 700; }\n.xp-中签 { font-style: normal; font-size: 10px; margin-left: 4px; padding: 0 4px; border-radius: 4px; background: var(--xp-acc); color: #fff; }\n.xp-待发:empty { display: none; }\n.xp-待发 { flex: none; padding: 4px 14px; border-bottom: 1px solid var(--xp-line); background: color-mix(in srgb, var(--xp-acc) 10%, var(--xp-bg)); max-height: 30vh; overflow-y: auto; }\n.xp-待发 .xp-折 { margin: 0; border: 0; }\n/* 面板上下排列时, 这几条不许被压扁 (用户实测提醒条被截断) */\n.xp-head, .xp-作弊条, .xp-队列, .xp-foot { flex: none; }\n\n/* ================= 牌面主题 =================\n   玩家是牌面: 牌纸、牌角索引、花色水印; 考官是牌背: 菱格底纹、内框.\n   花色定主色 (按原卡: 黑桃黑曜石、红心玫瑰、梅花深紫、方块暗金); 阶级 / 点数定装饰多少.\n   会动的只有人头牌的金光和空白牌的镭射, 都很慢, 省电或系统要求减少动态时停掉. */\n.xp-mask, .xp-fab { --xp-纹: ${纸纹}; --xp-牌色: #8a7440; --xp-金: linear-gradient(90deg, #7a5a18, #f3d98a 22%, #b8892c 45%, #fff0b8 62%, #9c7424 82%, #e9c86c); }\n.xp-mask[data-花色="黑桃"], .xp-fab[data-花色="黑桃"] { --xp-acc: #8fa6c9; --xp-acc-2: #18202e; --xp-ink: #eef3fb; --xp-牌色: #1d2433; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].黑桃)}; }\n.xp-mask[data-花色="红心"], .xp-fab[data-花色="红心"] { --xp-acc: #e0384b; --xp-acc-2: #5e0a15; --xp-ink: #fff1ee; --xp-牌色: #c4141f; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].红心)}; }\n.xp-mask[data-花色="梅花"], .xp-fab[data-花色="梅花"] { --xp-acc: #ad84ec; --xp-acc-2: #2c1750; --xp-ink: #f6f0ff; --xp-牌色: #5b2ea0; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].梅花)}; }\n.xp-mask[data-花色="方块"], .xp-fab[data-花色="方块"] { --xp-acc: #dcb04c; --xp-acc-2: #563d0c; --xp-ink: #fff8e6; --xp-牌色: #9a6e0e; --xp-花: ${花形(___WEBPACK_IMPORTED_MODULE_0__["花色路径"].方块)}; }\n/* 未觉醒的玩家: 素牌, 旧牌纸的暗金 */\n.xp-mask[data-路线="玩家"][data-花色="无"], .xp-fab[data-路线="玩家"][data-花色="无"] { --xp-acc: #c2a46a; --xp-acc-2: #4a3b20; --xp-ink: #fff6e4; }\n/* 空白牌: 珍珠白 */\n.xp-mask[data-路线="玩家"][data-牌级="空白牌"], .xp-fab[data-路线="玩家"][data-牌级="空白牌"] { --xp-acc: #cfd9ea; --xp-acc-2: #5d6880; --xp-ink: #ffffff; --xp-牌色: #7b8aa3; }\n.xp-mask[data-配色="日"][data-花色="黑桃"] { --xp-acc: #2f3d57; --xp-acc-2: #141b28; }\n.xp-mask[data-配色="日"][data-花色="红心"] { --xp-acc: #c4141f; --xp-acc-2: #5e0a15; }\n.xp-mask[data-配色="日"][data-花色="梅花"] { --xp-acc: #6b3fb0; --xp-acc-2: #2c1750; }\n.xp-mask[data-配色="日"][data-花色="方块"] { --xp-acc: #94690f; --xp-acc-2: #4a3408; }\n.xp-mask[data-配色="日"][data-路线="玩家"][data-花色="无"] { --xp-acc: #8a7440; }\n.xp-mask[data-配色="日"][data-路线="玩家"][data-牌级="空白牌"] { --xp-acc: #6f7f9c; --xp-acc-2: #3a4458; }\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-钮[data-选中="是"],\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-物-量,\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-tab[data-选中="是"] svg { color: var(--xp-acc); }\n.xp-mask[data-路线="考官"] .xp-tab[data-选中="是"] svg, .xp-mask[data-路线="考官"] .xp-物-量 { color: var(--xp-acc); }\n\n/* 整张面板是一张牌: 牌纸颗粒、内框细线、顶上一道花色色带 */\n.xp-panel { position: relative; background-color: var(--xp-bg); background-image: var(--xp-纹); border-top-width: 1px; }\n.xp-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 3; background: var(--xp-acc); pointer-events: none; }\n.xp-panel::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--xp-acc) 18%, transparent); border-radius: 7px; pointer-events: none; z-index: 3; }\n.xp-物 { box-shadow: inset 0 0 0 3px var(--xp-bg-2), inset 0 0 0 4px color-mix(in srgb, var(--xp-acc) 13%, transparent); }\n\n/* 抬头 */\n.xp-head { position: relative; overflow: hidden; isolation: isolate; }\n.xp-head > * { position: relative; z-index: 1; }\n.xp-head::after { content: ""; position: absolute; z-index: 0; pointer-events: none; }\n/* 玩家 (牌面): 有花色就在右边压一枚大水印 */\n.xp-mask[data-路线="玩家"] .xp-head { background: linear-gradient(180deg, color-mix(in srgb, var(--xp-acc) 11%, transparent), transparent 85%); }\n.xp-mask[data-路线="玩家"]:not([data-花色="无"]) .xp-head::after {\n  right: -14px; top: 50%; width: 96px; height: 96px; transform: translateY(-50%) rotate(-14deg);\n  background: var(--xp-acc); opacity: .14; -webkit-mask: var(--xp-花) center / contain no-repeat; mask: var(--xp-花) center / contain no-repeat;\n}\n/* 二阶、三阶: 抬头加一圈花色色的双线内框 (不铺小图案, 免得密) */\n.xp-mask[data-牌级="二阶"] .xp-head, .xp-mask[data-牌级="三阶"] .xp-head { box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px color-mix(in srgb, var(--xp-acc) 45%, transparent), inset 0 0 0 8px var(--xp-bg), inset 0 0 0 9px color-mix(in srgb, var(--xp-acc) 22%, transparent); }\n/* 三阶: 烫金色带 */\n.xp-mask[data-牌级="三阶"] .xp-panel::before { background: var(--xp-金); height: 4px; }\n.xp-mask[data-牌级="三阶"] .xp-panel::after { border-color: color-mix(in srgb, #d8b25a 45%, transparent); }\n\n/* 考官 (牌背): 菱格底纹 + 内框 */\n.xp-mask[data-路线="考官"] .xp-head {\n  background:\n    repeating-linear-gradient(45deg, color-mix(in srgb, var(--xp-acc) 11%, transparent) 0 1px, transparent 1px 18px),\n    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--xp-acc) 11%, transparent) 0 1px, transparent 1px 18px),\n    linear-gradient(165deg, color-mix(in srgb, var(--xp-acc-2) 60%, var(--xp-bg)), var(--xp-bg));\n  box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px color-mix(in srgb, var(--xp-acc) 45%, transparent);\n}\n.xp-mask[data-配色="日"][data-路线="考官"] .xp-head { background:\n    repeating-linear-gradient(45deg, color-mix(in srgb, var(--xp-acc) 10%, transparent) 0 1px, transparent 1px 18px),\n    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--xp-acc) 10%, transparent) 0 1px, transparent 1px 18px),\n    linear-gradient(165deg, color-mix(in srgb, var(--xp-acc) 12%, var(--xp-bg)), var(--xp-bg)); }\n/* 人头牌 (J/Q/K): 金箔边框和纹章点阵, 一道很慢的金光扫过 */\n.xp-mask[data-牌级="人头"] .xp-panel::before { background: var(--xp-金); height: 4px; }\n.xp-mask[data-牌级="人头"] .xp-panel::after { border-color: color-mix(in srgb, #d8b25a 55%, transparent); }\n.xp-mask[data-牌级="人头"] .xp-head {\n  background:\n    linear-gradient(165deg, color-mix(in srgb, var(--xp-acc-2) 70%, var(--xp-bg)), var(--xp-bg));\n  box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px #c9a14a, inset 0 0 0 8px var(--xp-bg), inset 0 0 0 9px color-mix(in srgb, #c9a14a 50%, transparent);\n}\n.xp-mask[data-牌级="人头"] .xp-head::after, .xp-mask[data-牌级="空白牌"] .xp-head::after { inset: 0; background-size: 300% 100%; animation: xp-光 9s ease-in-out infinite; }\n.xp-mask[data-牌级="人头"] .xp-head::after { background-image: linear-gradient(105deg, transparent 38%, rgba(255,236,180,.18) 50%, transparent 62%); }\n/* 空白牌: 镭射光泽, 小牌没有花色也没有字 */\n.xp-mask[data-牌级="空白牌"] .xp-head { background: linear-gradient(180deg, color-mix(in srgb, #eef3ff 22%, transparent), color-mix(in srgb, #eef3ff 4%, transparent)); }\n.xp-mask[data-配色="日"][data-牌级="空白牌"] .xp-head { background: linear-gradient(180deg, #ffffff, color-mix(in srgb, #eef3ff 60%, transparent)); }\n.xp-mask[data-牌级="空白牌"] .xp-head::after { background-image: linear-gradient(115deg, transparent 10%, rgba(255,160,220,.30) 25%, rgba(150,215,255,.34) 40%, rgba(180,255,210,.30) 55%, rgba(255,236,160,.30) 70%, transparent 85%); }\n.xp-mask[data-牌级="空白牌"] .xp-panel::before { background: linear-gradient(90deg, #ffb3df, #9fd8ff, #b6ffd3, #ffe9a6, #ffb3df); }\n@keyframes xp-光 { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }\n.xp-mask[data-省电="是"] .xp-head::after, .xp-fab[data-省电="是"]::after { animation: none !important; }\n@media (prefers-reduced-motion: reduce) { .xp-head::after { animation: none !important; } }\n\n/* 左上角的小牌: 一张真牌 (白牌纸、牌角索引、中间花色) */\n.xp-head-牌 {\n  position: relative; width: 38px; height: 52px; border-radius: 5px; color: var(--xp-牌色);\n  background: #fbf8f1 var(--xp-纹); border: 1px solid rgba(0,0,0,.28);\n  box-shadow: 0 2px 6px rgba(0,0,0,.35), inset 0 0 0 2px #fbf8f1, inset 0 0 0 3px color-mix(in srgb, var(--xp-牌色) 30%, transparent);\n}\n.xp-牌心 { display: flex; align-items: center; justify-content: center; }\n.xp-牌心 svg { width: 20px; height: 20px; }\n.xp-牌角 { position: absolute; display: flex; flex-direction: column; align-items: center; font: 700 9px/1 Georgia, "Times New Roman", serif; letter-spacing: -.5px; }\n.xp-牌角 svg { width: 7px; height: 7px; margin-top: 1px; }\n.xp-牌角-上 { top: 3px; left: 3px; }\n.xp-牌角-下 { bottom: 3px; right: 3px; transform: rotate(180deg); }\n.xp-mask[data-路线="考官"] .xp-head-牌 { box-shadow: 0 2px 6px rgba(0,0,0,.45), inset 0 0 0 2px #fbf8f1, inset 0 0 0 3px var(--xp-牌色); }\n.xp-mask[data-牌级="人头"] .xp-head-牌, .xp-mask[data-牌级="三阶"] .xp-head-牌 { border: 1.5px solid transparent; background: linear-gradient(#fbf8f1, #fbf8f1) padding-box, var(--xp-金) border-box; }\n.xp-mask[data-牌级="空白牌"] .xp-head-牌 { border: 1.5px solid transparent; background: linear-gradient(#fdfdff, #fdfdff) padding-box, linear-gradient(135deg, #ffb3df, #9fd8ff, #b6ffd3, #ffe9a6) border-box; }\n.xp-mask[data-牌级="空白牌"] .xp-牌心 { visibility: hidden; }\n.xp-mask[data-路线="无"] .xp-head-牌 { color: #8a7440; }\n\n/* 悬浮牌: 玩家是白色牌面, 考官是深色牌背; 牌角写阶级或点数 */\n.xp-fab[data-路线="玩家"] { background: #fbf8f1 var(--xp-纹); color: var(--xp-牌色); border-color: rgba(0,0,0,.3); box-shadow: 0 4px 14px rgba(0,0,0,.5), inset 0 0 0 3px #fbf8f1, inset 0 0 0 4px color-mix(in srgb, var(--xp-牌色) 35%, transparent); }\n.xp-fab[data-路线="考官"] {\n  color: var(--xp-acc);\n  background:\n    repeating-linear-gradient(45deg, color-mix(in srgb, var(--xp-acc) 18%, transparent) 0 1px, transparent 1px 11px),\n    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--xp-acc) 18%, transparent) 0 1px, transparent 1px 11px),\n    var(--xp-acc-2);\n  box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 3px var(--xp-acc-2), inset 0 0 0 4px color-mix(in srgb, var(--xp-acc) 60%, transparent);\n}\n.xp-fab[data-牌级="人头"] { box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 3px var(--xp-acc-2), inset 0 0 0 4px #d6af55; }\n.xp-fab[data-牌级="空白牌"] { background: #fdfdff; color: #7b8aa3; box-shadow: 0 4px 14px rgba(0,0,0,.45), inset 0 0 0 3px #fdfdff, inset 0 0 0 4px #b9c6e0; }\n.xp-fab[data-路线="玩家"]::before, .xp-fab[data-路线="玩家"]::after, .xp-fab[data-路线="考官"]::before, .xp-fab[data-路线="考官"]::after { content: attr(data-角); font-family: Georgia, "Times New Roman", serif; }\n.xp-fab .xp-fab-心 { display: flex; }\n.xp-fab .xp-fab-心 svg { width: 24px; height: 24px; }\n.xp-fab[data-牌级="空白牌"] .xp-fab-心 { opacity: .25; }\n\n/* ---- 人像: 人头牌画 J/Q/K, 加冕后的红王画大王、黑王画小王 (用户提供的图) ---- */\n.xp-人头像 { display: block; }\n.xp-牌心 .xp-人头像 { width: 26px; height: 44px; }\n/* 人头牌和王: 小牌放大一号, 人像占满中间 (像真牌一样, 牌角在人像框外) */\n.xp-mask[data-牌级="人头"] .xp-head-牌, .xp-mask[data-牌级="红王"] .xp-head-牌, .xp-mask[data-牌级="黑王"] .xp-head-牌 { width: 46px; height: 64px; }\n.xp-mask[data-牌级="人头"] .xp-牌心 .xp-人头像, .xp-mask[data-牌级="红王"] .xp-牌心 .xp-人头像, .xp-mask[data-牌级="黑王"] .xp-牌心 .xp-人头像 { width: 34px; height: 58px; }\n.xp-fab .xp-fab-心 .xp-人头像 { width: 32px; height: 52px; }\n/* 鬼牌的牌角: 像真牌一样竖着写 JOKER */\n.xp-mask[data-角="JOKER"] .xp-牌角 { writing-mode: vertical-rl; text-orientation: upright; font: 700 5.5px/1 Georgia, "Times New Roman", serif; letter-spacing: -.5px; }\n.xp-mask[data-角="JOKER"] .xp-牌角-上 { top: 3px; left: 2px; }\n.xp-mask[data-角="JOKER"] .xp-牌角-下 { bottom: 3px; right: 2px; }\n.xp-fab[data-角="JOKER"]::before, .xp-fab[data-角="JOKER"]::after { writing-mode: vertical-rl; text-orientation: upright; font-size: 6px; letter-spacing: -.5px; }\n/* 未觉醒: 四个淡淡的花色排成一组, 意思是“花色还没定” */\n.xp-四色 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; opacity: .45; color: #6d675e; }\n.xp-四色 svg { width: 9px; height: 9px; }\n.xp-fab .xp-四色 svg { width: 11px; height: 11px; }\n/* 人头牌和王: 抬头右边压一幅人像水印 (盖过金光那层就放在 ::before) */\n.xp-mask[data-牌级="人头"] .xp-head::before, .xp-mask[data-牌级="红王"] .xp-head::before, .xp-mask[data-牌级="黑王"] .xp-head::before {\n  content: ""; position: absolute; z-index: 0; pointer-events: none; right: 36px; top: -6px; width: 62px; height: 106px;\n  background: var(--xp-acc); opacity: .2; -webkit-mask: var(--xp-像) center / contain no-repeat; mask: var(--xp-像) center / contain no-repeat;\n}\n/* 红王: 深红牌背 + 金框; 黑王: 墨黑牌背 + 银框 */\n.xp-mask[data-牌级="红王"], .xp-fab[data-牌级="红王"] { --xp-acc: #e0384b; --xp-acc-2: #4a0610; --xp-ink: #fff1ee; --xp-牌色: #bc171b; }\n.xp-mask[data-牌级="黑王"], .xp-fab[data-牌级="黑王"] { --xp-acc: #c9cdd6; --xp-acc-2: #0b0b0e; --xp-ink: #f4f5f7; --xp-牌色: #131313; --xp-金: linear-gradient(90deg, #5d6169, #f2f4f8 22%, #8d929c 45%, #ffffff 62%, #6f747d 82%, #d5d8de); }\n.xp-mask[data-配色="日"][data-牌级="红王"] { --xp-acc: #bc171b; }\n.xp-mask[data-配色="日"][data-牌级="黑王"] { --xp-acc: #2a2c31; --xp-acc-2: #0b0b0e; }\n.xp-mask[data-牌级="红王"] .xp-panel::before, .xp-mask[data-牌级="黑王"] .xp-panel::before { background: var(--xp-金); height: 4px; }\n.xp-mask[data-牌级="红王"] .xp-head, .xp-mask[data-牌级="黑王"] .xp-head {\n  background: linear-gradient(165deg, color-mix(in srgb, var(--xp-acc-2) 75%, var(--xp-bg)), var(--xp-bg));\n  box-shadow: inset 0 0 0 5px var(--xp-bg), inset 0 0 0 6px color-mix(in srgb, var(--xp-acc) 70%, transparent), inset 0 0 0 8px var(--xp-bg), inset 0 0 0 9px color-mix(in srgb, var(--xp-acc) 35%, transparent);\n}\n.xp-mask[data-牌级="红王"] .xp-head::after, .xp-mask[data-牌级="黑王"] .xp-head::after { inset: 0; background-size: 300% 100%; animation: xp-光 9s ease-in-out infinite; background-image: linear-gradient(105deg, transparent 38%, rgba(255,240,220,.18) 50%, transparent 62%); }\n.xp-mask[data-牌级="红王"] .xp-head-牌, .xp-mask[data-牌级="黑王"] .xp-head-牌 { border: 1.5px solid transparent; background: linear-gradient(#fbf8f1, #fbf8f1) padding-box, var(--xp-金) border-box; }\n.xp-fab[data-牌级="红王"], .xp-fab[data-牌级="黑王"] { box-shadow: 0 4px 14px rgba(0,0,0,.55), inset 0 0 0 3px var(--xp-acc-2), inset 0 0 0 4px var(--xp-acc); }\n.xp-mask[data-省电="是"] .xp-head::before { animation: none !important; }\n\n/* ---- 论坛 ---- */\n.xp-帖计组 { display: flex; gap: 12px; margin-top: 4px; color: var(--xp-mute); font-size: 12px; }\n.xp-帖计 { display: inline-flex; align-items: center; gap: 3px; }\n.xp-帖计 svg { width: 13px; height: 13px; }\n.xp-公告 { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }\n.xp-公告 svg { width: 11px; height: 11px; }\n.xp-公告[data-色="红"] { color: #e0384b; border-color: #e0384b; }\n.xp-公告[data-色="黑"] { color: var(--xp-text); border-color: var(--xp-text); }\n.xp-帖[data-公告="红"] { border-color: color-mix(in srgb, #e0384b 55%, var(--xp-line)); }\n.xp-帖[data-公告="黑"] { border-color: color-mix(in srgb, var(--xp-text) 45%, var(--xp-line)); }\n.xp-评 { border-top: 1px dashed var(--xp-line); padding: 8px 0 4px; }\n.xp-评[data-我="是"] { background: color-mix(in srgb, var(--xp-acc) 7%, transparent); border-radius: 6px; padding-left: 6px; }\n.xp-评-头 { display: flex; align-items: baseline; gap: 8px; font-size: 13px; }\n.xp-评-头 .xp-注 { padding-left: 0; }\n.xp-评-头 .xp-注::before { display: none; }\n.xp-评-文 { margin: 2px 0 4px; overflow-wrap: anywhere; }\n.xp-评-钮 .xp-钮 { min-height: 30px; padding: 2px 8px; font-size: 12px; }\n.xp-评-钮 svg { width: 14px; height: 14px; }\n\n/* 待定人物底栏: 定位、可攻略、收录、删除 排成一行 */\n.xp-收录行 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }\n.xp-收录行 .xp-窄 { width: auto; min-width: 5.5em; flex: none; }\n.xp-勾 { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 40px; padding: 0 4px; }\n.xp-勾 input { width: 18px; height: 18px; margin: 0; accent-color: var(--xp-acc); }\n.xp-收录行 .xp-主 { margin-left: auto; }\n\n/* 输入框旁边浮出的“展开”按钮, 和展开后的大编辑框 (背景虚化) */\n/* 展开按钮长在输入框里 */\n/* 不写死宽度: 在一行里和别的东西并排时按 flex 分, 单独占一行时自然撑满 */\n.xp-可展 { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }\n.xp-panel .xp-可展 > .xp-in { flex: 1 1 auto; padding-right: 36px; }\n.xp-展开 { position: absolute; top: 5px; right: 5px; width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center;\n  color: var(--xp-mute); cursor: pointer; opacity: .55; transition: opacity .15s, background-color .15s, color .15s; }\n.xp-可展[data-种="单行"] > .xp-展开 { top: 50%; transform: translateY(-50%); }\n.xp-可展:hover > .xp-展开, .xp-可展:focus-within > .xp-展开, .xp-展开:focus-visible { opacity: 1; color: var(--xp-acc); background: color-mix(in srgb, var(--xp-acc) 14%, transparent); }\n.xp-展开 svg { width: 15px; height: 15px; }\n.xp-大编辑 { position: fixed; inset: 0; z-index: 9992; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }\n.xp-大编辑-框 { width: min(680px, 100%); height: min(70vh, 640px); display: flex; flex-direction: column; gap: 10px; padding: 14px; box-sizing: border-box; border-radius: 12px; background: var(--xp-bg); border: 1px solid var(--xp-line); border-top: 3px solid var(--xp-acc); box-shadow: 0 18px 60px rgba(0,0,0,.6); color: var(--xp-text); }\n.xp-大编辑-题 { font-size: 13px; color: var(--xp-mute); }\n.xp-大编辑 textarea { flex: 1; width: 100%; resize: none; box-sizing: border-box; font-size: 15px; line-height: 1.6; padding: 10px; }\n.xp-大编辑 .xp-钮组 { justify-content: flex-end; }\n\n/* 死了: 抬头变灰, 小牌翻成背面 (没有花色、没有字) */\n.xp-mask[data-死亡="是"] .xp-head { filter: grayscale(1) brightness(.8); }\n.xp-mask[data-死亡="是"] .xp-panel::before { background: #555 !important; }\n.xp-mask[data-死亡="是"] .xp-head-牌 { background: repeating-linear-gradient(45deg, #3a3a3e 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, #3a3a3e 0 1px, transparent 1px 7px), #1c1c20 !important; border-color: #444 !important; }\n.xp-mask[data-死亡="是"] .xp-head-牌 > * { visibility: hidden; }\n.xp-生涯 { border: 1px solid var(--xp-line); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: color-mix(in srgb, #000 18%, var(--xp-bg-2)); }\n.xp-生涯-题 { font-size: 18px; font-weight: 700; letter-spacing: .08em; margin-bottom: 4px; }\n/* 有头像图时不显示名字首字 (放在最后, 压过各处按尺寸设的字号) */\n.xp-像圈.xp-有图, .xp-像圈.xp-有图.xp-像英雄, .xp-网心 .xp-像圈.xp-有图 { font-size: 0 !important; color: transparent !important; }\n/* 背包 · 批量卖 */\n.xp-批量行 { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--xp-line); }\n.xp-批量行[data-能卖="否"] { opacity: .55; }\n.xp-批量勾 { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }\n.xp-批量勾 input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--xp-acc); }\n.xp-批量名 { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; overflow-wrap: anywhere; }\n.xp-批量名 .xp-注 { flex-basis: 100%; }\n.xp-批量底 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }\n.xp-批量合计 b { color: var(--xp-acc); font-variant-numeric: tabular-nums; }\n.xp-物[data-未出现="是"] { opacity: .6; border-style: dashed; }\n/* 说明文字默认收起 (游戏感): 点标题栏的“？”才显示; 状态提示 (data-要紧) 一直显示 */\n.xp-mask[data-说明="关"] .xp-提示:not([data-要紧]), .xp-mask[data-说明="关"] .xp-细 { display: none; }\n/* 社会 · 势力榜 (公会大厅) */\n.xp-榜 { display: grid; gap: 6px; margin-bottom: 10px; }\n.xp-榜行 { display: grid; grid-template-columns: 28px 40px minmax(8em, 1fr) auto; align-items: center; gap: 4px 10px; padding: 9px 12px; border-radius: 10px; cursor: pointer;\n  border: 1px solid var(--xp-line); background: var(--xp-bg-2); }\n.xp-榜行:hover, .xp-榜行:focus-visible { border-color: var(--xp-acc); outline: none; }\n.xp-榜行[data-暗="是"] { opacity: .45; filter: grayscale(.8); }\n.xp-榜次 { font-size: 18px; font-weight: 900; color: var(--xp-acc); text-align: center; font-variant-numeric: tabular-nums; }\n.xp-榜行:nth-child(-n+3):not([data-暗="是"]) .xp-榜次 { font-size: 22px; }\n.xp-榜名 { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }\n.xp-榜名 b { font-size: 15px; }\n.xp-榜名 > .xp-注 { flex-basis: 100%; overflow-wrap: anywhere; }\n.xp-榜数 { display: grid; justify-items: end; min-width: 3.5em; }\n.xp-榜数 b { font-variant-numeric: tabular-nums; }\n.xp-榜简 { flex-basis: 100%; font-size: 12px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-榜细 { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--xp-mute); overflow-wrap: anywhere; }\n.xp-榜小 { font-size: 11px; color: var(--xp-mute); }\n.xp-榜你 { grid-column: 3 / -1; display: flex; gap: 6px; align-items: baseline; font-size: 12px; overflow-wrap: anywhere; }\n.xp-徽记 { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px;\n  color: var(--xp-ink); background: linear-gradient(150deg, var(--xp-acc), var(--xp-acc-2)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--xp-ink) 25%, transparent); }\n.xp-徽记[data-自建="是"] { border-radius: 50%; }\n.xp-徽记-大 { width: 72px; height: 72px; font-size: 32px; border-radius: 16px; flex: none; }\n.xp-公会头 { display: flex; gap: 14px; align-items: center; padding: 14px; margin: 6px 0 12px; border-radius: 14px; border: 1px solid var(--xp-line);\n  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--xp-acc) 22%, transparent), transparent 60%), var(--xp-bg-2); }\n.xp-公会字 { min-width: 0; display: grid; gap: 6px; }\n@media (max-width: 480px) {\n  .xp-榜行 { grid-template-columns: 24px 36px minmax(6em, 1fr) auto; gap: 4px 6px; padding: 8px; }\n}\n`;
   },
   "./src/洗牌/脚本/核心/档位.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
@@ -9497,7 +9617,11 @@ var __webpack_modules__ = {
     __webpack_require__.d(__webpack_exports__, {
       初始状态: () => 初始状态,
       空资料: () => 空资料,
+      组织短说明: () => 组织短说明,
+      组织词: () => 组织词,
+      组织说明档: () => 组织说明档,
       组织资料指示: () => 组织资料指示,
+      自己入会说明: () => 自己入会说明,
       规模是旧写法: () => 规模是旧写法,
       解析初始资料: () => 解析初始资料,
       解析资料: () => 解析资料,
@@ -9569,11 +9693,55 @@ var __webpack_modules__ = {
       ___WEBPACK_IMPORTED_MODULE_0__["时间线"])(现状)}`, `- 这个组织是：${简介}`, 额外 ? `- ${额外}` : "", "- 首领和高层要有名有姓（或代号），职位名要符合这个组织的风格；人数、资产要合乎这个时间点：组织刚成立时规模小，越往后越大。", `- ${(0, 
       ___WEBPACK_IMPORTED_MODULE_1__["物价参考"])(现状.轮次, 现状.难度 ?? "普通")}`, "- 规模只写人数（比如“约 300 人，核心 40 人”）；组织怎么运作、怎么行动写进“行动模式”，不要写进规模。", "- 情报价值：别人想打听这个组织时，它的内部情报值多少、好不好买（一句话）。", 旧资料 ? `- 下面是第 ${旧资料.轮次} 轮时的资料。在它的基础上按这段时间可能发生的事更新：有人上位、有人死了、资产涨跌；还在的人要连得上。\n${资料文字(旧资料)}` : "", "", "输出格式：只输出下面这一个块，块外不要有任何文字。高层每人一行。", `<组织资料 名="${名}">`, "首领: （名字｜一句话）", "高层:", "（名字｜职位｜一句话，三到六行）", "职位: （职位阶梯，从高到低，用 > 隔开）", "规模: （只写人数：大概多少人，核心多少）", "行动模式: （平时怎么运作、怎么行动，一句话）", "资产: （一个数字，筹码）", "情报价值: （一句话）", "标签: （三到五个定位标签，用顿号隔开）", "近况: （最近在做什么，一两句）", "</组织资料>" ]);
     }
-    function 组织资料指示(表, 提到的) {
+    function 组织资料指示(表, 提到的, 说明 = 随文组织说明) {
       const 段们 = 提到的.filter(名 => 表[名]).map(名 => `【${名}】\n${资料文字(表[名])}${Object.keys(表[名].成员职位 ?? {}).length ? `\n成员职位: ${Object.entries(表[名].成员职位).map(([人, 职]) => `${人}（${职}）`).join("、")}` : ""}`);
-      return 段们.length ? [ "<组织资料>", "下面是这个存档里这些组织现在的情况，写到它们时以此为准：", ...段们, 随文组织说明, "</组织资料>" ].join("\n") : "";
+      return 段们.length ? [ "<组织资料>", "下面是这个存档里这些组织现在的情况，写到它们时以此为准：", ...段们, 说明, "</组织资料>" ].filter(Boolean).join("\n") : "";
     }
-    const 随文组织说明 = '剧情里这些组织（或玩家自己的组织）有了变化——换了首领、有人上位或死了、人数或资产明显涨跌、行动模式改了、有了新近况——就在正文最末尾附一块，只写变了的栏，没变的栏不写：\n<组织资料 名="组织名">\n栏目: 新内容\n</组织资料>\n栏目可以是 首领、高层（每人一行“名字｜职位｜一句话”，写了就是整份换掉）、职位、规模（只写人数）、行动模式、资产（一个数字）、情报价值、标签、近况。没有变化就不要附。';
+    const 随文组织说明 = '剧情里任何组织（原有势力或玩家自己的组织）有了变化——换了首领、有人上位或死了、有人入会或退出、人数或资产明显涨跌、行动模式改了、有了新近况——就在正文最末尾附一块，只写变了的栏，没变的栏不写：\n<组织资料 名="组织名">\n栏目: 新内容\n</组织资料>\n栏目可以是 首领、高层（每人一行“名字｜职位｜一句话”，写了就是整份换掉）、加入（新成员名字，顿号隔开）、离开（退出或被开除的人，被开除的在名字后写“（开除）”）、职位、规模（只写人数）、行动模式、资产（一个数字）、情报价值、标签、近况。没有变化就不要附。';
+    const 自己入会说明 = "主角本人入会、退会：改变量 玩家.所属组织（每个组织写一个名字，顿号隔开，一个都没有写“无”）。";
+    const 组织短说明 = '组织有变动（换首领、有人入会或离开、人数资产涨跌）时，在正文末尾附 <组织资料 名="组织名">只写变了的栏</组织资料>。';
+    const 组织词 = /组织|公会|工会|帮派|社团|结社|势力|会长|帮主|首领|头目|入会|退会|入伙|退伙|拜入|脱离|叛逃|招募|招人|拉人|收编|开除|踢出|除名|会员|成员/;
+    function 组织说明档(输入) {
+      if (输入.待邀请) return {
+        档: "完整",
+        因: "有待答复的入会邀请"
+      };
+      if (输入.待申请) return {
+        档: "完整",
+        因: "有待答复的组队申请"
+      };
+      const 发言 = String(输入.玩家发言 ?? "");
+      if (组织词.test(发言)) return {
+        档: "完整",
+        因: "这回合的发言说到组织"
+      };
+      const 说到的 = 输入.已知组织.find(名 => 名 && 发言.includes(名));
+      if (说到的) return {
+        档: "完整",
+        因: `这回合的发言提到「${说到的}」`
+      };
+      const 最近 = String(输入.最近文 ?? "");
+      const 我在的 = 输入.我的组织.find(名 => 名 && 最近.includes(名));
+      if (我在的) return {
+        档: "完整",
+        因: `最近提到你在的「${我在的}」`
+      };
+      for (const [会, 成员] of Object.entries(输入.自建成员)) {
+        const 在 = 成员.find(人 => 输入.身边.includes(人));
+        if (在) return {
+          档: "完整",
+          因: `「${会}」的成员${在}在你身边`
+        };
+      }
+      if (输入.附资料) return {
+        档: "简短",
+        因: "附了组织资料, 但这回合和组织关系不大"
+      };
+      return {
+        档: "不发",
+        因: "这回合和组织无关"
+      };
+    }
     function 解析随文组织(正文) {
       const 结果 = [];
       for (const 配 of String(正文 ?? "").matchAll(/<组织资料\s+名="([^"]+)"[^>]*>([\s\S]*?)<\/组织资料>/g)) {
@@ -9591,9 +9759,21 @@ var __webpack_modules__ = {
         if (有("情报价值") && 全.情报价值) 改.情报价值 = 全.情报价值;
         if (有("标签") && 全.标签.length) 改.标签 = 全.标签;
         if (有("近况") && 全.近况 && 全.近况 !== "-") 改.近况 = 全.近况;
-        if (名 && Object.keys(改).length) 结果.push({
+        const 名单 = 栏名 => 栏(块, 栏名).split(/[、,，;；]+/).map(项 => 项.trim()).filter(项 => 项 && !/^(无|暂无|没有)$/.test(项));
+        const 人事 = [ ...名单("加入").map(项 => ({
+          人: 项.replace(/[（(].*?[）)]/g, "").trim(),
+          加入: true
+        })), ...名单("离开").map(项 => ({
+          人: 项.replace(/[（(].*?[）)]/g, "").trim(),
+          加入: false,
+          .../开除|驱逐|逐出|踢/.test(项) ? {
+            开除: true
+          } : {}
+        })) ].filter(项 => 项.人 && 项.人.length <= 24);
+        if (名 && (Object.keys(改).length || 人事.length)) 结果.push({
           名,
-          改
+          改,
+          人事
         });
       }
       return 结果;
@@ -9635,6 +9815,67 @@ var __webpack_modules__ = {
         近况: 段?.近况 ?? "",
         成员职位: {},
         轮次
+      };
+    }
+  },
+  "./src/洗牌/脚本/核心/组队.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+    __webpack_require__.r(__webpack_exports__);
+    __webpack_require__.d(__webpack_exports__, {
+      申请有效至: () => 申请有效至,
+      申请等几次: () => 申请等几次,
+      申请阶段: () => 申请阶段,
+      等答复: () => 等答复,
+      组队申请请求: () => 组队申请请求,
+      结清申请: () => 结清申请
+    });
+    var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./改动 */ "./src/洗牌/脚本/核心/改动.ts");
+    const 申请等几次 = 2;
+    function 申请有效至(截止楼层) {
+      return 截止楼层 + (申请等几次 - 1) * 2;
+    }
+    function 申请阶段(表, 名, 组队, 变量楼层) {
+      const 项 = _.isPlainObject(表) ? 表[名] : undefined;
+      if (!项) return "无";
+      if (组队) return "已同意";
+      const 至 = Number(项.至) || 0;
+      if (变量楼层 > 至) return "作废";
+      return 变量楼层 <= 至 - (申请等几次 - 1) * 2 ? "首发" : "跟进";
+    }
+    function 等答复(表, 名, 组队, 下次楼层) {
+      const 阶段 = 申请阶段(表, 名, 组队, 下次楼层);
+      return 阶段 === "首发" || 阶段 === "跟进";
+    }
+    function 组队申请请求(表, 名册, 变量楼层) {
+      if (!_.isPlainObject(表)) return [];
+      return Object.keys(表).flatMap(名 => {
+        const 人 = 名册[名];
+        if (!人 || 人.存活 === false) return [];
+        const 阶段 = 申请阶段(表, 名, 人.组队 === true, 变量楼层);
+        if (阶段 === "首发") return [ (0, ___WEBPACK_IMPORTED_MODULE_0__["请求"])(`你向「${名}」发出了组队申请。由 ${名} 按自己的性格、处境和与你的关系决定同意还是拒绝，在这次回复里演出来；同意就把变量 人物/${名}/组队 改成 true，拒绝就保持 false`) ];
+        if (阶段 === "跟进") return [ (0, ___WEBPACK_IMPORTED_MODULE_0__["请求"])(`你对「${名}」的组队申请还没有结果。${名} 这回合若答应，就把变量 人物/${名}/组队 改成 true；已经明确拒绝就不用再提`) ];
+        return [];
+      });
+    }
+    function 结清申请(表, 名册, 回复楼层) {
+      const 去掉 = [];
+      const 作废 = [];
+      if (!_.isPlainObject(表)) return {
+        去掉,
+        作废
+      };
+      for (const 名 of Object.keys(表)) {
+        const 人 = 名册[名];
+        if (!人 || 人.存活 === false) {
+          去掉.push(名);
+          continue;
+        }
+        if (申请阶段(表, 名, false, 回复楼层 + 1) !== "作废") continue;
+        去掉.push(名);
+        if (人.组队 !== true) 作废.push(名);
+      }
+      return {
+        去掉,
+        作废
       };
     }
   },
@@ -12791,6 +13032,160 @@ var __webpack_modules__ = {
       return `能用：${秒} 秒，模型回了“${字}”。`;
     }
   },
+  "./src/洗牌/脚本/核心/通知行.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+    __webpack_require__.r(__webpack_exports__);
+    __webpack_require__.d(__webpack_exports__, {
+      改所属: () => 改所属,
+      比较通知: () => 比较通知,
+      通知原料自: () => 通知原料自,
+      首领变动: () => 首领变动
+    });
+    const 块 = 值 => _.isPlainObject(值) ? 值 : {};
+    function 通知原料自(变量) {
+      const 路线 = 变量?.系统?.路线;
+      if (路线 !== "玩家" && 路线 !== "考官") return null;
+      const 人物 = _.mapValues(块(变量.人物), 人 => ({
+        组队: 人?.组队 === true,
+        存活: 人?.存活 !== false
+      }));
+      const 自建 = _.mapValues(块(变量.组织), 会 => Object.keys(块(会?.成员)));
+      const 身份 = 块(路线 === "考官" ? 变量.考官 : 变量.玩家);
+      return {
+        路线,
+        我: String((路线 === "考官" ? 身份.原名 : 身份.姓名) ?? "").trim(),
+        人物,
+        自建,
+        所属: 路线 === "玩家" ? String(身份.所属组织 ?? "").trim() : "",
+        申请: Object.keys(块(变量.系统?._组队申请))
+      };
+    }
+    function 组织名们(文字, 已知) {
+      const 字 = String(文字 ?? "").trim();
+      if (!字 || /^(无|暂无|没有|散人|未知)$/.test(字)) return [];
+      const 认得 = _.uniq(已知.filter(名 => 名 && 字.includes(名)));
+      return 认得.length ? 认得 : [ 字 ];
+    }
+    function 首领变动(变更们, 楼, 现在) {
+      const 结果 = [];
+      const 名们 = _.uniq(变更们.filter(项 => 项.楼层 === 楼).map(项 => 项.名));
+      for (const 名 of 名们) {
+        const 序们 = 变更们.map((项, 序) => 项.名 === 名 && 项.楼层 === 楼 ? 序 : -1).filter(序 => 序 >= 0);
+        const 前 = 变更们[序们[0]].旧?.首领 ?? "";
+        const 末 = 序们[序们.length - 1];
+        const 后 = 变更们.slice(末 + 1).find(项 => 项.名 === 名)?.旧 ?? 现在[名] ?? null;
+        const 新 = String(后?.首领 ?? "").trim();
+        if (新 && 新 !== String(前).trim()) 结果.push({
+          组织: 名,
+          首领: 新
+        });
+      }
+      return 结果;
+    }
+    function 比较通知(今, 前, 额外 = {}) {
+      if (!今) return [];
+      const 比 = 前 && 前.路线 === 今.路线 ? 前 : null;
+      const 行们 = [];
+      const 在册 = 名 => 名 in 今.人物;
+      const 人跳 = 名 => 在册(名) ? {
+        跳: "人物",
+        名
+      } : {};
+      const 称呼 = 名 => 名 && 名 === 今.我 ? "你" : 名;
+      if (比) {
+        const 死了 = [];
+        for (const [名, 人] of Object.entries(今.人物)) {
+          const 旧 = 比.人物[名];
+          if (!旧) continue;
+          if (旧.存活 && !人.存活) {
+            死了.push(名);
+            行们.push({
+              标: "死亡",
+              主: 名,
+              动: "死亡",
+              ...人跳(名)
+            });
+          }
+        }
+        for (const [名, 人] of Object.entries(今.人物)) {
+          const 旧 = 比.人物[名];
+          if (!旧 || 死了.includes(名) || 旧.组队 === 人.组队) continue;
+          if (人.组队) {
+            const 申请过 = 比.申请.includes(名) || 今.申请.includes(名);
+            行们.push({
+              标: "组队",
+              主: 名,
+              动: 申请过 ? "同意了您的组队申请" : "加入了队伍",
+              ...人跳(名)
+            });
+          } else if (人.存活) 行们.push({
+            标: "离队",
+            主: 名,
+            动: "离开了队伍",
+            ...人跳(名)
+          });
+        }
+      }
+      const 组织行 = [];
+      const 进出 = (人, 组织, 加入, 开除 = false) => 组织行.push({
+        标: 加入 ? "加入" : "离开",
+        主: 称呼(人),
+        动: 加入 ? "加入了" : 开除 ? "被逐出了" : "离开了",
+        宾: 组织,
+        ...称呼(人) === "你" ? {
+          跳: "组织",
+          名: 组织
+        } : 在册(人) ? 人跳(人) : {
+          跳: "组织",
+          名: 组织
+        }
+      });
+      for (const 变 of 额外.成员变动 ?? []) 进出(变.人, 变.组织, 变.加入, 变.开除 === true);
+      if (比) {
+        for (const [组织, 成员] of Object.entries(今.自建)) {
+          const 旧 = 比.自建[组织];
+          if (!旧) continue;
+          for (const 人 of 成员.filter(人 => !旧.includes(人))) 进出(人, 组织, true);
+          for (const 人 of 旧.filter(人 => !成员.includes(人))) 进出(人, 组织, false);
+        }
+        if (今.路线 === "玩家" && 比.所属 !== 今.所属) {
+          const 已知 = [ ...额外.已知组织 ?? [], ...Object.keys(今.自建) ];
+          const 旧们 = 组织名们(比.所属, 已知);
+          const 新们 = 组织名们(今.所属, 已知);
+          for (const 名 of 旧们.filter(名 => !新们.includes(名))) 进出(今.我, 名, false);
+          for (const 名 of 新们.filter(名 => !旧们.includes(名))) 进出(今.我, 名, true);
+        }
+      }
+      行们.push(..._.uniqBy(组织行, 行 => `${行.主}|${行.标}|${行.宾}`));
+      for (const 换 of 额外.首领 ?? []) 行们.push({
+        标: "首领",
+        主: 称呼(换.首领),
+        动: "成为了",
+        宾: 换.组织,
+        尾: "的首领",
+        跳: "组织",
+        名: 换.组织
+      });
+      return 行们;
+    }
+    function 改所属(原文, 组织, 加入, 开除 = false) {
+      const 行们 = String(原文 ?? "").split("\n").map(行 => 行.trimEnd()).filter(行 => 行.trim() && !/^\s*(无|暂无|没有|散人)\s*$/.test(行));
+      const 序 = 行们.findIndex(行 => 行.includes(组织));
+      const 退出词 = /主动退出|被驱逐|叛逃|退出|离开|曾是|前成员/;
+      if (加入) {
+        if (序 < 0) return [ ...行们, `${组织}｜成员` ].join("\n");
+        const 段 = 行们[序].split(/[|｜]/).map(一 => 一.trim());
+        if (!退出词.test(段.length >= 2 ? 段[1] : 行们[序])) return 原文;
+        行们[序] = [ 组织, "成员", ...段.length >= 3 ? [ 段.slice(2).join("｜") ] : [] ].join("｜");
+        return 行们.join("\n");
+      }
+      if (序 < 0) return 原文;
+      const 段 = 行们[序].split(/[|｜]/).map(一 => 一.trim());
+      const 新档 = 开除 ? "被驱逐" : "主动退出";
+      if (段.length >= 2 && 段[1] === 新档) return 原文;
+      行们[序] = [ 组织, 新档, ...段.length >= 3 ? [ 段.slice(2).join("｜") ] : [] ].join("｜");
+      return 行们.join("\n");
+    }
+  },
   "./src/洗牌/脚本/核心/面板.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
@@ -12805,48 +13200,49 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../界面/开局/开局 */ "./src/洗牌/界面/开局/开局.ts");
     var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./副本 */ "./src/洗牌/脚本/核心/副本.ts");
     var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./席位 */ "./src/洗牌/脚本/核心/席位.ts");
-    var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./多花色 */ "./src/洗牌/脚本/核心/多花色.ts");
-    var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./存取 */ "./src/洗牌/脚本/核心/存取.ts");
-    var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./赌场 */ "./src/洗牌/脚本/核心/赌场.ts");
-    var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./赌场界面 */ "./src/洗牌/脚本/核心/赌场界面.ts");
-    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./组织 */ "./src/洗牌/脚本/核心/组织.ts");
-    var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./档位 */ "./src/洗牌/脚本/核心/档位.ts");
-    var ___WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./提示词表 */ "./src/洗牌/脚本/核心/提示词表.ts");
-    var ___WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./连接 */ "./src/洗牌/脚本/核心/连接.ts");
-    var ___WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./提示词库 */ "./src/洗牌/脚本/核心/提示词库.ts");
-    var ___WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./牌面 */ "./src/洗牌/脚本/核心/牌面.ts");
-    var ___WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./改动 */ "./src/洗牌/脚本/核心/改动.ts");
-    var ___WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./建议 */ "./src/洗牌/脚本/核心/建议.ts");
-    var ___WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./图库 */ "./src/洗牌/脚本/核心/图库.ts");
-    var ___WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./物品图 */ "./src/洗牌/脚本/核心/物品图.ts");
-    var ___WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./点数骰 */ "./src/洗牌/脚本/核心/点数骰.ts");
-    var ___WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./考绩 */ "./src/洗牌/脚本/核心/考绩.ts");
-    var ___WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./每轮大事 */ "./src/洗牌/脚本/核心/每轮大事.ts");
-    var ___WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./进度 */ "./src/洗牌/脚本/核心/进度.ts");
-    var ___WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./牌图 */ "./src/洗牌/脚本/核心/牌图.ts");
-    var ___WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./请求日志 */ "./src/洗牌/脚本/核心/请求日志.ts");
-    var ___WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./势力 */ "./src/洗牌/脚本/核心/势力.ts");
-    var ___WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
-    var ___WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./回响 */ "./src/洗牌/脚本/核心/回响.ts");
-    var ___WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./副本库 */ "./src/洗牌/脚本/核心/副本库.ts");
-    var ___WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./成就 */ "./src/洗牌/脚本/核心/成就.ts");
-    var ___WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./结局 */ "./src/洗牌/脚本/核心/结局.ts");
-    var ___WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./地图 */ "./src/洗牌/脚本/核心/地图.ts");
-    var ___WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./地图存取 */ "./src/洗牌/脚本/核心/地图存取.ts");
-    var ___WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./地图图标 */ "./src/洗牌/脚本/核心/地图图标.ts");
-    var ___WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./头像 */ "./src/洗牌/脚本/核心/头像.ts");
-    var ___WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./关系网 */ "./src/洗牌/脚本/核心/关系网.ts");
-    var ___WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./名册 */ "./src/洗牌/脚本/核心/名册.ts");
-    var ___WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
-    var ___WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./工坊 */ "./src/洗牌/脚本/核心/工坊.ts");
-    var ___WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./论坛 */ "./src/洗牌/脚本/核心/论坛.ts");
-    var ___WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./排行 */ "./src/洗牌/脚本/核心/排行.ts");
-    var ___WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./直播 */ "./src/洗牌/脚本/核心/直播.ts");
-    var ___WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./黑市 */ "./src/洗牌/脚本/核心/黑市.ts");
-    var ___WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./市场 */ "./src/洗牌/脚本/核心/市场.ts");
-    var ___WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./提示词 */ "./src/洗牌/脚本/核心/提示词.ts");
-    var ___WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
-    var ___WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./关系词 */ "./src/洗牌/脚本/核心/关系词.ts");
+    var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./组队 */ "./src/洗牌/脚本/核心/组队.ts");
+    var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./多花色 */ "./src/洗牌/脚本/核心/多花色.ts");
+    var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./存取 */ "./src/洗牌/脚本/核心/存取.ts");
+    var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./赌场 */ "./src/洗牌/脚本/核心/赌场.ts");
+    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./赌场界面 */ "./src/洗牌/脚本/核心/赌场界面.ts");
+    var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./组织 */ "./src/洗牌/脚本/核心/组织.ts");
+    var ___WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./档位 */ "./src/洗牌/脚本/核心/档位.ts");
+    var ___WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./提示词表 */ "./src/洗牌/脚本/核心/提示词表.ts");
+    var ___WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./连接 */ "./src/洗牌/脚本/核心/连接.ts");
+    var ___WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./提示词库 */ "./src/洗牌/脚本/核心/提示词库.ts");
+    var ___WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./牌面 */ "./src/洗牌/脚本/核心/牌面.ts");
+    var ___WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./改动 */ "./src/洗牌/脚本/核心/改动.ts");
+    var ___WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./建议 */ "./src/洗牌/脚本/核心/建议.ts");
+    var ___WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./图库 */ "./src/洗牌/脚本/核心/图库.ts");
+    var ___WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./物品图 */ "./src/洗牌/脚本/核心/物品图.ts");
+    var ___WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./点数骰 */ "./src/洗牌/脚本/核心/点数骰.ts");
+    var ___WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./考绩 */ "./src/洗牌/脚本/核心/考绩.ts");
+    var ___WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./每轮大事 */ "./src/洗牌/脚本/核心/每轮大事.ts");
+    var ___WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./进度 */ "./src/洗牌/脚本/核心/进度.ts");
+    var ___WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./牌图 */ "./src/洗牌/脚本/核心/牌图.ts");
+    var ___WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./请求日志 */ "./src/洗牌/脚本/核心/请求日志.ts");
+    var ___WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./势力 */ "./src/洗牌/脚本/核心/势力.ts");
+    var ___WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
+    var ___WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./回响 */ "./src/洗牌/脚本/核心/回响.ts");
+    var ___WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./副本库 */ "./src/洗牌/脚本/核心/副本库.ts");
+    var ___WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./成就 */ "./src/洗牌/脚本/核心/成就.ts");
+    var ___WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./结局 */ "./src/洗牌/脚本/核心/结局.ts");
+    var ___WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./地图 */ "./src/洗牌/脚本/核心/地图.ts");
+    var ___WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./地图存取 */ "./src/洗牌/脚本/核心/地图存取.ts");
+    var ___WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./地图图标 */ "./src/洗牌/脚本/核心/地图图标.ts");
+    var ___WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./头像 */ "./src/洗牌/脚本/核心/头像.ts");
+    var ___WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./关系网 */ "./src/洗牌/脚本/核心/关系网.ts");
+    var ___WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./名册 */ "./src/洗牌/脚本/核心/名册.ts");
+    var ___WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
+    var ___WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./工坊 */ "./src/洗牌/脚本/核心/工坊.ts");
+    var ___WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./论坛 */ "./src/洗牌/脚本/核心/论坛.ts");
+    var ___WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./排行 */ "./src/洗牌/脚本/核心/排行.ts");
+    var ___WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./直播 */ "./src/洗牌/脚本/核心/直播.ts");
+    var ___WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./黑市 */ "./src/洗牌/脚本/核心/黑市.ts");
+    var ___WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./市场 */ "./src/洗牌/脚本/核心/市场.ts");
+    var ___WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./提示词 */ "./src/洗牌/脚本/核心/提示词.ts");
+    var ___WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
+    var ___WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./关系词 */ "./src/洗牌/脚本/核心/关系词.ts");
     const 发送侧正则名 = "不发送变量更新";
     const 保留时的最小深度 = 2;
     const 本卡正则 = [ "正文卡片", "时刻与投票", "论坛", "隐藏变量更新", "状态栏", "去掉随文标签", "开局页", 发送侧正则名 ];
@@ -12922,7 +13318,7 @@ var __webpack_modules__ = {
       });
     }
     function 请求日志块() {
-      const 列 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_24__["读请求日志"])() ].reverse();
+      const 列 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_25__["读请求日志"])() ].reverse();
       const 失败 = 列.filter(项 => 项.结果 === "失败").length;
       const 行 = 列.map((项, 序) => {
         const 时间 = new Date(项.时间).toLocaleString();
@@ -12972,7 +13368,7 @@ var __webpack_modules__ = {
         玩家名: String((路线 === "考官" ? 变量.考官?.原名 : 变量.玩家?.姓名) ?? "玩家"),
         世界阶段: String(变量.世界?.当前阶段 ?? "间歇期"),
         地点: String(变量.世界?.当前地点 ?? ""),
-        难度: (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])().难度
+        难度: (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])().难度
       };
     }
     function 当前配色() {
@@ -12987,14 +13383,14 @@ var __webpack_modules__ = {
       }
     }
     function 头像圈(名, 类 = "", 显示名 = 名) {
-      const 引用 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取头像表"])()[名] ?? (名 === "你" ? "人设" : "");
+      const 引用 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取头像表"])()[名] ?? (名 === "你" ? "人设" : "");
       return `<span class="xp-像圈 ${类}" data-像="${文本(引用)}" aria-hidden="true">${文本(Array.from(显示名.replace(/^(Ace·)/, ""))[0] ?? "?")}</span>`;
     }
     function 填头像($根) {
       $根.find(".xp-像圈[data-像]").each((_序, 元素) => {
         const 引用 = $(元素).attr("data-像") ?? "";
         if (!引用) return;
-        void (0, ___WEBPACK_IMPORTED_MODULE_34__["头像地址"])(引用).then(地址 => {
+        void (0, ___WEBPACK_IMPORTED_MODULE_35__["头像地址"])(引用).then(地址 => {
           if (地址) $(元素).css("background-image", `url("${地址.replace(/"/g, "%22")}")`).addClass("xp-有图");
         });
       });
@@ -13044,21 +13440,21 @@ var __webpack_modules__ = {
         return `<div class="xp-无信号" data-样="屏"><div class="xp-无信号-大">NO SIGNAL</div><div class="xp-无信号-小">暂未开播 · 在线观众 0</div></div>${先做}`;
       }
       if (页 === "地图") {
-        return `<div class="xp-无信号" data-样="屏">${___WEBPACK_IMPORTED_MODULE_45__["图标"].地图}<div class="xp-无信号-大">坐标未解锁</div><div class="xp-无信号-小">倒计时归零之前，这座城还只是一座普通的城</div></div>${先做}`;
+        return `<div class="xp-无信号" data-样="屏">${___WEBPACK_IMPORTED_MODULE_46__["图标"].地图}<div class="xp-无信号-大">坐标未解锁</div><div class="xp-无信号-小">倒计时归零之前，这座城还只是一座普通的城</div></div>${先做}`;
       }
       if (页 === "背包") {
-        return `<div class="xp-无信号" data-样="牌">${___WEBPACK_IMPORTED_MODULE_45__["图标"].背包}<div class="xp-无信号-大">空</div><div class="xp-无信号-小">筹码 0 · 系统还没有给你发过任何东西</div></div>${先做}`;
+        return `<div class="xp-无信号" data-样="牌">${___WEBPACK_IMPORTED_MODULE_46__["图标"].背包}<div class="xp-无信号-大">空</div><div class="xp-无信号-小">筹码 0 · 系统还没有给你发过任何东西</div></div>${先做}`;
       }
-      return `<div class="xp-无信号" data-样="牌">${___WEBPACK_IMPORTED_MODULE_45__["图标"].档案}<div class="xp-无信号-大">未登记</div><div class="xp-无信号-小">倒计时归零之前，你还是一张没发出去的牌</div></div>${先做}`;
+      return `<div class="xp-无信号" data-样="牌">${___WEBPACK_IMPORTED_MODULE_46__["图标"].档案}<div class="xp-无信号-大">未登记</div><div class="xp-无信号-小">倒计时归零之前，你还是一张没发出去的牌</div></div>${先做}`;
     }
     function 取档表单($钮, 档名) {
       const 新 = {
-        ...(0, ___WEBPACK_IMPORTED_MODULE_10__["整理档位"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取档位存档"])()[档名])
+        ...(0, ___WEBPACK_IMPORTED_MODULE_11__["整理档位"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取档位存档"])()[档名])
       };
       $钮.closest("[data-档]").find("[data-档栏]").each((_序, 元素) => {
         新[String($(元素).attr("data-档栏"))] = String($(元素).val() ?? "").trim();
       });
-      return (0, ___WEBPACK_IMPORTED_MODULE_10__["整理档位"])(新);
+      return (0, ___WEBPACK_IMPORTED_MODULE_11__["整理档位"])(新);
     }
     function 下一档配色() {
       const 偏好 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])().配色;
@@ -13076,7 +13472,7 @@ var __webpack_modules__ = {
     function 说明钮() {
       const 开 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])().显示说明;
       const 说 = 开 ? "收起说明文字" : "显示说明文字";
-      return `<div class="xp-说明钮" role="button" tabindex="0" aria-label="${说}" title="${说}" aria-pressed="${开}" data-动作="切换说明">${___WEBPACK_IMPORTED_MODULE_45__["图标"].问号}</div>`;
+      return `<div class="xp-说明钮" role="button" tabindex="0" aria-label="${说}" title="${说}" aria-pressed="${开}" data-动作="切换说明">${___WEBPACK_IMPORTED_MODULE_46__["图标"].问号}</div>`;
     }
     function 日夜钮() {
       const 偏好 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])().配色;
@@ -13086,7 +13482,7 @@ var __webpack_modules__ = {
         夜: "夜间"
       };
       const 说 = `面板配色：${名[偏好]}（点一下换成${名[下一档配色()]}）`;
-      const 标 = 偏好 === "跟随" ? ___WEBPACK_IMPORTED_MODULE_45__["图标"].跟随 : 偏好 === "日" ? ___WEBPACK_IMPORTED_MODULE_45__["图标"].太阳 : ___WEBPACK_IMPORTED_MODULE_45__["图标"].月亮;
+      const 标 = 偏好 === "跟随" ? ___WEBPACK_IMPORTED_MODULE_46__["图标"].跟随 : 偏好 === "日" ? ___WEBPACK_IMPORTED_MODULE_46__["图标"].太阳 : ___WEBPACK_IMPORTED_MODULE_46__["图标"].月亮;
       return `<div class="xp-日夜" role="button" tabindex="0" aria-label="${说}" title="${说}" data-动作="日夜">${标}</div>`;
     }
     function 收起面板() {
@@ -13101,10 +13497,10 @@ var __webpack_modules__ = {
       return Object.entries(属性).map(([键, 值]) => `data-${键}="${文本(值)}"`).join(" ");
     }
     function 图标钮(名, 用途, 属性, 类 = "", 文字 = "") {
-      return `<div class="xp-钮 ${文字 ? "" : "xp-图"} ${类}" role="button" tabindex="0" aria-label="${文本(用途)}" title="${文本(用途)}" ${属性文字(属性)}>${___WEBPACK_IMPORTED_MODULE_45__["图标"][名]}${文字 ? `<span>${文本(文字)}</span>` : ""}</div>`;
+      return `<div class="xp-钮 ${文字 ? "" : "xp-图"} ${类}" role="button" tabindex="0" aria-label="${文本(用途)}" title="${文本(用途)}" ${属性文字(属性)}>${___WEBPACK_IMPORTED_MODULE_46__["图标"][名]}${文字 ? `<span>${文本(文字)}</span>` : ""}</div>`;
     }
     function 开关钮(名, 说明, 开着, 属性, 文字) {
-      return `<div class="xp-钮 xp-小" role="button" tabindex="0" aria-pressed="${开着}" title="${文本(说明)}" data-开="${开着 ? "是" : "否"}" ${属性文字(属性)}>${___WEBPACK_IMPORTED_MODULE_45__["图标"][名]}<span>${文本(文字)}</span></div>`;
+      return `<div class="xp-钮 xp-小" role="button" tabindex="0" aria-pressed="${开着}" title="${文本(说明)}" data-开="${开着 ? "是" : "否"}" ${属性文字(属性)}>${___WEBPACK_IMPORTED_MODULE_46__["图标"][名]}<span>${文本(文字)}</span></div>`;
     }
     function 选项组(动作, 键, 列表, 当前) {
       const 选中 = 项 => Array.isArray(当前) ? 当前.includes(项) : 当前 === 项;
@@ -13143,10 +13539,10 @@ var __webpack_modules__ = {
       })}</div>`;
     }
     function 折叠(标题, 内容, 图 = "眼睛", 标识 = "") {
-      return `<details class="xp-折" ${标识 ? `data-折="${文本(标识)}"` : ""}><summary>${___WEBPACK_IMPORTED_MODULE_45__["图标"][图]}<span>${文本(标题)}</span></summary>${内容}</details>`;
+      return `<details class="xp-折" ${标识 ? `data-折="${文本(标识)}"` : ""}><summary>${___WEBPACK_IMPORTED_MODULE_46__["图标"][图]}<span>${文本(标题)}</span></summary>${内容}</details>`;
     }
     function 可改(状态, 变量, 路径) {
-      const 定义 = 变量.系统?._作弊 === true ? (0, ___WEBPACK_IMPORTED_MODULE_15__["可改字段"])(变量.系统?.路线).find(字段 => 字段.路径 === 路径) : undefined;
+      const 定义 = 变量.系统?._作弊 === true ? (0, ___WEBPACK_IMPORTED_MODULE_16__["可改字段"])(变量.系统?.路线).find(字段 => 字段.路径 === 路径) : undefined;
       if (!定义) return "";
       if (状态.编辑 === 路径) return 编辑器(定义, _.get(变量, 路径), {
         动作: "设值",
@@ -13173,7 +13569,7 @@ var __webpack_modules__ = {
       }).join(""), "铅笔", "文风提示词");
     }
     function 我的设定块() {
-      const 自己 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取自己"])();
+      const 自己 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取自己"])();
       const 写了 = ___WEBPACK_IMPORTED_MODULE_2__["自己栏目"].filter(栏 => String(自己[栏] ?? "").trim()).length;
       const 提示 = {
         国籍: "哪个国家的锚点把你吸了进来",
@@ -13192,10 +13588,10 @@ var __webpack_modules__ = {
       const 写法 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])().筹码写法;
       const 字 = 写法 === "万" ? (0, ___WEBPACK_IMPORTED_MODULE_3__["万"])(筹码) : 数字(筹码);
       return `<div class="xp-顶筹码" role="button" tabindex="0" data-动作="切换筹码写法" title="你的筹码（点一下换成${写法 === "万" ? "完整数字" : "用“万”写"}）">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])("资源.筹码") || ___WEBPACK_IMPORTED_MODULE_45__["图标"].钱币}<span>${文本(字)}</span></div>`;
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])("资源.筹码") || ___WEBPACK_IMPORTED_MODULE_46__["图标"].钱币}<span>${文本(字)}</span></div>`;
     }
     function 一起发说明(攒) {
-      const 次 = (0, ___WEBPACK_IMPORTED_MODULE_44__["合并请求次数"])(攒, (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])().工坊分组);
+      const 次 = (0, ___WEBPACK_IMPORTED_MODULE_45__["合并请求次数"])(攒, (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])().工坊分组);
       return 次 <= 1 ? {
         字: `一起发（${攒} 件，一次请求）`,
         提示: `把攒着的 ${攒} 件拼成一次请求发出去`
@@ -13205,15 +13601,15 @@ var __webpack_modules__ = {
       };
     }
     function 队列条() {
-      const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_38__["工坊队列"])();
+      const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_39__["工坊队列"])();
       if (列表.length === 0) return "";
       const 字 = {
         进行中: "正在",
         排队: "排队：",
         攒着: "攒着："
       };
-      const 攒 = (0, ___WEBPACK_IMPORTED_MODULE_38__["攒着的数量"])();
-      return 列表.map(项 => `<div class="xp-队列项" data-状态="${项.状态}">${项.状态 === "进行中" ? ___WEBPACK_IMPORTED_MODULE_45__["图标"].魔杖 : ___WEBPACK_IMPORTED_MODULE_45__["图标"].箭头}<span>${字[项.状态]}${文本(项.名称)}${项.状态 === "进行中" ? "…" : ""}</span>${图标钮("关闭", `停掉「${项.名称}」`, {
+      const 攒 = (0, ___WEBPACK_IMPORTED_MODULE_39__["攒着的数量"])();
+      return 列表.map(项 => `<div class="xp-队列项" data-状态="${项.状态}">${项.状态 === "进行中" ? ___WEBPACK_IMPORTED_MODULE_46__["图标"].魔杖 : ___WEBPACK_IMPORTED_MODULE_46__["图标"].箭头}<span>${字[项.状态]}${文本(项.名称)}${项.状态 === "进行中" ? "…" : ""}</span>${图标钮("关闭", `停掉「${项.名称}」`, {
         动作: "取消工坊",
         号: String(项.号)
       })}</div>`).join("") + (攒 > 0 ? `<div class="xp-钮组">${图标钮("发送", 一起发说明(攒).提示, {
@@ -13221,30 +13617,30 @@ var __webpack_modules__ = {
       }, "", 一起发说明(攒).字)}</div>` : "");
     }
     function 待发通知(变量) {
-      return (0, ___WEBPACK_IMPORTED_MODULE_15__["有效通知"])(变量.系统?._通知, ((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.楼层 ?? 0) + 1);
+      return (0, ___WEBPACK_IMPORTED_MODULE_16__["有效通知"])(变量.系统?._通知, ((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.楼层 ?? 0) + 1);
     }
     function 待发块(变量) {
       const 列表 = 待发通知(变量);
       if (列表.length === 0) return "";
       return 折叠(`下回合要告诉 AI 的事（${列表.length}）`, 列表.map(内容 => {
-        const 是请求 = 内容.startsWith(___WEBPACK_IMPORTED_MODULE_15__["请求前缀"]);
-        return `<div class="xp-行"><div class="xp-行-值"><span class="xp-签" ${是请求 ? 'data-亮="是"' : ""}>${是请求 ? "要 AI 处理" : "已经发生"}</span> ${文本(是请求 ? 内容.slice(___WEBPACK_IMPORTED_MODULE_15__["请求前缀"].length) : 内容)}</div>${图标钮("撤销", "撤回这条（还没发给 AI）", {
+        const 是请求 = 内容.startsWith(___WEBPACK_IMPORTED_MODULE_16__["请求前缀"]);
+        return `<div class="xp-行"><div class="xp-行-值"><span class="xp-签" ${是请求 ? 'data-亮="是"' : ""}>${是请求 ? "要 AI 处理" : "已经发生"}</span> ${文本(是请求 ? 内容.slice(___WEBPACK_IMPORTED_MODULE_16__["请求前缀"].length) : 内容)}</div>${图标钮("撤销", "撤回这条（还没发给 AI）", {
           动作: "撤回通知",
           内容
         })}</div>`;
       }).join("") + '<div class="xp-提示">这些会在你下次发言时告诉 AI。「已经发生」的只是告诉它（已经结算，不会再处理一遍）；「要 AI 处理」的会在那次回复里演出来、判出结果。点错了的可以在这里撤回。</div>', "脉搏", "待发通知");
     }
     function 可做块(变量, 标题 = "可以做的事", 只要 = _项 => true) {
-      const 列 = (0, ___WEBPACK_IMPORTED_MODULE_16__["可以做的事"])(变量, (0, ___WEBPACK_IMPORTED_MODULE_36__["读取席位"])().表).filter(只要);
+      const 列 = (0, ___WEBPACK_IMPORTED_MODULE_17__["可以做的事"])(变量, (0, ___WEBPACK_IMPORTED_MODULE_37__["读取席位"])().表).filter(只要);
       if (列.length === 0) return "";
       const 已选 = new Set(待发通知(变量));
       return `<div class="xp-节">${文本(标题)}</div>\n    <div class="xp-提示">点一下选中，下次回复时让主角去做；再点一下取消。你自己发言里另有安排时，以发言为准。</div>\n    ${列.map(项 => {
-        const 选中 = Boolean(项.打算 && 已选.has((0, ___WEBPACK_IMPORTED_MODULE_15__["打算通知"])(项.打算)));
+        const 选中 = Boolean(项.打算 && 已选.has((0, ___WEBPACK_IMPORTED_MODULE_16__["打算通知"])(项.打算)));
         const 断 = 项.说明.search(/[。！？](?=.)/);
         const 头 = 断 >= 0 ? 项.说明.slice(0, 断 + 1) : 项.说明;
         const 余 = 断 >= 0 ? 项.说明.slice(断 + 1).trim() : "";
         const 点 = 项.打算 ? `role="button" tabindex="0" data-动作="选打算" data-键="${文本(项.键)}" data-文字="${文本(项.打算)}" aria-pressed="${选中}" title="${选中 ? "再点一下取消" : "点一下，下次回复让主角去做"}"` : "";
-        return `<div class="xp-提" data-警告="${项.警告 ? "是" : "否"}" data-紧急="${项.紧急 ? "是" : "否"}" data-选中="${选中 ? "是" : "否"}">\n          <div class="xp-提-点" ${点}>\n            <div class="xp-提-题">${项.紧急 || 项.警告 ? ___WEBPACK_IMPORTED_MODULE_45__["图标"].警告 : ""}<span>${文本(项.标题)}</span>${项.紧急 ? '<span class="xp-签 xp-急">紧急</span>' : ""}${选中 ? `<span class="xp-签" data-亮="是">已选</span>` : ""}</div>\n            <div class="xp-提-文">${文本(头)}</div>\n            ${项.进度 === undefined ? "" : `<div class="xp-条"><i style="width:${Math.round(Math.min(1, 项.进度) * 100)}%"></i></div>`}\n          </div>\n          ${余 ? `<details class="xp-提-多"><summary>更多</summary><div class="xp-提-文">${文本(余)}</div></details>` : ""}\n          ${项.跳转 ? `<div class="xp-钮组">${图标钮("箭头", 项.跳转.文字, {
+        return `<div class="xp-提" data-警告="${项.警告 ? "是" : "否"}" data-紧急="${项.紧急 ? "是" : "否"}" data-选中="${选中 ? "是" : "否"}">\n          <div class="xp-提-点" ${点}>\n            <div class="xp-提-题">${项.紧急 || 项.警告 ? ___WEBPACK_IMPORTED_MODULE_46__["图标"].警告 : ""}<span>${文本(项.标题)}</span>${项.紧急 ? '<span class="xp-签 xp-急">紧急</span>' : ""}${选中 ? `<span class="xp-签" data-亮="是">已选</span>` : ""}</div>\n            <div class="xp-提-文">${文本(头)}</div>\n            ${项.进度 === undefined ? "" : `<div class="xp-条"><i style="width:${Math.round(Math.min(1, 项.进度) * 100)}%"></i></div>`}\n          </div>\n          ${余 ? `<details class="xp-提-多"><summary>更多</summary><div class="xp-提-文">${文本(余)}</div></details>` : ""}\n          ${项.跳转 ? `<div class="xp-钮组">${图标钮("箭头", 项.跳转.文字, {
           动作: "去",
           页: 项.跳转.页,
           分页: 项.跳转.分页 ?? ""
@@ -13286,22 +13682,22 @@ var __webpack_modules__ = {
       const 块 = 考官线 ? 变量.考官 : 变量.玩家;
       if (!_.isPlainObject(块) || !(考官线 ? 块.已抹杀 : 块.已死亡)) return "";
       const 名 = String(考官线 ? 块.原名 : 块.姓名);
-      const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取对局"])();
+      const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取对局"])();
       const 净 = _.sumBy(对局, 局 => Number(局.筹码) || 0);
       const 认识 = Object.keys(_.isPlainObject(变量.人物) ? 变量.人物 : {}).length + Object.keys(_.isPlainObject(变量.关系) ? 变量.关系 : {}).length;
       const 确认换人 = 状态.编辑 === "确认换人";
       return `<div class="xp-生涯">\n    <div class="xp-生涯-题">${文本(名)} · 废牌</div>\n    ${(() => {
-        const 局 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取结局们"])().filter(项 => 项.世 === (0, 
-        ___WEBPACK_IMPORTED_MODULE_36__["读取前世"])().length + 1).pop();
-        const 定义 = 局 ? ___WEBPACK_IMPORTED_MODULE_30__["结局表"].find(项 => 项.键 === 局.键) : undefined;
+        const 局 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取结局们"])().filter(项 => 项.世 === (0, 
+        ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])().length + 1).pop();
+        const 定义 = 局 ? ___WEBPACK_IMPORTED_MODULE_31__["结局表"].find(项 => 项.键 === 局.键) : undefined;
         return 定义 ? `<div class="xp-结局"><b>结局：${文本(定义.名)}</b><div>${文本(定义.话)}</div><div class="xp-注">${文本(定义.条件)}</div></div>` : "";
       })()}\n    <div class="xp-提示" data-要紧="是">${考官线 ? "这位考官已经被抹杀。" : "这个角色已经死了。"}下面是 TA 走过的路。</div>\n    ${简行("死于", `第 ${变量.世界?.当前洗牌轮次 ?? "?"} 轮 · ${变量.世界?.当前地点 || "未知的地方"}${!考官线 && 块.伤势 && 块.伤势 !== "无" ? ` · ${块.伤势}` : ""}`)}\n    ${考官线 ? 简行("最后的身份", `${块.花色}${块.点数}`) : 简行("活过", `${块.存活轮次} 轮 · ${块.阶级}${块.主序花色 && 块.主序花色 !== "无" ? ` · ${块.主序花色}` : ""}`)}\n    ${简行(考官线 ? "主持过的副本" : "打过的副本", `${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["场数合计"])(对局)} ${考官线 ? "场" : "个"} · 筹码净${净 >= 0 ? "赚" : "亏"} ${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(Math.abs(净))}`)}\n    ${简行("认识的人", `${认识} 个`)}\n    ${!考官线 && 块.所属组织 && 块.所属组织 !== "无" ? 简行("组织", 块.所属组织) : ""}\n    ${(() => {
-        const 死 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取本世死亡"])();
+        const 死 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取本世死亡"])();
         return `<div class="xp-表单"><label>怎么死的（脚本按死的那一回合记下，可以改）<input class="xp-in" data-输入="本世死法" type="text" value="${文本(死?.死法 ?? "")}" placeholder="比如：被镜子里的东西拖进去"></label></div>`;
       })()}\n    <div class="xp-表单"><label>这一世的简介（可以不写；换个人继续后会留在档案页的「前世」里，也会写进 TA 留下的回响的档案）<textarea class="xp-in" data-输入="本世简介" placeholder="比如：死在第 9 轮的镜屋，到最后都没把那句话说出口。">${文本((0, 
-      ___WEBPACK_IMPORTED_MODULE_36__["读取本世简介"])())}</textarea></label></div>\n    <div class="xp-钮组">${图标钮("对勾", "保存简介", {
+      ___WEBPACK_IMPORTED_MODULE_37__["读取本世简介"])())}</textarea></label></div>\n    <div class="xp-钮组">${图标钮("对勾", "保存简介", {
         动作: "存本世简介"
       }, "", "保存简介")}</div>\n    <div class="xp-钮组">\n      ${图标钮("撤销", "找到最后还活着的那一楼（之后你可以删楼或重新生成）", {
         动作: "回到死前"
@@ -13333,26 +13729,26 @@ var __webpack_modules__ = {
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(Math.abs(净))}`)}`;
     }
     function 游玩块(变量) {
-      const 游 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取游玩"])();
-      const 解锁 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取成就"])();
+      const 游 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取游玩"])();
+      const 解锁 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取成就"])();
       const 路线 = 变量.系统?.路线;
-      const 可见 = ___WEBPACK_IMPORTED_MODULE_29__["成就表"].filter(项 => !项.路线 || 项.路线 === 路线);
+      const 可见 = ___WEBPACK_IMPORTED_MODULE_30__["成就表"].filter(项 => !项.路线 || 项.路线 === 路线);
       const 已得 = 可见.filter(项 => 解锁[项.键]).length;
       const 格子 = 可见.map(项 => {
         const 得 = 解锁[项.键];
         const 名 = 得 || !项.隐藏 ? 项.名 : "？？？";
         const 述 = 得 ? `${项.说明} · 第 ${得.轮次} 轮` : 项.隐藏 ? "隐藏成就" : 项.说明;
-        return `<div class="xp-成就" data-得="${得 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][得 ? "皇冠" : "锁"]}<div><b>${文本(名)}</b><div class="xp-注">${文本(述)}</div></div></div>`;
+        return `<div class="xp-成就" data-得="${得 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][得 ? "皇冠" : "锁"]}<div><b>${文本(名)}</b><div class="xp-注">${文本(述)}</div></div></div>`;
       }).join("");
-      const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取对局"])();
+      const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取对局"])();
       return `<div class="xp-节">游玩记录</div>\n    ${游.开始 ? 简行("开档时间", new Date(游.开始).toLocaleString("zh-CN", {
         hour12: false
       })) : ""}\n    ${对局.length ? 对局汇总(对局) : 简行(路线 === "考官" ? "主持过的副本" : "打过的副本", "还没有")}\n    ${简行("累计游玩（真实时间）", `${(0, 
-      ___WEBPACK_IMPORTED_MODULE_29__["时长文字"])(游.总秒)}${游.这一世起 ? ` · 这一世 ${(0, ___WEBPACK_IMPORTED_MODULE_29__["时长文字"])(游.总秒 - 游.这一世起)}` : ""}`)}\n    <div class="xp-注">挂机超过 15 分钟的那段不计。</div>\n    ${折叠(`成就（${已得} / ${可见.length}）`, `<div class="xp-成就组">${格子}</div>`, "皇冠", "成就")}`;
+      ___WEBPACK_IMPORTED_MODULE_30__["时长文字"])(游.总秒)}${游.这一世起 ? ` · 这一世 ${(0, ___WEBPACK_IMPORTED_MODULE_30__["时长文字"])(游.总秒 - 游.这一世起)}` : ""}`)}\n    <div class="xp-注">挂机超过 15 分钟的那段不计。</div>\n    ${折叠(`成就（${已得} / ${可见.length}）`, `<div class="xp-成就组">${格子}</div>`, "皇冠", "成就")}`;
     }
     function 结局块(状态, 变量) {
-      const 这里 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取结局们"])();
-      const 鉴 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取结局图鉴"])();
+      const 这里 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取结局们"])();
+      const 鉴 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取结局图鉴"])();
       const 空白牌活着 = 变量.系统?.路线 === "玩家" && 变量.玩家?.阶级 === "空白牌" && 变量.玩家?.已死亡 !== true;
       const 宣告 = 空白牌活着 ? 状态.编辑?.startsWith("宣告:") ? `<div class="xp-物"><div class="xp-提示" data-要紧="是">确定宣告结局「${状态.编辑.slice(3) === "掀桌" ? "掀桌" : "入座"}」？只是记一笔，之后照样能继续玩。</div><div class="xp-钮组">${图标钮("对勾", "确定", {
         动作: "宣告结局",
@@ -13366,33 +13762,33 @@ var __webpack_modules__ = {
         动作: "编辑",
         目标: "宣告:入座"
       }, "", "宣告：入座")}</div>` : "";
-      const 图鉴 = ___WEBPACK_IMPORTED_MODULE_30__["结局表"].map(项 => {
+      const 图鉴 = ___WEBPACK_IMPORTED_MODULE_31__["结局表"].map(项 => {
         const 见过 = 鉴[项.键];
         const 名 = 见过 || !项.隐藏 ? 项.名 : "？？？";
         const 条件 = 见过 || !项.隐藏 ? 项.条件 : "隐藏结局";
-        return `<div class="xp-成就" data-得="${见过 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][见过 ? "皇冠" : "锁"]}<div><b>${文本(名)}</b><div class="xp-注">${文本(`${项.时刻} · ${条件}`)}${见过 ? ` · 见过 ${见过.次数} 次` : ""}</div></div></div>`;
+        return `<div class="xp-成就" data-得="${见过 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][见过 ? "皇冠" : "锁"]}<div><b>${文本(名)}</b><div class="xp-注">${文本(`${项.时刻} · ${条件}`)}${见过 ? ` · 见过 ${见过.次数} 次` : ""}</div></div></div>`;
       }).join("");
-      return `<div class="xp-节">结局</div>\n    ${这里.length ? 这里.map(项 => 简行(`第 ${项.世} 世`, `${项.名} · ${项.人 || "—"} · 第 ${项.轮次} 轮`)).join("") : '<div class="xp-注">这个世界还没有人走到结局。结局只在收场的那一刻判：死亡、被抹杀、加冕、一人双王，或者空白牌的掀桌 / 入座。</div>'}\n    ${宣告}\n    ${折叠(`结局图鉴（你的酒馆账号见过 ${___WEBPACK_IMPORTED_MODULE_30__["结局表"].filter(项 => 鉴[项.键]).length} / ${___WEBPACK_IMPORTED_MODULE_30__["结局表"].length}）`, `<div class="xp-成就组">${图鉴}</div>`, "皇冠", "结局图鉴")}`;
+      return `<div class="xp-节">结局</div>\n    ${这里.length ? 这里.map(项 => 简行(`第 ${项.世} 世`, `${项.名} · ${项.人 || "—"} · 第 ${项.轮次} 轮`)).join("") : '<div class="xp-注">这个世界还没有人走到结局。结局只在收场的那一刻判：死亡、被抹杀、加冕、一人双王，或者空白牌的掀桌 / 入座。</div>'}\n    ${宣告}\n    ${折叠(`结局图鉴（你的酒馆账号见过 ${___WEBPACK_IMPORTED_MODULE_31__["结局表"].filter(项 => 鉴[项.键]).length} / ${___WEBPACK_IMPORTED_MODULE_31__["结局表"].length}）`, `<div class="xp-成就组">${图鉴}</div>`, "皇冠", "结局图鉴")}`;
     }
     function 前世块() {
-      const 列 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取前世"])();
+      const 列 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])();
       if (!列.length) return "";
       return `<div class="xp-节">前世</div>${列.map((世, 序) => `<div class="xp-物">\n        <div class="xp-物-头"><span class="xp-物-名">第 ${序 + 1} 世 · ${认得(世.名) ? 链("人物", 世.名) : 文本(世.名)}</span><span class="xp-签">${文本(世.路线)}线</span></div>\n        ${简行("最后的身份", 世.身份 || "—")}${简行("死于", `第 ${世.死于轮次} 轮${世.地点 ? ` · ${世.地点}` : ""}${世.死法 ? ` · ${世.死法}` : ""}`)}\n        ${世.现实时间 ? 简行("现实里", `${new Date(世.现实时间).toLocaleString("zh-CN", {
         hour12: false
-      })}${世.游玩秒 ? ` · 这一世玩了 ${(0, ___WEBPACK_IMPORTED_MODULE_29__["时长文字"])(世.游玩秒)}` : ""}`) : ""}\n        ${(() => {
-        const 局们 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取结局们"])().filter(项 => 项.世 === 序 + 1);
+      })}${世.游玩秒 ? ` · 这一世玩了 ${(0, ___WEBPACK_IMPORTED_MODULE_30__["时长文字"])(世.游玩秒)}` : ""}`) : ""}\n        ${(() => {
+        const 局们 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取结局们"])().filter(项 => 项.世 === 序 + 1);
         return 局们.length ? 简行("结局", 局们.map(项 => 项.名).join("、")) : "";
       })()}\n        ${世.简介 ? `<div class="xp-物-述">${文本(世.简介)}</div>` : ""}\n        ${世.回响 ? `<div class="xp-行"><div class="xp-行-名">留下的回响</div><div class="xp-行-值">${认得(世.回响) ? 链("人物", 世.回响) : 文本(世.回响)}</div></div>` : ""}\n      </div>`).join("")}`;
     }
     function 名声块(变量) {
       const 路线 = 变量.系统?.路线 === "考官" ? "考官" : "玩家";
-      const {值, 记录} = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取名声"])();
-      const 线 = (0, ___WEBPACK_IMPORTED_MODULE_26__["当前线"])(值, 路线);
-      const 行们 = ___WEBPACK_IMPORTED_MODULE_26__["方向们"].map(向 => {
-        const 档 = (0, ___WEBPACK_IMPORTED_MODULE_26__["档位"])(值[向]);
-        const 定义 = ___WEBPACK_IMPORTED_MODULE_26__["线名"][路线][向];
-        const 下一 = ___WEBPACK_IMPORTED_MODULE_26__["门槛"][档];
-        const 标 = (0, ___WEBPACK_IMPORTED_MODULE_17__["图"])(`名声.${向}`) || (0, ___WEBPACK_IMPORTED_MODULE_17__["图"])("名声.名气");
+      const {值, 记录} = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取名声"])();
+      const 线 = (0, ___WEBPACK_IMPORTED_MODULE_27__["当前线"])(值, 路线);
+      const 行们 = ___WEBPACK_IMPORTED_MODULE_27__["方向们"].map(向 => {
+        const 档 = (0, ___WEBPACK_IMPORTED_MODULE_27__["档位"])(值[向]);
+        const 定义 = ___WEBPACK_IMPORTED_MODULE_27__["线名"][路线][向];
+        const 下一 = ___WEBPACK_IMPORTED_MODULE_27__["门槛"][档];
+        const 标 = (0, ___WEBPACK_IMPORTED_MODULE_18__["图"])(`名声.${向}`) || (0, ___WEBPACK_IMPORTED_MODULE_18__["图"])("名声.名气");
         return `<div class="xp-砖 xp-名声砖">${标}<div class="xp-砖-值">${值[向]}</div><div class="xp-砖-名">${文本(向)}${档 > 0 ? ` · ${文本(定义.称号[档 - 1])}` : ""}</div>\n        <div class="xp-状态条-注">${下一 ? `下一档 ${下一}：「${文本(定义.称号[档 === 0 ? 0 : 档])}」` : "已经到顶"}</div></div>`;
       }).join("");
       const 来历 = 记录.length ? 折叠(`每一笔的来历（${记录.length}）`, `<div class="xp-码">${记录.slice().reverse().map(项 => `第 ${项.轮次} 轮 · ${项.方向} +${项.加} · ${项.原因}`).map(文本).join("\n")}</div>`, "档案", "名声来历") : "";
@@ -13400,13 +13796,13 @@ var __webpack_modules__ = {
     }
     function 状态条(名, 值, 色, 注 = "", 满 = 100) {
       const 比 = _.clamp((Number(值) || 0) / 满, 0, 1) * 100;
-      const 标 = (0, ___WEBPACK_IMPORTED_MODULE_17__["图"])(`状态.${名}`) || (0, ___WEBPACK_IMPORTED_MODULE_17__["图"])(`状态.${名}度`);
+      const 标 = (0, ___WEBPACK_IMPORTED_MODULE_18__["图"])(`状态.${名}`) || (0, ___WEBPACK_IMPORTED_MODULE_18__["图"])(`状态.${名}度`);
       return `<div class="xp-状态条"><div class="xp-状态条-头"><span>${标}${文本(名)}</span><b>${数字(值)}${满 === 100 ? "" : ` / ${数字(满)}`}</b></div><div class="xp-状态条-槽"><i style="width:${比.toFixed(1)}%;background:${色}"></i></div>${注 ? `<div class="xp-状态条-注">${文本(注)}</div>` : ""}</div>`;
     }
     const 危险色 = (值, 黄, 红, 平 = "#5aa86b") => 值 >= 红 ? "#d0283c" : 值 >= 黄 ? "#e08a2c" : 平;
     function 压力条(块) {
       const 值 = Number(块.压力) || 0;
-      const 档 = (0, ___WEBPACK_IMPORTED_MODULE_37__["心理档"])(值);
+      const 档 = (0, ___WEBPACK_IMPORTED_MODULE_38__["心理档"])(值);
       return 状态条("压力", 值, 危险色(值, 60, 80, "#4c8bd6"), `${档.名}：${档.效果}`);
     }
     const 面具融合档 = {
@@ -13429,25 +13825,25 @@ var __webpack_modules__ = {
     };
     function 角色卡(状态, 变量) {
       const 考官线 = 变量.系统?.路线 === "考官";
-      const 面 = (0, ___WEBPACK_IMPORTED_MODULE_14__["牌面自"])(变量);
+      const 面 = (0, ___WEBPACK_IMPORTED_MODULE_15__["牌面自"])(变量);
       const 块 = (考官线 ? 变量.考官 : 变量.玩家) ?? {};
       const 名 = String((考官线 ? 块.原名 : 块.姓名) ?? "");
-      const 线 = (0, ___WEBPACK_IMPORTED_MODULE_26__["当前线"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取名声"])().值, 考官线 ? "考官" : "玩家");
+      const 线 = (0, ___WEBPACK_IMPORTED_MODULE_27__["当前线"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取名声"])().值, 考官线 ? "考官" : "玩家");
       const 身段 = 考官线 ? "" : [ 块.性别, 块.年龄 ? `${块.年龄} 岁` : "" ].filter(Boolean).join(" · ");
       const 心性 = String(块.心性 ?? "普通");
       const 徽章 = 考官线 ? `${块.花色 ?? ""}${块.点数 ?? ""} 考官` : `${块.阶级 ?? "未觉醒"}${块.主序花色 && 块.主序花色 !== "无" ? ` · ${块.主序花色}` : ""}`;
       const 换像 = 状态.编辑 === "换头像" ? `<div class="xp-像菜单" role="menu">${图标钮("导入", "上传你自己的头像（不上传就用酒馆当前人设的头像）", {
         动作: "上传头像",
         姓名: "你"
-      }, "", "上传头像")}${(0, ___WEBPACK_IMPORTED_MODULE_36__["读取头像表"])()["你"] ? 图标钮("撤销", "改回用酒馆人设的头像", {
+      }, "", "上传头像")}${(0, ___WEBPACK_IMPORTED_MODULE_37__["读取头像表"])()["你"] ? 图标钮("撤销", "改回用酒馆人设的头像", {
         动作: "删头像",
         姓名: "你"
       }, "", "改回人设头像") : ""}</div>` : "";
       const 英雄 = `<div class="xp-英雄">\n      <div class="xp-英雄-像位">\n        <div class="xp-英雄-像" role="button" tabindex="0" data-动作="编辑" data-目标="${状态.编辑 === "换头像" ? "" : "换头像"}" aria-expanded="${状态.编辑 === "换头像"}" title="点头像换头像">${头像圈("你", "xp-像英雄", 名)}<div class="xp-英雄-角">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_14__["小牌"])(面)}</div></div>\n        ${换像}\n      </div>\n      <div class="xp-英雄-字">\n        <div class="xp-英雄-名">${文本(名)}</div>\n        <div class="xp-钮组"><span class="xp-签" data-亮="是">${文本(考官线 ? "考官线" : "玩家线")}</span>${身段 ? `<span class="xp-签">${文本(身段)}</span>` : ""}<span class="xp-签" data-亮="是" title="叙事模式（在「设置 → 模式」里换）">模式 ${文本(String(变量.系统?.文风 ?? "未选择"))}</span><span class="xp-签" title="${文本(___WEBPACK_IMPORTED_MODULE_37__["心性表"][心性]?.说 ?? "")}；同样的事压力涨 ×${___WEBPACK_IMPORTED_MODULE_37__["心性表"][心性]?.倍率 ?? 1}">心性 ${文本(心性)}</span><span class="xp-签 xp-牌签">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_23__["牌图"])(徽章)}${文本(徽章)}</span>${线 ? `<span class="xp-签">${文本(`${线.线} · ${线.称号}`)}</span>` : ""}</div>\n        <div class="xp-英雄-处境">${文本([ `第 ${变量.世界?.当前洗牌轮次 ?? "?"} 轮`, 变量.世界?.当前阶段, 变量.世界?.当前阶段 === "副本中" ? "" : `倒计时 ${变量.世界?.倒计时 ?? ""}`, 变量.世界?.当前地点 ].filter(Boolean).join(" · "))}</div>\n        ${变量.世界?.现实时间 ? `<div class="xp-英雄-处境">${文本(变量.世界.现实时间)}</div>` : ""}\n        <div class="xp-注">${文本(开销注(变量).注 ?? "")}</div>\n      </div>\n    </div>`;
+      ___WEBPACK_IMPORTED_MODULE_15__["小牌"])(面)}</div></div>\n        ${换像}\n      </div>\n      <div class="xp-英雄-字">\n        <div class="xp-英雄-名">${文本(名)}</div>\n        <div class="xp-钮组"><span class="xp-签" data-亮="是">${文本(考官线 ? "考官线" : "玩家线")}</span>${身段 ? `<span class="xp-签">${文本(身段)}</span>` : ""}<span class="xp-签" data-亮="是" title="叙事模式（在「设置 → 模式」里换）">模式 ${文本(String(变量.系统?.文风 ?? "未选择"))}</span><span class="xp-签" title="${文本(___WEBPACK_IMPORTED_MODULE_38__["心性表"][心性]?.说 ?? "")}；同样的事压力涨 ×${___WEBPACK_IMPORTED_MODULE_38__["心性表"][心性]?.倍率 ?? 1}">心性 ${文本(心性)}</span><span class="xp-签 xp-牌签">${(0, 
+      ___WEBPACK_IMPORTED_MODULE_24__["牌图"])(徽章)}${文本(徽章)}</span>${线 ? `<span class="xp-签">${文本(`${线.线} · ${线.称号}`)}</span>` : ""}</div>\n        <div class="xp-英雄-处境">${文本([ `第 ${变量.世界?.当前洗牌轮次 ?? "?"} 轮`, 变量.世界?.当前阶段, 变量.世界?.当前阶段 === "副本中" ? "" : `倒计时 ${变量.世界?.倒计时 ?? ""}`, 变量.世界?.当前地点 ].filter(Boolean).join(" · "))}</div>\n        ${变量.世界?.现实时间 ? `<div class="xp-英雄-处境">${文本(变量.世界.现实时间)}</div>` : ""}\n        <div class="xp-注">${文本(开销注(变量).注 ?? "")}</div>\n      </div>\n    </div>`;
       const 条们 = 考官线 ? [ 状态条("面具融合", 面具融合档[String(块.面具融合 ?? "")]?.值 ?? 0, "#8e6bbf", `${String(块.面具融合 ?? "")}：${面具融合档[String(块.面具融合 ?? "")]?.样子 ?? ""}`), 压力条(块), 状态条("意志力", Number(块.意志力 ?? 50), Number(块.意志力 ?? 50) <= 30 ? "#e08a2c" : "#4c8bd6", "影响检定，压力满时越高越可能觉悟") ] : [ `<div class="xp-状态条"><div class="xp-状态条-头"><span>${(0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])("状态.伤势")}伤势</span><b class="${块.伤势 && 块.伤势 !== "无" ? "xp-红字" : "xp-绿字"}">${文本(块.伤势 && 块.伤势 !== "无" ? 块.伤势 : "完好")}</b></div></div>`, 压力条(块), 状态条("二维化侵蚀", Number(块.二维化侵蚀度) || 0, 危险色(Number(块.二维化侵蚀度) || 0, 60, 85, "#8e6bbf"), "用异能的代价，越高越不像人"), 状态条("意志力", Number(块.意志力) || 0, (Number(块.意志力) || 0) <= 30 ? "#e08a2c" : "#4c8bd6", "影响检定，压力满时越高越可能觉悟") ];
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])("状态.伤势")}伤势</span><b class="${块.伤势 && 块.伤势 !== "无" ? "xp-红字" : "xp-绿字"}">${文本(块.伤势 && 块.伤势 !== "无" ? 块.伤势 : "完好")}</b></div></div>`, 压力条(块), 状态条("二维化侵蚀", Number(块.二维化侵蚀度) || 0, 危险色(Number(块.二维化侵蚀度) || 0, 60, 85, "#8e6bbf"), "用异能的代价，越高越不像人"), 状态条("意志力", Number(块.意志力) || 0, (Number(块.意志力) || 0) <= 30 ? "#e08a2c" : "#4c8bd6", "影响检定，压力满时越高越可能觉悟") ];
       const 砖图 = {
         活过: "副本.通关",
         打过的副本: "副本.主线任务",
@@ -13457,12 +13853,12 @@ var __webpack_modules__ = {
         住所: "牌靴.起居室"
       };
       const 砖 = (名, 值, 链接 = "") => `<div class="xp-砖" data-长="${长字(链接 || 值)}">${名 === "组织" ? (0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])(`社会.${值}`) || (0, ___WEBPACK_IMPORTED_MODULE_17__["图"])("关系.同伴") : (0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])(砖图[名] ?? "")}<div class="xp-砖-值">${链接 || 文本(值)}</div><div class="xp-砖-名">${文本(名)}</div></div>`;
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])(`社会.${值}`) || (0, ___WEBPACK_IMPORTED_MODULE_18__["图"])("关系.同伴") : (0, 
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])(砖图[名] ?? "")}<div class="xp-砖-值">${链接 || 文本(值)}</div><div class="xp-砖-名">${文本(名)}</div></div>`;
       const 组织 = 考官线 ? "" : String(块.所属组织 ?? "无");
       const 砖们 = `<div class="xp-砖组">\n      ${考官线 ? 砖("累计收入", (0, ___WEBPACK_IMPORTED_MODULE_3__["万"])(Number(块.累计收入) || 0)) : 砖("活过", `${数字(块.存活轮次)} 轮`)}\n      ${砖(考官线 ? "主持过的副本" : "打过的副本", `${(0, 
-      ___WEBPACK_IMPORTED_MODULE_3__["场数合计"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取对局"])())} ${考官线 ? "场" : "个"}`)}\n      ${砖("第几世", `${(0, 
-      ___WEBPACK_IMPORTED_MODULE_36__["读取前世"])().length + 1}`)}\n      ${考官线 ? 砖("住所", String(块.牌靴?.住所等级 ?? "—")) : 砖("组织", 组织, 组织 && 组织 !== "无" && 认组织(组织) ? 链("组织", 组织) : "")}\n    </div>`;
+      ___WEBPACK_IMPORTED_MODULE_3__["场数合计"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取对局"])())} ${考官线 ? "场" : "个"}`)}\n      ${砖("第几世", `${(0, 
+      ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])().length + 1}`)}\n      ${考官线 ? 砖("住所", String(块.牌靴?.住所等级 ?? "—")) : 砖("组织", 组织, 组织 && 组织 !== "无" && 认组织(组织) ? 链("组织", 组织) : "")}\n    </div>`;
       const 异能 = !考官线 && _.isPlainObject(块.异能) ? `<div class="xp-异能卡"><div class="xp-物-头"><span class="xp-物-名">${文本(块.异能.名称)}</span><span class="xp-签">${文本(块.异能.阶段)}</span></div>\n        ${块.异能.代价 && 块.异能.代价 !== "无" ? `<div class="xp-异能-代价">代价：${文本(块.异能.代价)}</div>` : ""}\n        ${块.异能.描述 && 块.异能.描述 !== "无" ? 折叠("能力描述", `<div class="xp-物-述">${文本(块.异能.描述)}</div>`, "眼睛", "异能描述") : ""}\n      </div>` : "";
       const 标签们 = [ !考官线 && 块.异化特征 && 块.异化特征 !== "无" ? `异化：${块.异化特征}` : "", !考官线 && 块.心理印记 && 块.心理印记 !== "无" ? `心理印记：${块.心理印记}` : "", !考官线 && Object.keys(块.已融合花色 ?? {}).length ? `已融合：${Object.keys(块.已融合花色).join("、")}` : "" ].filter(Boolean);
       return `${生涯块(状态, 变量)}${英雄}<div class="xp-状态条组">${条们.join("")}</div>${砖们}${异能}\n    ${本轮大事块(变量)}\n    ${标签们.length ? `<div class="xp-钮组">${标签们.map(字 => `<span class="xp-签">${文本(字)}</span>`).join("")}</div>` : ""}`;
@@ -13470,18 +13866,18 @@ var __webpack_modules__ = {
     function 本轮大事块(变量) {
       const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
       const 路线 = String(变量.系统?.路线 ?? "");
-      const 事们 = (0, ___WEBPACK_IMPORTED_MODULE_21__["本轮大事"])((0, ___WEBPACK_IMPORTED_MODULE_21__["大事表"])(), 轮次, 路线);
+      const 事们 = (0, ___WEBPACK_IMPORTED_MODULE_22__["本轮大事"])((0, ___WEBPACK_IMPORTED_MODULE_22__["大事表"])(), 轮次, 路线);
       if (事们.length === 0) return "";
-      return 折叠(`这一轮的大事（${(0, ___WEBPACK_IMPORTED_MODULE_22__["进度说法"])(轮次)}）`, `${事们.map(事 => `<div class="xp-行"><div class="xp-行-值">${文本(事)}</div></div>`).join("")}<div class="xp-注">世界自己在走的事，新一轮开始时告诉过 AI，会在剧情里慢慢透出来。以后几轮的事不提前写。</div>`, "眼睛", "本轮大事");
+      return 折叠(`这一轮的大事（${(0, ___WEBPACK_IMPORTED_MODULE_23__["进度说法"])(轮次)}）`, `${事们.map(事 => `<div class="xp-行"><div class="xp-行-值">${文本(事)}</div></div>`).join("")}<div class="xp-注">世界自己在走的事，新一轮开始时告诉过 AI，会在剧情里慢慢透出来。以后几轮的事不提前写。</div>`, "眼睛", "本轮大事");
     }
     function 认组织(名) {
-      return ___WEBPACK_IMPORTED_MODULE_25__["全部势力"].some(势 => 势.名 === 名) || 名 in ((0, 
-      ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.组织 ?? {});
+      return ___WEBPACK_IMPORTED_MODULE_26__["全部势力"].some(势 => 势.名 === 名) || 名 in ((0, 
+      ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量?.组织 ?? {});
     }
     function 档案页(状态, 变量) {
       const 系统 = 变量.系统 ?? {};
       const 作弊提示 = 系统._作弊 ? "" : `<div class="xp-提示" data-要紧="是">这里是只读的。想直接改数值，到「设置」里打开作弊模式。</div>`;
-      const 签 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="档案分页" data-值="${名}" data-选中="${状态.档案分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][图]}<span>${名}</span></div>`;
+      const 签 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="档案分页" data-值="${名}" data-选中="${状态.档案分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][图]}<span>${名}</span></div>`;
       const 导航 = `<div class="xp-钮组 xp-分页">${签("角色", "人物")}${签("生涯", "档案")}${签("荣誉", "皇冠")}</div>`;
       if (状态.档案分页 === "生涯") {
         return `${导航}${前世块()}${游玩块(变量)}`;
@@ -13513,8 +13909,8 @@ var __webpack_modules__ = {
       const 行们 = Object.entries(背包).map(([名, 物品]) => {
         const 数量 = Number(物品.数量 ?? 1);
         const 估 = 估价(名);
-        const 不收 = (0, ___WEBPACK_IMPORTED_MODULE_42__["系统不收"])(名, 物品);
-        const 单价 = 估 && !不收 ? (0, ___WEBPACK_IMPORTED_MODULE_42__["回收价"])(估) : 0;
+        const 不收 = (0, ___WEBPACK_IMPORTED_MODULE_43__["系统不收"])(名, 物品);
+        const 单价 = 估 && !不收 ? (0, ___WEBPACK_IMPORTED_MODULE_43__["回收价"])(估) : 0;
         return `<div class="xp-批量行" data-能卖="${单价 ? "是" : "否"}">\n      <label class="xp-批量勾"><input type="checkbox" data-批量选="${文本(名)}" data-单价="${单价}" data-有效果="${物品.效果 ? "是" : "否"}" ${单价 ? "" : "disabled"}>\n        <span class="xp-批量名">${文本(名)} <span class="xp-物-量">×${数字(数量)}</span>${物品.类型 ? ` <span class="xp-签">${文本(物品.类型)}</span>` : ""}\n          <span class="xp-注">${单价 ? `一件 ${数字(单价)}` : 不收 ? "系统不收情报，去黑市卖给人" : "还没估价，不能卖"}${物品.效果 ? " · 有效果" : ""}</span></span></label>\n      ${单价 ? `<input class="xp-in xp-数" data-批量数="${文本(名)}" type="number" inputmode="numeric" min="1" max="${数量}" value="${数量}" aria-label="卖几件">` : ""}\n    </div>`;
       });
       return `<div class="xp-物">\n      <div class="xp-物-头"><span class="xp-物-名">批量卖给系统商店</span></div>\n      <div class="xp-钮组">${图标钮("对勾", "把能卖的都勾上", {
@@ -13527,13 +13923,13 @@ var __webpack_modules__ = {
         动作: "批量卖"
       }, "xp-主", "卖出")}${图标钮("关闭", "不卖了", {
         动作: "取消编辑"
-      }, "", "取消")}</div>\n      </div>\n    </div>\n    <div class="xp-提示">系统按估价的 ${Math.round(___WEBPACK_IMPORTED_MODULE_42__["回收折扣"] * 100)}% 回收，立刻到账，下一次回复时告诉 AI 一声。件数默认是全部，可以改少。带效果的东西卖掉前想一想；想卖高价去「黑市」。</div>`;
+      }, "", "取消")}</div>\n      </div>\n    </div>\n    <div class="xp-提示">系统按估价的 ${Math.round(___WEBPACK_IMPORTED_MODULE_43__["回收折扣"] * 100)}% 回收，立刻到账，下一次回复时告诉 AI 一声。件数默认是全部，可以改少。带效果的东西卖掉前想一想；想卖高价去「黑市」。</div>`;
     }
     function 物品页(状态, 变量) {
       const 身份 = 变量.系统?.路线 === "考官" ? 变量.考官 : 变量.玩家;
       const 背包 = 身份?.背包 ?? {};
-      const 估价表 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])().估价;
-      const 货架 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])()?.货架 ?? [];
+      const 估价表 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])().估价;
+      const 货架 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])()?.货架 ?? [];
       const 估价 = 名 => Number(背包[名]?.价值) || 估价表[名] || 货架.find(项 => 项.名 === 名)?.价格;
       const 没估 = Object.keys(背包).filter(名 => !估价(名)).length;
       if (状态.编辑 === "批量卖") return 批量卖页(背包, 估价);
@@ -13542,8 +13938,8 @@ var __webpack_modules__ = {
         const 正在编辑 = 状态.编辑 === `物品:${名}`;
         const 估 = 估价(名);
         return `<div class="xp-物" data-物品="${文本(名)}">\n      <div class="xp-物-头"><span class="xp-物-名">${(0, 
-        ___WEBPACK_IMPORTED_MODULE_18__["物品图"])(物品.类型, 名)}${文本(名)}</span><span class="xp-物-量">×${数字(数量)}</span>${物品.类型 ? `<span class="xp-签">${文本(物品.类型)}</span>` : ""}</div>\n      ${物品.描述 ? `<div class="xp-物-述">${文本(物品.描述)}</div>` : ""}\n      ${物品.效果 ? `<div class="xp-物-效">效果：${文本(物品.效果)}</div>` : ""}\n      <div class="xp-注 xp-价值">${___WEBPACK_IMPORTED_MODULE_45__["图标"].钱币}${估 ? `价值约 ${数字(估)} 一件 · 系统回收 ${数字((0, 
-        ___WEBPACK_IMPORTED_MODULE_42__["回收价"])(估))} 一件` : "价值：还没估"}</div>\n      ${正在编辑 ? `${物品表单("xp-改", 物品, false, 变量.系统?._作弊 ? {
+        ___WEBPACK_IMPORTED_MODULE_19__["物品图"])(物品.类型, 名)}${文本(名)}</span><span class="xp-物-量">×${数字(数量)}</span>${物品.类型 ? `<span class="xp-签">${文本(物品.类型)}</span>` : ""}</div>\n      ${物品.描述 ? `<div class="xp-物-述">${文本(物品.描述)}</div>` : ""}\n      ${物品.效果 ? `<div class="xp-物-效">效果：${文本(物品.效果)}</div>` : ""}\n      <div class="xp-注 xp-价值">${___WEBPACK_IMPORTED_MODULE_46__["图标"].钱币}${估 ? `价值约 ${数字(估)} 一件 · 系统回收 ${数字((0, 
+        ___WEBPACK_IMPORTED_MODULE_43__["回收价"])(估))} 一件` : "价值：还没估"}</div>\n      ${正在编辑 ? `${物品表单("xp-改", 物品, false, 变量.系统?._作弊 ? {
           名
         } : null)}<div class="xp-钮组">${图标钮("对勾", "保存", {
           动作: "改物品",
@@ -13551,8 +13947,8 @@ var __webpack_modules__ = {
         }, "xp-主")}${图标钮("关闭", "取消", {
           动作: "取消编辑"
         })}</div>` : `<div class="xp-钮组">\n              <input class="xp-in xp-数" data-输入="丢弃数量" type="number" inputmode="numeric" min="1" max="${数量}" value="1" aria-label="几件（丢弃、出售都按这个数）">\n              ${估 && !(0, 
-        ___WEBPACK_IMPORTED_MODULE_42__["系统不收"])(名, 物品) ? 图标钮("钱币", `按左边的件数卖给系统，一件 ${(0, 
-        ___WEBPACK_IMPORTED_MODULE_42__["回收价"])(估)}，立刻到账`, {
+        ___WEBPACK_IMPORTED_MODULE_43__["系统不收"])(名, 物品) ? 图标钮("钱币", `按左边的件数卖给系统，一件 ${(0, 
+        ___WEBPACK_IMPORTED_MODULE_43__["回收价"])(估)}，立刻到账`, {
           动作: "背包出售",
           物品: 名
         }, "", "卖") : ""}\n              ${图标钮("垃圾桶", "丢掉左边填的数量", {
@@ -13591,7 +13987,7 @@ var __webpack_modules__ = {
       }, "", "批量卖") : ""}${没估 ? 图标钮("眼睛", `给还没估价的 ${没估} 件估个价（会调用一次模型）`, {
         动作: "系统估价"
       }, "", `估价（${没估} 件）`) : ""}</div>` : "";
-      return `${估价钮}${列表.join("") || `<div class="xp-空">背包是空的。</div>`}${添加}\n    <div class="xp-提示">数量框里填要丢几个（最多就是你有的数量），再点垃圾桶。「卖」是按估价的 ${Math.round(___WEBPACK_IMPORTED_MODULE_42__["回收折扣"] * 100)}% 卖给系统商店，立刻到账；想卖高价，去「黑市」摆摊或挂拍卖。丢掉、卖掉、送人都会在下一次回复时告诉 AI 一声；送人时对方收不收、怎么反应由 AI 演，对方不在场就是下次见面时交给 TA。</div>`;
+      return `${估价钮}${列表.join("") || `<div class="xp-空">背包是空的。</div>`}${添加}\n    <div class="xp-提示">数量框里填要丢几个（最多就是你有的数量），再点垃圾桶。「卖」是按估价的 ${Math.round(___WEBPACK_IMPORTED_MODULE_43__["回收折扣"] * 100)}% 卖给系统商店，立刻到账；想卖高价，去「黑市」摆摊或挂拍卖。丢掉、卖掉、送人都会在下一次回复时告诉 AI 一声；送人时对方收不收、怎么反应由 AI 演，对方不在场就是下次见面时交给 TA。</div>`;
     }
     function 购物车明细(状态, 店, 加价) {
       return Object.entries(状态.购物车).map(([名, 数]) => {
@@ -13604,13 +14000,13 @@ var __webpack_modules__ = {
       }).filter(项 => 项 !== null);
     }
     function 商店页(状态, 变量) {
-      const 店 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])();
-      const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])();
-      const 加价 = (0, ___WEBPACK_IMPORTED_MODULE_43__["副本加价"])(变量);
+      const 店 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])();
+      const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])();
+      const 加价 = (0, ___WEBPACK_IMPORTED_MODULE_44__["副本加价"])(变量);
       const 身份 = 变量.系统?.路线 === "考官" ? 变量.考官 : 变量.玩家;
       const 筹码 = Number(身份?.筹码) || 0;
-      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_38__["工坊状态"])();
-      const 过期 = 店 && 店.标记 !== (0, ___WEBPACK_IMPORTED_MODULE_43__["刷新标记"])(变量);
+      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_39__["工坊状态"])();
+      const 过期 = 店 && 店.标记 !== (0, ___WEBPACK_IMPORTED_MODULE_44__["刷新标记"])(变量);
       const 车 = 购物车明细(状态, 店, 加价);
       const 格子 = (店?.货架 ?? []).map((项, 序号) => {
         const 在车 = 车.find(一 => 一.项.名 === 项.名)?.数量 ?? 0;
@@ -13629,17 +14025,17 @@ var __webpack_modules__ = {
           变: "1"
         }, "", "加入");
         return `<div class="xp-货格" data-商品="${序号}" data-在车="${在车 > 0 ? "是" : "否"}">\n        <div class="xp-货格-身 xp-可点" role="button" tabindex="0" data-动作="展开货" data-名="${文本(项.名)}" aria-expanded="${展开}">\n          <div class="xp-货格-名">${(0, 
-        ___WEBPACK_IMPORTED_MODULE_18__["物品图"])(项.类型, 项.名)}${文本(项.名)}</div>\n          <div class="xp-货格-签"><span class="xp-签">${文本(项.类型)}</span><span class="xp-货格-余">余 ${项.库存}</span></div>\n          ${项.效果 ? `<div class="xp-货格-效" data-开="${展开 ? "是" : "否"}">${文本(项.效果)}</div>` : ""}\n          ${展开 && 项.描述 ? `<div class="xp-物-效">${文本(项.描述)}</div>` : ""}\n        </div>\n        <div class="xp-货格-底"><span class="xp-物-量">${数字(项.价格 * 加价)}</span>${操作}</div>\n      </div>`;
+        ___WEBPACK_IMPORTED_MODULE_19__["物品图"])(项.类型, 项.名)}${文本(项.名)}</div>\n          <div class="xp-货格-签"><span class="xp-签">${文本(项.类型)}</span><span class="xp-货格-余">余 ${项.库存}</span></div>\n          ${项.效果 ? `<div class="xp-货格-效" data-开="${展开 ? "是" : "否"}">${文本(项.效果)}</div>` : ""}\n          ${展开 && 项.描述 ? `<div class="xp-物-效">${文本(项.描述)}</div>` : ""}\n        </div>\n        <div class="xp-货格-底"><span class="xp-物-量">${数字(项.价格 * 加价)}</span>${操作}</div>\n      </div>`;
       }).join("");
       const 件数 = _.sumBy(车, 一 => 一.数量);
       const 合计 = Math.round(_.sumBy(车, 一 => 一.单价 * 一.数量));
       const 余额 = 筹码 - 合计;
-      const 结算条 = 车.length ? `<div class="xp-贴底 xp-结算" data-够="${余额 >= 0 ? "是" : "否"}">\n        <div class="xp-结算-字">${___WEBPACK_IMPORTED_MODULE_45__["图标"].购物车}<span>${车.length} 样 ${件数} 件 · 合计 <b>${数字(合计)}</b><br>${余额 >= 0 ? `结算后余额 <b>${数字(余额)}</b>` : `<b class="xp-缺">还差 ${数字(-余额)}</b>`}</span></div>\n        <div class="xp-钮组">${图标钮("垃圾桶", "清空购物车", {
+      const 结算条 = 车.length ? `<div class="xp-贴底 xp-结算" data-够="${余额 >= 0 ? "是" : "否"}">\n        <div class="xp-结算-字">${___WEBPACK_IMPORTED_MODULE_46__["图标"].购物车}<span>${车.length} 样 ${件数} 件 · 合计 <b>${数字(合计)}</b><br>${余额 >= 0 ? `结算后余额 <b>${数字(余额)}</b>` : `<b class="xp-缺">还差 ${数字(-余额)}</b>`}</span></div>\n        <div class="xp-钮组">${图标钮("垃圾桶", "清空购物车", {
         动作: "清空购物车"
       })}${余额 >= 0 ? 图标钮("对勾", "一起结账", {
         动作: "结账"
       }, "xp-主", "结账") : ""}</div>\n      </div>` : "";
-      return `\n    ${加价 > 1 ? `<div class="xp-提示" data-要紧="是">副本里买东西是 ${加价} 倍价，格子里的价格已经算进去了。</div>` : ""}\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_45__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span></div>` : ""}\n    ${过期 ? '<div class="xp-提示" data-要紧="是">你升了阶或进了新副本，这批货还是之前的。</div>' : ""}\n    ${店 ? `<div class="xp-格子">${格子}</div>` : '<div class="xp-空">商店还没上货。</div>'}\n    <div class="xp-钮组">\n      ${图标钮("刷新", "换一批货（会调用一次模型）", {
+      return `\n    ${加价 > 1 ? `<div class="xp-提示" data-要紧="是">副本里买东西是 ${加价} 倍价，格子里的价格已经算进去了。</div>` : ""}\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_46__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span></div>` : ""}\n    ${过期 ? '<div class="xp-提示" data-要紧="是">你升了阶或进了新副本，这批货还是之前的。</div>' : ""}\n    ${店 ? `<div class="xp-格子">${格子}</div>` : '<div class="xp-空">商店还没上货。</div>'}\n    <div class="xp-钮组">\n      ${图标钮("刷新", "换一批货（会调用一次模型）", {
         动作: "刷新货架"
       }, "", 店 ? "换一批" : "上货")}\n      ${开关钮("刷新", "升阶或进副本时自动换一批货（会调用一次模型）", 设置.商店自动刷新, {
         动作: "商店自动"
@@ -13661,16 +14057,16 @@ var __webpack_modules__ = {
       const 我的 = 身份?.背包 ?? {};
       const 名册 = _.isPlainObject(变量.人物) ? 变量.人物 : {};
       const 对象们 = _.uniq([ ...Object.entries(名册).filter(([, 短]) => 短.存活 !== false).map(([名]) => 名), ...Object.keys(_.isPlainObject(变量.关系) ? 变量.关系 : {}) ]);
-      const 意向 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取意向"])();
+      const 意向 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取意向"])();
       if (意向) {
         return `<div class="xp-物 xp-待"><div class="xp-物-头"><span class="xp-物-名">${文本(意向.方式)}：${文本(意向.对象)}</span><span class="xp-签">等下一次回复</span></div>\n      <div class="xp-物-述">${文本((0, 
-        ___WEBPACK_IMPORTED_MODULE_43__["意向通知"])(意向))}</div>\n      <div class="xp-钮组">${图标钮("关闭", "撤回（只是不再记账；已经告诉 AI 的那句话收不回）", {
+        ___WEBPACK_IMPORTED_MODULE_44__["意向通知"])(意向))}</div>\n      <div class="xp-钮组">${图标钮("关闭", "撤回（只是不再记账；已经告诉 AI 的那句话收不回）", {
           动作: "撤回意向"
         }, "", "撤回")}</div></div>\n      <div class="xp-提示">下一次回复落地后，脚本看你的背包和筹码怎么变了，判断成没成，并替对方记账。</div>`;
       }
       if (对象们.length === 0) return '<div class="xp-空">还没有能交易的人。<br>剧情里认识的人和人物档案里的人会出现在这里。</div>';
       const 对象 = 状态.交易对象 && 对象们.includes(状态.交易对象) ? 状态.交易对象 : 对象们[0];
-      const 对方 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取他人背包"])(对象);
+      const 对方 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取他人背包"])(对象);
       const 物品行 = (背包, 键) => Object.entries(背包).map(([名, 项]) => `<div class="xp-行"><div class="xp-行-值">${文本(名)} <span class="xp-物-量">×${数字(项.数量 ?? 1)}</span>${项.效果 ? `<div class="xp-注">${文本(项.效果)}</div>` : ""}</div><input class="xp-in xp-数" data-${键}="${文本(名)}" type="number" inputmode="numeric" min="0" max="${Number(项.数量 ?? 1)}" value="0" aria-label="数量"></div>`).join("") || '<div class="xp-提示" data-要紧="是">空的。</div>';
       return `\n    <div class="xp-编辑"><select class="xp-in" data-动作变更="交易对象" aria-label="和谁">${对象们.map(名 => `<option ${名 === 对象 ? "selected" : ""}>${文本(名)}</option>`).join("")}</select></div>\n    ${选项组("交易方式", "方式", [ "交易", "抢夺" ], 状态.交易方式)}\n    <div class="xp-节">${文本(对象)}身上</div>\n    ${对方 ? 物品行(对方, "要") : `<div class="xp-提示">还不知道 TA 身上有什么。第一次看要调用一次模型，结果会记下来。</div>${图标钮("眼睛", "看看 TA 身上有什么（会调用一次模型）", {
         动作: "看背包",
@@ -13681,16 +14077,16 @@ var __webpack_modules__ = {
       }, "xp-主", 状态.交易方式 === "抢夺" ? "动手" : "提出")}</div>\n    <div class="xp-提示">这里只是把你的打算告诉 AI：对方答不答应、讨价还价、抢没抢到，都在下一次回复里演出来。成了以后你的背包和筹码由 AI 改，对方那边由脚本记账。</div>`;
     }
     function 拍品卡(项, 可交易, 我的名) {
-      const 领先 = (0, ___WEBPACK_IMPORTED_MODULE_42__["领先者"])(项);
+      const 领先 = (0, ___WEBPACK_IMPORTED_MODULE_43__["领先者"])(项);
       const 最近 = 项.出价.slice(-3).reverse();
-      const 头 = `<div class="xp-物-头"><span class="xp-物-名">${(0, ___WEBPACK_IMPORTED_MODULE_18__["物品图"])(项.类型, 项.名)}${文本(项.名)}${项.数量 > 1 ? ` ×${项.数量}` : ""}</span><span class="xp-签">${文本(项.类型 || "其他")}</span><span class="xp-物-量">${数字((0, 
-      ___WEBPACK_IMPORTED_MODULE_42__["当前价"])(项))}</span></div>`;
+      const 头 = `<div class="xp-物-头"><span class="xp-物-名">${(0, ___WEBPACK_IMPORTED_MODULE_19__["物品图"])(项.类型, 项.名)}${文本(项.名)}${项.数量 > 1 ? ` ×${项.数量}` : ""}</span><span class="xp-签">${文本(项.类型 || "其他")}</span><span class="xp-物-量">${数字((0, 
+      ___WEBPACK_IMPORTED_MODULE_43__["当前价"])(项))}</span></div>`;
       const 底 = [ `卖家：${项.我的 ? "你" : 文本(项.卖家)}`, 项.状态 === "竞拍中" ? 领先 ? `领先：${领先 === 我的名 ? "你" : 文本(领先)}` : `起拍 ${数字(项.起拍)}，还没人出价` : 文本(项.结果 ?? 项.状态), 项.状态 === "竞拍中" ? `再刷新 ${项.剩} 次行情落槌` : "" ].filter(Boolean).join(" · ");
       const 出价记录 = 最近.length ? `<div class="xp-注">${最近.map(次 => `${次.谁 === 我的名 ? "你" : 文本(次.谁)} 出 ${数字(次.价)}${次.话 ? `：“${文本(次.话)}”` : ""}`).join("<br>")}</div>` : "";
       let 操作 = "";
       if (项.状态 === "竞拍中" && 可交易) {
         if (项.我的) {
-          操作 = 项.出价.length ? 图标钮("拍卖", `按现在的最高价 ${(0, ___WEBPACK_IMPORTED_MODULE_42__["当前价"])(项)} 落槌`, {
+          操作 = 项.出价.length ? 图标钮("拍卖", `按现在的最高价 ${(0, ___WEBPACK_IMPORTED_MODULE_43__["当前价"])(项)} 落槌`, {
             动作: "立即落槌",
             号: 项.号
           }, "", "现在落槌") : 图标钮("撤销", "撤回，放回背包", {
@@ -13699,7 +14095,7 @@ var __webpack_modules__ = {
           }, "", "撤拍");
         } else if (领先 !== 我的名) {
           操作 = `<input class="xp-in xp-数" data-输入="出价" type="number" inputmode="numeric" min="${(0, 
-          ___WEBPACK_IMPORTED_MODULE_42__["最低出价"])(项)}" value="${(0, ___WEBPACK_IMPORTED_MODULE_42__["最低出价"])(项)}" aria-label="出多少">${图标钮("拍卖", "出价（落槌时才扣筹码，到时不够算违约）", {
+          ___WEBPACK_IMPORTED_MODULE_43__["最低出价"])(项)}" value="${(0, ___WEBPACK_IMPORTED_MODULE_43__["最低出价"])(项)}" aria-label="出多少">${图标钮("拍卖", "出价（落槌时才扣筹码，到时不够算违约）", {
             动作: "出价",
             号: 项.号
           }, "xp-主", "出价")}`;
@@ -13710,25 +14106,25 @@ var __webpack_modules__ = {
       return `<div class="xp-物 xp-拍" data-状态="${项.状态}">${头}\n    ${项.效果 ? `<div class="xp-物-述">${文本(项.效果)}</div>` : ""}\n    ${项.描述 ? `<div class="xp-物-效">${文本(项.描述)}</div>` : ""}\n    <div class="xp-注">${底}</div>${出价记录}\n    ${操作 ? `<div class="xp-钮组">${操作}</div>` : ""}</div>`;
     }
     function 黑市页(状态, 变量) {
-      if (变量.系统?.路线 !== "玩家") return `<div class="xp-空">${文本((0, ___WEBPACK_IMPORTED_MODULE_42__["黑市开不开"])(变量))}</div>`;
-      const 黑 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])();
-      const 关 = (0, ___WEBPACK_IMPORTED_MODULE_42__["黑市开不开"])(变量);
+      if (变量.系统?.路线 !== "玩家") return `<div class="xp-空">${文本((0, ___WEBPACK_IMPORTED_MODULE_43__["黑市开不开"])(变量))}</div>`;
+      const 黑 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])();
+      const 关 = (0, ___WEBPACK_IMPORTED_MODULE_43__["黑市开不开"])(变量);
       const 可交易 = 关 === null;
       const 我 = 变量.玩家 ?? {};
       const 我的名 = String(我.姓名 ?? "玩家");
       const 背包 = _.isPlainObject(我.背包) ? 我.背包 : {};
       const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
-      const 场 = (0, ___WEBPACK_IMPORTED_MODULE_42__["拍卖场"])(轮次);
-      const 货架价 = 名 => (0, ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])()?.货架.find(项 => 项.名 === 名)?.价格;
+      const 场 = (0, ___WEBPACK_IMPORTED_MODULE_43__["拍卖场"])(轮次);
+      const 货架价 = 名 => (0, ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])()?.货架.find(项 => 项.名 === 名)?.价格;
       const 头 = `${关 ? `<div class="xp-提示" data-要紧="是">${文本(关)}现在只能看，不能买卖。</div>` : ""}\n    ${选项组("黑市分页", "分页", [ "地摊", "拍卖", "我的" ], 状态.黑市分页)}`;
       if (状态.黑市分页 === "拍卖") {
         const 在拍 = 黑.拍品.filter(项 => 项.状态 === "竞拍中");
         const 别人的 = 在拍.filter(项 => !项.我的);
         const 结束 = 黑.拍品.filter(项 => 项.状态 !== "竞拍中").reverse();
         const 行情 = 黑.行情.slice(-12).reverse();
-        return `${头}\n      <div class="xp-提示">${场 === "拍卖行" ? `现在由清算所的拍卖行主持：保真、有担保；成交时向卖家抽 ${Math.round(___WEBPACK_IMPORTED_MODULE_42__["手续费率"] * 100)}% 手续费。` : `第 3 轮以前只有黑市里的小拍卖：不收手续费，也没人担保——拍到手的东西有可能货不对板（约 ${___WEBPACK_IMPORTED_MODULE_42__["不对板概率"]}%）。第 3 轮起清算所的拍卖行开张。`}</div>\n      ${可交易 ? `<div class="xp-钮组">${图标钮("刷新", "刷新一次行情：别人出价、新拍品、有没有人来逛你的摊（会调用一次模型）", {
+        return `${头}\n      <div class="xp-提示">${场 === "拍卖行" ? `现在由清算所的拍卖行主持：保真、有担保；成交时向卖家抽 ${Math.round(___WEBPACK_IMPORTED_MODULE_43__["手续费率"] * 100)}% 手续费。` : `第 3 轮以前只有黑市里的小拍卖：不收手续费，也没人担保——拍到手的东西有可能货不对板（约 ${___WEBPACK_IMPORTED_MODULE_43__["不对板概率"]}%）。第 3 轮起清算所的拍卖行开张。`}</div>\n      ${可交易 ? `<div class="xp-钮组">${图标钮("刷新", "刷新一次行情：别人出价、新拍品、有没有人来逛你的摊（会调用一次模型）", {
           动作: "刷新行情"
-        }, "xp-主", "刷新行情")}</div>` : ""}\n      <div class="xp-节">正在拍（${在拍.length}）</div>\n      ${在拍.map(项 => 拍品卡(项, 可交易, 我的名)).join("") || '<div class="xp-空">还没有拍品。刷新一次行情会有人挂东西出来；你也可以到「我的」里把背包里的东西挂上去。</div>'}\n      ${别人的.length === 0 && 在拍.length > 0 ? '<div class="xp-提示" data-要紧="是">现在只有你挂的东西。刷新行情时会有别人挂新的。</div>' : ""}\n      ${结束.length ? 折叠(`已落槌（${结束.length}）`, 结束.map(项 => 拍品卡(项, false, 我的名)).join(""), "拍卖", "已落槌") : ""}\n      ${行情.length ? 折叠("黑市里的动静（最新的在上）", `<div class="xp-码">${行情.map(文本).join("\n")}</div>`, "脉搏", "行情") : ""}\n      <div class="xp-提示">每刷新一次行情，正在拍的东西过一轮，过满 ${___WEBPACK_IMPORTED_MODULE_42__["拍卖轮数"]} 轮落槌，价高者得。你的出价落槌时才扣筹码，到时候不够就算违约。买到的东西可以再挂出去卖（倒卖）。</div>`;
+        }, "xp-主", "刷新行情")}</div>` : ""}\n      <div class="xp-节">正在拍（${在拍.length}）</div>\n      ${在拍.map(项 => 拍品卡(项, 可交易, 我的名)).join("") || '<div class="xp-空">还没有拍品。刷新一次行情会有人挂东西出来；你也可以到「我的」里把背包里的东西挂上去。</div>'}\n      ${别人的.length === 0 && 在拍.length > 0 ? '<div class="xp-提示" data-要紧="是">现在只有你挂的东西。刷新行情时会有别人挂新的。</div>' : ""}\n      ${结束.length ? 折叠(`已落槌（${结束.length}）`, 结束.map(项 => 拍品卡(项, false, 我的名)).join(""), "拍卖", "已落槌") : ""}\n      ${行情.length ? 折叠("黑市里的动静（最新的在上）", `<div class="xp-码">${行情.map(文本).join("\n")}</div>`, "脉搏", "行情") : ""}\n      <div class="xp-提示">每刷新一次行情，正在拍的东西过一轮，过满 ${___WEBPACK_IMPORTED_MODULE_43__["拍卖轮数"]} 轮落槌，价高者得。你的出价落槌时才扣筹码，到时候不够就算违约。买到的东西可以再挂出去卖（倒卖）。</div>`;
       }
       if (状态.黑市分页 === "我的") {
         const 我的拍 = 黑.拍品.filter(项 => 项.我的 && 项.状态 === "竞拍中");
@@ -13751,7 +14147,7 @@ var __webpack_modules__ = {
         const 系统卖 = 物品们.map(([名, 物]) => {
           const 估 = Number(物.价值) || 黑.估价[名] || 货架价(名);
           return `<div class="xp-行" data-物品="${文本(名)}"><div class="xp-行-值">${文本(名)} <span class="xp-物-量">×${数字(物.数量 ?? 1)}</span><div class="xp-注">${估 ? `估价 ${数字(估)}，系统给 ${数字((0, 
-          ___WEBPACK_IMPORTED_MODULE_42__["回收价"])(估))} 一件` : "还没估价"}</div></div>${估 ? `<input class="xp-in xp-数" data-输入="回收数量" type="number" inputmode="numeric" min="1" max="${Number(物.数量 ?? 1)}" value="1" aria-label="卖几件">${图标钮("钱币", `卖给系统，立刻到账`, {
+          ___WEBPACK_IMPORTED_MODULE_43__["回收价"])(估))} 一件` : "还没估价"}</div></div>${估 ? `<input class="xp-in xp-数" data-输入="回收数量" type="number" inputmode="numeric" min="1" max="${Number(物.数量 ?? 1)}" value="1" aria-label="卖几件">${图标钮("钱币", `卖给系统，立刻到账`, {
             动作: "卖给系统",
             物品: 名
           }, "", "卖")}` : ""}</div>`;
@@ -13759,9 +14155,9 @@ var __webpack_modules__ = {
         const 没估 = 物品们.filter(([名, 物]) => !Number(物.价值) && !黑.估价[名] && !货架价(名)).length;
         return `${头}\n      <div class="xp-节">把东西挂出去</div>\n      ${可交易 ? 上架 : '<div class="xp-提示" data-要紧="是">回到间歇期才能摆摊、挂拍卖。</div>'}\n      <div class="xp-节">我的地摊（${黑.我的摊.length}）</div>\n      ${摊 || '<div class="xp-空">没摆东西。</div>'}\n      <div class="xp-提示">摆出去的东西先从背包里拿出来；刷新行情时会有人来逛，标价合适就有人买走，太贵会有人还价。</div>\n      <div class="xp-节">我挂的拍卖（${我的拍.length}）</div>\n      ${我的拍.map(项 => 拍品卡(项, 可交易, 我的名)).join("") || '<div class="xp-空">没挂拍卖。</div>'}\n      ${折叠("卖给系统商店（折价，立刻到账）", `${系统卖 || '<div class="xp-提示" data-要紧="是">背包是空的。</div>'}\n         ${没估 ? `<div class="xp-钮组">${图标钮("眼睛", `给还没估价的 ${没估} 件估个价（会调用一次模型）`, {
           动作: "系统估价"
-        }, "", `估价（${没估} 件）`)}</div>` : ""}\n         <div class="xp-提示">系统按估价的 ${Math.round(___WEBPACK_IMPORTED_MODULE_42__["回收折扣"] * 100)}% 回收，副本里外都能卖。商店货架上有的、在黑市买进来的，按那个价估；其他的要先估价。</div>`, "钱币", "卖给系统")}`;
+        }, "", `估价（${没估} 件）`)}</div>` : ""}\n         <div class="xp-提示">系统按估价的 ${Math.round(___WEBPACK_IMPORTED_MODULE_43__["回收折扣"] * 100)}% 回收，副本里外都能卖。商店货架上有的、在黑市买进来的，按那个价估；其他的要先估价。</div>`, "钱币", "卖给系统")}`;
       }
-      const 摊们 = 黑.地摊.map((摊, 摊序) => `<div class="xp-物 xp-摊"><div class="xp-物-头"><span class="xp-物-名">${___WEBPACK_IMPORTED_MODULE_45__["图标"].摊位}${文本(摊.摊主)}</span></div>\n        ${摊.吆喝 ? `<div class="xp-物-述">“${文本(摊.吆喝)}”</div>` : ""}\n        ${摊.货.map((货, 货序) => `<div class="xp-货" data-摊="${摊序}" data-货="${货序}">\n              <div class="xp-物-头"><span class="xp-物-名">${文本(货.名)}</span><span class="xp-签">${文本(货.类型)}</span><span class="xp-物-量">${货.议价?.价 ? `<s>${数字(货.价格)}</s> ${数字(货.议价.价)}` : 数字(货.价格)}</span></div>\n              ${货.效果 ? `<div class="xp-物-述">${文本(货.效果)}</div>` : ""}\n              ${货.描述 ? `<div class="xp-物-效">${文本(货.描述)}</div>` : ""}\n              ${货.议价 ? `<div class="xp-注">${文本(摊.摊主)}：“${文本(货.议价.话)}”${货.议价.价 ? "" : "（不肯让）"}</div>` : ""}\n              ${可交易 ? `<div class="xp-钮组">\n                      <input class="xp-in xp-数" data-输入="购买数量" type="number" inputmode="numeric" min="1" max="${货.库存}" value="1" aria-label="买几个">${图标钮("购物车", `按 ${货.议价?.价 ?? 货.价格} 一件买下`, {
+      const 摊们 = 黑.地摊.map((摊, 摊序) => `<div class="xp-物 xp-摊"><div class="xp-物-头"><span class="xp-物-名">${___WEBPACK_IMPORTED_MODULE_46__["图标"].摊位}${文本(摊.摊主)}</span></div>\n        ${摊.吆喝 ? `<div class="xp-物-述">“${文本(摊.吆喝)}”</div>` : ""}\n        ${摊.货.map((货, 货序) => `<div class="xp-货" data-摊="${摊序}" data-货="${货序}">\n              <div class="xp-物-头"><span class="xp-物-名">${文本(货.名)}</span><span class="xp-签">${文本(货.类型)}</span><span class="xp-物-量">${货.议价?.价 ? `<s>${数字(货.价格)}</s> ${数字(货.议价.价)}` : 数字(货.价格)}</span></div>\n              ${货.效果 ? `<div class="xp-物-述">${文本(货.效果)}</div>` : ""}\n              ${货.描述 ? `<div class="xp-物-效">${文本(货.描述)}</div>` : ""}\n              ${货.议价 ? `<div class="xp-注">${文本(摊.摊主)}：“${文本(货.议价.话)}”${货.议价.价 ? "" : "（不肯让）"}</div>` : ""}\n              ${可交易 ? `<div class="xp-钮组">\n                      <input class="xp-in xp-数" data-输入="购买数量" type="number" inputmode="numeric" min="1" max="${货.库存}" value="1" aria-label="买几个">${图标钮("购物车", `按 ${货.议价?.价 ?? 货.价格} 一件买下`, {
         动作: "地摊买",
         摊: String(摊序),
         货: String(货序)
@@ -13788,16 +14184,16 @@ var __webpack_modules__ = {
     function 赌场本钱(变量) {
       const 身份 = 变量.系统?.路线 === "考官" ? 变量.考官 : 变量.玩家;
       return {
-        底注: (0, ___WEBPACK_IMPORTED_MODULE_7__["最低下注"])(Number(变量.世界?.当前洗牌轮次) || 1, (0, 
-        ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])().难度),
+        底注: (0, ___WEBPACK_IMPORTED_MODULE_8__["最低下注"])(Number(变量.世界?.当前洗牌轮次) || 1, (0, 
+        ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])().难度),
         筹码: Math.max(0, Math.floor(Number(身份?.筹码) || 0))
       };
     }
     function 赌场生还题(变量) {
-      const 排 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取排行"])();
+      const 排 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取排行"])();
       const 名字们 = 排 ? [ "玩家榜", "考官榜" ].flatMap(榜 => (排[榜] ?? []).map((项, 序) => 项.是你 ? "" : (0, 
-      ___WEBPACK_IMPORTED_MODULE_40__["榜上名字"])(项, 序 + 1, 榜)).filter(名 => 名 && !名.includes("**"))) : [];
-      return (0, ___WEBPACK_IMPORTED_MODULE_7__["生还题目"])(变量, 名字们);
+      ___WEBPACK_IMPORTED_MODULE_41__["榜上名字"])(项, 序 + 1, 榜)).filter(名 => 名 && !名.includes("**"))) : [];
+      return (0, ___WEBPACK_IMPORTED_MODULE_8__["生还题目"])(变量, 名字们);
     }
     function 格转注(桌, 格) {
       if (桌 === "骰宝") {
@@ -13834,24 +14230,24 @@ var __webpack_modules__ = {
       };
     }
     function 赌场页(状态, 变量) {
-      const 关 = (0, ___WEBPACK_IMPORTED_MODULE_7__["赌场开不开"])(变量);
+      const 关 = (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场开不开"])(变量);
       if (关) return `<div class="xp-空">${文本(关)}</div>`;
       const {底注, 筹码} = 赌场本钱(变量);
-      return (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场页面"])({
+      return (0, ___WEBPACK_IMPORTED_MODULE_9__["赌场页面"])({
         考官线: 变量.系统?.路线 === "考官",
         底注,
         筹码,
-        账: (0, ___WEBPACK_IMPORTED_MODULE_36__["读取赌场账"])((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.楼层 ?? 0),
+        账: (0, ___WEBPACK_IMPORTED_MODULE_37__["读取赌场账"])((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.楼层 ?? 0),
         桌: 状态.赌桌,
         流水: 状态.赌场流水,
         牌局,
         生还题们: 状态.赌桌.桌 === "生还" ? 赌场生还题(变量) : [],
-        生还注们: (0, ___WEBPACK_IMPORTED_MODULE_36__["读取生还盘口"])(),
+        生还注们: (0, ___WEBPACK_IMPORTED_MODULE_37__["读取生还盘口"])(),
         省: (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])().省电 || Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
       });
     }
     function 背包页(状态, 变量) {
-      const 按钮 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="背包分页" data-值="${名}" data-选中="${状态.背包分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][图]}<span>${名}</span></div>`;
+      const 按钮 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="背包分页" data-值="${名}" data-选中="${状态.背包分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][图]}<span>${名}</span></div>`;
       const 导航 = `<div class="xp-钮组 xp-分页">${按钮("背包", "背包")}${按钮("商店", "购物车")}${按钮("黑市", "摊位")}${按钮("赌场", "骰子")}${按钮("交易", "交换")}</div>`;
       if (状态.背包分页 === "黑市") return 导航 + 黑市页(状态, 变量);
       if (状态.背包分页 === "赌场") return 导航 + 赌场页(状态, 变量);
@@ -13860,13 +14256,13 @@ var __webpack_modules__ = {
       return 导航 + 物品页(状态, 变量);
     }
     const 表面栏目 = [ "别名", "性别", "年龄", "种族", "国籍", "身份", "所属组织", "对局次数", "外貌" ];
-    const 剧透栏目 = ___WEBPACK_IMPORTED_MODULE_37__["档案栏目"].filter(栏 => ![ "姓名", "阶级", "筹码", "当前状态", ...表面栏目 ].includes(栏));
+    const 剧透栏目 = ___WEBPACK_IMPORTED_MODULE_38__["档案栏目"].filter(栏 => ![ "姓名", "阶级", "筹码", "当前状态", ...表面栏目 ].includes(栏));
     function 亲密框(已有) {
-      const 文字 = ___WEBPACK_IMPORTED_MODULE_37__["亲密栏目"].map(栏 => `${栏}: ${已有?.[栏] ?? ""}`).join("\n");
+      const 文字 = ___WEBPACK_IMPORTED_MODULE_38__["亲密栏目"].map(栏 => `${栏}: ${已有?.[栏] ?? ""}`).join("\n");
       return 折叠(已有 && Object.keys(已有).length ? "亲密设定（成人向，已写）" : "亲密设定（成人向，可不写）", `<div class="xp-提示">每行“栏目: 内容”，写了哪栏算哪栏，空着的不算；明确写成未成年的人物不能写。只在 NSFW 模式或你在设置里选“总是”时、TA 在场或组队时才发给 AI。</div>\n     <textarea class="xp-in xp-高" data-输入="亲密文字">${文本(文字)}</textarea>`, "心", "亲密框");
     }
     function 档案转文字(档案) {
-      return ___WEBPACK_IMPORTED_MODULE_37__["档案栏目"].filter(栏 => 栏 !== "背景" || 档案.背景).map(栏 => `${栏}: ${档案[栏] ?? ""}`).join("\n");
+      return ___WEBPACK_IMPORTED_MODULE_38__["档案栏目"].filter(栏 => 栏 !== "背景" || 档案.背景).map(栏 => `${栏}: ${档案[栏] ?? ""}`).join("\n");
     }
     function 档案正文(档案, 名, 可攻略) {
       const 带链 = (栏, 值) => 值.split("\n").map(行 => {
@@ -13874,15 +14270,15 @@ var __webpack_modules__ = {
         const 头 = (段[0] ?? "").trim();
         if (栏 === "人际关系" && 段.length > 1 && 认得(头)) return 链("人物", 头) + 文本(段.slice(1).join(""));
         if (栏 === "所属组织") {
-          const 组织 = ___WEBPACK_IMPORTED_MODULE_25__["全部势力"].map(势 => 势.名).concat(Object.keys((0, 
-          ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.组织 ?? {})).find(名 => 行.includes(名));
+          const 组织 = ___WEBPACK_IMPORTED_MODULE_26__["全部势力"].map(势 => 势.名).concat(Object.keys((0, 
+          ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量?.组织 ?? {})).find(名 => 行.includes(名));
           if (组织) return 文本(行.slice(0, 行.indexOf(组织))) + 链("组织", 组织) + 文本(行.slice(行.indexOf(组织) + 组织.length));
         }
         return 文本(行);
       }).join("<br>");
       const 一行 = 栏 => 档案[栏] ? 栏 === "人际关系" || 栏 === "所属组织" ? `<div class="xp-行"><div class="xp-行-名">${栏}</div><div class="xp-行-值">${带链(栏, 档案[栏])}</div></div>` : 简行(栏, 档案[栏]) : "";
       const 剧透 = 剧透栏目.map(一行).join("");
-      const 亲密 = 档案.亲密 ? ___WEBPACK_IMPORTED_MODULE_37__["亲密栏目"].map(栏 => 档案.亲密?.[栏] ? 简行(栏, 档案.亲密[栏]) : "").join("") : "";
+      const 亲密 = 档案.亲密 ? ___WEBPACK_IMPORTED_MODULE_38__["亲密栏目"].map(栏 => 档案.亲密?.[栏] ? 简行(栏, 档案.亲密[栏]) : "").join("") : "";
       return `${表面栏目.map(一行).join("")}\n    ${剧透 ? 折叠("完整档案（含你的角色还不知道的内容）", 剧透, "眼睛", `档案:${名}`) : ""}\n    ${可攻略 && 亲密 ? 折叠("亲密设定（成人内容）", 亲密, "心", `亲密:${名}`) : ""}`;
     }
     function 待收录块(状态, 档案, 序号) {
@@ -13908,15 +14304,15 @@ var __webpack_modules__ = {
         })}</div>\n    </div>`;
       }
       const 展开 = 状态.展开.has(`待:${档案.姓名}`);
-      const 头 = `<div class="xp-卡头 xp-可点" role="button" tabindex="0" data-动作="展开待定" data-姓名="${文本(档案.姓名)}" aria-expanded="${展开}">\n    <div class="xp-物-头"><span class="xp-物-名">${文本(档案.姓名)}</span><span class="xp-签">${来源字}</span>${锁定.length > 0 ? `<span class="xp-签">锁住 ${锁定.length} 栏</span>` : ""}<span class="xp-箭" data-开="${展开 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"].箭头}</span></div>\n    <div class="xp-物-效">${文本([ 档案.性别, 档案.年龄, 档案.身份 ].filter(Boolean).join(" · "))}</div>\n    ${展开 && 档案.当前状态 ? `<div class="xp-物-效">此刻：${文本(档案.当前状态)}</div>` : ""}\n  </div>`;
+      const 头 = `<div class="xp-卡头 xp-可点" role="button" tabindex="0" data-动作="展开待定" data-姓名="${文本(档案.姓名)}" aria-expanded="${展开}">\n    <div class="xp-物-头"><span class="xp-物-名">${文本(档案.姓名)}</span><span class="xp-签">${来源字}</span>${锁定.length > 0 ? `<span class="xp-签">锁住 ${锁定.length} 栏</span>` : ""}<span class="xp-箭" data-开="${展开 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"].箭头}</span></div>\n    <div class="xp-物-效">${文本([ 档案.性别, 档案.年龄, 档案.身份 ].filter(Boolean).join(" · "))}</div>\n    ${展开 && 档案.当前状态 ? `<div class="xp-物-效">此刻：${文本(档案.当前状态)}</div>` : ""}\n  </div>`;
       if (!展开) return `<div class="xp-物 xp-待" data-序号="${序号}">${头}</div>`;
-      return `<div class="xp-物 xp-待" data-序号="${序号}">\n    ${头}\n    ${___WEBPACK_IMPORTED_MODULE_37__["档案栏目"].filter(栏 => 栏 !== "当前状态").map(一栏).join("")}\n    <div class="xp-贴底">\n    <div class="xp-编辑"><input class="xp-in" data-输入="重写要求" type="text" placeholder="重写时的要求（可不填）">${图标钮("骰子", "锁住的栏目不变，其余重写（会调用一次模型）", {
+      return `<div class="xp-物 xp-待" data-序号="${序号}">\n    ${头}\n    ${___WEBPACK_IMPORTED_MODULE_38__["档案栏目"].filter(栏 => 栏 !== "当前状态").map(一栏).join("")}\n    <div class="xp-贴底">\n    <div class="xp-编辑"><input class="xp-in" data-输入="重写要求" type="text" placeholder="重写时的要求（可不填）">${图标钮("骰子", "锁住的栏目不变，其余重写（会调用一次模型）", {
         动作: "重写待收录",
         序号: String(序号)
       }, "", "重写")}${图标钮("铅笔", "自己改", {
         动作: "编辑",
         目标: `改待:${序号}`
-      })}</div>\n    <div class="xp-收录行">\n      <select class="xp-in xp-窄" data-输入="定位" aria-label="定位" title="收进来以后的定位">${___WEBPACK_IMPORTED_MODULE_37__["定位列表"].map(项 => `<option ${默认定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      <label class="xp-勾" title="允许随互动发展出亲密关系线"><input type="checkbox" data-输入="可攻略"><span>可攻略</span></label>\n      ${图标钮("对勾", "收进人物档案", {
+      })}</div>\n    <div class="xp-收录行">\n      <select class="xp-in xp-窄" data-输入="定位" aria-label="定位" title="收进来以后的定位">${___WEBPACK_IMPORTED_MODULE_38__["定位列表"].map(项 => `<option ${默认定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      <label class="xp-勾" title="允许随互动发展出亲密关系线"><input type="checkbox" data-输入="可攻略"><span>可攻略</span></label>\n      ${图标钮("对勾", "收进人物档案", {
         动作: "收录",
         序号: String(序号)
       }, "xp-主", "收录")}${图标钮("垃圾桶", "不要这份", {
@@ -13925,13 +14321,13 @@ var __webpack_modules__ = {
       })}\n    </div>\n    </div>\n  </div>`;
     }
     function 对你文字(短, 档案关系) {
-      const 定 = (0, ___WEBPACK_IMPORTED_MODULE_46__["对你定性"])(短);
+      const 定 = (0, ___WEBPACK_IMPORTED_MODULE_47__["对你定性"])(短);
       const 态度 = String(短.态度 ?? "").trim();
-      const 字 = [ (0, ___WEBPACK_IMPORTED_MODULE_46__["关系类型"])(短.关系, 短.组队, 档案关系), 定.词.join("、"), 态度 && !定.词.includes(态度) ? 态度 : "" ].filter(Boolean).map(一 => 文本(一)).join(" · ");
+      const 字 = [ (0, ___WEBPACK_IMPORTED_MODULE_47__["关系类型"])(短.关系, 短.组队, 档案关系), 定.词.join("、"), 态度 && !定.词.includes(态度) ? 态度 : "" ].filter(Boolean).map(一 => 文本(一)).join(" · ");
       return 定.数 ? `${字} <small class="xp-数小">${文本(定.数)}</small>` : 字;
     }
     function 人际文字(线) {
-      const 定 = (0, ___WEBPACK_IMPORTED_MODULE_46__["人际定性"])(线);
+      const 定 = (0, ___WEBPACK_IMPORTED_MODULE_47__["人际定性"])(线);
       const 态度 = String(线.态度 ?? "").trim();
       const 字 = [ String(线.关系 ?? "").trim() || "关系未定", 定.词.join("、"), 态度 && !定.词.includes(态度) ? 态度 : "" ].filter(Boolean).map(一 => 文本(一)).join(" · ");
       return 定.数 ? `${字} <small class="xp-数小">${文本(定.数)}</small>` : 字;
@@ -13946,14 +14342,32 @@ var __webpack_modules__ = {
       if (/上司|下属|老板|部下|手下|上级|下级|雇主/.test(关系)) return "关系.上下级";
       return "";
     }
-    function 人物块(状态, 名, 短, 档案, 刚变了 = false) {
+    function 组队钮(变量, 名, 短) {
+      const 说法 = 变量.系统?.路线 === "考官" ? "组队的人和你一起行动" : "组队的人和你进同一个副本";
+      if (变量.系统?._作弊 === true) return 开关钮("队伍", `是否与你组队（${说法}；作弊模式直接改）`, 短.组队, {
+        动作: "人物开关",
+        姓名: 名,
+        键: "组队"
+      }, "组队");
+      if (短.组队) return 开关钮("队伍", `你们是队友（${说法}）。点一下退出队伍，下回合告诉 AI 一声`, true, {
+        动作: "人物开关",
+        姓名: 名,
+        键: "组队"
+      }, "组队");
+      if ((0, ___WEBPACK_IMPORTED_MODULE_5__["等答复"])(变量.系统?._组队申请, 名, false, ((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.楼层 ?? 0) + 1)) return `<div class="xp-钮 xp-小" role="button" tabindex="0" aria-pressed="mixed" title="已经向 TA 发出组队申请，等 TA 在剧情里答复（最多等两次回复）。点一下撤回申请" data-开="等" data-动作="组队申请" data-姓名="${文本(名)}" data-撤回="是">${___WEBPACK_IMPORTED_MODULE_46__["图标"].队伍}<span>申请中</span></div>`;
+      return 开关钮("队伍", `向 TA 发出组队申请：下回合由 TA 按性格和你们的关系决定答不答应（${说法}）`, false, {
+        动作: "组队申请",
+        姓名: 名
+      }, "申请组队");
+    }
+    function 人物块(状态, 名, 短, 档案, 刚变了 = false, 队伍钮 = "") {
       const 展开 = 状态.展开.has(名);
       const 标签 = [ 短.存活 === false ? "已死亡" : "", 短.在场 ? "在场" : "", 短.组队 ? "组队" : "", 短._可攻略 ? "可攻略" : "" ].filter(Boolean);
       const 头 = `<div class="xp-卡头 xp-可点" role="button" tabindex="0" data-动作="展开人物" data-姓名="${文本(名)}" data-定位="人物:${文本(名)}" aria-expanded="${展开}">\n    <div class="xp-物-头">\n      ${头像圈(名, "xp-像小")}<span class="xp-物-名">${文本(名)}</span>${刚变了 ? '<span class="xp-签 xp-刚变" title="最近一次回复里有变化">刚变</span>' : ""}<span class="xp-签 xp-牌签" data-亮="是">${短._定位 === "常驻" ? (0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])("关系.常驻", "xp-牌图") : ""}${文本(短._定位)}</span>${标签.map(字 => `<span class="xp-签">${字}</span>`).join("")}\n      <span class="xp-箭" data-开="${展开 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"].箭头}</span>\n    </div>\n    <div class="xp-物-效">${文本([ 档案?.性别, 档案?.年龄, 档案?.身份 ].filter(Boolean).join(" · ") || "还没有详细档案")} · <span class="xp-牌签">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_23__["牌图"])(短.阶级)}${文本(短.阶级)}</span> · <span class="xp-牌签">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])("资源.筹码", "xp-牌图")}${数字(短.筹码)}</span></div>\n    <div class="xp-物-效 xp-对你">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])(关系图键(短), "xp-牌图")}对你：${对你文字(短, 档案?.与玩家的关系)}</div>\n  </div>`;
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])("关系.常驻", "xp-牌图") : ""}${文本(短._定位)}</span>${标签.map(字 => `<span class="xp-签">${字}</span>`).join("")}\n      <span class="xp-箭" data-开="${展开 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"].箭头}</span>\n    </div>\n    <div class="xp-物-效">${文本([ 档案?.性别, 档案?.年龄, 档案?.身份 ].filter(Boolean).join(" · ") || "还没有详细档案")} · <span class="xp-牌签">${(0, 
+      ___WEBPACK_IMPORTED_MODULE_24__["牌图"])(短.阶级)}${文本(短.阶级)}</span> · <span class="xp-牌签">${(0, 
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])("资源.筹码", "xp-牌图")}${数字(短.筹码)}</span></div>\n    <div class="xp-物-效 xp-对你">${(0, 
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])(关系图键(短), "xp-牌图")}对你：${对你文字(短, 档案?.与玩家的关系)}</div>\n  </div>`;
       if (!展开) return `<div class="xp-物" data-人物="${文本(名)}">${头}</div>`;
       const 短行 = (键, 类型) => {
         const 目标 = `人物:${名}:${键}`;
@@ -13974,8 +14388,8 @@ var __webpack_modules__ = {
       const 改档案中 = 状态.编辑 === `改档案:${名}`;
       const 回炉中 = 状态.编辑 === `回炉:${名}` && 档案;
       const 回炉表 = 回炉中 ? (() => {
-        const 默认 = (0, ___WEBPACK_IMPORTED_MODULE_37__["待补栏目"])(档案, 短._可攻略);
-        return `<div class="xp-物"><div class="xp-小题">勾选要回炉重造的栏（默认勾上空着或太短的）；没勾的一字不动</div>\n          <div class="xp-钮组 xp-回炉">${___WEBPACK_IMPORTED_MODULE_37__["档案栏目"].filter(栏 => 栏 !== "姓名" && 栏 !== "改编说明" && (栏 !== "背景" || 档案.背景)).map(栏 => `<label class="xp-开关"><input type="checkbox" data-回炉栏="${栏}" ${默认.includes(栏) ? "checked" : ""}><span>${栏}<small>${档案[栏] ? `${String(档案[栏]).length} 字` : "空"}</small></span></label>`).join("")}</div>\n          <div class="xp-钮组">${图标钮("魔杖", "重写勾选的栏（其余不动，会调用一次模型）", {
+        const 默认 = (0, ___WEBPACK_IMPORTED_MODULE_38__["待补栏目"])(档案, 短._可攻略);
+        return `<div class="xp-物"><div class="xp-小题">勾选要回炉重造的栏（默认勾上空着或太短的）；没勾的一字不动</div>\n          <div class="xp-钮组 xp-回炉">${___WEBPACK_IMPORTED_MODULE_38__["档案栏目"].filter(栏 => 栏 !== "姓名" && 栏 !== "改编说明" && (栏 !== "背景" || 档案.背景)).map(栏 => `<label class="xp-开关"><input type="checkbox" data-回炉栏="${栏}" ${默认.includes(栏) ? "checked" : ""}><span>${栏}<small>${档案[栏] ? `${String(档案[栏]).length} 字` : "空"}</small></span></label>`).join("")}</div>\n          <div class="xp-钮组">${图标钮("魔杖", "重写勾选的栏（其余不动，会调用一次模型）", {
           动作: "回炉",
           姓名: 名
         }, "xp-主", "回炉")}${图标钮("关闭", "取消", {
@@ -13986,7 +14400,7 @@ var __webpack_modules__ = {
         动作: "人物开关",
         姓名: 名,
         键: "在场"
-      }, "在场")}\n      ${开关钮("队伍", "是否与你组队（组队的人和你进同一个副本）", 短.组队, {
+      }, "在场")}\n      ${队伍钮 || 开关钮("队伍", "是否与你组队（组队的人和你进同一个副本）", 短.组队, {
         动作: "人物开关",
         姓名: 名,
         键: "组队"
@@ -13999,12 +14413,12 @@ var __webpack_modules__ = {
         姓名: 名,
         键: "存活"
       }, "存活")}\n    </div>\n    ${短行("关系", "文本")}${短行("态度", "文本")}${短行("代号", "文本")}${短行("状态", "文本")}${短行("阶级", "文本")}${短行("筹码", "数字")}\n    ${短行("好感", "数字")}${短行("信任", "数字")}${短._可攻略 ? 短行("爱意", "数字") + 短行("性欲", "数字") : ""}\n    <div class="xp-注">好感、信任${短._可攻略 ? "、爱意" : ""}在 -100 到 100 之间，可以是负的${短._可攻略 ? "；性欲是 0 到 100 的状态值，会起落" : ""}。上次露面：第 ${数字(短._上次轮次)} 轮。</div>\n    ${回炉表}\n    ${改档案中 ? `<div class="xp-表单"><label>每行一栏，格式是“栏目: 内容”；内容可以换行接着写<textarea class="xp-in xp-高" data-输入="档案文字">${文本(档案转文字(档案 ?? (0, 
-      ___WEBPACK_IMPORTED_MODULE_37__["空档案"])("手写")))}</textarea></label></div>\n           ${亲密框(档案?.亲密)}\n           <div class="xp-钮组">${图标钮("对勾", "保存档案", {
+      ___WEBPACK_IMPORTED_MODULE_38__["空档案"])("手写")))}</textarea></label></div>\n           ${亲密框(档案?.亲密)}\n           <div class="xp-钮组">${图标钮("对勾", "保存档案", {
         动作: "存档案",
         姓名: 名
       }, "xp-主", "保存")}${图标钮("关闭", "取消", {
         动作: "取消编辑"
-      })}</div>` : 档案 ? 档案正文(档案, 名, 短._可攻略) : '<div class="xp-提示">这个人还没有详细档案。可以手写，或让 AI 按最近的剧情补全。</div>'}\n    <div class="xp-钮组 xp-贴底">\n      <select class="xp-in xp-窄" data-动作变更="人物定位" data-姓名="${文本(名)}" aria-label="定位">${___WEBPACK_IMPORTED_MODULE_37__["定位列表"].map(项 => `<option ${短._定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      ${图标钮("铅笔", "手改档案", {
+      })}</div>` : 档案 ? 档案正文(档案, 名, 短._可攻略) : '<div class="xp-提示">这个人还没有详细档案。可以手写，或让 AI 按最近的剧情补全。</div>'}\n    <div class="xp-钮组 xp-贴底">\n      <select class="xp-in xp-窄" data-动作变更="人物定位" data-姓名="${文本(名)}" aria-label="定位">${___WEBPACK_IMPORTED_MODULE_38__["定位列表"].map(项 => `<option ${短._定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      ${图标钮("铅笔", "手改档案", {
         动作: "编辑",
         目标: `改档案:${名}`
       }, "", "改档案")}\n      ${档案 ? 图标钮("魔杖", "选几栏让 AI 回炉重造（没选的不动）", {
@@ -14022,8 +14436,8 @@ var __webpack_modules__ = {
       }) : ""}\n      ${图标钮("导入", "上传头像（会先让你裁成正方形）", {
         动作: "上传头像",
         姓名: 名
-      }, "", (0, ___WEBPACK_IMPORTED_MODULE_36__["读取头像表"])()[名] ? "换头像" : "头像")}\n      ${(0, 
-      ___WEBPACK_IMPORTED_MODULE_36__["读取头像表"])()[名] ? 图标钮("关闭", "去掉头像", {
+      }, "", (0, ___WEBPACK_IMPORTED_MODULE_37__["读取头像表"])()[名] ? "换头像" : "头像")}\n      ${(0, 
+      ___WEBPACK_IMPORTED_MODULE_37__["读取头像表"])()[名] ? 图标钮("关闭", "去掉头像", {
         动作: "删头像",
         姓名: 名
       }) : ""}\n      ${图标钮("垃圾桶", "移出人物档案", {
@@ -14032,7 +14446,7 @@ var __webpack_modules__ = {
       })}\n    </div>\n  </div>`;
     }
     function 未相识区() {
-      const 表 = Object.entries((0, ___WEBPACK_IMPORTED_MODULE_36__["读取未相识"])());
+      const 表 = Object.entries((0, ___WEBPACK_IMPORTED_MODULE_37__["读取未相识"])());
       if (表.length === 0) return "";
       const 行 = 表.map(([名, 档案]) => `<div class="xp-物" data-定位="人物:${文本(名)}">\n        <div class="xp-物-头"><span class="xp-物-名">${文本(名)}</span>${档案.身份 ? `<span class="xp-签">${文本(档案.身份)}</span>` : ""}<span class="xp-签">见面后：${文本(档案.未相识 ?? "常驻")}</span></div>\n        ${折叠("档案", 档案正文(档案, 名, false), "档案", `未相识:${名}`)}\n        <div class="xp-钮组">${图标钮("对勾", "剧情里已经认识了：现在就收进名册（AI 从下一回合起看得到 TA）", {
         动作: "初次相识",
@@ -14047,22 +14461,22 @@ var __webpack_modules__ = {
       const 自建 = _.isPlainObject(变量.组织) ? 变量.组织 : {};
       const 改动 = _.isPlainObject(变量.系统?._势力) ? 变量.系统._势力 : {};
       return {
-        组织们: _.uniq([ ...(0, ___WEBPACK_IMPORTED_MODULE_25__["路线势力"])(变量.系统?.路线).map(势 => 势.名), ...Object.keys(自建) ]),
-        资料: (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])(),
+        组织们: _.uniq([ ...(0, ___WEBPACK_IMPORTED_MODULE_26__["路线势力"])(变量.系统?.路线).map(势 => 势.名), ...Object.keys(自建) ]),
+        资料: (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])(),
         自建成员: _.mapValues(自建, 组 => Object.keys(组.成员 ?? {})),
         覆灭: Object.keys(改动).filter(名 => 改动[名]?.覆灭)
       };
     }
     function 参与文字(参与们) {
-      const 现在 = 参与们.filter(项 => ___WEBPACK_IMPORTED_MODULE_35__["现在参与"].includes(项.档));
-      const 以前 = 参与们.filter(项 => ___WEBPACK_IMPORTED_MODULE_35__["以前参与"].includes(项.档));
+      const 现在 = 参与们.filter(项 => ___WEBPACK_IMPORTED_MODULE_36__["现在参与"].includes(项.档));
+      const 以前 = 参与们.filter(项 => ___WEBPACK_IMPORTED_MODULE_36__["以前参与"].includes(项.档));
       const 列 = 列表 => 列表.map(项 => `${链("组织", 项.组织)}（${文本(项.档)}${项.说明 ? ` · ${文本(项.说明)}` : ""}）`).join("、");
       return [ 现在.length ? `<div class="xp-行"><div class="xp-行-名">现在</div><div class="xp-行-值">${列(现在)}</div></div>` : "", 以前.length ? `<div class="xp-行"><div class="xp-行-名">以前</div><div class="xp-行-值">${列(以前)}</div></div>` : "" ].join("") || '<div class="xp-注">没有加入任何势力。</div>';
     }
     function 关系页(状态, 变量) {
       const 名册 = _.isPlainObject(变量.人物) ? 变量.人物 : {};
-      const 档案们 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])();
-      const 未相识 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取未相识"])();
+      const 档案们 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])();
+      const 未相识 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取未相识"])();
       const 路线 = 变量.系统?.路线 === "考官" ? "考官" : "玩家";
       const 我 = String((路线 === "考官" ? 变量.考官?.原名 : 变量.玩家?.姓名) ?? "你");
       const 原料 = 势力原料自(变量);
@@ -14080,10 +14494,10 @@ var __webpack_modules__ = {
       if (!中心) {
         圈 = 分组显示(Object.entries(名册).map(([名, 短]) => ({
           名,
-          组: 短._定位 === "绑定同伴" && !短.关系 ? "同伴" : (0, ___WEBPACK_IMPORTED_MODULE_35__["关系分组"])(短.关系 ?? ""),
+          组: 短._定位 === "绑定同伴" && !短.关系 ? "同伴" : (0, ___WEBPACK_IMPORTED_MODULE_36__["关系分组"])(短.关系 ?? ""),
           字: [ 对你文字(短, 档案们[名]?.与玩家的关系), 短.在场 ? "在场" : "", 短.组队 ? "组队" : "", 短.存活 === false ? "已死亡" : "" ].filter(Boolean).join(" · ")
         })));
-        参与们 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_35__["推参与"])(我, 路线 === "玩家" ? String(变量.玩家?.所属组织 ?? "") : "", {
+        参与们 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_36__["推参与"])(我, 路线 === "玩家" ? String(变量.玩家?.所属组织 ?? "") : "", {
           ...原料,
           自建成员: {}
         }), ...Object.keys(原料.自建成员).map(组织 => ({
@@ -14094,12 +14508,12 @@ var __webpack_modules__ = {
       } else {
         const 对我 = 名册[中心];
         圈 = (对我 ? `<div class="xp-行"><div class="xp-行-名">和你</div><div class="xp-行-值">${对你文字(对我, 档案们[中心]?.与玩家的关系)}</div></div>` : "") + 分组显示((0, 
-        ___WEBPACK_IMPORTED_MODULE_35__["一圈人"])(中心, 档案们).map(线 => ({
+        ___WEBPACK_IMPORTED_MODULE_36__["一圈人"])(中心, 档案们).map(线 => ({
           名: 线.名,
-          组: (0, ___WEBPACK_IMPORTED_MODULE_35__["关系分组"])(线.关系),
+          组: (0, ___WEBPACK_IMPORTED_MODULE_36__["关系分组"])(线.关系),
           字: [ 人际文字(线), 线.方向 === "对方说" ? "（对方档案里这么写）" : "" ].filter(Boolean).join(" · ")
         })));
-        参与们 = (0, ___WEBPACK_IMPORTED_MODULE_35__["推参与"])(中心, 档案们[中心]?.所属组织 ?? "", 原料);
+        参与们 = (0, ___WEBPACK_IMPORTED_MODULE_36__["推参与"])(中心, 档案们[中心]?.所属组织 ?? "", 原料);
       }
       const 人们 = [ ...new Set([ ...Object.keys(名册), ...Object.keys(未相识) ]) ];
       const 势力表 = 原料.组织们.map(组织 => {
@@ -14107,23 +14521,23 @@ var __webpack_modules__ = {
         const 记 = (人, 项) => {
           if (项) (档人[项.档] ??= []).push(人);
         };
-        for (const 人 of 人们) 记(人, (0, ___WEBPACK_IMPORTED_MODULE_35__["推参与"])(人, 档案们[人]?.所属组织 ?? "", 原料).find(项 => 项.组织 === 组织));
+        for (const 人 of 人们) 记(人, (0, ___WEBPACK_IMPORTED_MODULE_36__["推参与"])(人, 档案们[人]?.所属组织 ?? "", 原料).find(项 => 项.组织 === 组织));
         if (参与们.length && !中心) 记(我, 参与们.find(项 => 项.组织 === 组织));
         if (Object.keys(档人).length === 0) return "";
-        const 行 = [ ...___WEBPACK_IMPORTED_MODULE_35__["现在参与"], ...___WEBPACK_IMPORTED_MODULE_35__["以前参与"] ].filter(档 => 档人[档]?.length).map(档 => `<div class="xp-行"><div class="xp-行-名">${档}</div><div class="xp-行-值">${档人[档].map(人 => 人 === 我 ? 文本(`${人}（你）`) : 人链(人)).join("、")}</div></div>`).join("");
+        const 行 = [ ...___WEBPACK_IMPORTED_MODULE_36__["现在参与"], ...___WEBPACK_IMPORTED_MODULE_36__["以前参与"] ].filter(档 => 档人[档]?.length).map(档 => `<div class="xp-行"><div class="xp-行-名">${档}</div><div class="xp-行-值">${档人[档].map(人 => 人 === 我 ? 文本(`${人}（你）`) : 人链(人)).join("、")}</div></div>`).join("");
         return `<div class="xp-物"><div class="xp-物-头"><span class="xp-物-名">${链("组织", 组织)}</span></div>${行}</div>`;
       }).filter(Boolean).join("");
       const 图邻居 = !中心 ? Object.entries(名册).map(([名, 短]) => ({
         名,
-        组: 短._定位 === "绑定同伴" && !短.关系 ? "同伴" : (0, ___WEBPACK_IMPORTED_MODULE_35__["关系分组"])(短.关系 ?? ""),
+        组: 短._定位 === "绑定同伴" && !短.关系 ? "同伴" : (0, ___WEBPACK_IMPORTED_MODULE_36__["关系分组"])(短.关系 ?? ""),
         可点: true
       })) : [ ...名册[中心] ? [ {
         名: "你",
-        组: (0, ___WEBPACK_IMPORTED_MODULE_35__["关系分组"])(名册[中心].关系 ?? ""),
+        组: (0, ___WEBPACK_IMPORTED_MODULE_36__["关系分组"])(名册[中心].关系 ?? ""),
         可点: true
-      } ] : [], ...(0, ___WEBPACK_IMPORTED_MODULE_35__["一圈人"])(中心, 档案们).map(线 => ({
+      } ] : [], ...(0, ___WEBPACK_IMPORTED_MODULE_36__["一圈人"])(中心, 档案们).map(线 => ({
         名: 线.名,
-        组: (0, ___WEBPACK_IMPORTED_MODULE_35__["关系分组"])(线.关系),
+        组: (0, ___WEBPACK_IMPORTED_MODULE_36__["关系分组"])(线.关系),
         可点: 有人(线.名)
       })) ];
       return `<div class="xp-表单">${选}</div>\n    ${关系图(中心 || "你", 中心 || `你（${我}）`, 图邻居)}\n    <div class="xp-物"><div class="xp-物-头"><span class="xp-物-名">${文本(中心 || `你（${我}）`)}的一圈人</span></div>${圈}</div>\n    <div class="xp-物"><div class="xp-物-头"><span class="xp-物-名">${文本(中心 || "你")}和各势力</span></div>${参与文字(参与们)}</div>\n    ${折叠("各势力里都有谁", 势力表 || '<div class="xp-空">认识的人里还没有谁加入势力。</div>', "队伍", "势力一览")}\n    <div class="xp-提示">都是当前状态，从人物的变量、档案的「人际关系」「所属组织」和组织资料推出来。改档案里这两栏，这里就跟着变。</div>`;
@@ -14144,20 +14558,20 @@ var __webpack_modules__ = {
       return getLastMessageId() - 1;
     }
     function 排好的人物(状态, 名册, 档案库) {
-      return (0, ___WEBPACK_IMPORTED_MODULE_46__["排人物"])(Object.entries(名册).filter(([名, 短]) => 符合筛选(状态, 名, 短, 档案库[名])), 状态.排序, 刚变起点());
+      return (0, ___WEBPACK_IMPORTED_MODULE_47__["排人物"])(Object.entries(名册).filter(([名, 短]) => 符合筛选(状态, 名, 短, 档案库[名])), 状态.排序, 刚变起点());
     }
     function 人物页(状态, 变量) {
       const 名册 = _.isPlainObject(变量.人物) ? 变量.人物 : {};
-      const 档案库 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])();
-      const 待收录 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])();
-      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_38__["工坊状态"])();
-      const 忽略 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取忽略认识"])();
+      const 档案库 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])();
+      const 待收录 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])();
+      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_39__["工坊状态"])();
+      const 忽略 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取忽略认识"])();
       const 全部关系 = Object.entries(_.isPlainObject(变量.关系) ? 变量.关系 : {}).filter(([名]) => !(名 in 名册));
       const 关系 = 全部关系.filter(([名]) => !忽略.includes(名));
       const 已忽略 = 全部关系.filter(([名]) => 忽略.includes(名));
       let 表单 = "";
       if (状态.编辑 === "生成人物") {
-        const 可选栏 = ___WEBPACK_IMPORTED_MODULE_37__["档案栏目"].filter(栏 => ![ "姓名", "背景", "改编说明" ].includes(栏));
+        const 可选栏 = ___WEBPACK_IMPORTED_MODULE_38__["档案栏目"].filter(栏 => ![ "姓名", "背景", "改编说明" ].includes(栏));
         表单 = `<div class="xp-物"><div class="xp-表单">\n      <label>数量<select class="xp-in" data-输入="数量">${[ 1, 2, 3, 4, 5 ].map(数 => `<option>${数}</option>`).join("")}</select></label>\n      <label>身份<select class="xp-in" data-输入="身份">${[ "不限", "玩家", "考官" ].map(项 => `<option>${项}</option>`).join("")}</select></label>\n      <label>要求（可不填：性别、种族、气质、和你的关系，随便写）<textarea class="xp-in" data-输入="要求" placeholder="比如：一个立场摸不透的中年人；或者：双性，狼族，嘴硬心软"></textarea></label>\n    </div>\n    ${折叠("要写哪些栏（默认全部）", `<div class="xp-钮组">${图标钮("对勾", "全部勾上", {
           动作: "生成栏预设",
           值: "完整"
@@ -14176,7 +14590,7 @@ var __webpack_modules__ = {
           动作: "取消编辑"
         })}</div></div>`;
       } else if (状态.编辑 === "档案库") {
-        const 库 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取跨存档"])();
+        const 库 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取跨存档"])();
         表单 = `<div class="xp-物"><div class="xp-物-头"><span class="xp-物-名">档案库（跟酒馆账号走）</span><span class="xp-签">${库.length} 人</span></div>\n      <div class="xp-提示">存在你的酒馆账号里（电脑、手机、平板登同一个酒馆都能看到），所有存档共用，不随卡、不随聊天导出。带进来的人先放进“等你决定”，选好定位再收录。</div>\n      ${库.length > 0 ? 库.slice().reverse().map(档案 => `<div class="xp-行"><div class="xp-行-名">${文本(档案.姓名)}</div><div class="xp-行-值">${文本([ 档案.性别, 档案.年龄, 档案.身份 ].filter(Boolean).join(" · ") || "—")}${档案.姓名 in 名册 ? '<div class="xp-注">这个存档里已经有了</div>' : ""}</div>${档案.姓名 in 名册 ? "" : 图标钮("导入", `把${档案.姓名}带进这个存档`, {
           动作: "从档案库带入",
           姓名: 档案.姓名
@@ -14187,7 +14601,7 @@ var __webpack_modules__ = {
           动作: "取消编辑"
         }, "", "收起")}</div></div>`;
       } else if (状态.编辑 === "手写人物") {
-        const 模板 = ___WEBPACK_IMPORTED_MODULE_37__["档案栏目"].filter(栏 => ![ "背景", "改编说明" ].includes(栏)).map(栏 => `${栏}: `).join("\n");
+        const 模板 = ___WEBPACK_IMPORTED_MODULE_38__["档案栏目"].filter(栏 => ![ "背景", "改编说明" ].includes(栏)).map(栏 => `${栏}: `).join("\n");
         表单 = `<div class="xp-物"><div class="xp-表单">\n      <label>每行一栏，格式是“栏目: 内容”。只有姓名必填，别的想写多少写多少<textarea class="xp-in xp-高" data-输入="档案文字">${文本(模板)}</textarea></label>\n    </div>${亲密框()}<div class="xp-钮组">${图标钮("对勾", "写好了", {
           动作: "手写人物"
         }, "xp-主", "完成")}${图标钮("关闭", "取消", {
@@ -14245,10 +14659,10 @@ var __webpack_modules__ = {
         })}</div>`).join(""), "眼睛", "已忽略认识") : ""}`;
       } else {
         const {这页, 翻} = 分页(符合);
-        内容 = `${Object.keys(名册).length > 0 ? `${搜索框}\n           <div class="xp-钮组 xp-筛">${人物筛选.map(项 => `<div class="xp-钮 xp-小" role="button" tabindex="0" data-动作="筛选人物" data-值="${项}" data-选中="${状态.筛选 === 项 ? "是" : "否"}">${项}</div>`).join("")}</div>\n           <div class="xp-钮组 xp-筛 xp-排序" role="group" aria-label="排序">${___WEBPACK_IMPORTED_MODULE_46__["人物排序列表"].map(项 => `<div class="xp-钮 xp-小" role="button" tabindex="0" data-动作="人物排序" data-值="${项}" data-选中="${状态.排序 === 项 ? "是" : "否"}" title="${项 === "最近变化" ? "最近一次回复里有变化的人排上面，其余按关系从高到低" : "按关系从高到低（好感加信任，可攻略的人再加爱意；死去的人排最后）"}">${项}</div>`).join("")}</div>` : ""}\n    <div data-区="人物列表">${这页.map(([名, 短]) => 人物块(状态, 名, 短, 档案库[名], (0, 
-        ___WEBPACK_IMPORTED_MODULE_46__["刚变"])(短, 起点))).join("") || `<div class="xp-空">${Object.keys(名册).length > 0 ? "没有符合条件的人。" : "还没有人物档案。<br>生成、带入或手写的人物收进来以后，AI 每回合都会记得他们。"}</div>`}</div>${翻}\n    ${未相识区()}`;
+        内容 = `${Object.keys(名册).length > 0 ? `${搜索框}\n           <div class="xp-钮组 xp-筛">${人物筛选.map(项 => `<div class="xp-钮 xp-小" role="button" tabindex="0" data-动作="筛选人物" data-值="${项}" data-选中="${状态.筛选 === 项 ? "是" : "否"}">${项}</div>`).join("")}</div>\n           <div class="xp-钮组 xp-筛 xp-排序" role="group" aria-label="排序">${___WEBPACK_IMPORTED_MODULE_47__["人物排序列表"].map(项 => `<div class="xp-钮 xp-小" role="button" tabindex="0" data-动作="人物排序" data-值="${项}" data-选中="${状态.排序 === 项 ? "是" : "否"}" title="${项 === "最近变化" ? "最近一次回复里有变化的人排上面，其余按关系从高到低" : "按关系从高到低（好感加信任，可攻略的人再加爱意；死去的人排最后）"}">${项}</div>`).join("")}</div>` : ""}\n    <div data-区="人物列表">${这页.map(([名, 短]) => 人物块(状态, 名, 短, 档案库[名], (0, 
+        ___WEBPACK_IMPORTED_MODULE_47__["刚变"])(短, 起点), 组队钮(变量, 名, 短))).join("") || `<div class="xp-空">${Object.keys(名册).length > 0 ? "没有符合条件的人。" : "还没有人物档案。<br>生成、带入或手写的人物收进来以后，AI 每回合都会记得他们。"}</div>`}</div>${翻}\n    ${未相识区()}`;
       }
-      return `\n    ${导航}\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_45__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span>${图标钮("关闭", "取消这次请求", {
+      return `\n    ${导航}\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_46__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span>${图标钮("关闭", "取消这次请求", {
         动作: "取消工坊"
       })}</div>` : ""}\n    ${表单 || `<div class="xp-钮组">${图标钮("魔杖", "让 AI 设计新人物", {
         动作: "编辑",
@@ -14265,7 +14679,7 @@ var __webpack_modules__ = {
       }, "", "档案库")}</div>`}\n    ${内容}`;
     }
     function 组织补全参数(名, 变量) {
-      const 原有 = ___WEBPACK_IMPORTED_MODULE_25__["全部势力"].find(势 => 势.名 === 名);
+      const 原有 = ___WEBPACK_IMPORTED_MODULE_26__["全部势力"].find(势 => 势.名 === 名);
       const 自建 = (变量.组织 ?? {})[名];
       const 改 = (变量.系统?._势力 ?? {})[名] ?? {};
       const 简介 = 改.简介 ?? 原有?.简介 ?? 自建?.宗旨 ?? "";
@@ -14278,23 +14692,23 @@ var __webpack_modules__ = {
     }
     function 缺资料的组织(变量) {
       const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
-      const 表 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])();
-      const 原有 = (0, ___WEBPACK_IMPORTED_MODULE_25__["路线势力"])(变量.系统?.路线).filter(势 => (0, 
-      ___WEBPACK_IMPORTED_MODULE_25__["出现轮次"])(势.出现) <= 轮次).map(势 => 势.名);
+      const 表 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])();
+      const 原有 = (0, ___WEBPACK_IMPORTED_MODULE_26__["路线势力"])(变量.系统?.路线).filter(势 => (0, 
+      ___WEBPACK_IMPORTED_MODULE_26__["出现轮次"])(势.出现) <= 轮次).map(势 => 势.名);
       return 原有.filter(名 => !表[名]);
     }
     function 认得(名) {
-      return Boolean((0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()[名]) || 名 in ((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.人物 ?? {});
+      return Boolean((0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()[名]) || 名 in ((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量?.人物 ?? {});
     }
     function 资料块(状态, 名, 原资料, 自建 = false) {
       const 改中 = 状态.编辑 === `资料:${名}`;
-      const 我名 = String((v => v?.系统?.路线 === "考官" ? v?.考官?.原名 : v?.玩家?.姓名)((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量) ?? "");
+      const 我名 = String((v => v?.系统?.路线 === "考官" ? v?.考官?.原名 : v?.玩家?.姓名)((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量) ?? "");
       const 资料 = 自建 && 我名 ? {
-        ...原资料 ?? (0, ___WEBPACK_IMPORTED_MODULE_9__["空资料"])(),
+        ...原资料 ?? (0, ___WEBPACK_IMPORTED_MODULE_10__["空资料"])(),
         首领: 原资料?.首领 || 我名
       } : 原资料;
       const 内容 = 改中 ? `<div class="xp-表单"><label>每行“栏目: 内容”，高层每人一行写成“名字｜职位｜一句话”<textarea class="xp-in xp-高" data-输入="资料文字">${文本((0, 
-      ___WEBPACK_IMPORTED_MODULE_9__["资料文字"])(资料 ?? (0, ___WEBPACK_IMPORTED_MODULE_9__["空资料"])()))}</textarea></label></div>\n       <div class="xp-钮组">${图标钮("对勾", "保存", {
+      ___WEBPACK_IMPORTED_MODULE_10__["资料文字"])(资料 ?? (0, ___WEBPACK_IMPORTED_MODULE_10__["空资料"])()))}</textarea></label></div>\n       <div class="xp-钮组">${图标钮("对勾", "保存", {
         动作: "存组织资料",
         组织: 名
       }, "xp-主", "保存")}${图标钮("关闭", "取消", {
@@ -14316,12 +14730,12 @@ var __webpack_modules__ = {
       })}</div>`}`, "档案", `资料:${名}`);
     }
     function 公会们(变量) {
-      const 资料表 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])();
+      const 资料表 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])();
       const 改动表 = _.isPlainObject(变量.系统?._势力) ? 变量.系统._势力 : {};
       const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
       const 我名 = String((变量.系统?.路线 === "考官" ? 变量.考官?.原名 : 变量.玩家?.姓名) ?? "你");
       const 所属 = 变量.系统?.路线 === "考官" ? "" : String(变量.玩家?.所属组织 ?? "");
-      const 原有 = (0, ___WEBPACK_IMPORTED_MODULE_25__["路线势力"])(变量.系统?.路线).map(势 => {
+      const 原有 = (0, ___WEBPACK_IMPORTED_MODULE_26__["路线势力"])(变量.系统?.路线).map(势 => {
         const 改 = 改动表[势.名] ?? {};
         const 资料 = 资料表[势.名];
         const 关系 = String(变量.势力关系?.[势.名] ?? "");
@@ -14333,7 +14747,7 @@ var __webpack_modules__ = {
           简介: 改.简介 ?? 势.简介,
           定位: 势.标签 ?? [],
           出现: 势.出现,
-          还没出现: (0, ___WEBPACK_IMPORTED_MODULE_25__["出现轮次"])(势.出现) > 轮次,
+          还没出现: (0, ___WEBPACK_IMPORTED_MODULE_26__["出现轮次"])(势.出现) > 轮次,
           覆灭: 改.覆灭 === true,
           首领,
           资产: Number(资料?.资产) || 0,
@@ -14370,7 +14784,7 @@ var __webpack_modules__ = {
         规则行会: "副本.隐层规则",
         门客: "阶级.Queen"
       };
-      const 标 = 会.自建 ? "" : (0, ___WEBPACK_IMPORTED_MODULE_17__["图"])(借图[会.名] ?? `社会.${会.名}`);
+      const 标 = 会.自建 ? "" : (0, ___WEBPACK_IMPORTED_MODULE_18__["图"])(借图[会.名] ?? `社会.${会.名}`);
       return `<span class="xp-徽记${大 ? " xp-徽记-大" : ""}" data-自建="${会.自建 ? "是" : "否"}">${标 || 文本(Array.from(会.名)[0] ?? "?")}</span>`;
     }
     function 组织页(状态, 变量) {
@@ -14406,11 +14820,11 @@ var __webpack_modules__ = {
         名: ""
       }, "", "势力榜")}</div>\n    <div class="xp-公会头">${徽记(会, true)}\n      <div class="xp-公会字"><div class="xp-英雄-名">${文本(会.名)}</div>\n        <div class="xp-钮组">${名次 > 0 ? `<span class="xp-签" data-亮="是">第 ${名次} 名</span>` : ""}${会.自建 ? '<span class="xp-签">你建立的</span>' : `<span class="xp-签">${文本(会.出现)}成立</span>`}${会.覆灭 ? '<span class="xp-签">已覆灭</span>' : ""}${会.还没出现 ? '<span class="xp-签">还没出现</span>' : ""}</div>\n        ${定位签(会) ? `<div class="xp-钮组">${定位签(会)}</div>` : ""}\n        ${会.简介 ? 折叠("它是干什么的", `<div class="xp-物-述">${文本(会.简介)}</div>`, "眼睛", `组织简介:${会.名}`) : ""}</div>\n    </div>\n    <div class="xp-砖组">${砖("资产", 会.资产 ? 文本((0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(会.资产)) : "—")}${砖(会.自建 ? "成员" : "规模", 文本(会.规模 || "—"))}${砖("首领", 会.首领 ? 认得(会.首领) ? 链("人物", 会.首领) : 文本(会.首领) : "未知")}${砖("你在这里", 文本(会.你))}</div>`;
-      const 签 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="组织分页" data-值="${名}" data-选中="${状态.组织分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][图]}<span>${名}</span></div>`;
+      const 签 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="组织分页" data-值="${名}" data-选中="${状态.组织分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][图]}<span>${名}</span></div>`;
       const 导航 = `<div class="xp-钮组 xp-分页">${签("概况", "档案")}${签("成员", "队伍")}${签("动态", "脉搏")}${签("管理", "设置")}</div>`;
       let 内容 = "";
       if (状态.组织分页 === "成员") 内容 = 公会成员(状态, 变量, 会); else if (状态.组织分页 === "动态") {
-        const 记 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织记录"])().filter(项 => 项.内容.includes(会.名)).reverse();
+        const 记 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织记录"])().filter(项 => 项.内容.includes(会.名)).reverse();
         内容 = 记.length ? 记.map(项 => 简行(`第 ${项.轮次} 轮`, 项.内容)).join("") : '<div class="xp-空">还没有记下这个组织的变动。</div>';
       } else if (状态.组织分页 === "管理") 内容 = 公会管理(状态, 会, String((变量.系统?.路线 === "考官" ? 变量.考官?.原名 : 变量.玩家?.姓名) ?? "你")); else {
         内容 = 资料 ? `${资料.近况 ? 简行("近况", 资料.近况) : ""}${资料.情报价值 ? 简行("情报价值", 资料.情报价值) : ""}${资料.职位.length ? 简行("职位", 资料.职位.join(" > ")) : ""}\n         ${资料.标签.length ? `<div class="xp-钮组">${资料.标签.map(标 => `<span class="xp-签">${文本(标)}</span>`).join("")}</div>` : ""}\n         <div class="xp-注">第 ${资料.轮次} 轮时的资料</div>` : 会.还没出现 ? `<div class="xp-提示" data-要紧="是">按原卡的时间线，它${文本(会.出现)}才成立，到时自动带入资料。</div>` : 会.自建 ? '<div class="xp-空">还没写近况和标签，到「管理」里写。</div>' : `<div class="xp-空">还没有资料。</div><div class="xp-钮组">${图标钮("魔杖", "让 AI 按世界书和当前轮次补全（会调用一次模型）", {
@@ -14425,7 +14839,7 @@ var __webpack_modules__ = {
     }
     function 组织里的人(组织名, 变量) {
       const 名册 = Object.keys(_.isPlainObject(变量.人物) ? 变量.人物 : {});
-      const 档案们 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])();
+      const 档案们 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])();
       return 名册.flatMap(名 => {
         const 行 = String(档案们[名]?.所属组织 ?? "").split("\n").find(一行 => 一行.includes(组织名));
         if (!行) return [];
@@ -14462,10 +14876,10 @@ var __webpack_modules__ = {
       const 名册 = Object.keys(_.isPlainObject(变量.人物) ? 变量.人物 : {});
       const 邀请中 = 待发通知(变量).map(内容 => ({
         内容,
-        人: 内容.match(new RegExp(`^(?:${_.escapeRegExp(___WEBPACK_IMPORTED_MODULE_15__["请求前缀"])})?玩家邀请「(.+?)」加入自己的组织「${_.escapeRegExp(会.名)}」`))?.[1] ?? ""
+        人: 内容.match(new RegExp(`^(?:${_.escapeRegExp(___WEBPACK_IMPORTED_MODULE_16__["请求前缀"])})?玩家邀请「(.+?)」加入自己的组织「${_.escapeRegExp(会.名)}」`))?.[1] ?? ""
       })).filter(一 => 一.人);
       const 可邀请 = 名册.filter(人 => !成员.includes(人) && !邀请中.some(一 => 一.人 === 人));
-      const 职位 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])()[会.名]?.成员职位 ?? {};
+      const 职位 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])()[会.名]?.成员职位 ?? {};
       return `<div class="xp-行"><div class="xp-行-名">你</div><div class="xp-行-值">首领（创建者）</div></div>\n    ${成员.map(人 => `<div class="xp-行" data-成员="${文本(人)}"><div class="xp-行-名">${链("人物", 人)}</div><input class="xp-in xp-窄" data-输入="成员职位" type="text" maxlength="12" value="${文本(职位[人] ?? "")}" placeholder="职位" aria-label="${文本(人)}的职位">${图标钮("对勾", `保存${人}的职位`, {
         动作: "存成员职位",
         组织: 会.名,
@@ -14517,8 +14931,8 @@ var __webpack_modules__ = {
       }, "覆灭")}\n    </div>`;
     }
     function 论坛好友() {
-      return Object.entries(_.isPlainObject((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.人物) ? (0, 
-      ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])().变量.人物 : {}).filter(([, 人]) => 人?.存活 !== false).map(([名]) => 名);
+      return Object.entries(_.isPlainObject((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量?.人物) ? (0, 
+      ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])().变量.人物 : {}).filter(([, 人]) => 人?.存活 !== false).map(([名]) => 名);
     }
     function at选框(好友们, 前缀) {
       return 好友们.length ? `<div class="xp-小题">@ 好友（可多选，被 @ 的人会看到）</div><div class="xp-钮组 xp-at组">${好友们.map(名 => `<label class="xp-勾 xp-at"><input type="checkbox" data-at="${前缀}" value="${文本(名)}"><span>@${文本(名)}</span></label>`).join("")}</div>` : "";
@@ -14527,8 +14941,8 @@ var __webpack_modules__ = {
       const at选 = 前缀 => at选框(论坛好友(), 前缀);
       const 展开 = 状态.展开.has(`帖:${帖.号}`);
       const 评论数 = 帖.回复.length;
-      const 计数 = `<span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_45__["图标"].心}${数字(帖.赞)}</span><span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_45__["图标"].收藏}${数字(帖.收藏)}</span><span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_45__["图标"].转发}${数字(帖.转发)}</span><span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_45__["图标"].评论}${数字(评论数)}</span>`;
-      const 头 = `<div class="xp-卡头 xp-可点" role="button" tabindex="0" data-动作="展开帖子" data-帖="${文本(帖.号)}" aria-expanded="${展开}">\n    <div class="xp-物-头">${帖.公告 ? `<span class="xp-签 xp-公告" data-色="${帖.公告}">${___WEBPACK_IMPORTED_MODULE_45__["图标"].置顶}公告</span>` : ""}<span class="xp-物-名">${文本(帖.标题)}</span><span class="xp-箭" data-开="${展开 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"].箭头}</span></div>\n    <div class="xp-物-效">${文本(帖.来源 === "我" ? `${帖.作者}（你）` : 帖.作者)} · 第 ${数字(帖.轮次)} 轮${帖.事件 ? ` · ${文本(帖.事件)}` : ""}${帖.来源 === "正文" ? " · 剧情里看到的" : ""}</div>\n    <div class="xp-帖计组">${计数}</div>\n  </div>`;
+      const 计数 = `<span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_46__["图标"].心}${数字(帖.赞)}</span><span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_46__["图标"].收藏}${数字(帖.收藏)}</span><span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_46__["图标"].转发}${数字(帖.转发)}</span><span class="xp-帖计">${___WEBPACK_IMPORTED_MODULE_46__["图标"].评论}${数字(评论数)}</span>`;
+      const 头 = `<div class="xp-卡头 xp-可点" role="button" tabindex="0" data-动作="展开帖子" data-帖="${文本(帖.号)}" aria-expanded="${展开}">\n    <div class="xp-物-头">${帖.公告 ? `<span class="xp-签 xp-公告" data-色="${帖.公告}">${___WEBPACK_IMPORTED_MODULE_46__["图标"].置顶}公告</span>` : ""}<span class="xp-物-名">${文本(帖.标题)}</span><span class="xp-箭" data-开="${展开 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"].箭头}</span></div>\n    <div class="xp-物-效">${文本(帖.来源 === "我" ? `${帖.作者}（你）` : 帖.作者)} · 第 ${数字(帖.轮次)} 轮${帖.事件 ? ` · ${文本(帖.事件)}` : ""}${帖.来源 === "正文" ? " · 剧情里看到的" : ""}</div>\n    <div class="xp-帖计组">${计数}</div>\n  </div>`;
       if (!展开) return `<div class="xp-物 xp-帖" data-帖号="${文本(帖.号)}" ${帖.公告 ? `data-公告="${帖.公告}"` : ""}>${头}</div>`;
       const 开关 = (哪个, 图, 开着) => 开关钮(图, 开着 ? `取消${哪个}` : 哪个, 开着 === true, {
         动作: "帖子操作",
@@ -14536,7 +14950,7 @@ var __webpack_modules__ = {
         值: 哪个
       }, `${哪个} ${数字(帖[哪个])}`);
       const 评论区 = 帖.回复.map(回 => {
-        const 回给 = (0, ___WEBPACK_IMPORTED_MODULE_39__["回给谁"])(帖, 回);
+        const 回给 = (0, ___WEBPACK_IMPORTED_MODULE_40__["回给谁"])(帖, 回);
         const 正在回 = 状态.编辑 === `回复:${帖.号}:${回.号}`;
         return `<div class="xp-评" data-我="${回.我写的 ? "是" : "否"}">\n        <div class="xp-评-头"><b>${文本(回.我写的 ? `${回.作者}（你）` : 回.作者)}</b>${回给 ? `<span class="xp-注">回复 @${文本(回给)}</span>` : ""}</div>\n        <div class="xp-评-文">${文本(回.内容)}</div>\n        <div class="xp-钮组 xp-评-钮">${开关钮("心", 回.我赞了 ? "取消点赞" : "点赞", 回.我赞了 === true, {
           动作: "评论赞",
@@ -14554,7 +14968,7 @@ var __webpack_modules__ = {
         })}</div>` : ""}\n      </div>`;
       }).join("");
       const 转发中 = 状态.编辑 === `转发:${帖.号}`;
-      return `<div class="xp-物 xp-帖" data-帖号="${文本(帖.号)}" ${帖.公告 ? `data-公告="${帖.公告}"` : ""}>${头}\n    ${帖.提及?.length ? `<div class="xp-钮组">${帖.提及.map(名 => `<span class="xp-签">@${认得(名) ? 链("人物", 名) : 文本(名)}</span>`).join("")}</div>` : ""}\n    ${帖.内容 ? `<div class="xp-物-述" style="white-space:pre-wrap">${文本(帖.内容)}</div>` : ""}\n    ${(Array.isArray(帖.配图) ? 帖.配图 : 帖.配图 ? [ 帖.配图 ] : []).map(张 => `<div class="xp-配图">${___WEBPACK_IMPORTED_MODULE_45__["图标"].眼睛}<span>${文本(张)}</span></div>`).join("")}\n    ${帖.转自 ? `<div class="xp-转自"><div class="xp-注">${___WEBPACK_IMPORTED_MODULE_45__["图标"].转发}转发自 ${文本(帖.转自.作者)}</div><b>${文本(帖.转自.标题)}</b><div class="xp-物-效">${文本(帖.转自.摘要)}</div></div>` : ""}\n    <div class="xp-钮组">${开关("赞", "心", 帖.我赞了)}${开关("收藏", "收藏", 帖.我收藏了)}${帖.我转发了 ? `<span class="xp-签" data-亮="是">${___WEBPACK_IMPORTED_MODULE_45__["图标"].转发}已转发 ${数字(帖.转发)}</span>` : 图标钮("转发", "转发到自己名下（可以写几句、@ 人）", {
+      return `<div class="xp-物 xp-帖" data-帖号="${文本(帖.号)}" ${帖.公告 ? `data-公告="${帖.公告}"` : ""}>${头}\n    ${帖.提及?.length ? `<div class="xp-钮组">${帖.提及.map(名 => `<span class="xp-签">@${认得(名) ? 链("人物", 名) : 文本(名)}</span>`).join("")}</div>` : ""}\n    ${帖.内容 ? `<div class="xp-物-述" style="white-space:pre-wrap">${文本(帖.内容)}</div>` : ""}\n    ${(Array.isArray(帖.配图) ? 帖.配图 : 帖.配图 ? [ 帖.配图 ] : []).map(张 => `<div class="xp-配图">${___WEBPACK_IMPORTED_MODULE_46__["图标"].眼睛}<span>${文本(张)}</span></div>`).join("")}\n    ${帖.转自 ? `<div class="xp-转自"><div class="xp-注">${___WEBPACK_IMPORTED_MODULE_46__["图标"].转发}转发自 ${文本(帖.转自.作者)}</div><b>${文本(帖.转自.标题)}</b><div class="xp-物-效">${文本(帖.转自.摘要)}</div></div>` : ""}\n    <div class="xp-钮组">${开关("赞", "心", 帖.我赞了)}${开关("收藏", "收藏", 帖.我收藏了)}${帖.我转发了 ? `<span class="xp-签" data-亮="是">${___WEBPACK_IMPORTED_MODULE_46__["图标"].转发}已转发 ${数字(帖.转发)}</span>` : 图标钮("转发", "转发到自己名下（可以写几句、@ 人）", {
         动作: "编辑",
         目标: `转发:${帖.号}`
       }, "", `转发 ${数字(帖.转发)}`)}${帖.来源 === "我" ? 图标钮("垃圾桶", "删掉这个帖子", {
@@ -14571,18 +14985,18 @@ var __webpack_modules__ = {
       }, "xp-主")}</div>\n  </div>`;
     }
     function 论坛页(状态, 变量) {
-      const 可见 = (0, ___WEBPACK_IMPORTED_MODULE_39__["可见板块"])(String(变量.系统?.路线 ?? ""));
+      const 可见 = (0, ___WEBPACK_IMPORTED_MODULE_40__["可见板块"])(String(变量.系统?.路线 ?? ""));
       if (可见.length === 0) return '<div class="xp-空">开局以后才能看论坛。</div>';
       const 板 = 可见.includes(状态.板块) ? 状态.板块 : 可见[0];
-      const 全部 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])().filter(帖 => 帖.板块 === 板);
-      const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取网名"])() || String((变量.系统?.路线 === "考官" ? 变量.考官?.原名 : 变量.玩家?.姓名) ?? "我");
+      const 全部 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])().filter(帖 => 帖.板块 === 板);
+      const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取网名"])() || String((变量.系统?.路线 === "考官" ? 变量.考官?.原名 : 变量.玩家?.姓名) ?? "我");
       const 好友们 = Object.entries(_.isPlainObject(变量.人物) ? 变量.人物 : {}).filter(([, 人]) => 人?.存活 !== false).map(([名]) => 名);
       const at选 = 前缀 => at选框(好友们, 前缀);
-      const 页们 = (0, ___WEBPACK_IMPORTED_MODULE_39__["页码们"])(全部, 板);
+      const 页们 = (0, ___WEBPACK_IMPORTED_MODULE_40__["页码们"])(全部, 板);
       const 页 = 页们.includes(状态.论坛页) ? 状态.论坛页 : 页们.at(-1) ?? 0;
       const 公告们 = 全部.filter(帖 => 帖.公告).slice(-3).reverse();
       const 筛 = 状态.论坛筛选;
-      const 列表 = (筛 === "好友" ? 全部.filter(帖 => (0, ___WEBPACK_IMPORTED_MODULE_39__["是好友帖"])(帖, 好友们)) : 筛 === "剧情里" ? 全部.filter(帖 => 帖.来源 === "正文") : 筛 === "我发的" ? 全部.filter(帖 => 帖.来源 === "我") : 筛 === "收藏" ? 全部.filter(帖 => 帖.我收藏了) : 全部.filter(帖 => 帖.来源 === "工坊" && (帖.页 || 1) === 页)).filter(帖 => !帖.公告 || 筛 !== "这一页").reverse();
+      const 列表 = (筛 === "好友" ? 全部.filter(帖 => (0, ___WEBPACK_IMPORTED_MODULE_40__["是好友帖"])(帖, 好友们)) : 筛 === "剧情里" ? 全部.filter(帖 => 帖.来源 === "正文") : 筛 === "我发的" ? 全部.filter(帖 => 帖.来源 === "我") : 筛 === "收藏" ? 全部.filter(帖 => 帖.我收藏了) : 全部.filter(帖 => 帖.来源 === "工坊" && (帖.页 || 1) === 页)).filter(帖 => !帖.公告 || 筛 !== "这一页").reverse();
       const 位 = 页们.indexOf(页);
       const 翻页 = 筛 === "这一页" && 页们.length > 0 ? `<div class="xp-播-翻">${图标钮("箭头", "上一页", {
         动作: "论坛翻页",
@@ -14617,28 +15031,28 @@ var __webpack_modules__ = {
       const 网名表 = 折叠(`我在论坛上的网名：${网名}`, `<div class="xp-编辑"><input class="xp-in" data-输入="网名" type="text" maxlength="20" value="${文本(网名)}">${图标钮("对勾", "保存网名", {
         动作: "存网名"
       }, "xp-主")}</div>`, "人物", "网名");
-      return `\n    ${可见.length > 1 ? 选项组("选板块", "板块", 可见, 板) : ""}\n    <div class="xp-提示">${文本(___WEBPACK_IMPORTED_MODULE_39__["板块说明"][板])}。你的角色只看得到${可见.join("、")}。</div>\n    ${公告们.length ? `<div class="xp-小题">置顶公告</div>${公告们.map(帖 => 帖卡(状态, 帖, 网名)).join("")}` : ""}\n    ${选项组("论坛筛选", "筛选", [ "这一页", "剧情里", "我发的", "收藏", "好友" ], 筛)}\n    <div class="xp-论坛栏">${页操作}${翻页}</div>\n    ${列表.map(帖 => 帖卡(状态, 帖, 网名)).join("") || `<div class="xp-空">${筛 === "这一页" ? "还没有帖子。点上面的“生成新一页”，或者在剧情里让角色去看论坛。" : "这里还是空的。"}</div>`}\n    ${发帖表}${网名表}\n    <div class="xp-提示">点赞、收藏、转发只记在面板里；评论和发帖会在下一次回复时告诉 AI，剧情里可能有人提起。剧情里 AI 写出的帖子记在“剧情里”，删不掉，不满意就重新生成那条回复。</div>`;
+      return `\n    ${可见.length > 1 ? 选项组("选板块", "板块", 可见, 板) : ""}\n    <div class="xp-提示">${文本(___WEBPACK_IMPORTED_MODULE_40__["板块说明"][板])}。你的角色只看得到${可见.join("、")}。</div>\n    ${公告们.length ? `<div class="xp-小题">置顶公告</div>${公告们.map(帖 => 帖卡(状态, 帖, 网名)).join("")}` : ""}\n    ${选项组("论坛筛选", "筛选", [ "这一页", "剧情里", "我发的", "收藏", "好友" ], 筛)}\n    <div class="xp-论坛栏">${页操作}${翻页}</div>\n    ${列表.map(帖 => 帖卡(状态, 帖, 网名)).join("") || `<div class="xp-空">${筛 === "这一页" ? "还没有帖子。点上面的“生成新一页”，或者在剧情里让角色去看论坛。" : "这里还是空的。"}</div>`}\n    ${发帖表}${网名表}\n    <div class="xp-提示">点赞、收藏、转发只记在面板里；评论和发帖会在下一次回复时告诉 AI，剧情里可能有人提起。剧情里 AI 写出的帖子记在“剧情里”，删不掉，不满意就重新生成那条回复。</div>`;
     }
     function 排行页(_状态, 变量) {
-      const 排行 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取排行"])();
-      const 自己 = (0, ___WEBPACK_IMPORTED_MODULE_40__["自己的条目"])(变量);
+      const 排行 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取排行"])();
+      const 自己 = (0, ___WEBPACK_IMPORTED_MODULE_41__["自己的条目"])(变量);
       const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
-      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_38__["工坊状态"])();
+      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_39__["工坊状态"])();
       const 一榜 = 名 => {
-        const 我 = 名 === "组织榜" ? (0, ___WEBPACK_IMPORTED_MODULE_40__["自己的组织条目"])(变量, _.mapValues((0, 
-        ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])(), 资料 => 资料.资产)) : 自己?.榜 === 名 ? 自己.条目 : null;
-        const {榜, 名次} = (0, ___WEBPACK_IMPORTED_MODULE_40__["带上自己"])(排行?.[名] ?? [], 我);
+        const 我 = 名 === "组织榜" ? (0, ___WEBPACK_IMPORTED_MODULE_41__["自己的组织条目"])(变量, _.mapValues((0, 
+        ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])(), 资料 => 资料.资产)) : 自己?.榜 === 名 ? 自己.条目 : null;
+        const {榜, 名次} = (0, ___WEBPACK_IMPORTED_MODULE_41__["带上自己"])(排行?.[名] ?? [], 我);
         if (名 === "组织榜" && 榜.length === 0) return "";
-        return `<div class="xp-节">${名}</div><div class="xp-提示">${文本(___WEBPACK_IMPORTED_MODULE_40__["榜单说明"][名])}${名 === "组织榜" ? "" : "。前三名只公开花色和代号的第一个字。"}</div>\n      ${榜.map((项, 序) => `<div class="xp-行" ${项.是你 ? 'data-你="是"' : ""}><div class="xp-行-名">第 ${序 + 1}</div><div class="xp-行-值">${文本((0, 
-        ___WEBPACK_IMPORTED_MODULE_40__["榜上名字"])(项, 序 + 1, 名))}${项.是你 ? "（你）" : ""} · ${文本(项.身份)} · ${名 === "组织榜" ? (0, 
+        return `<div class="xp-节">${名}</div><div class="xp-提示">${文本(___WEBPACK_IMPORTED_MODULE_41__["榜单说明"][名])}${名 === "组织榜" ? "" : "。前三名只公开花色和代号的第一个字。"}</div>\n      ${榜.map((项, 序) => `<div class="xp-行" ${项.是你 ? 'data-你="是"' : ""}><div class="xp-行-名">第 ${序 + 1}</div><div class="xp-行-值">${文本((0, 
+        ___WEBPACK_IMPORTED_MODULE_41__["榜上名字"])(项, 序 + 1, 名))}${项.是你 ? "（你）" : ""} · ${文本(项.身份)} · ${名 === "组织榜" ? (0, 
         ___WEBPACK_IMPORTED_MODULE_3__["万"])(项.数值) : 数字(项.数值)}${项.一句话 ? `<div class="xp-注">${文本(项.一句话)}</div>` : ""}</div></div>`).join("")}\n      ${我 && !名次 ? `<div class="xp-提示" data-要紧="是">${名 === "组织榜" ? "你的组织" : "你"}没进前十（${数字(我.数值)}）。</div>` : ""}`;
       };
       return `\n    <div class="xp-物-头 xp-标题行"><span class="xp-物-名">排行榜</span>${图标钮("刷新", "刷新三个榜（会调用三次模型）", {
         动作: "刷新排行"
-      }, "", 排行 ? "刷新" : "公布")}</div>\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_45__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span></div>` : ""}\n    ${排行 ? `<div class="xp-码">第 ${数字(排行.轮次)} 轮公布的榜${排行.轮次 !== 轮次 ? `（现在已经是第 ${轮次} 轮了）` : ""}。你自己的位置按你现在的真实数值算。</div>\n      <div class="xp-格 xp-并排"><div class="xp-并排-列">${一榜("玩家榜")}</div><div class="xp-并排-列">${一榜("考官榜")}</div></div>\n      ${一榜("组织榜")}` : '<div class="xp-空">还没有榜。</div>'}\n    <div class="xp-提示">三个榜玩家和考官都看得到。你建的组织在组织资料里填了资产才会上组织榜。在剧情里提到“排行”“榜单”时，脚本才把前五名告诉 AI。</div>`;
+      }, "", 排行 ? "刷新" : "公布")}</div>\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_46__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span></div>` : ""}\n    ${排行 ? `<div class="xp-码">第 ${数字(排行.轮次)} 轮公布的榜${排行.轮次 !== 轮次 ? `（现在已经是第 ${轮次} 轮了）` : ""}。你自己的位置按你现在的真实数值算。</div>\n      <div class="xp-格 xp-并排"><div class="xp-并排-列">${一榜("玩家榜")}</div><div class="xp-并排-列">${一榜("考官榜")}</div></div>\n      ${一榜("组织榜")}` : '<div class="xp-空">还没有榜。</div>'}\n    <div class="xp-提示">三个榜玩家和考官都看得到。你建的组织在组织资料里填了资产才会上组织榜。在剧情里提到“排行”“榜单”时，脚本才把前五名告诉 AI。</div>`;
     }
     function 席位页(状态, 变量) {
-      const {表, 记录} = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取席位"])();
+      const {表, 记录} = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取席位"])();
       if (!表) return '<div class="xp-空">席位表还没建好：开局后第一次载入时会按开局轮次建。</div>';
       const 我 = String(变量.考官?.原名 ?? "");
       const 格 = (名, 字, 花 = "") => {
@@ -14649,7 +15063,7 @@ var __webpack_modules__ = {
         };
         const 坐者 = 位.坐 ? 认得(位.坐) ? 链("人物", 位.坐) : 文本(位.坐) : "空缺";
         return `<div class="xp-席" data-花色="${花}" data-空="${位.坐 ? "否" : "是"}" data-你="${位.坐 && 位.坐 === 我 ? "是" : "否"}" data-定位="席位:${文本(名)}">\n      <div class="xp-席-头">${花 ? (0, 
-        ___WEBPACK_IMPORTED_MODULE_14__["花色图"])(花) : ___WEBPACK_IMPORTED_MODULE_45__["图标"].皇冠}<b>${文本(字)}</b>${图标钮("铅笔", `改${名}`, {
+        ___WEBPACK_IMPORTED_MODULE_15__["花色图"])(花) : ___WEBPACK_IMPORTED_MODULE_46__["图标"].皇冠}<b>${文本(字)}</b>${图标钮("铅笔", `改${名}`, {
           动作: "编辑",
           目标: `席位:${名}`
         })}</div>\n      <div class="xp-席-人">${坐者}${位.坐 && 位.坐 === 我 ? "（你）" : ""}</div>\n      ${位.坐 ? 位.备注 ? `<div class="xp-注">${文本(位.备注)}</div>` : "" : `<div class="xp-注">代管：${文本(位.代管 || "无")}</div>`}\n    </div>`;
@@ -14665,7 +15079,7 @@ var __webpack_modules__ = {
       ___WEBPACK_IMPORTED_MODULE_4__["席位名"])(花, 点), 点, 花)).join("")}</div>`).join("")}\n    ${记录.length ? 折叠(`席位变动（${记录.length}）`, `<div class="xp-码">${记录.slice().reverse().map(项 => 文本(`第 ${项.轮次} 轮 · ${项.内容}`)).join("\n")}</div>`, "档案", "席位变动") : ""}`;
     }
     function 社会页(状态, 变量) {
-      const 按钮 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="社会分页" data-值="${名}" data-选中="${状态.社会分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][图]}<span>${名}</span></div>`;
+      const 按钮 = (名, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="社会分页" data-值="${名}" data-选中="${状态.社会分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][图]}<span>${名}</span></div>`;
       const 考官线 = 变量.系统?.路线 === "考官";
       if (!考官线 && 状态.社会分页 === "席位") 状态.社会分页 = "组织";
       const 导航 = `<div class="xp-钮组 xp-分页">${按钮("组织", "队伍")}${按钮("论坛", "档案")}${按钮("排行", "皇冠")}${考官线 ? 按钮("席位", "皇冠") : ""}</div>`;
@@ -14690,21 +15104,21 @@ var __webpack_modules__ = {
     };
     function 地图页(状态, 变量) {
       const 路线 = String(变量.系统?.路线 ?? "");
-      const 能看 = (0, ___WEBPACK_IMPORTED_MODULE_31__["能看的图"])(路线);
+      const 能看 = (0, ___WEBPACK_IMPORTED_MODULE_32__["能看的图"])(路线);
       if (!能看.includes(状态.地图键)) 状态.地图键 = 能看[0];
       const 键 = 状态.地图键;
       if (!地图缓存) return '<div class="xp-提示" data-要紧="是">正在读地图资料…</div>';
       const 配置 = 地图缓存.配置[键];
       const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
-      const 可见 = (0, ___WEBPACK_IMPORTED_MODULE_31__["可见地点"])((0, ___WEBPACK_IMPORTED_MODULE_32__["全部地点"])(地图缓存), 键, 轮次);
+      const 可见 = (0, ___WEBPACK_IMPORTED_MODULE_32__["可见地点"])((0, ___WEBPACK_IMPORTED_MODULE_33__["全部地点"])(地图缓存), 键, 轮次);
       const 已定 = 可见.filter(点 => 点.x !== null && 点.y !== null);
       const 未定 = 可见.filter(点 => 点.x === null || 点.y === null);
       const 当前地点 = String(变量.世界?.当前地点 ?? "");
-      const 你在 = (0, ___WEBPACK_IMPORTED_MODULE_31__["认出所在"])(当前地点, 已定);
+      const 你在 = (0, ___WEBPACK_IMPORTED_MODULE_32__["认出所在"])(当前地点, 已定);
       const 选中 = 可见.find(点 => 点.名 === 状态.选中地点);
-      const 导航 = 能看.length > 1 ? `<div class="xp-钮组 xp-分页">${能看.map(图 => `<div class="xp-钮" role="button" tabindex="0" data-动作="换地图" data-值="${图}" data-选中="${图 === 键 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"].地图}<span>${图}</span></div>`).join("")}</div>` : "";
+      const 导航 = 能看.length > 1 ? `<div class="xp-钮组 xp-分页">${能看.map(图 => `<div class="xp-钮" role="button" tabindex="0" data-动作="换地图" data-值="${图}" data-选中="${图 === 键 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"].地图}<span>${图}</span></div>`).join("")}</div>` : "";
       const 标记 = 已定.map(点 => `<div class="xp-标" role="button" tabindex="0" data-动作="选地点" data-名="${文本(点.名)}" data-知道="${点.知道}" data-大概="${点.大概 ? "是" : "否"}" data-选中="${点.名 === 状态.选中地点 ? "是" : "否"}" style="left:${点.x}%;top:${点.y}%;--xp-标色:${势力色[点.势力] ?? "#9c8a62"}" title="${文本(点.名)}">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_33__["地点图标svg"])(点.类型)}${点.名 === 状态.选中地点 ? `<span class="xp-标名">${文本(点.名)}</span>` : ""}</div>`).join("");
+      ___WEBPACK_IMPORTED_MODULE_34__["地点图标svg"])(点.类型)}${点.名 === 状态.选中地点 ? `<span class="xp-标名">${文本(点.名)}</span>` : ""}</div>`).join("");
       const 框 = `<div class="xp-地图框" data-地图="${键}" data-放置="${状态.放置中 ? "是" : "否"}" style="aspect-ratio:${图比例[键]}">\n      <div class="xp-地图层" style="transform: translate(${状态.地图偏移.x}px, ${状态.地图偏移.y}px) scale(${状态.地图缩放})">\n        ${配置.图 ? `<img src="${文本(配置.图)}" alt="">` : '<div class="xp-地图空"></div>'}\n        ${标记}\n        ${你在 ? `<div class="xp-你在" style="left:${你在.x}%;top:${你在.y}%" title="你在这里"></div>` : ""}\n      </div>\n      <div class="xp-地图钮">${图标钮("加号", "放大", {
         动作: "地图缩放",
         值: "1.4"
@@ -14714,25 +15128,25 @@ var __webpack_modules__ = {
       })}${图标钮("撤销", "复位", {
         动作: "地图复位"
       })}</div>\n    </div>`;
-      const 放置条 = 状态.放置中 ? `<div class="xp-物 xp-地图详情 xp-放置提示"><div class="xp-物-头"><span class="xp-物-名">${___WEBPACK_IMPORTED_MODULE_45__["图标"].放大}点地图，把「${文本(状态.放置中)}」放到那里</span>${图标钮("关闭", "不放了", {
+      const 放置条 = 状态.放置中 ? `<div class="xp-物 xp-地图详情 xp-放置提示"><div class="xp-物-头"><span class="xp-物-名">${___WEBPACK_IMPORTED_MODULE_46__["图标"].放大}点地图，把「${文本(状态.放置中)}」放到那里</span>${图标钮("关闭", "不放了", {
         动作: "取消放置"
       }, "", "取消")}</div></div>` : "";
       const 改中 = 状态.编辑?.startsWith("地点:") ? 状态.编辑.slice(3) : null;
-      const 表单点 = 改中 === null ? null : 改中 === "" ? (0, ___WEBPACK_IMPORTED_MODULE_31__["空地点"])("", 键) : 可见.find(点 => 点.名 === 改中) ?? null;
-      const 表单 = 表单点 ? `<div class="xp-物"><div class="xp-表单">\n        <label>名字<input class="xp-in" data-输入="地点名" type="text" value="${文本(表单点.名)}" ${表单点.来源 === "初始" ? "readonly" : ""}></label>\n        <label>类型（决定图标）<select class="xp-in" data-输入="地点类型">${___WEBPACK_IMPORTED_MODULE_33__["图标类型们"].map(类 => `<option ${类 === 表单点.类型 ? "selected" : ""}>${类}</option>`).join("")}</select></label>\n        <label>所在的区<input class="xp-in" data-输入="地点区" type="text" value="${文本(表单点.区)}"></label>\n        <label>归哪个势力管（可不填）<input class="xp-in" data-输入="地点势力" type="text" value="${文本(表单点.势力)}"></label>\n        <label>住在这里或常来的人（顿号隔开）<input class="xp-in" data-输入="地点人物" type="text" value="${文本(表单点.人物.join("、"))}"></label>\n        <label>介绍<textarea class="xp-in" data-输入="地点介绍">${文本(表单点.介绍)}</textarea></label>\n        <label>你知道多少<select class="xp-in" data-输入="地点知道">${[ "已知", "传闻", "未知" ].map(项 => `<option ${项 === 表单点.知道 ? "selected" : ""}>${项}</option>`).join("")}</select></label>\n      </div><div class="xp-钮组">${图标钮("对勾", "保存", {
+      const 表单点 = 改中 === null ? null : 改中 === "" ? (0, ___WEBPACK_IMPORTED_MODULE_32__["空地点"])("", 键) : 可见.find(点 => 点.名 === 改中) ?? null;
+      const 表单 = 表单点 ? `<div class="xp-物"><div class="xp-表单">\n        <label>名字<input class="xp-in" data-输入="地点名" type="text" value="${文本(表单点.名)}" ${表单点.来源 === "初始" ? "readonly" : ""}></label>\n        <label>类型（决定图标）<select class="xp-in" data-输入="地点类型">${___WEBPACK_IMPORTED_MODULE_34__["图标类型们"].map(类 => `<option ${类 === 表单点.类型 ? "selected" : ""}>${类}</option>`).join("")}</select></label>\n        <label>所在的区<input class="xp-in" data-输入="地点区" type="text" value="${文本(表单点.区)}"></label>\n        <label>归哪个势力管（可不填）<input class="xp-in" data-输入="地点势力" type="text" value="${文本(表单点.势力)}"></label>\n        <label>住在这里或常来的人（顿号隔开）<input class="xp-in" data-输入="地点人物" type="text" value="${文本(表单点.人物.join("、"))}"></label>\n        <label>介绍<textarea class="xp-in" data-输入="地点介绍">${文本(表单点.介绍)}</textarea></label>\n        <label>你知道多少<select class="xp-in" data-输入="地点知道">${[ "已知", "传闻", "未知" ].map(项 => `<option ${项 === 表单点.知道 ? "selected" : ""}>${项}</option>`).join("")}</select></label>\n      </div><div class="xp-钮组">${图标钮("对勾", "保存", {
         动作: "存地点",
         原名: 表单点.名
       }, "xp-主", 表单点.名 ? "保存" : "保存，然后点地图放下")}${图标钮("关闭", "取消", {
         动作: "取消编辑"
       })}</div></div>` : "";
       const 在副本 = 变量.世界?.当前阶段 === "副本中";
-      const 已选去 = 选中 ? new Set(待发通知(变量)).has((0, ___WEBPACK_IMPORTED_MODULE_15__["打算通知"])(`前往「${选中.名}」`)) : false;
-      const 前往钮 = 选中 ? 你在?.名 === 选中.名 ? '<span class="xp-签" data-亮="是">你在这里</span>' : `<div class="xp-钮 xp-主 xp-前往" role="button" tabindex="0" data-动作="${在副本 ? "" : "选打算"}" data-键="前往" data-文字="前往「${文本(选中.名)}」" aria-disabled="${在副本}" data-选中="${已选去 ? "是" : "否"}" title="${在副本 ? "副本里出不去" : 已选去 ? "再点一下取消" : "下次回复让主角去这里"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"].箭头}<span>${在副本 ? "副本中去不了" : 已选去 ? "已选：下回合前往" : "前往"}</span></div>` : "";
+      const 已选去 = 选中 ? new Set(待发通知(变量)).has((0, ___WEBPACK_IMPORTED_MODULE_16__["打算通知"])(`前往「${选中.名}」`)) : false;
+      const 前往钮 = 选中 ? 你在?.名 === 选中.名 ? '<span class="xp-签" data-亮="是">你在这里</span>' : `<div class="xp-钮 xp-主 xp-前往" role="button" tabindex="0" data-动作="${在副本 ? "" : "选打算"}" data-键="前往" data-文字="前往「${文本(选中.名)}」" aria-disabled="${在副本}" data-选中="${已选去 ? "是" : "否"}" title="${在副本 ? "副本里出不去" : 已选去 ? "再点一下取消" : "下次回复让主角去这里"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"].箭头}<span>${在副本 ? "副本中去不了" : 已选去 ? "已选：下回合前往" : "前往"}</span></div>` : "";
       const 详情 = 选中 && !表单 && !状态.放置中 ? `<div class="xp-物 xp-地图详情" data-定位="地点:${文本(选中.名)}">\n          <div class="xp-物-头"><span class="xp-物-名">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_33__["地点图标svg"])(选中.类型)}${文本(选中.名)}</span><span class="xp-签">${文本(选中.类型)}</span>${选中.知道 !== "已知" ? `<span class="xp-签">${选中.知道}</span>` : ""}${选中.大概 ? '<span class="xp-签">大概位置</span>' : ""}${图标钮("关闭", "收起", {
+      ___WEBPACK_IMPORTED_MODULE_34__["地点图标svg"])(选中.类型)}${文本(选中.名)}</span><span class="xp-签">${文本(选中.类型)}</span>${选中.知道 !== "已知" ? `<span class="xp-签">${选中.知道}</span>` : ""}${选中.大概 ? '<span class="xp-签">大概位置</span>' : ""}${图标钮("关闭", "收起", {
         动作: "选地点",
         名: 选中.名
-      }, "xp-图 xp-详情关")}</div>\n          ${选中.介绍 ? `<div class="xp-物-述">${文本(选中.介绍)}</div>` : ""}\n          ${选中.要求 ? `<div class="xp-行 xp-要求"><div class="xp-行-名">${___WEBPACK_IMPORTED_MODULE_45__["图标"].锁}进入</div><div class="xp-行-值">${文本(选中.要求)}</div></div>` : ""}\n          ${选中.人物.length ? `<div class="xp-行"><div class="xp-行-名">常在这里</div><div class="xp-行-值">${选中.人物.map(人 => 认得(人) ? 链("人物", 人) : 文本(人)).join("、")}</div></div>` : ""}\n          ${选中.势力 ? `<div class="xp-行"><div class="xp-行-名">归谁管</div><div class="xp-行-值">${链("组织", 选中.势力)}</div></div>` : ""}\n          ${选中.区 ? 简行("区", 选中.区) : ""}\n          <div class="xp-钮组">${前往钮}</div>\n          ${折叠("更多", `${简行("出现", `第 ${选中.出现} 轮起 · ${{
+      }, "xp-图 xp-详情关")}</div>\n          ${选中.介绍 ? `<div class="xp-物-述">${文本(选中.介绍)}</div>` : ""}\n          ${选中.要求 ? `<div class="xp-行 xp-要求"><div class="xp-行-名">${___WEBPACK_IMPORTED_MODULE_46__["图标"].锁}进入</div><div class="xp-行-值">${文本(选中.要求)}</div></div>` : ""}\n          ${选中.人物.length ? `<div class="xp-行"><div class="xp-行-名">常在这里</div><div class="xp-行-值">${选中.人物.map(人 => 认得(人) ? 链("人物", 人) : 文本(人)).join("、")}</div></div>` : ""}\n          ${选中.势力 ? `<div class="xp-行"><div class="xp-行-名">归谁管</div><div class="xp-行-值">${链("组织", 选中.势力)}</div></div>` : ""}\n          ${选中.区 ? 简行("区", 选中.区) : ""}\n          <div class="xp-钮组">${前往钮}</div>\n          ${折叠("更多", `${简行("出现", `第 ${选中.出现} 轮起 · ${{
         初始: "世界书自带",
         正文: "剧情里出现的",
         玩家: "你加的"
@@ -14742,7 +15156,7 @@ var __webpack_modules__ = {
       }, "", "挪位置")}${图标钮("铅笔", "改这个地点", {
         动作: "编辑",
         目标: `地点:${选中.名}`
-      }, "", "改")}${选中.来源 === "初始" ? (0, ___WEBPACK_IMPORTED_MODULE_36__["读取存档地点"])().some(点 => 点.名 === 选中.名 && 点.图 === 键) ? 图标钮("撤销", "恢复成世界书里的样子", {
+      }, "", "改")}${选中.来源 === "初始" ? (0, ___WEBPACK_IMPORTED_MODULE_37__["读取存档地点"])().some(点 => 点.名 === 选中.名 && 点.图 === 键) ? 图标钮("撤销", "恢复成世界书里的样子", {
         动作: "删地点",
         名: 选中.名
       }, "", "恢复原样") : "" : 图标钮("垃圾桶", "删掉这个地点", {
@@ -14750,12 +15164,12 @@ var __webpack_modules__ = {
         名: 选中.名
       })}</div>`, "设置", "地点更多")}\n        </div>` : "";
       const 未定列表 = 未定.length ? 折叠(`还没定位置的地点（${未定.length}）`, 未定.map(点 => `<div class="xp-行"><div class="xp-行-名">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_33__["地点图标svg"])(点.类型)}</div><div class="xp-行-值">${文本(点.名)}${点.势力 ? `<div class="xp-注">${文本(点.势力)}</div>` : ""}</div>${图标钮("箭头", "点地图把它放上去", {
+      ___WEBPACK_IMPORTED_MODULE_34__["地点图标svg"])(点.类型)}</div><div class="xp-行-值">${文本(点.名)}${点.势力 ? `<div class="xp-注">${文本(点.势力)}</div>` : ""}</div>${图标钮("箭头", "点地图把它放上去", {
         动作: "放置地点",
         名: 点.名
       }, "", "放上地图")}</div>`).join(""), "地图", "未定位") : "";
       const 全列表 = 折叠(`这张图上的地点（${可见.length}）`, 可见.map(点 => `<div class="xp-行"><div class="xp-行-名">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_33__["地点图标svg"])(点.类型)}</div><div class="xp-行-值"><span class="xp-链" role="link" tabindex="0" data-动作="选地点" data-名="${文本(点.名)}">${文本(点.名)}</span>${点.x === null ? '<div class="xp-注">还没定位置</div>' : ""}</div></div>`).join("") || '<div class="xp-空">还没有地点。</div>', "档案", "地点列表");
+      ___WEBPACK_IMPORTED_MODULE_34__["地点图标svg"])(点.类型)}</div><div class="xp-行-值"><span class="xp-链" role="link" tabindex="0" data-动作="选地点" data-名="${文本(点.名)}">${文本(点.名)}</span>${点.x === null ? '<div class="xp-注">还没定位置</div>' : ""}</div></div>`).join("") || '<div class="xp-空">还没有地点。</div>', "档案", "地点列表");
       return `${导航}<div class="xp-地图台" data-有详情="${详情 || 放置条 ? "是" : "否"}">${框}${详情}${放置条}</div>${表单}\n    <div class="xp-钮组">${图标钮("加号", "加一个地点", {
         动作: "编辑",
         目标: "地点:"
@@ -14769,9 +15183,9 @@ var __webpack_modules__ = {
       const 考官 = 变量.考官 ?? {};
       const 累计 = Number(考官.考绩) || 0;
       const 下一级 = (0, _schema__WEBPACK_IMPORTED_MODULE_1__["下一级点数"])(String(考官.点数 ?? "2"));
-      const 差 = (0, ___WEBPACK_IMPORTED_MODULE_20__["还差考绩"])(累计, 下一级);
-      const 本场 = 副本.状态 === "已结算" ? null : (0, ___WEBPACK_IMPORTED_MODULE_20__["算考绩"])(副本, 变量.直播 ?? {});
-      const 最近 = 副本.状态 === "已结算" ? (0, ___WEBPACK_IMPORTED_MODULE_36__["读取对局"])().filter(局 => 局.来源 === "主持").pop() : undefined;
+      const 差 = (0, ___WEBPACK_IMPORTED_MODULE_21__["还差考绩"])(累计, 下一级);
+      const 本场 = 副本.状态 === "已结算" ? null : (0, ___WEBPACK_IMPORTED_MODULE_21__["算考绩"])(副本, 变量.直播 ?? {});
+      const 最近 = 副本.状态 === "已结算" ? (0, ___WEBPACK_IMPORTED_MODULE_37__["读取对局"])().filter(局 => 局.来源 === "主持").pop() : undefined;
       const 本场字 = 本场 ? `这场眼下约 ${本场.总分} 分` : 最近?.考绩 !== undefined ? `这场 ${最近.考绩} 分` : "这场已结算";
       const 差字 = 差 === null ? "" : 差 > 0 ? ` · 离升 ${下一级} 还差 ${差}` : ` · 升 ${下一级} 的考绩够了（还要筹码）`;
       return `<div class="xp-物-头 xp-标题行"><span class="xp-小题">考绩</span><span class="xp-物-量">${文本(`${本场字} · 累计 ${累计}${差字}`)}</span></div>\n    <div class="xp-注">考官线专用的业绩分（满分 100 一场）：致死、人气打赏、节目效果、规则设计、零违规。晋升要筹码和考绩都够；不能当钱花。</div>`;
@@ -14783,34 +15197,34 @@ var __webpack_modules__ = {
       const 开销 = (0, ___WEBPACK_IMPORTED_MODULE_3__["本轮开销"])(变量);
       const 余 = 筹码 - 开销.金额;
       const 线 = `<div class="xp-物 xp-抹杀线" data-危险="${余 < 0 ? "是" : 开销.危险 ? "近" : "否"}">\n      <div class="xp-物-头"><span class="xp-物-名">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])("副本.死亡", "xp-库图")}抹杀线</span><span class="xp-物-量">${余 < 0 ? `还差 ${(0, 
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])("副本.死亡", "xp-库图")}抹杀线</span><span class="xp-物-量">${余 < 0 ? `还差 ${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(-余)}` : `多出 ${(0, ___WEBPACK_IMPORTED_MODULE_3__["万"])(余)}`}</span></div>\n      <div class="xp-状态条-槽"><i style="width:${开销.金额 > 0 ? Math.min(100, 筹码 / (开销.金额 * 3) * 100).toFixed(1) : 100}%;background:${余 < 0 ? "#d0283c" : 开销.危险 ? "#e08a2c" : "#5aa86b"}"></i></div>\n      <div class="xp-状态条-注">${文本(开销.说明)}。每轮结束扫描一次：不够就降一个点数，降无可降变成 Ace。</div>\n    </div>`;
       const 主持 = 可做块(变量, "主持台", 项 => !/^成长/.test(项.键) || Boolean(项.警告));
       if (!副本) return `${线}${主持}<div class="xp-空">你还没有主持过副本。</div>`;
       const 玩家 = Object.entries(副本.玩家列表 ?? {});
-      const 收 = (名, 值, 图键, 负 = false) => `<div class="xp-砖">${(0, ___WEBPACK_IMPORTED_MODULE_17__["图"])(图键)}<div class="xp-砖-值">${负 && 值 ? "-" : ""}${(0, 
+      const 收 = (名, 值, 图键, 负 = false) => `<div class="xp-砖">${(0, ___WEBPACK_IMPORTED_MODULE_18__["图"])(图键)}<div class="xp-砖-值">${负 && 值 ? "-" : ""}${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(Math.abs(Number(值) || 0))}</div><div class="xp-砖-名">${名}</div></div>`;
       const 存活 = Number(副本.存活人数) || 0;
       const 初始 = Number(副本.初始人数) || 0;
       return `\n    <div class="xp-格">\n      <div class="xp-块"><div class="xp-块-名">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])("牌." + String(副本.花色 || "黑桃") + "实心", "xp-牌图")}副本</div><div class="xp-块-值 xp-字">${文本(副本.编号 || 副本.模板名 || "未命名")}</div><div class="xp-注">${文本(`${(0, 
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])("牌." + String(副本.花色 || "黑桃") + "实心", "xp-牌图")}副本</div><div class="xp-块-值 xp-字">${文本(副本.编号 || 副本.模板名 || "未命名")}</div><div class="xp-注">${文本(`${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["副本花色组"])(副本).底.join(" + ") || 副本.花色 || ""}${副本.点数 ?? ""} · ${副本.状态}`)}</div></div>\n      <div class="xp-块"><div class="xp-块-名">存活 / 初始</div><div class="xp-块-值">${数字(存活)} / ${数字(初始)}</div>${初始 ? `<div class="xp-条"><i style="width:${(存活 / 初始 * 100).toFixed(1)}%"></i></div>` : ""}</div>\n    </div>\n    ${简行("时间", `${副本.副本内时间}（已运行 ${副本.已运行时长}，时限 ${副本.时限}）`)}\n    ${副本.异变状态 && 副本.异变状态 !== "无" ? 简行("异变", 副本.异变状态) : ""}\n    <div class="xp-节">这场的账</div>\n    <div class="xp-砖组">\n      ${收("致死收益", 副本.致死收益, "副本.死亡")}${收("人气折算", 副本.人气折算收益, "资源.人气")}${收("灰色收入", 副本.灰色收益, "社会.对赌")}${收("管理税", 副本.频道管理税, "社会.考官内网", true)}${收("维护费", 副本.场景维护费, "牌靴.控制台", true)}\n    </div>\n    <div class="xp-物-头 xp-标题行"><span class="xp-小题">本场净收益</span><span class="xp-物-量">${Number(副本.本场净收益) < 0 ? "-" : ""}${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(Math.abs(Number(副本.本场净收益) || 0))}</span></div>\n    ${考绩行(副本, 变量)}\n    ${线}\n    ${主持}\n    <div class="xp-节">你设计的规则</div>\n    <div class="xp-格 xp-并排">\n      <div class="xp-并排-列"><div class="xp-小题">表层（开场必须宣读）</div>${规则列表(副本.规则设计?.表层规则)}</div>\n      <div class="xp-并排-列"><div class="xp-小题">隐层（让玩家自己发现）</div>${规则列表(副本.规则设计?.隐层规则)}</div>\n    </div>\n    ${简行("通关条件", 副本.规则设计?.底层通关条件 || "还没有定")}\n    <div class="xp-钮组 xp-红线">${[ "不能暴露自己曾是地球人", "不能隐瞒或篡改通关条件", "不能亲手攻击玩家" ].map(字 => `<span class="xp-签">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_17__["图"])("副本.隐层规则", "xp-牌图")}${字}</span>`).join("")}</div>\n    <div class="xp-节">场内玩家</div>\n    ${玩家.length === 0 ? '<div class="xp-提示" data-要紧="是">还没有记录。</div>' : 玩家.map(([名, 评估]) => 简行(名, 评估)).join("")}`;
+      ___WEBPACK_IMPORTED_MODULE_18__["图"])("副本.隐层规则", "xp-牌图")}${字}</span>`).join("")}</div>\n    <div class="xp-节">场内玩家</div>\n    ${玩家.length === 0 ? '<div class="xp-提示" data-要紧="是">还没有记录。</div>' : 玩家.map(([名, 评估]) => 简行(名, 评估)).join("")}`;
     }
     function 当前副本块(变量) {
       if (变量.系统?.路线 === "考官") return 考官经营台(变量);
       const 副本 = 变量.玩家副本;
       if (!_.isPlainObject(副本)) return '<div class="xp-空">现在不在副本里。</div>';
-      const 骨架 = 副本.编号 ? (0, ___WEBPACK_IMPORTED_MODULE_36__["读取骨架"])(String(副本.编号)) : null;
+      const 骨架 = 副本.编号 ? (0, ___WEBPACK_IMPORTED_MODULE_37__["读取骨架"])(String(副本.编号)) : null;
       return `\n    <div class="xp-格">\n      <div class="xp-块"><div class="xp-块-名">副本</div><div class="xp-块-值 xp-字">${文本(副本.编号 || "未知")}</div></div>\n      <div class="xp-块"><div class="xp-块-名">阶段</div><div class="xp-块-值 xp-字">${文本(副本.阶段)}</div></div>\n      <div class="xp-块"><div class="xp-块-名">存活 / 初始</div><div class="xp-块-值">${数字(副本.存活人数)} / ${数字(副本.初始玩家数)}</div></div>\n      <div class="xp-块"><div class="xp-块-名">花色 · 点数</div><div class="xp-块-值 xp-字">${文本((0, 
       ___WEBPACK_IMPORTED_MODULE_3__["副本花色组"])(副本).底.join(" + ") || 副本.花色)} ${文本(副本.点数)}</div>${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["副本花色组"])(副本).全部.length > 1 ? `<div class="xp-注">${文本((0, 
       ___WEBPACK_IMPORTED_MODULE_3__["花色组文字"])((0, ___WEBPACK_IMPORTED_MODULE_3__["副本花色组"])(副本)))}；通关保底 ×${2 * 1.5 ** ((0, 
       ___WEBPACK_IMPORTED_MODULE_3__["副本花色组"])(副本).全部.length - 2)}</div>` : ""}</div>\n    </div>\n    ${简行("时间", `${副本.副本内时间}（已运行 ${副本.已运行时长}，时限 ${副本.时限}）`)}\n    ${简行("异变", 副本.异变状态)}\n    ${_.isPlainObject(副本.考官) ? 简行("考官（你观察到的）", `${副本.考官.面具花色}${副本.考官.面具点数}：${副本.考官.观察记录}`) : ""}\n    ${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["玩家阵营"])(骨架) ? 简行("你的阵营", (0, ___WEBPACK_IMPORTED_MODULE_3__["玩家阵营"])(骨架)) : ""}\n    <div class="xp-节">你已经知道的规则</div>\n    <div class="xp-小题">表层</div>${规则列表(副本.已知表层规则)}\n    <div class="xp-小题">已发现的隐层</div>${规则列表(副本.已发现隐层规则)}\n    ${副本.编号 ? 折叠(骨架 ? "幕后骨架（严重剧透：隐层规则、通关路线、彩蛋）" : "幕后骨架（还没有）", `${(0, 
-      ___WEBPACK_IMPORTED_MODULE_36__["读取阵营记录"])(String(副本.编号)).length ? `<div class="xp-小题">阵营记录</div><div class="xp-码">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_36__["读取阵营记录"])(String(副本.编号)).map(条 => `第 ${条.楼层} 楼：${文本(条.内容)}`).join("\n")}</div>` : ""}<div class="xp-提示">${骨架 ? "这是 AI 进这个副本时定下的幕后设定，每回合只把这一份交还给它。你可以直接改：补规则、补路线都行，改完从下一次回复起按你改的来。" : "这个副本还没有保存幕后骨架；下一次回复时会请 AI 补上。你也可以先自己写一份。"}</div>\n             <textarea class="xp-in xp-高" data-输入="骨架" rows="10">${文本(骨架 ?? "")}</textarea>\n             <div class="xp-钮组">${图标钮("对勾", "保存幕后骨架", {
+      ___WEBPACK_IMPORTED_MODULE_37__["读取阵营记录"])(String(副本.编号)).length ? `<div class="xp-小题">阵营记录</div><div class="xp-码">${(0, 
+      ___WEBPACK_IMPORTED_MODULE_37__["读取阵营记录"])(String(副本.编号)).map(条 => `第 ${条.楼层} 楼：${文本(条.内容)}`).join("\n")}</div>` : ""}<div class="xp-提示">${骨架 ? "这是 AI 进这个副本时定下的幕后设定，每回合只把这一份交还给它。你可以直接改：补规则、补路线都行，改完从下一次回复起按你改的来。" : "这个副本还没有保存幕后骨架；下一次回复时会请 AI 补上。你也可以先自己写一份。"}</div>\n             <textarea class="xp-in xp-高" data-输入="骨架" rows="10">${文本(骨架 ?? "")}</textarea>\n             <div class="xp-钮组">${图标钮("对勾", "保存幕后骨架", {
         动作: "存骨架",
         编号: String(副本.编号)
       }, "xp-主", "保存")}</div>`, "眼睛", "骨架") : ""}`;
@@ -14834,8 +15248,8 @@ var __webpack_modules__ = {
     function 直播页(状态, 变量) {
       const 直播 = _.isPlainObject(变量.直播) ? 变量.直播 : {};
       const 考官线 = 变量.系统?.路线 === "考官";
-      const 场 = (0, ___WEBPACK_IMPORTED_MODULE_41__["当前场次"])(变量);
-      const 记录 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取直播记录"])();
+      const 场 = (0, ___WEBPACK_IMPORTED_MODULE_42__["当前场次"])(变量);
+      const 记录 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取直播记录"])();
       const 本场 = 记录 && (!场 || 记录.场 === 场) ? 记录 : null;
       const 全部图 = 正文配图();
       const 图们 = 全部图.filter(图 => 图.楼层 === 全部图[0]?.楼层);
@@ -14845,14 +15259,14 @@ var __webpack_modules__ = {
       const 最新楼 = Math.max(0, ...本场?.弹幕.map(项 => 项.楼层) ?? []);
       const 飘的弹幕 = (本场?.弹幕.length ? 本场.弹幕.slice(-8).map(项 => 项.内容) : Object.values(直播.弹幕 ?? {}).map(String)).filter(Boolean);
       const 最近打赏 = _.last(本场?.打赏 ?? []);
-      const 画面 = 本次配图 ? 本次配图.视频 ? '<video class="xp-播-媒" data-配图 muted autoplay loop playsinline></video>' : '<img class="xp-播-媒" data-配图 alt="正文配图">' : `<div class="xp-播-空">${___WEBPACK_IMPORTED_MODULE_45__["小王牌图案"]}<span>暂无画面</span></div>`;
-      const 幕 = 动 ? 飘的弹幕.map((内容, 序) => `<span class="xp-幕${(0, ___WEBPACK_IMPORTED_MODULE_41__["是系统弹幕"])(内容) ? " xp-幕-系统" : (0, 
-      ___WEBPACK_IMPORTED_MODULE_41__["是异变弹幕"])(内容) ? " xp-幕-异变" : (0, ___WEBPACK_IMPORTED_MODULE_41__["是打赏弹幕"])(内容) ? ` xp-幕-赏 xp-赏档${(0, 
-      ___WEBPACK_IMPORTED_MODULE_41__["打赏档"])((0, ___WEBPACK_IMPORTED_MODULE_41__["打赏金额"])(内容))}` : ""}" style="top:${24 + 序 % 4 * 15}%;animation-delay:${(序 * 1.9).toFixed(1)}s">${文本(内容)}</span>`).join("") : "";
+      const 画面 = 本次配图 ? 本次配图.视频 ? '<video class="xp-播-媒" data-配图 muted autoplay loop playsinline></video>' : '<img class="xp-播-媒" data-配图 alt="正文配图">' : `<div class="xp-播-空">${___WEBPACK_IMPORTED_MODULE_46__["小王牌图案"]}<span>暂无画面</span></div>`;
+      const 幕 = 动 ? 飘的弹幕.map((内容, 序) => `<span class="xp-幕${(0, ___WEBPACK_IMPORTED_MODULE_42__["是系统弹幕"])(内容) ? " xp-幕-系统" : (0, 
+      ___WEBPACK_IMPORTED_MODULE_42__["是异变弹幕"])(内容) ? " xp-幕-异变" : (0, ___WEBPACK_IMPORTED_MODULE_42__["是打赏弹幕"])(内容) ? ` xp-幕-赏 xp-赏档${(0, 
+      ___WEBPACK_IMPORTED_MODULE_42__["打赏档"])((0, ___WEBPACK_IMPORTED_MODULE_42__["打赏金额"])(内容))}` : ""}" style="top:${24 + 序 % 4 * 15}%;animation-delay:${(序 * 1.9).toFixed(1)}s">${文本(内容)}</span>`).join("") : "";
       const 飘 = 动 ? `${_.range(心数(Number(直播.实时人气) || 0)).map(序 => {
         const 大小 = [ 14, 22, 17, 26, 12, 19, 24, 15, 21, 13 ][序];
-        return `<i class="xp-飘" style="animation-delay:${(序 * .73 % 5).toFixed(2)}s;animation-duration:${(4.2 + 序 % 4 * .6).toFixed(1)}s;right:${6 + 序 * 7 % 22}%;--心:${大小}px">${___WEBPACK_IMPORTED_MODULE_45__["图标"].心}</i>`;
-      }).join("")}${最近打赏 && 最近打赏.楼层 >= 最新楼 ? `<span class="xp-赏飘 xp-赏档${(0, ___WEBPACK_IMPORTED_MODULE_41__["打赏档"])(最近打赏.数额)}">打赏 +${数字(最近打赏.数额)}</span>` : ""}` : "";
+        return `<i class="xp-飘" style="animation-delay:${(序 * .73 % 5).toFixed(2)}s;animation-duration:${(4.2 + 序 % 4 * .6).toFixed(1)}s;right:${6 + 序 * 7 % 22}%;--心:${大小}px">${___WEBPACK_IMPORTED_MODULE_46__["图标"].心}</i>`;
+      }).join("")}${最近打赏 && 最近打赏.楼层 >= 最新楼 ? `<span class="xp-赏飘 xp-赏档${(0, ___WEBPACK_IMPORTED_MODULE_42__["打赏档"])(最近打赏.数额)}">打赏 +${数字(最近打赏.数额)}</span>` : ""}` : "";
       const 翻页 = 图们.length > 1 ? `<div class="xp-播-翻">${图标钮("箭头", "上一张", {
         动作: "换配图",
         值: "-1"
@@ -14863,10 +15277,10 @@ var __webpack_modules__ = {
       const 格 = (名, 值, 类 = "") => `<div class="xp-块 ${类}"><div class="xp-块-名">${名}</div><div class="xp-块-值">${数字(值)}</div></div>`;
       const 数据 = [ 格("在线观众", 直播.在线观众 ?? 0), 格("实时人气", 直播.实时人气 ?? 0), `<div class="xp-块"><div class="xp-块-名">频道排名</div><div class="xp-块-值 xp-字">${文本(直播.频道排名 ?? "未上榜")}</div></div>`, 考官线 ? 格("本场打赏总额", 直播.本场打赏总额 ?? 0) : 格("个人打赏收入", 直播.个人打赏收入 ?? 0), 考官线 && Number(直播.本场净直播收入) ? 格("本场净直播收入", 直播.本场净直播收入) : "" ].join("");
       const 盲盒 = _.isPlainObject(直播.盲盒记录) ? Object.entries(直播.盲盒记录).filter(([, 数]) => Number(数) > 0) : [];
-      return `\n    <div class="xp-播" data-开播="${场 ? "是" : "否"}">\n      ${画面}\n      <div class="xp-播-顶"><span class="xp-播-标">${场 ? "直播中" : "未开播"}</span>${场 ? `<span>${文本(场)}</span>` : ""}<span>${___WEBPACK_IMPORTED_MODULE_45__["图标"].眼睛}${数字(直播.在线观众 ?? 0)}</span></div>\n      <div class="xp-播-幕">${幕}${飘}</div>\n    </div>\n    ${翻页}\n    <div class="xp-格 xp-播-数">${数据}</div>\n    ${盲盒.length ? `<div class="xp-提示">盲盒：${盲盒.map(([人, 数]) => `${文本(人)} ×${数字(数)}`).join("、")}</div>` : ""}\n    <div class="xp-节">弹幕${本场 && !场 ? `（上一场：${文本(本场.场)}）` : ""}</div>\n    ${本场?.弹幕.length ? `<div class="xp-弹幕区">${本场.弹幕.map(项 => `<div class="xp-弹幕${(0, 
-      ___WEBPACK_IMPORTED_MODULE_41__["是系统弹幕"])(项.内容) ? " xp-幕-系统" : (0, ___WEBPACK_IMPORTED_MODULE_41__["是异变弹幕"])(项.内容) ? " xp-弹幕-异变" : (0, 
-      ___WEBPACK_IMPORTED_MODULE_41__["是打赏弹幕"])(项.内容) ? ` xp-弹幕-赏 xp-赏档${(0, ___WEBPACK_IMPORTED_MODULE_41__["打赏档"])((0, 
-      ___WEBPACK_IMPORTED_MODULE_41__["打赏金额"])(项.内容))}` : ""}"><span class="xp-弹幕-楼">${项.楼层}</span>${文本(项.内容)}</div>`).join("")}</div>` : '<div class="xp-空">这一场还没有弹幕。</div>'}\n    ${本场?.打赏.length ? `<div class="xp-节">打赏</div>${本场.打赏.slice().reverse().map(项 => `<div class="xp-行"><div class="xp-行-名">第 ${项.楼层} 楼</div><div class="xp-行-值">+${数字(项.数额)} 筹码</div></div>`).join("")}` : ""}\n    <div class="xp-提示">画面是正文里智绘姬生成的图；弹幕和打赏来自每回合的变量，脚本把每回合新出现的记下来（每场最多留 ${___WEBPACK_IMPORTED_MODULE_41__["弹幕上限"]} 条，换副本重新开始）。原卡里副本内的玩家看不到弹幕，这里是给你看的。</div>`;
+      return `\n    <div class="xp-播" data-开播="${场 ? "是" : "否"}">\n      ${画面}\n      <div class="xp-播-顶"><span class="xp-播-标">${场 ? "直播中" : "未开播"}</span>${场 ? `<span>${文本(场)}</span>` : ""}<span>${___WEBPACK_IMPORTED_MODULE_46__["图标"].眼睛}${数字(直播.在线观众 ?? 0)}</span></div>\n      <div class="xp-播-幕">${幕}${飘}</div>\n    </div>\n    ${翻页}\n    <div class="xp-格 xp-播-数">${数据}</div>\n    ${盲盒.length ? `<div class="xp-提示">盲盒：${盲盒.map(([人, 数]) => `${文本(人)} ×${数字(数)}`).join("、")}</div>` : ""}\n    <div class="xp-节">弹幕${本场 && !场 ? `（上一场：${文本(本场.场)}）` : ""}</div>\n    ${本场?.弹幕.length ? `<div class="xp-弹幕区">${本场.弹幕.map(项 => `<div class="xp-弹幕${(0, 
+      ___WEBPACK_IMPORTED_MODULE_42__["是系统弹幕"])(项.内容) ? " xp-幕-系统" : (0, ___WEBPACK_IMPORTED_MODULE_42__["是异变弹幕"])(项.内容) ? " xp-弹幕-异变" : (0, 
+      ___WEBPACK_IMPORTED_MODULE_42__["是打赏弹幕"])(项.内容) ? ` xp-弹幕-赏 xp-赏档${(0, ___WEBPACK_IMPORTED_MODULE_42__["打赏档"])((0, 
+      ___WEBPACK_IMPORTED_MODULE_42__["打赏金额"])(项.内容))}` : ""}"><span class="xp-弹幕-楼">${项.楼层}</span>${文本(项.内容)}</div>`).join("")}</div>` : '<div class="xp-空">这一场还没有弹幕。</div>'}\n    ${本场?.打赏.length ? `<div class="xp-节">打赏</div>${本场.打赏.slice().reverse().map(项 => `<div class="xp-行"><div class="xp-行-名">第 ${项.楼层} 楼</div><div class="xp-行-值">+${数字(项.数额)} 筹码</div></div>`).join("")}` : ""}\n    <div class="xp-提示">画面是正文里智绘姬生成的图；弹幕和打赏来自每回合的变量，脚本把每回合新出现的记下来（每场最多留 ${___WEBPACK_IMPORTED_MODULE_42__["弹幕上限"]} 条，换副本重新开始）。原卡里副本内的玩家看不到弹幕，这里是给你看的。</div>`;
     }
     function 设计卡(设计, 按钮, 标识, 考官线 = false) {
       const 花色 = !设计.花色 || 设计.花色 === "不限" ? "花色不限" : 设计.花色;
@@ -14877,17 +15291,17 @@ var __webpack_modules__ = {
       return `<div class="xp-编辑">\n    ${下拉("库筛花色", "花色", "全部花色", [ [ "不限", "花色不限" ], [ "黑桃", "黑桃" ], [ "红心", "红心" ], [ "梅花", "梅花" ], [ "方块", "方块" ] ], 状态.库筛花色)}\n    ${下拉("库筛点数", "点数", "全部点数", [ "2～4", "5～7", "8～10" ].map(点 => [ 点, `${点} 点` ]), 状态.库筛点数)}\n    ${下拉("库筛来源", "来源", "全部来源", [ [ "设计的", "设计的" ], [ "剧情里生成的", "剧情里生成的" ] ], 状态.库筛来源)}\n  </div>`;
     }
     function 副本库块(状态, 考官线 = false) {
-      const 待用 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待用副本"])();
-      const 草稿 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取副本草稿"])();
+      const 待用 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待用副本"])();
+      const 草稿 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取副本草稿"])();
       const 不限 = 花色 => !花色 || 花色 === "不限";
-      const 库 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取副本库"])().filter(项 => !状态.库筛花色 || (状态.库筛花色 === "不限" ? 不限(项.花色) : 不限(项.花色) || String(项.花色).includes(状态.库筛花色))).filter(项 => {
+      const 库 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取副本库"])().filter(项 => !状态.库筛花色 || (状态.库筛花色 === "不限" ? 不限(项.花色) : 不限(项.花色) || String(项.花色).includes(状态.库筛花色))).filter(项 => {
         const 点 = Number(项.点数) || 0;
         return 状态.库筛点数 === "2～4" ? 点 <= 4 : 状态.库筛点数 === "5～7" ? 点 >= 5 && 点 <= 7 : 状态.库筛点数 === "8～10" ? 点 >= 8 : true;
       }).filter(项 => !状态.库筛来源 || (状态.库筛来源 === "剧情里生成的" ? 项.来源 === "正文" : 项.来源 !== "正文")).reverse();
       const 设计表 = `<div class="xp-编辑">\n      <select class="xp-in xp-窄" data-输入="库花色" aria-label="花色"><option value="">花色随意（AI 定一种）</option><option value="不限">花色不限（谁都能用）</option>${[ "黑桃", "红心", "梅花", "方块" ].map(花 => `<option>${花}</option>`).join("")}</select>\n      <select class="xp-in xp-窄" data-输入="库点数" aria-label="点数"><option value="">点数随意</option>${[ "2", "3", "4", "5", "6", "7", "8", "9", "10" ].map(点 => `<option>${点}</option>`).join("")}</select>\n      <input class="xp-in xp-数" data-输入="库人数" type="number" inputmode="numeric" min="0" max="99" placeholder="${考官线 ? "放进几人" : "人数"}">\n    </div>\n    ${标签区(状态)}\n    <div class="xp-编辑"><input class="xp-in" data-输入="库要求" type="text" maxlength="300" placeholder="还有什么要求（可不填）">${图标钮("魔杖", "让 AI 设计这个副本（会调用一次模型，用聪明档）", {
         动作: "设计副本"
       }, "xp-主", "设计")}</div>`;
-      return `<div class="xp-节">副本库</div>\n    ${待用 ? `<div class="xp-码 xp-带图">${___WEBPACK_IMPORTED_MODULE_45__["图标"].副本}<span>${考官线 ? "下一场" : "下一个副本"}用副本库里的「${文本(待用.名)}」（${文本(不限(待用.花色) ? "花色不限" : 待用.花色)}${文本(待用.点数)}）。${考官线 ? "开场后" : "进副本后"}自动清掉。</span></div><div class="xp-钮组">${图标钮("关闭", "不用了，交回给抽签", {
+      return `<div class="xp-节">副本库</div>\n    ${待用 ? `<div class="xp-码 xp-带图">${___WEBPACK_IMPORTED_MODULE_46__["图标"].副本}<span>${考官线 ? "下一场" : "下一个副本"}用副本库里的「${文本(待用.名)}」（${文本(不限(待用.花色) ? "花色不限" : 待用.花色)}${文本(待用.点数)}）。${考官线 ? "开场后" : "进副本后"}自动清掉。</span></div><div class="xp-钮组">${图标钮("关闭", "不用了，交回给抽签", {
         动作: "取消待用副本"
       }, "", "不用了")}</div>` : ""}\n    ${草稿 ? `<div class="xp-小题">刚设计好的</div>${设计卡(草稿, `${图标钮("档案库", "存进副本库（所有存档通用）", {
         动作: "草稿存库"
@@ -14897,13 +15311,13 @@ var __webpack_modules__ = {
       }, "", "下次用这个")}${图标钮("垃圾桶", "不要这份", {
         动作: "丢草稿"
       })}`, "草稿", 考官线)}` : ""}\n    ${折叠("设计一个副本", 设计表, "魔杖", "设计副本")}\n    ${折叠(`副本库（${(0, 
-      ___WEBPACK_IMPORTED_MODULE_36__["读取副本库"])().length}）`, `${库筛选(状态)}\n       ${库.map(项 => 设计卡(项, `${图标钮("对勾", 考官线 ? "下一场就用它" : "下一个副本就用它", {
+      ___WEBPACK_IMPORTED_MODULE_37__["读取副本库"])().length}）`, `${库筛选(状态)}\n       ${库.map(项 => 设计卡(项, `${图标钮("对勾", 考官线 ? "下一场就用它" : "下一个副本就用它", {
         动作: "用副本",
         号: 项.号
       }, "xp-主", "下次用这个")}${图标钮("垃圾桶", "从副本库删掉", {
         动作: "删副本设计",
         号: 项.号
-      })}`, 项.号, 考官线)).join("") || '<div class="xp-空">没有符合的副本。</div>'}\n       <div class="xp-提示">副本库存在你的酒馆账号里，所有存档、所有设备都能用。剧情里生成的副本会自动收进来（最多留 ${___WEBPACK_IMPORTED_MODULE_28__["正文副本上限"]} 个，满了挤掉最旧的；你存的不受影响），只收副本本身：在里面打成什么样、拿了什么成就和结局，还是各个聊天各记各的。</div>`, "档案库", "副本库")}\n    <div class="xp-提示">${考官线 ? "副本库是所有存档公用的，花色不锁：设计时选“花色不限”，谁拿去都按自己的花色落地。玩家进场能看到的部分和幕后设计分开放。选了“下次用这个”，下一轮开场时正文 AI 就照这份写；花色和你的面具不同也能用，会按花色融合或联合主持来办（审批更难）。不选就由正文 AI 按上面的设定生成。" : "设计出来的副本，玩家能看到的部分和剧透分开放，剧透默认折着。选了“下次用这个”，下一次进副本时正文 AI 就照这份写，幕后骨架也直接用它；不选就由正文 AI 自己生成。"}</div>`;
+      })}`, 项.号, 考官线)).join("") || '<div class="xp-空">没有符合的副本。</div>'}\n       <div class="xp-提示">副本库存在你的酒馆账号里，所有存档、所有设备都能用。剧情里生成的副本会自动收进来（最多留 ${___WEBPACK_IMPORTED_MODULE_29__["正文副本上限"]} 个，满了挤掉最旧的；你存的不受影响），只收副本本身：在里面打成什么样、拿了什么成就和结局，还是各个聊天各记各的。</div>`, "档案库", "副本库")}\n    <div class="xp-提示">${考官线 ? "副本库是所有存档公用的，花色不锁：设计时选“花色不限”，谁拿去都按自己的花色落地。玩家进场能看到的部分和幕后设计分开放。选了“下次用这个”，下一轮开场时正文 AI 就照这份写；花色和你的面具不同也能用，会按花色融合或联合主持来办（审批更难）。不选就由正文 AI 按上面的设定生成。" : "设计出来的副本，玩家能看到的部分和剧透分开放，剧透默认折着。选了“下次用这个”，下一次进副本时正文 AI 就照这份写，幕后骨架也直接用它；不选就由正文 AI 自己生成。"}</div>`;
     }
     function 主持记录块(状态, 对局) {
       const 场 = 对局.map((一局, 序号) => ({
@@ -14957,7 +15371,7 @@ var __webpack_modules__ = {
       const 点数 = String(变量.考官?.点数 ?? "2");
       const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
       const 维护 = ___WEBPACK_IMPORTED_MODULE_3__["场景维护费"][点数] ?? 0;
-      const 管事 = (0, ___WEBPACK_IMPORTED_MODULE_4__["找Queen"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取席位"])().表, 我, 轮次).全;
+      const 管事 = (0, ___WEBPACK_IMPORTED_MODULE_4__["找Queen"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取席位"])().表, 我, 轮次).全;
       const 其余 = [ "黑桃", "红心", "梅花", "方块" ].filter(花 => 花 !== 我);
       const 融 = 设定.融合花色.filter(花 => 花 !== 我);
       const 人 = 设定.合办人数;
@@ -14965,14 +15379,14 @@ var __webpack_modules__ = {
       const 色数 = 1 + 融.length;
       const 说明 = 方式 === "联合" ? `和 ${人 - 1} 位考官一起办（一共 ${人} 人）。每人各自预付自己点数的维护费（你这份 ${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(维护)}），总投入比单人高；收入进总池，扣完 20% 管理税按出资分。建议值：人多场面大，人气折算 ×${(0, 
-      ___WEBPACK_IMPORTED_MODULE_5__["联合人气加成"])(人)}。风险也大：合伙人抢戏、私吞灰色收入、出事甩锅，谁越线都照样被处决。${融.length ? `跨花色合办（${[ 我, ...融 ].join(" + ")}）：每人带自己的花色，不用另买元素，但要向${管事}申请，审批更难。` : "下面不选花色就是同花色合办。"}` : `只用你自己的绑定副本，开场前预付 ${(0, 
+      ___WEBPACK_IMPORTED_MODULE_6__["联合人气加成"])(人)}。风险也大：合伙人抢戏、私吞灰色收入、出事甩锅，谁越线都照样被处决。${融.length ? `跨花色合办（${[ 我, ...融 ].join(" + ")}）：每人带自己的花色，不用另买元素，但要向${管事}申请，审批更难。` : "下面不选花色就是同花色合办。"}` : `只用你自己的绑定副本，开场前预付 ${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(维护)}。`;
       const 多色注 = 色数 > 1 && 方式 !== "单人" ? `开场就是 ${色数} 种花色：几套致死规则一起跑，冲突时取对玩家更不利的；进来的玩家通关保底 ×${2 * 1.5 ** (色数 - 2)}（按结算收益的异变倍率），高手更愿意拼，直播更热。` : "";
-      return `<div class="xp-小题">主持方式（${文本((0, ___WEBPACK_IMPORTED_MODULE_5__["主持方式文字"])(设定, 我))}）</div>\n    ${选项组("主持设定", "主持", Object.keys(主持选项), Object.keys(主持选项).find(名 => 主持选项[名] === 方式) ?? "单人主持")}\n    ${方式 === "联合" ? `<div class="xp-小题">一共几名考官（含你）</div>${选项组("主持设定", "合办人数", [ "2 人", "3 人", "4 人" ], `${人} 人`)}` : ""}\n    ${方式 === "联合" ? `<div class="xp-小题">合办者带来的花色（可多选；不选 = 都是同花色）</div>${选项组("主持设定", "融合花色", 其余, 融)}` : ""}\n    <div class="xp-提示">${文本(说明)}${文本(多色注)}</div>\n    <div class="xp-小题">预埋异变点（触发后叠加哪种花色）</div>\n    ${选项组("主持设定", "异变点", [ "不预埋", "让 AI 挑", ...其余 ], 设定.异变点 === "随意" ? "让 AI 挑" : 设定.异变点 || "不预埋")}\n    <div class="xp-提示">异变点就是副本里的隐形关键点：玩家碰到哪里、做了什么，就叠加另一种花色。按世界书：异变不可逆，两套规则同时跑；直播收益仍归你和最初的花色频道，观众打赏不在此列；玩家通关保底 ×2。不预埋时 AI 也会照常留一处，只是不由你定。</div>\n    <div class="xp-提示">依据：维护费按点数预付、管理税 20%、找 Queen 买花色元素、Queen 空缺时由黑小丑代管审批、异变的规则和倍率，都是世界书写的；联合主持怎么分账、跨花色审批更难、联合人气 ×${(0, 
-      ___WEBPACK_IMPORTED_MODULE_5__["联合人气加成"])(2)}～×${(0, ___WEBPACK_IMPORTED_MODULE_5__["联合人气加成"])(4)} 是建议值，世界书没写死。</div>`;
+      return `<div class="xp-小题">主持方式（${文本((0, ___WEBPACK_IMPORTED_MODULE_6__["主持方式文字"])(设定, 我))}）</div>\n    ${选项组("主持设定", "主持", Object.keys(主持选项), Object.keys(主持选项).find(名 => 主持选项[名] === 方式) ?? "单人主持")}\n    ${方式 === "联合" ? `<div class="xp-小题">一共几名考官（含你）</div>${选项组("主持设定", "合办人数", [ "2 人", "3 人", "4 人" ], `${人} 人`)}` : ""}\n    ${方式 === "联合" ? `<div class="xp-小题">合办者带来的花色（可多选；不选 = 都是同花色）</div>${选项组("主持设定", "融合花色", 其余, 融)}` : ""}\n    <div class="xp-提示">${文本(说明)}${文本(多色注)}</div>\n    <div class="xp-小题">预埋异变点（触发后叠加哪种花色）</div>\n    ${选项组("主持设定", "异变点", [ "不预埋", "让 AI 挑", ...其余 ], 设定.异变点 === "随意" ? "让 AI 挑" : 设定.异变点 || "不预埋")}\n    <div class="xp-提示">异变点就是副本里的隐形关键点：玩家碰到哪里、做了什么，就叠加另一种花色。按世界书：异变不可逆，两套规则同时跑；直播收益仍归你和最初的花色频道，观众打赏不在此列；玩家通关保底 ×2。不预埋时 AI 也会照常留一处，只是不由你定。</div>\n    <div class="xp-提示">依据：维护费按点数预付、管理税 20%、找 Queen 买花色元素、Queen 空缺时由黑小丑代管审批、异变的规则和倍率，都是世界书写的；联合主持怎么分账、跨花色审批更难、联合人气 ×${(0, 
+      ___WEBPACK_IMPORTED_MODULE_6__["联合人气加成"])(2)}～×${(0, ___WEBPACK_IMPORTED_MODULE_6__["联合人气加成"])(4)} 是建议值，世界书没写死。</div>`;
     }
     function 副本页(状态, 变量) {
-      const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])();
+      const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])();
       const 种子 = (0, ___WEBPACK_IMPORTED_MODULE_3__["题材种子"])(String(SillyTavern.getCurrentChatId() ?? ""), 变量);
       const 该提示 = (0, ___WEBPACK_IMPORTED_MODULE_3__["该提示题材"])(变量);
       const 题材们 = 该提示 ? (0, ___WEBPACK_IMPORTED_MODULE_3__["抽题材组"])(设置.题材, 种子) : [];
@@ -14993,7 +15407,7 @@ var __webpack_modules__ = {
       ___WEBPACK_IMPORTED_MODULE_3__["抽题材组"])(骰到, 种子).map(项 => 项.名).join(" + "), 池)}\n        ${选一行("恐怖元素", "指定元素", 设置.题材.指定元素, (0, 
       ___WEBPACK_IMPORTED_MODULE_3__["抽元素"])(骰到, 种子).map(项 => 项.名).join("、"), (0, ___WEBPACK_IMPORTED_MODULE_3__["元素池"])(设置.题材))}\n        ${选一行("模式", "指定模式", 设置.题材.指定模式, (0, 
       ___WEBPACK_IMPORTED_MODULE_3__["抽模式"])(骰到, 种子).map(项 => 项.名).join(" 结合 "), (0, ___WEBPACK_IMPORTED_MODULE_3__["模式池"])(设置.题材))}\n      </div>` : "";
-      const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取对局"])();
+      const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取对局"])();
       const 自定义表单 = (目标, 动作, 提示) => 状态.编辑 === 目标 ? `<div class="xp-物"><div class="xp-表单">\n          <label>名称<input class="xp-in" data-输入="池名" type="text" placeholder="${提示}"></label>\n          <label>说明（写给 AI 看）<textarea class="xp-in" data-输入="池说明"></textarea></label>\n        </div><div class="xp-钮组">${图标钮("对勾", "加进去", {
         动作
       }, "xp-主")}${图标钮("关闭", "取消", {
@@ -15007,29 +15421,29 @@ var __webpack_modules__ = {
         名: 项.名
       })}</div>`).join("");
       const 分页 = 状态.副本分页;
-      const 按钮 = (名, 字, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="副本分页" data-值="${名}" data-选中="${分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][图]}<span>${字}</span></div>`;
+      const 按钮 = (名, 字, 图) => `<div class="xp-钮" role="button" tabindex="0" data-动作="副本分页" data-值="${名}" data-选中="${分页 === 名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][图]}<span>${字}</span></div>`;
       const 导航 = `<div class="xp-钮组 xp-分页">${按钮("当前", 变量.系统?.路线 === "考官" ? "我的副本" : "当前副本", "副本")}${按钮("下一个", "生成设定", "骰子")}${按钮("记录", 玩家线 ? "记录与快进" : "对局记录", "档案")}</div>`;
       if (分页 === "下一个") {
-        const 多花色 = 玩家线 && 该提示 && !(0, ___WEBPACK_IMPORTED_MODULE_36__["读取待用副本"])() ? (0, 
-        ___WEBPACK_IMPORTED_MODULE_5__["抽多花色"])({
+        const 多花色 = 玩家线 && 该提示 && !(0, ___WEBPACK_IMPORTED_MODULE_37__["读取待用副本"])() ? (0, 
+        ___WEBPACK_IMPORTED_MODULE_6__["抽多花色"])({
           种子,
           重抽: 设置.题材.重抽,
           轮次: Number(变量.世界?.当前洗牌轮次) || 1,
           主花色: 设置.题材.花色 === "跟随" ? (0, ___WEBPACK_IMPORTED_MODULE_3__["玩家花色"])(变量) : 设置.题材.花色 === "随机" ? "" : 设置.题材.花色,
-          想要: (0, ___WEBPACK_IMPORTED_MODULE_5__["想要多花色"])(`${最新玩家发言()}\n${设置.题材.备注}`)
+          想要: (0, ___WEBPACK_IMPORTED_MODULE_6__["想要多花色"])(`${最新玩家发言()}\n${设置.题材.备注}`)
         }) : null;
         return `${导航}\n    ${该提示 ? `<div class="xp-小题">${考官线 ? `给这一场的灵感（${设置.题材.指定 ? "题材是你指定的" : "骰子抽的，点重抽会整套换掉"}）` : `这次抽中的（${设置.题材.指定 ? "题材是你指定的" : "点重抽会整套换掉"}）`}</div>\n           ${三行}\n           ${多花色 ? 简行("多花色", (0, 
-        ___WEBPACK_IMPORTED_MODULE_5__["多花色文字"])(多花色)) : ""}\n           ${玩家线 ? (() => {
-          const 点 = (0, ___WEBPACK_IMPORTED_MODULE_19__["掷点数"])(种子, Number(变量.世界?.当前洗牌轮次) || 1, 设置.题材.重抽, String(变量.玩家?.阶级 ?? ""), 设置.难度);
-          const 谁 = (0, ___WEBPACK_IMPORTED_MODULE_19__["谁来主持"])(种子, Number(变量.世界?.当前洗牌轮次) || 1, 点.点数);
+        ___WEBPACK_IMPORTED_MODULE_6__["多花色文字"])(多花色)) : ""}\n           ${玩家线 ? (() => {
+          const 点 = (0, ___WEBPACK_IMPORTED_MODULE_20__["掷点数"])(种子, Number(变量.世界?.当前洗牌轮次) || 1, 设置.题材.重抽, String(变量.玩家?.阶级 ?? ""), 设置.难度);
+          const 谁 = (0, ___WEBPACK_IMPORTED_MODULE_20__["谁来主持"])(种子, Number(变量.世界?.当前洗牌轮次) || 1, 点.点数);
           const 轮 = Number(变量.世界?.当前洗牌轮次) || 1;
           const 原花色 = 设置.题材.花色 === "跟随" ? (0, ___WEBPACK_IMPORTED_MODULE_3__["玩家花色"])(变量) : 设置.题材.花色;
-          const 调去 = (0, ___WEBPACK_IMPORTED_MODULE_19__["掷补员"])(种子, 轮, 设置.题材.重抽, 原花色, 设置.难度);
-          const 猎率 = (0, ___WEBPACK_IMPORTED_MODULE_19__["狩猎几率"])(轮, String(变量.玩家?.阶级 ?? ""), (0, 
-          ___WEBPACK_IMPORTED_MODULE_26__["档位"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取名声"])().值.名气 ?? 0), 设置.难度);
-          const 被猎 = (0, ___WEBPACK_IMPORTED_MODULE_19__["掷狩猎"])(种子, 轮, 设置.题材.重抽, 猎率);
+          const 调去 = (0, ___WEBPACK_IMPORTED_MODULE_20__["掷补员"])(种子, 轮, 设置.题材.重抽, 原花色, 设置.难度);
+          const 猎率 = (0, ___WEBPACK_IMPORTED_MODULE_20__["狩猎几率"])(轮, String(变量.玩家?.阶级 ?? ""), (0, 
+          ___WEBPACK_IMPORTED_MODULE_27__["档位"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取名声"])().值.名气 ?? 0), 设置.难度);
+          const 被猎 = (0, ___WEBPACK_IMPORTED_MODULE_20__["掷狩猎"])(种子, 轮, 设置.题材.重抽, 猎率);
           return `${简行("难度", `${点.点数} 点 · 对你来说「${点.档}」${谁 === "考官" ? "" : ` · ${谁 === "无考官" ? "没有考官的自动副本" : `${谁}亲自主持`}`}`)}<div class="xp-注">${文本(设置.难度)}模式：${文本((0, 
-          ___WEBPACK_IMPORTED_MODULE_19__["概率说明"])(设置.难度))}</div>\n               <div class="xp-注">被补员调进别的花色：${{
+          ___WEBPACK_IMPORTED_MODULE_20__["概率说明"])(设置.难度))}</div>\n               <div class="xp-注">被补员调进别的花色：${{
             简单: 4,
             普通: 7,
             困难: 10,
@@ -15038,7 +15452,7 @@ var __webpack_modules__ = {
         })() : ""}\n           <div class="xp-钮组">\n             ${图标钮("骰子", `不满意就重抽一次（题材、恐怖元素、模式${玩家线 ? "、是不是多花色" : ""}一起换，指定的也清掉）`, {
           动作: "重抽题材"
         }, "", "重抽")}\n           </div>\n           <div class="xp-提示" data-要紧="是">抽中的在下面的池子里也标出来了。${玩家线 ? `多花色副本（开场就叠着两三种花色，有时几名考官联合主持）是每次进副本前抽的，越往后的轮次越常见（这一轮约 ${Math.round((0, 
-        ___WEBPACK_IMPORTED_MODULE_5__["多花色概率"])(Number(变量.世界?.当前洗牌轮次) || 1) * 100)}%）；通关保底按异变的倍率算：两色 ×2，每多一色再 ×1.5。想玩就在要求里写“想玩双花色本”，一定会给你。` : ""}</div>` : 考官线 ? `<div class="xp-提示" data-要紧="是">这一场还在运行。下一场的灵感等这场结算后才抽，那时可以在这里看到、也可以重抽。</div>\n           <div class="xp-钮组"><select class="xp-in xp-窄" data-动作变更="指定题材" aria-label="指定题材">${指定选项}</select></div>\n           <div class="xp-提示">想直接定下一场的题材，可以在上面指定。</div>` : `<div class="xp-提示" data-要紧="是">现在在副本里。下一个副本要等离开这个副本后才抽（抽签和你活过的轮次挂钩，现在抽的作不得数），那时可以在这里看到抽中的、也可以重抽。</div>\n           <div class="xp-钮组"><select class="xp-in xp-窄" data-动作变更="指定题材" aria-label="指定题材">${指定选项}</select></div>\n           <div class="xp-提示">想直接定下一个副本的题材，可以在上面指定。</div>`}\n    ${玩家线 ? `<div class="xp-小题">花色（${设置.题材.花色 === "跟随" ? `跟随你的花色：${文本((0, 
+        ___WEBPACK_IMPORTED_MODULE_6__["多花色概率"])(Number(变量.世界?.当前洗牌轮次) || 1) * 100)}%）；通关保底按异变的倍率算：两色 ×2，每多一色再 ×1.5。想玩就在要求里写“想玩双花色本”，一定会给你。` : ""}</div>` : 考官线 ? `<div class="xp-提示" data-要紧="是">这一场还在运行。下一场的灵感等这场结算后才抽，那时可以在这里看到、也可以重抽。</div>\n           <div class="xp-钮组"><select class="xp-in xp-窄" data-动作变更="指定题材" aria-label="指定题材">${指定选项}</select></div>\n           <div class="xp-提示">想直接定下一场的题材，可以在上面指定。</div>` : `<div class="xp-提示" data-要紧="是">现在在副本里。下一个副本要等离开这个副本后才抽（抽签和你活过的轮次挂钩，现在抽的作不得数），那时可以在这里看到抽中的、也可以重抽。</div>\n           <div class="xp-钮组"><select class="xp-in xp-窄" data-动作变更="指定题材" aria-label="指定题材">${指定选项}</select></div>\n           <div class="xp-提示">想直接定下一个副本的题材，可以在上面指定。</div>`}\n    ${玩家线 ? `<div class="xp-小题">花色（${设置.题材.花色 === "跟随" ? `跟随你的花色：${文本((0, 
         ___WEBPACK_IMPORTED_MODULE_3__["玩家花色"])(变量) || "还没定")}` : 文本(设置.题材.花色)}）</div>\n           ${选项组("副本设定", "花色", [ "跟随", "随机", "黑桃", "红心", "梅花", "方块" ], 设置.题材.花色)}` : ""}\n    ${考官线 ? 主持块(设置.题材, 变量) : ""}\n    <div class="xp-表单"><label>${考官线 ? "这一场你想怎么设计（题材、陷阱、想要的死法和看点，可不填）" : "对下一个副本的要求（可不填）"}<textarea class="xp-in" data-输入="副本备注" maxlength="300" placeholder="${考官线 ? "比如：一座会自己换房间的旅馆，致死规则藏在住客须知里；想看他们为了一张房卡互相出卖，最后一个人在镜子前崩溃" : "比如：想要一个会说谎的向导"}">${文本(设置.题材.备注)}</textarea></label></div>\n    <div class="xp-编辑"><span style="font-size:13px;color:var(--xp-mute)">${考官线 ? "放进来多少玩家（空着交给 AI）" : "初始人数（空着交给 AI）"}</span><input class="xp-in xp-数" data-输入="副本人数" type="number" inputmode="numeric" min="0" max="99" value="${设置.题材.人数 || ""}" aria-label="${考官线 ? "放进来多少玩家" : "初始人数"}">${图标钮("对勾", 考官线 ? "保存设计和人数" : "保存人数和要求", {
           动作: "存副本设定"
         }, "xp-主")}</div>\n    <div class="xp-提示">${考官线 ? "题材决定这一场是什么时代、什么世界；恐怖元素是这一场一定会出现的一种恐怖（AI 可以再混入别的）；怎么死人由花色决定，融了几种花色就几套致死方式一起跑。下一轮开场那一回合，AI 按这些替你搭好骨架，之后你可以接着改规则、布置场景。这些设定会一直保留，直到你改掉。" : "题材决定副本是什么时代、什么世界；恐怖元素是这个副本一定会出现的一种恐怖（AI 可以再混入别的）；怎么死人仍由花色决定。AI 进副本时只定骨架、留彩蛋和多条路线，细节跟着你的行动走。这些设定会一直保留，直到你改掉。"}</div>\n    ${副本库块(状态, 考官线)}\n    ${折叠(`题材池（${池.length} 种，点一下开关）`, `${池子("开关题材", ___WEBPACK_IMPORTED_MODULE_3__["默认题材"], 设置.题材.关闭, ___WEBPACK_IMPORTED_MODULE_3__["题材分组"], 题材们.map(项 => 项.名))}${自定义列表(设置.题材.自定义, "删题材")}${自定义表单("加题材", "加题材", "比如：某部动漫的世界、某张同人卡")}`, "副本", "题材池")}\n    ${折叠(`副本模式池（点一下开关）`, `${池子("开关模式", ___WEBPACK_IMPORTED_MODULE_3__["默认模式"], 设置.题材.模式关闭, undefined, 模式.map(项 => 项.名))}${自定义列表(设置.题材.模式自定义, "删模式")}${自定义表单("加模式", "加模式", "比如：大逃杀、恋爱综艺")}`, "队伍", "模式池")}\n    ${折叠(`恐怖元素池（点一下开关）`, `${池子("开关元素", ___WEBPACK_IMPORTED_MODULE_3__["默认元素"], 设置.题材.元素关闭, ___WEBPACK_IMPORTED_MODULE_3__["元素分组"], 元素们.map(项 => 项.名))}${自定义列表(设置.题材.元素自定义, "删元素")}${自定义表单("加元素", "加元素", "比如：密集、失重、被遗忘")}`, "警告", "元素池")}\n\n`;
@@ -15051,7 +15465,7 @@ var __webpack_modules__ = {
         })).slice(-30).reverse().map(({一局, 序号}) => {
           const 改备注 = 状态.编辑 === `对局:${序号}`;
           return `<div class="xp-行" data-对局="${序号}"><div class="xp-行-名">${一局.来源 === "开局前" ? "开局前" : `第 ${数字(一局.轮次)} 轮`}</div><div class="xp-行-值">${文本(一局.副本)}${一局.加场 ? " · 加场" : ""}${一局.评级 ? ` · <span class="xp-牌签">${(0, 
-          ___WEBPACK_IMPORTED_MODULE_17__["图"])(`副本.评级${String(一局.评级).trim().toUpperCase().replace(/^S+$/, "S")}`, "xp-牌图")}评级 ${文本(一局.评级)}</span>` : ""} · 筹码 ${一局.筹码 >= 0 ? "+" : ""}${数字(一局.筹码)}\n                  ${一局.评语 ? `<div class="xp-注"><i>「${文本(一局.评语)}」</i></div>` : ""}\n                  ${一局.战绩摘要 ? `<div class="xp-注">${文本(一局.战绩摘要)}</div>` : ""}\n                  <div class="xp-注">${一局.阵营 ? `阵营：${文本(一局.阵营)} · ` : ""}${一局.同行.length > 0 ? `同行：${文本(一局.同行.join("、"))} · ` : ""}${文本(一局.备注)}</div>\n                  ${改备注 ? `<div class="xp-表单 xp-对局表">\n                          <label>副本<input class="xp-in" data-输入="对局副本" type="text" value="${文本(一局.副本)}"></label>\n                          <label>评级<select class="xp-in" data-输入="对局评级">${[ "", ...___WEBPACK_IMPORTED_MODULE_3__["评级列表"] ].map(级 => `<option value="${级}" ${一局.评级 === 级 ? "selected" : ""}>${级 || "（不写）"}</option>`).join("")}</select></label>\n                          <label>筹码变化<input class="xp-in" data-输入="对局筹码" type="number" inputmode="numeric" value="${Number(一局.筹码) || 0}"></label>\n                          <label>同行的人（用顿号隔开）<input class="xp-in" data-输入="对局同行" type="text" value="${文本(一局.同行.join("、"))}"></label>\n                          <label>备注<input class="xp-in" data-输入="对局备注" type="text" value="${文本(一局.备注)}" placeholder="和谁一起、发生了什么"></label>\n                          <div class="xp-提示">这里只改这条记录，不会动你现在的筹码；对局记录不发给 AI。</div>\n                        </div>\n                        <div class="xp-钮组">${图标钮("对勾", "保存这条记录", {
+          ___WEBPACK_IMPORTED_MODULE_18__["图"])(`副本.评级${String(一局.评级).trim().toUpperCase().replace(/^S+$/, "S")}`, "xp-牌图")}评级 ${文本(一局.评级)}</span>` : ""} · 筹码 ${一局.筹码 >= 0 ? "+" : ""}${数字(一局.筹码)}\n                  ${一局.评语 ? `<div class="xp-注"><i>「${文本(一局.评语)}」</i></div>` : ""}\n                  ${一局.战绩摘要 ? `<div class="xp-注">${文本(一局.战绩摘要)}</div>` : ""}\n                  <div class="xp-注">${一局.阵营 ? `阵营：${文本(一局.阵营)} · ` : ""}${一局.同行.length > 0 ? `同行：${文本(一局.同行.join("、"))} · ` : ""}${文本(一局.备注)}</div>\n                  ${改备注 ? `<div class="xp-表单 xp-对局表">\n                          <label>副本<input class="xp-in" data-输入="对局副本" type="text" value="${文本(一局.副本)}"></label>\n                          <label>评级<select class="xp-in" data-输入="对局评级">${[ "", ...___WEBPACK_IMPORTED_MODULE_3__["评级列表"] ].map(级 => `<option value="${级}" ${一局.评级 === 级 ? "selected" : ""}>${级 || "（不写）"}</option>`).join("")}</select></label>\n                          <label>筹码变化<input class="xp-in" data-输入="对局筹码" type="number" inputmode="numeric" value="${Number(一局.筹码) || 0}"></label>\n                          <label>同行的人（用顿号隔开）<input class="xp-in" data-输入="对局同行" type="text" value="${文本(一局.同行.join("、"))}"></label>\n                          <label>备注<input class="xp-in" data-输入="对局备注" type="text" value="${文本(一局.备注)}" placeholder="和谁一起、发生了什么"></label>\n                          <div class="xp-提示">这里只改这条记录，不会动你现在的筹码；对局记录不发给 AI。</div>\n                        </div>\n                        <div class="xp-钮组">${图标钮("对勾", "保存这条记录", {
             动作: "存对局",
             序号: String(序号)
           }, "xp-主", "保存")}${图标钮("关闭", "取消", {
@@ -15068,13 +15482,13 @@ var __webpack_modules__ = {
       return `${导航}\n    <div class="xp-节">${变量.系统?.路线 === "考官" ? "我的副本" : "当前副本"}</div>\n    ${当前副本块(变量)}\n`;
     }
     function 体检块(变量) {
-      const 结果 = [ ...环境体检(), ...变量 ? (0, ___WEBPACK_IMPORTED_MODULE_15__["体检"])(变量) : [ {
+      const 结果 = [ ...环境体检(), ...变量 ? (0, ___WEBPACK_IMPORTED_MODULE_16__["体检"])(变量) : [ {
         级别: "问题",
         内容: "读不到这个存档的变量。"
       } ] ];
       const 清单 = 结果.length === 0 ? `<div class="xp-检" data-级="正常"><b>正常</b><div>没有发现缺项或矛盾。</div></div>` : 结果.map(项 => `<div class="xp-检" data-级="${项.级别}"><b>${项.级别}</b><div>${文本(项.内容)}</div></div>`).join("");
-      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_38__["工坊状态"])();
-      return `${清单}\n    <div class="xp-提示">这一回合的变量算错了？两种重算，结果都先给你看差异，点“采用”才生效：<br>· 按原改动单重算：不发请求，把这条回复里 AI 写的改动单从上一楼重新算一遍。管改动单写了却没生效或生效错了。<br>· 重新核算：让模型把正文重读一遍重写改动单，多花一次请求。管 AI 漏写的（比如拿到了东西没进背包）。</div>\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_45__["图标"].刷新}<span>正在${文本(忙.名称)}…</span>${图标钮("关闭", "取消这次请求", {
+      const 忙 = (0, ___WEBPACK_IMPORTED_MODULE_39__["工坊状态"])();
+      return `${清单}\n    <div class="xp-提示">这一回合的变量算错了？两种重算，结果都先给你看差异，点“采用”才生效：<br>· 按原改动单重算：不发请求，把这条回复里 AI 写的改动单从上一楼重新算一遍。管改动单写了却没生效或生效错了。<br>· 重新核算：让模型把正文重读一遍重写改动单，多花一次请求。管 AI 漏写的（比如拿到了东西没进背包）。</div>\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_46__["图标"].刷新}<span>正在${文本(忙.名称)}…</span>${图标钮("关闭", "取消这次请求", {
         动作: "取消工坊"
       })}</div>` : `<div class="xp-钮组">${图标钮("撤销", "用这条回复里原有的改动单重新算一遍（不发请求）", {
         动作: "原单重算"
@@ -15142,7 +15556,7 @@ var __webpack_modules__ = {
     function 档位块() {
       const 存档 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取档位存档"])();
       const 一档 = 档名 => {
-        const 配置 = (0, ___WEBPACK_IMPORTED_MODULE_10__["整理档位"])(存档[档名]);
+        const 配置 = (0, ___WEBPACK_IMPORTED_MODULE_11__["整理档位"])(存档[档名]);
         const 栏 = (键, 名, 提示, 类型 = "text") => `<label>${名}<input class="xp-in" data-档栏="${键}" type="${类型}" value="${文本(配置[键])}" placeholder="${提示}" autocomplete="off"></label>`;
         const 选 = (键, 名, 项们, 空项) => {
           const 当前 = 配置[键];
@@ -15152,7 +15566,7 @@ var __webpack_modules__ = {
         const 模型列表 = 模型缓存[档名];
         const 模型栏 = 跟随说法 => 模型列表 || 配置.方式 !== "自定义" ? 选("模型", "模型", (模型列表 ?? []).map(名 => [ 名, 名 ]), 跟随说法) : 栏("模型", "模型名", "点「拉取模型」从列表里选，或者直接填");
         const 字段 = 配置.方式 === "跟随酒馆" ? 模型栏("跟随酒馆（不换）") : 栏("地址", "API 地址", "https://…") + 栏("密钥", "密钥", "存在你的酒馆账号设置里", "password") + 选("来源", "接口类型（和酒馆「API 连接」里的一样）", (0, 
-        ___WEBPACK_IMPORTED_MODULE_12__["接口类型"])(), "") + 模型栏("");
+        ___WEBPACK_IMPORTED_MODULE_13__["接口类型"])(), "") + 模型栏("");
         const 钮 = [ 字段 ? 图标钮("对勾", `保存${档名}档`, {
           动作: "存档位",
           档: 档名
@@ -15165,22 +15579,22 @@ var __webpack_modules__ = {
         }, "", "测试") ].join("");
         const 结果 = 测试结果[档名];
         return `<div class="xp-物" data-档="${档名}">\n      <div class="xp-物-头"><span class="xp-物-名">${档名}档</span><span class="xp-签">${文本((0, 
-        ___WEBPACK_IMPORTED_MODULE_10__["档位描述"])(配置))}</span></div>\n      ${选项组("档位方式", 档名, ___WEBPACK_IMPORTED_MODULE_10__["档位方式们"], 配置.方式)}\n      ${字段 ? `<div class="xp-表单">${字段}</div>` : ""}\n      <div class="xp-钮组">${钮}</div>\n      ${结果 ? `<div class="xp-提示" data-要紧="是" data-测试="${结果.好 ? "好" : "坏"}">${文本(结果.话)}</div>` : ""}\n    </div>`;
+        ___WEBPACK_IMPORTED_MODULE_11__["档位描述"])(配置))}</span></div>\n      ${选项组("档位方式", 档名, ___WEBPACK_IMPORTED_MODULE_11__["档位方式们"], 配置.方式)}\n      ${字段 ? `<div class="xp-表单">${字段}</div>` : ""}\n      <div class="xp-钮组">${钮}</div>\n      ${结果 ? `<div class="xp-提示" data-要紧="是" data-测试="${结果.好 ? "好" : "坏"}">${文本(结果.话)}</div>` : ""}\n    </div>`;
       };
-      const 映射 = ___WEBPACK_IMPORTED_MODULE_10__["用途列表"].map(用 => {
-        const 当前 = 存档.用途[用] === "便宜" || 存档.用途[用] === "聪明" ? 存档.用途[用] : ___WEBPACK_IMPORTED_MODULE_10__["默认用途档"][用];
-        return `<div class="xp-行"><div class="xp-行-名">${用}</div><div class="xp-行-值"><div class="xp-注">${文本(___WEBPACK_IMPORTED_MODULE_10__["用途说明"][用])}</div>${选项组("用途档", 用, [ "便宜", "聪明" ], 当前)}</div></div>`;
+      const 映射 = ___WEBPACK_IMPORTED_MODULE_11__["用途列表"].map(用 => {
+        const 当前 = 存档.用途[用] === "便宜" || 存档.用途[用] === "聪明" ? 存档.用途[用] : ___WEBPACK_IMPORTED_MODULE_11__["默认用途档"][用];
+        return `<div class="xp-行"><div class="xp-行-名">${用}</div><div class="xp-行-值"><div class="xp-注">${文本(___WEBPACK_IMPORTED_MODULE_11__["用途说明"][用])}</div>${选项组("用途档", 用, [ "便宜", "聪明" ], 当前)}</div></div>`;
       }).join("");
       return `<div class="xp-提示">工坊请求（不是正文）可以分两档走：简单的活用便宜的模型，动脑子的活用聪明的模型。两档默认都跟随酒馆当前连接；想换个模型就在「跟随酒馆」下面拉取模型选一个，不选就跟随。「自定义」填的密钥存在你的酒馆账号设置里，不进卡、不进聊天、不进导出，也不写进日志。</div>\n    ${一档("便宜")}${一档("聪明")}\n    ${折叠("每个功能用哪一档", 映射, "设置", "用途档")}`;
     }
     function 档位摘要() {
       const 存档 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取档位存档"])();
-      const 便宜 = (0, ___WEBPACK_IMPORTED_MODULE_10__["整理档位"])(存档.便宜);
-      const 聪明 = (0, ___WEBPACK_IMPORTED_MODULE_10__["整理档位"])(存档.聪明);
+      const 便宜 = (0, ___WEBPACK_IMPORTED_MODULE_11__["整理档位"])(存档.便宜);
+      const 聪明 = (0, ___WEBPACK_IMPORTED_MODULE_11__["整理档位"])(存档.聪明);
       return 便宜.方式 === "跟随酒馆" && 聪明.方式 === "跟随酒馆" ? "都跟随酒馆" : `便宜：${便宜.方式} · 聪明：${聪明.方式}`;
     }
     function 提示词块(编辑) {
-      const 改了几段 = ___WEBPACK_IMPORTED_MODULE_11__["提示词表"].filter(项 => (0, ___WEBPACK_IMPORTED_MODULE_13__["改过了"])(项.键)).length;
+      const 改了几段 = ___WEBPACK_IMPORTED_MODULE_12__["提示词表"].filter(项 => (0, ___WEBPACK_IMPORTED_MODULE_14__["改过了"])(项.键)).length;
       const 全部恢复 = 编辑 === "确认恢复提示词" ? `<div class="xp-物"><div class="xp-提示" data-要紧="是">把改过的 ${改了几段} 段全部换回默认？你改的内容会丢掉。</div><div class="xp-钮组">${图标钮("撤销", "确定全部恢复默认", {
         动作: "全部恢复提示词"
       }, "xp-主", "确定恢复")}${图标钮("关闭", "不恢复了", {
@@ -15189,9 +15603,9 @@ var __webpack_modules__ = {
         动作: "编辑",
         目标: "确认恢复提示词"
       }, "", `全部恢复默认${改了几段 ? `（改过 ${改了几段} 段）` : ""}`)}</div>`;
-      return `<div class="xp-提示">这里改的是脚本发给 AI 的提示词原文，改完点「保存」，从下一次请求起生效；存在你的酒馆账号里，所有存档、所有设备通用。每段可以单独恢复默认，也可以一键全部恢复。各模式的提示词在上面「模式」里。</div>${全部恢复}` + ___WEBPACK_IMPORTED_MODULE_11__["提示词表"].map(项 => `<div data-提示键="${文本(项.键)}">${折叠(`${项.名}${(0, 
-      ___WEBPACK_IMPORTED_MODULE_13__["改过了"])(项.键) ? "（改过）" : ""}`, `<div class="xp-提示" data-要紧="是">${文本(项.说明)}</div>\n           <textarea class="xp-in xp-高" data-输入="提示词" rows="6">${文本((0, 
-      ___WEBPACK_IMPORTED_MODULE_13__["提示"])(项.键, 项.默认))}</textarea>\n           <div class="xp-钮组">${图标钮("对勾", "保存这一段", {
+      return `<div class="xp-提示">这里改的是脚本发给 AI 的提示词原文，改完点「保存」，从下一次请求起生效；存在你的酒馆账号里，所有存档、所有设备通用。每段可以单独恢复默认，也可以一键全部恢复。各模式的提示词在上面「模式」里。</div>${全部恢复}` + ___WEBPACK_IMPORTED_MODULE_12__["提示词表"].map(项 => `<div data-提示键="${文本(项.键)}">${折叠(`${项.名}${(0, 
+      ___WEBPACK_IMPORTED_MODULE_14__["改过了"])(项.键) ? "（改过）" : ""}`, `<div class="xp-提示" data-要紧="是">${文本(项.说明)}</div>\n           <textarea class="xp-in xp-高" data-输入="提示词" rows="6">${文本((0, 
+      ___WEBPACK_IMPORTED_MODULE_14__["提示"])(项.键, 项.默认))}</textarea>\n           <div class="xp-钮组">${图标钮("对勾", "保存这一段", {
         动作: "存提示词",
         键: 项.键
       }, "xp-主", "保存")}${图标钮("撤销", "这一段恢复默认", {
@@ -15200,28 +15614,28 @@ var __webpack_modules__ = {
       }, "", "恢复默认")}</div>`, "铅笔", `提示:${项.键}`)}</div>`).join("");
     }
     function 提示词摘要() {
-      const 数 = ___WEBPACK_IMPORTED_MODULE_11__["提示词表"].filter(项 => (0, ___WEBPACK_IMPORTED_MODULE_13__["改过了"])(项.键)).length;
+      const 数 = ___WEBPACK_IMPORTED_MODULE_12__["提示词表"].filter(项 => (0, ___WEBPACK_IMPORTED_MODULE_14__["改过了"])(项.键)).length;
       return 数 ? `改过 ${数} 段` : "都是默认";
     }
     function 分节(标题, 摘要, 内容, 标识, 有问题 = false) {
       return `<details class="xp-节折" data-折="设置:${文本(标识)}" ${有问题 ? 'data-有问题="是" open' : ""}><summary><span class="xp-节折-题">${文本(标题)}</span>${摘要 ? `<span class="xp-节折-要">${文本(摘要)}</span>` : ""}</summary><div class="xp-节折-身">${内容}</div></details>`;
     }
     function 体检摘要(变量) {
-      const 项 = [ ...环境体检(), ...变量 ? (0, ___WEBPACK_IMPORTED_MODULE_15__["体检"])(变量) : [] ];
+      const 项 = [ ...环境体检(), ...变量 ? (0, ___WEBPACK_IMPORTED_MODULE_16__["体检"])(变量) : [] ];
       const 问题 = 项.filter(一 => 一.级别 === "问题").length;
       const 提醒 = 项.length - 问题;
       return 问题 ? `${问题} 个问题${提醒 ? `、${提醒} 个提醒` : ""}` : 提醒 ? `${提醒} 个提醒` : "没发现问题";
     }
     function 设置页(状态, 变量, 变量楼层) {
       const 偏好 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])();
-      const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])();
+      const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])();
       const 保留 = 读取是否保留();
       const 系统 = 变量?.系统 ?? {};
       const 已开局 = 系统.路线 === "玩家" || 系统.路线 === "考官";
       const 调度 = 状态.最近.调度;
-      const 待发通知 = (0, ___WEBPACK_IMPORTED_MODULE_15__["有效通知"])(系统._通知, 变量楼层 + 1);
+      const 待发通知 = (0, ___WEBPACK_IMPORTED_MODULE_16__["有效通知"])(系统._通知, 变量楼层 + 1);
       const 扮演偏好 = 系统._偏好 ?? {};
-      const 预设条目 = (0, ___WEBPACK_IMPORTED_MODULE_38__["可带的预设条目"])();
+      const 预设条目 = (0, ___WEBPACK_IMPORTED_MODULE_39__["可带的预设条目"])();
       return `\n    <div class="xp-钮组">${状态.编辑 === "确认推荐设置" ? `<span class="xp-注">把登场骰、各种骰子、副本设定、自动建档这些玩法开关恢复成推荐值？难度、题材、API、提示词不动。</span>${图标钮("撤销", "确定恢复", {
         动作: "恢复推荐设置"
       }, "xp-主", "确定恢复")}${图标钮("关闭", "算了", {
@@ -15236,27 +15650,27 @@ var __webpack_modules__ = {
         动作: "加取向"
       }, "xp-主")}</div>\n           <div class="xp-编辑"><input class="xp-in" data-输入="偏好备注" type="text" maxlength="200" value="${文本(扮演偏好.备注)}" placeholder="备注：喜欢什么样的人物、什么癖好，随便写">${图标钮("对勾", "保存备注", {
         动作: "存偏好"
-      }, "xp-主")}</div>\n           <div class="xp-提示">只给写正文的 AI 当参考：合你口味的人物会多出现一些，小丑也会以合你取向的形态出现。它不是世界里的事实，不填就什么都不发。</div>\n           `, "偏好")}${分节("作弊", 系统._作弊 === true ? "开着" : "关着", `\n           ${开关("作弊", 系统._作弊 === true, "作弊模式（只对这个存档）", "打开后可以在「档案」里直接改筹码、阶级、轮次等，在「背包」里凭空加物品。改动会在下一次回复时告诉 AI 一声。")}\n`, "作弊")}\n` : `<div class="xp-提示" data-要紧="是">还没开局：模式和扮演偏好在第一条消息的开局页里选，开局后可以在这里改。下面的玩法设置现在就能调。</div>`}\n           ${分节("难度与骰子", `${设置.难度} · 登场${设置.登场频率} · 检定${设置.行动检定 ? "开" : "关"} · 异变${设置.异变骰 ? "开" : "关"} · 事件${设置.事件骰 ? "开" : "关"}`, `\n           <div class="xp-小题">难度</div>\n           ${选项组("玩法设置", "难度", ___WEBPACK_IMPORTED_MODULE_37__["难度列表"], 设置.难度)}\n           <div class="xp-提示">难度统管下面几种骰子的松紧：检定的难度（简单 -3、困难 +2、地狱 +4）、强制异变的频率（简单减半、困难 1.5 倍、地狱 2 倍）、久别重逢时对方已经死了的可能（每隔一轮 2% / 4% / 6% / 9%）。难度也是经济的总开关：所有价钱都按“基准价 × 轮次通胀 × 难度倍率”来——简单通胀慢、开销打六折、奖励一倍半；地狱通胀快、开销两倍半、奖励六成。同局的玩家也跟着变：简单有不少普通人活着，地狱活下来的都是狠角色。各难度发给 AI 的说明可以在「提示词」里改。</div>\n           <div class="xp-小题">登场骰：每回合定不在场的人<b>来不来</b>，AI 定怎么来（选“关”就不掷）</div>\n           ${选项组("玩法设置", "登场频率", ___WEBPACK_IMPORTED_MODULE_37__["登场频率列表"], 设置.登场频率)}\n           <div class="xp-提示">它管的是“热闹不热闹”，和难度分开调。常驻人物和世界书里的人每回合的概率：低 6%、中 14%、高 28%；没同行的绑定同伴：低 35%、中 55%、高 80%。副本里只有刚进去的阶段可能有人出现，概率减半。选「关」则交回 AI 自己判断。</div>\n           <div class="xp-码 xp-带图">${___WEBPACK_IMPORTED_MODULE_45__["图标"].骰子}<span>上一次：${文本(状态.最近.登场 ? 状态.最近.登场.说明 : "这次打开酒馆后还没有掷过。")}${状态.最近.检定 ? ` · 检定骰 ${状态.最近.检定}` : ""}</span></div>\n           ${开关("命运骰", 设置.命运骰, "命运骰：久别重逢时定那个人死没死", "登场骰点中一个好几轮没见的人时掷；活着的会有所变化。绑定同伴不会死，可攻略的人概率减半。")}\n           ${开关("行动检定", 设置.行动检定, "检定骰：每回合一个 d20，定成没成", "你做有风险的事时用它判定；难度和加减由 AI 按处境定，你自己报了点数就用你的。")}\n           ${开关("事件骰", 设置.事件骰, "事件骰：玩家线间歇期每回合掷一次随机事件", "普通难度约 8%（越难越常见）：考官的加场副本招募令、临时裂缝、悬赏张贴、黑市来货、组织冲突、熟人来找、锚点异动、直播点名。去不去、理不理由你。")}\n           ${开关("异变骰", 设置.异变骰, "异变骰：副本里定有没有观众买下强制异变、叠几色", "只在探索、激化阶段掷，第 1 轮不掷；直播越火、红小丑越关注越容易发生。碰到隐形关键点引起的异变由 AI 判断，不归它管。")}\n           <div class="xp-提示">另外两种不用开关：副本骰（每个间歇期定下一个副本的题材、模式、恐怖元素）、快进（你点快进时定每一局的点数和评级）。同一回合里骰子结果是固定的，重新生成回复会重掷。</div>\n           <div class="xp-小题">亲密设定什么时候发给 AI（只发在场或组队的可攻略人物的）</div>\n           ${选项组("玩法设置", "亲密发送", [ "NSFW 模式时", "总是" ], 设置.亲密发送)}\n           `, "骰子")}${分节("副本设定与随正文生成", `规则静默发送${设置.副本骨架 ? "开" : "关"} · 随文补写${设置.骨架补写 ? "开" : "关"} · 自动建档${设置.自动建档 ? "开" : "关"}`, `\n           ${开关("副本骨架", 设置.副本骨架, "副本规则静默发送（推荐一直开着）", "在副本里时，每回合把这个副本存着的幕后设定（隐层规则、通关路线、阵营）悄悄发给 AI，你看不到，也不算正文。只发当前这个副本的，离开副本就不发。没有存着设定的副本不发。在「副本 → 当前副本」里能看、能改。")}\n           ${开关("骨架补写", 设置.骨架补写, "随文生成：AI 自己生成的副本，让它顺手补一份幕后设定", "副本是 AI 在正文里自己生成的、还没有存着设定时，让 AI 在回复末尾附上一份（你看不到，不算正文字数），脚本存起来给上面的“静默发送”用。从副本库选的副本自带设定，不用补。")}\n           ${开关("自动建档", 设置.自动建档, "让 AI 给新出现的重要人物建档", "在回复末尾附上档案（你看不到），自动收进人物档案。不另外花请求，但回复会长一些。")}\n           ${设置.自动建档 ? `<div class="xp-行"><div class="xp-行-值">每段剧情（一个副本或一个间歇期）最多几个</div><select class="xp-in xp-窄" data-动作变更="建档上限" aria-label="自动建档上限">${[ 0, 1, 2, 3, 4, 5 ].map(数 => `<option ${设置.自动建档上限 === 数 ? "selected" : ""}>${数}</option>`).join("")}</select></div>\n           <div class="xp-行"><div class="xp-行-值">自动建档的人先定为</div><select class="xp-in xp-窄" data-动作变更="建档定位" aria-label="自动建档的定位">${[ "路人", "常驻" ].map(项 => `<option ${设置.自动建档定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select></div>` : ""}\n    `, "随正文")}${分节("工坊请求（生成人物、补全档案、重新核算）", `同时 ${设置.工坊并发} 件${设置.工坊合并 ? ` · 攒起来一起发${设置.工坊分组 ? `（每次 ${设置.工坊分组} 件）` : ""}` : ""} · 带预设 ${设置.工坊预设条目.length} 条`, `\n    <div class="xp-行"><div class="xp-行-值">同时跑几件（多出来的排队）<div class="xp-注">接口有频率限制时调成 1。</div></div><select class="xp-in xp-窄" data-动作变更="工坊并发" aria-label="工坊同时跑几件">${[ 1, 2, 3, 4 ].map(数 => `<option ${设置.工坊并发 === 数 ? "selected" : ""}>${数}</option>`).join("")}</select></div>\n    ${合并开关(设置.工坊合并, 设置.工坊分组)}\n    <div class="xp-提示">这类请求不进对话，默认不带你的预设——实测带上整套预设时，模型会去续写剧情而不做任务。如果模型因为尺度拒绝，可以在下面勾选只带预设里的某几条（比如破限那几条）。</div>\n    ${预设条目.length > 0 ? 折叠(`带上预设里的这些条目（已选 ${设置.工坊预设条目.filter(标识 => 预设条目.some(条 => 条.标识 === 标识)).length} 条）`, `<div class="xp-编辑"><input class="xp-in" data-输入="预设搜索" type="search" placeholder="搜条目名…"></div>\n             <div class="xp-钮组">${图标钮("对勾", "一键选上酒馆里正在开着的预设条目", {
+      }, "xp-主")}</div>\n           <div class="xp-提示">只给写正文的 AI 当参考：合你口味的人物会多出现一些，小丑也会以合你取向的形态出现。它不是世界里的事实，不填就什么都不发。</div>\n           `, "偏好")}${分节("作弊", 系统._作弊 === true ? "开着" : "关着", `\n           ${开关("作弊", 系统._作弊 === true, "作弊模式（只对这个存档）", "打开后可以在「档案」里直接改筹码、阶级、轮次等，在「背包」里凭空加物品。改动会在下一次回复时告诉 AI 一声。")}\n`, "作弊")}\n` : `<div class="xp-提示" data-要紧="是">还没开局：模式和扮演偏好在第一条消息的开局页里选，开局后可以在这里改。下面的玩法设置现在就能调。</div>`}\n           ${分节("难度与骰子", `${设置.难度} · 登场${设置.登场频率} · 检定${设置.行动检定 ? "开" : "关"} · 异变${设置.异变骰 ? "开" : "关"} · 事件${设置.事件骰 ? "开" : "关"}`, `\n           <div class="xp-小题">难度</div>\n           ${选项组("玩法设置", "难度", ___WEBPACK_IMPORTED_MODULE_38__["难度列表"], 设置.难度)}\n           <div class="xp-提示">难度统管下面几种骰子的松紧：检定的难度（简单 -3、困难 +2、地狱 +4）、强制异变的频率（简单减半、困难 1.5 倍、地狱 2 倍）、久别重逢时对方已经死了的可能（每隔一轮 2% / 4% / 6% / 9%）。难度也是经济的总开关：所有价钱都按“基准价 × 轮次通胀 × 难度倍率”来——简单通胀慢、开销打六折、奖励一倍半；地狱通胀快、开销两倍半、奖励六成。同局的玩家也跟着变：简单有不少普通人活着，地狱活下来的都是狠角色。各难度发给 AI 的说明可以在「提示词」里改。</div>\n           <div class="xp-小题">登场骰：每回合定不在场的人<b>来不来</b>，AI 定怎么来（选“关”就不掷）</div>\n           ${选项组("玩法设置", "登场频率", ___WEBPACK_IMPORTED_MODULE_38__["登场频率列表"], 设置.登场频率)}\n           <div class="xp-提示">它管的是“热闹不热闹”，和难度分开调。常驻人物和世界书里的人每回合的概率：低 6%、中 14%、高 28%；没同行的绑定同伴：低 35%、中 55%、高 80%。副本里只有刚进去的阶段可能有人出现，概率减半。选「关」则交回 AI 自己判断。</div>\n           <div class="xp-码 xp-带图">${___WEBPACK_IMPORTED_MODULE_46__["图标"].骰子}<span>上一次：${文本(状态.最近.登场 ? 状态.最近.登场.说明 : "这次打开酒馆后还没有掷过。")}${状态.最近.检定 ? ` · 检定骰 ${状态.最近.检定}` : ""}</span></div>\n           ${开关("命运骰", 设置.命运骰, "命运骰：久别重逢时定那个人死没死", "登场骰点中一个好几轮没见的人时掷；活着的会有所变化。绑定同伴不会死，可攻略的人概率减半。")}\n           ${开关("行动检定", 设置.行动检定, "检定骰：每回合一个 d20，定成没成", "你做有风险的事时用它判定；难度和加减由 AI 按处境定，你自己报了点数就用你的。")}\n           ${开关("事件骰", 设置.事件骰, "事件骰：玩家线间歇期每回合掷一次随机事件", "普通难度约 8%（越难越常见）：考官的加场副本招募令、临时裂缝、悬赏张贴、黑市来货、组织冲突、熟人来找、锚点异动、直播点名。去不去、理不理由你。")}\n           ${开关("异变骰", 设置.异变骰, "异变骰：副本里定有没有观众买下强制异变、叠几色", "只在探索、激化阶段掷，第 1 轮不掷；直播越火、红小丑越关注越容易发生。碰到隐形关键点引起的异变由 AI 判断，不归它管。")}\n           <div class="xp-提示">另外两种不用开关：副本骰（每个间歇期定下一个副本的题材、模式、恐怖元素）、快进（你点快进时定每一局的点数和评级）。同一回合里骰子结果是固定的，重新生成回复会重掷。</div>\n           <div class="xp-小题">亲密设定什么时候发给 AI（只发在场或组队的可攻略人物的）</div>\n           ${选项组("玩法设置", "亲密发送", [ "NSFW 模式时", "总是" ], 设置.亲密发送)}\n           `, "骰子")}${分节("副本设定与随正文生成", `规则静默发送${设置.副本骨架 ? "开" : "关"} · 随文补写${设置.骨架补写 ? "开" : "关"} · 自动建档${设置.自动建档 ? "开" : "关"}`, `\n           ${开关("副本骨架", 设置.副本骨架, "副本规则静默发送（推荐一直开着）", "在副本里时，每回合把这个副本存着的幕后设定（隐层规则、通关路线、阵营）悄悄发给 AI，你看不到，也不算正文。只发当前这个副本的，离开副本就不发。没有存着设定的副本不发。在「副本 → 当前副本」里能看、能改。")}\n           ${开关("骨架补写", 设置.骨架补写, "随文生成：AI 自己生成的副本，让它顺手补一份幕后设定", "副本是 AI 在正文里自己生成的、还没有存着设定时，让 AI 在回复末尾附上一份（你看不到，不算正文字数），脚本存起来给上面的“静默发送”用。从副本库选的副本自带设定，不用补。")}\n           ${开关("自动建档", 设置.自动建档, "让 AI 给新出现的重要人物建档", "在回复末尾附上档案（你看不到），自动收进人物档案。不另外花请求，但回复会长一些。")}\n           ${设置.自动建档 ? `<div class="xp-行"><div class="xp-行-值">每段剧情（一个副本或一个间歇期）最多几个</div><select class="xp-in xp-窄" data-动作变更="建档上限" aria-label="自动建档上限">${[ 0, 1, 2, 3, 4, 5 ].map(数 => `<option ${设置.自动建档上限 === 数 ? "selected" : ""}>${数}</option>`).join("")}</select></div>\n           <div class="xp-行"><div class="xp-行-值">自动建档的人先定为</div><select class="xp-in xp-窄" data-动作变更="建档定位" aria-label="自动建档的定位">${[ "路人", "常驻" ].map(项 => `<option ${设置.自动建档定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select></div>` : ""}\n    `, "随正文")}${分节("工坊请求（生成人物、补全档案、重新核算）", `同时 ${设置.工坊并发} 件${设置.工坊合并 ? ` · 攒起来一起发${设置.工坊分组 ? `（每次 ${设置.工坊分组} 件）` : ""}` : ""} · 带预设 ${设置.工坊预设条目.length} 条`, `\n    <div class="xp-行"><div class="xp-行-值">同时跑几件（多出来的排队）<div class="xp-注">接口有频率限制时调成 1。</div></div><select class="xp-in xp-窄" data-动作变更="工坊并发" aria-label="工坊同时跑几件">${[ 1, 2, 3, 4 ].map(数 => `<option ${设置.工坊并发 === 数 ? "selected" : ""}>${数}</option>`).join("")}</select></div>\n    ${合并开关(设置.工坊合并, 设置.工坊分组)}\n    <div class="xp-提示">这类请求不进对话，默认不带你的预设——实测带上整套预设时，模型会去续写剧情而不做任务。如果模型因为尺度拒绝，可以在下面勾选只带预设里的某几条（比如破限那几条）。</div>\n    ${预设条目.length > 0 ? 折叠(`带上预设里的这些条目（已选 ${设置.工坊预设条目.filter(标识 => 预设条目.some(条 => 条.标识 === 标识)).length} 条）`, `<div class="xp-编辑"><input class="xp-in" data-输入="预设搜索" type="search" placeholder="搜条目名…"></div>\n             <div class="xp-钮组">${图标钮("对勾", "一键选上酒馆里正在开着的预设条目", {
         动作: "预设选开着的"
       }, "", "选上开着的")}${图标钮("关闭", "一条都不带", {
         动作: "预设全不选"
       }, "", "全不选")}</div>` + 预设条目.map(条 => `<label class="xp-开关" data-条名="${文本(条.名称)}"><input type="checkbox" data-预设条目=""${文本(条.标识)}" ${设置.工坊预设条目.includes(条.标识) ? "checked" : ""}><span>${文本(条.名称)}<small>${数字(条.字数)} 字${条.启用 ? "" : "，预设里是关着的"}</small></span></label>`).join(""), "设置", "预设条目") : '<div class="xp-提示" data-要紧="是">读不到当前预设的条目。</div>'}\n    ${方案块(状态)}\n    `, "工坊")}${分节("提示词（生成人物、副本）", 提示词摘要(), 提示词块(状态.编辑), "提示词")}${分节("显示", `字号${偏好.字号} · 配色${偏好.配色}${偏好.省电 ? " · 省电" : ""}${偏好.悬浮牌 ? "" : " · 不显示悬浮牌"}${偏好.面板按钮 ? "" : " · 不显示面板按钮"}`, `\n    <div class="xp-小题">字号</div>\n    ${选项组("字号", "字号", [ "标准", "大", "特大" ], 偏好.字号)}\n    <div class="xp-提示">整个面板一起放大（字、图标、间距一起），放大后面板宽高按屏幕重新算，不会超出屏幕。</div>\n    <div class="xp-小题">面板配色</div>\n    ${选项组("配色", "配色", [ "跟随", "夜", "日" ], 偏好.配色)}\n    <div class="xp-提示">“跟随”会看酒馆当前的主题是深色还是浅色。状态栏的字体始终跟随酒馆。</div>\n    ${开关("省电", 偏好.省电, "省电档", "关掉状态栏的循环动画，手机发烫或卡顿时打开。")}\n    ${开关("悬浮牌", 偏好.悬浮牌, "显示悬浮的小王牌", "点它打开本面板，可以拖到顺手的位置。")}\n    ${开关("面板按钮", 偏好.面板按钮, "显示输入框上方的「洗牌面板」按钮", "和小王牌是两个打开面板的入口，至少要留一个开着。")}\n    ${开关("场景条", 偏好.场景条, "正文开头的场景条", "每条 AI 回复的正文前面画一行：地点、时间、阶段、倒计时或存活人数、洗牌轮次，和上一条回复比变了的会标出来（存活减少标红、带箭头）。下面再列这一楼新认识的人、新帖子、新地点、组织资料更新、排行榜名次变化、刚进的副本，点一下在面板里看。只是显示，不改消息，也不发给 AI。")}\n    ${开关("显示变量更新", 偏好.显示变量更新, "在楼层里显示变量更新明细", "排错用。平时关着，楼层更干净。")}\n    `, "显示")}${分节("发给 AI 的内容（对这张卡的所有存档生效）", 保留 === null ? "" : 保留 ? "保留最近 1 条改动单" : "不保留改动单", `\n    ${保留 === null ? '<div class="xp-提示" data-要紧="是">没找到「不发送变量更新」这条正则，无法调整。</div>' : 开关("保留改动单", 保留, "历史里保留最近 1 条变量更新", "默认不保留，省字数。AI 写变量的格式不稳定时再打开。")}\n    `, "发送")}${分节("体检", 体检摘要(变量), `\n    ${体检块(变量)}\n    `, "体检", [ ...环境体检(), ...变量 ? (0, 
-      ___WEBPACK_IMPORTED_MODULE_15__["体检"])(变量) : [] ].some(项 => 项.级别 === "问题"))}${分节("排错", "", `\n    <div class="xp-码">${调度 ? `上次组装提示词：${文本(调度.时间)}，读第 ${文本(调度.变量楼层)} 楼，${文本(调度.路线)} / ${文本(调度.阶段)} / ${文本(调度.文风)}\n启用的条目（${调度.启用.length}）：${文本(调度.启用.join("、") || "无")}` : "这次打开酒馆后还没有组装过提示词。"}\n下一次回复要告诉 AI 的改动（${待发通知.length}）：${文本(待发通知.join("；").replaceAll(___WEBPACK_IMPORTED_MODULE_15__["请求前缀"], "（要处理）") || "无")}\n核心脚本 ${文本(状态.版本)}</div>\n    ${请求日志块()}`, "排错")}`;
+      ___WEBPACK_IMPORTED_MODULE_16__["体检"])(变量) : [] ].some(项 => 项.级别 === "问题"))}${分节("排错", "", `\n    <div class="xp-码">${调度 ? `上次组装提示词：${文本(调度.时间)}，读第 ${文本(调度.变量楼层)} 楼，${文本(调度.路线)} / ${文本(调度.阶段)} / ${文本(调度.文风)}\n启用的条目（${调度.启用.length}）：${文本(调度.启用.join("、") || "无")}` : "这次打开酒馆后还没有组装过提示词。"}\n下一次回复要告诉 AI 的改动（${待发通知.length}）：${文本(待发通知.join("；").replaceAll(___WEBPACK_IMPORTED_MODULE_16__["请求前缀"], "（要处理）") || "无")}\n核心脚本 ${文本(状态.版本)}</div>\n    ${请求日志块()}`, "排错")}`;
     }
     const 开局前可用 = [ "人物", "社会", "副本" ];
     function 面板内容(状态) {
-      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])();
+      const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
       const 变量 = 当前?.变量 ?? null;
       const 系统 = 变量?.系统 ?? {};
       const 路线 = 系统.路线 === "玩家" || 系统.路线 === "考官" ? 系统.路线 : "无";
       const 已开局 = 路线 !== "无" && _.isPlainObject(变量?.[路线]);
       const 名 = 已开局 ? 路线 === "考官" ? 变量.考官.原名 : 变量.玩家.姓名 : "身份未登记";
       const 死了 = 已开局 && (路线 === "考官" ? 变量.考官.已抹杀 === true : 变量.玩家.已死亡 === true);
-      const 世 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取前世"])().length + 1;
+      const 世 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])().length + 1;
       const 世字 = 世 > 1 ? `第 ${世} 世 · ` : "";
       const 副 = 死了 ? `${世字}废牌 · ${路线}线 · 死于第 ${变量.世界?.当前洗牌轮次} 轮` : 已开局 ? 世字 + [ `${路线}线`, 路线 === "考官" ? [ "红王", "黑王" ].includes(变量.考官.点数) ? 变量.考官.点数 : `${变量.考官.花色}${变量.考官.点数}` : 变量.玩家.阶级, `第 ${变量.世界?.当前洗牌轮次} 轮`, 变量.世界?.当前阶段 ].join(" · ") : 世 > 1 ? `第 ${世} 世 · 在第一条消息的开局页以新身份开牌` : "倒计时还没归零 · 去第一条消息里开牌";
-      const 问题数 = [ ...环境体检(), ...变量 ? (0, ___WEBPACK_IMPORTED_MODULE_15__["体检"])(变量) : [] ].filter(项 => 项.级别 === "问题").length;
-      const 待定数 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])().length;
+      const 问题数 = [ ...环境体检(), ...变量 ? (0, ___WEBPACK_IMPORTED_MODULE_16__["体检"])(变量) : [] ].filter(项 => 项.级别 === "问题").length;
+      const 待定数 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])().length;
       const 有事 = {
         ...待定数 ? {
           人物: {
@@ -15280,9 +15694,9 @@ var __webpack_modules__ = {
         if (状态.页 === "副本" && 状态.副本分页 === "当前") 状态.副本分页 = "下一个";
         正文 = `<div class="xp-提示" data-要紧="是">还没开局。这里做的准备（收进来的人物、副本题材设定）开局后都会保留。</div>${状态.页 === "人物" ? 人物页(状态, 变量) : 状态.页 === "社会" ? 社会页(状态, 变量) : 副本页(状态, 变量)}`;
       } else if (状态.页 === "档案") 正文 = 档案页(状态, 变量); else if (状态.页 === "背包") 正文 = 背包页(状态, 变量); else if (状态.页 === "人物") 正文 = 人物页(状态, 变量); else if (状态.页 === "社会") 正文 = 社会页(状态, 变量); else if (状态.页 === "地图") 正文 = 地图页(状态, 变量); else if (状态.页 === "直播") 正文 = 直播页(状态, 变量); else 正文 = 副本页(状态, 变量);
-      const 上一步 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取撤销"])();
+      const 上一步 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])();
       const 内容 = `\n    <div class="xp-panel" role="dialog" aria-label="洗牌面板">\n      <div class="xp-head">\n        ${(0, 
-      ___WEBPACK_IMPORTED_MODULE_14__["小牌"])((0, ___WEBPACK_IMPORTED_MODULE_14__["牌面自"])(变量))}\n        <div class="xp-head-字"><div class="xp-head-名">${文本(名)}</div><div class="xp-head-副">${文本(副)}</div></div>\n        <div class="xp-head-具">\n          ${顶筹码(已开局 ? 变量 : undefined)}\n          ${说明钮()}${日夜钮()}\n          <div class="xp-关闭" role="button" tabindex="0" aria-label="关闭" title="关闭" data-动作="关闭">${___WEBPACK_IMPORTED_MODULE_45__["图标"].关闭}</div>\n        </div>\n      </div>\n      ${系统._作弊 === true ? '<div class="xp-作弊条">作弊模式开着：档案里的数值可以直接改。</div>' : ""}\n      <div class="xp-队列">${队列条()}</div>\n      ${已开局 ? `<div class="xp-待发">${待发块(变量)}</div>` : ""}\n      <div class="xp-中">\n      <div class="xp-tabs">${页签.map(签 => `<div class="xp-tab" role="button" tabindex="0" aria-label="${签.名}" data-动作="换页" data-页="${签.名}" data-选中="${状态.页 === 签.名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_45__["图标"][签.图]}<span>${签.名}</span>${有事[签.名] ? `<i class="xp-点" data-级="${有事[签.名].级}" title="${文本(有事[签.名].说)}">${有事[签.名].数}</i>` : ""}</div>`).join("")}</div>\n      <div class="xp-body">${状态.来路.length ? `<div class="xp-钮组">${图标钮("箭头", "回到跳过来之前的地方", {
+      ___WEBPACK_IMPORTED_MODULE_15__["小牌"])((0, ___WEBPACK_IMPORTED_MODULE_15__["牌面自"])(变量))}\n        <div class="xp-head-字"><div class="xp-head-名">${文本(名)}</div><div class="xp-head-副">${文本(副)}</div></div>\n        <div class="xp-head-具">\n          ${顶筹码(已开局 ? 变量 : undefined)}\n          ${说明钮()}${日夜钮()}\n          <div class="xp-关闭" role="button" tabindex="0" aria-label="关闭" title="关闭" data-动作="关闭">${___WEBPACK_IMPORTED_MODULE_46__["图标"].关闭}</div>\n        </div>\n      </div>\n      ${系统._作弊 === true ? '<div class="xp-作弊条">作弊模式开着：档案里的数值可以直接改。</div>' : ""}\n      <div class="xp-队列">${队列条()}</div>\n      ${已开局 ? `<div class="xp-待发">${待发块(变量)}</div>` : ""}\n      <div class="xp-中">\n      <div class="xp-tabs">${页签.map(签 => `<div class="xp-tab" role="button" tabindex="0" aria-label="${签.名}" data-动作="换页" data-页="${签.名}" data-选中="${状态.页 === 签.名 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][签.图]}<span>${签.名}</span>${有事[签.名] ? `<i class="xp-点" data-级="${有事[签.名].级}" title="${文本(有事[签.名].说)}">${有事[签.名].数}</i>` : ""}</div>`).join("")}</div>\n      <div class="xp-body">${状态.来路.length ? `<div class="xp-钮组">${图标钮("箭头", "回到跳过来之前的地方", {
         动作: "返回"
       }, "xp-左", "返回")}</div>` : ""}${正文}</div>\n      </div>\n      ${上一步 ? `<div class="xp-foot"><span>上一步：${文本(上一步.说明)}（${文本(上一步.时间)}）</span>${图标钮("撤销", "撤销上一步", {
         动作: "撤销"
@@ -15290,7 +15704,7 @@ var __webpack_modules__ = {
       return {
         路线,
         内容,
-        牌面: (0, ___WEBPACK_IMPORTED_MODULE_14__["牌面自"])(变量)
+        牌面: (0, ___WEBPACK_IMPORTED_MODULE_15__["牌面自"])(变量)
       };
     }
     let 已打开 = null;
@@ -15338,7 +15752,7 @@ var __webpack_modules__ = {
         副本分页: "当前",
         背包分页: "背包",
         赌场流水: [],
-        赌桌: (0, ___WEBPACK_IMPORTED_MODULE_8__["新赌桌"])(),
+        赌桌: (0, ___WEBPACK_IMPORTED_MODULE_9__["新赌桌"])(),
         黑市分页: "地摊",
         购物车: {},
         交易对象: "",
@@ -15378,7 +15792,7 @@ var __webpack_modules__ = {
           事件.stopPropagation();
         });
       }
-      void (0, ___WEBPACK_IMPORTED_MODULE_32__["读地图资料"])().then(资料 => {
+      void (0, ___WEBPACK_IMPORTED_MODULE_33__["读地图资料"])().then(资料 => {
         地图缓存 = 资料;
         if (状态.页 === "地图") 已打开?.刷新();
       }).catch(error => console.warn("[洗牌] 读不到地图资料", error));
@@ -15389,7 +15803,7 @@ var __webpack_modules__ = {
           const 最长 = Number(元素.getAttribute("maxlength")) || 0;
           if (元素.classList.contains("xp-窄") || 最长 > 0 && 最长 <= 30) return;
           if (元素.hasAttribute("list")) return;
-          $(元素).wrap(`<span class="xp-可展" data-种="${元素.tagName === "TEXTAREA" ? "多行" : "单行"}"></span>`).after(`<span class="xp-展开" role="button" tabindex="0" aria-label="展开成大编辑框" title="展开成大编辑框">${___WEBPACK_IMPORTED_MODULE_45__["图标"].放大}</span>`);
+          $(元素).wrap(`<span class="xp-可展" data-种="${元素.tagName === "TEXTAREA" ? "多行" : "单行"}"></span>`).after(`<span class="xp-展开" role="button" tabindex="0" aria-label="展开成大编辑框" title="展开成大编辑框">${___WEBPACK_IMPORTED_MODULE_46__["图标"].放大}</span>`);
         });
       }
       const 刷新 = (保留焦点 = "") => {
@@ -15400,7 +15814,7 @@ var __webpack_modules__ = {
         const {内容, 牌面} = 面板内容(状态);
         const $浮层 = $遮罩.children(".xp-大编辑").detach();
         $遮罩.attr({
-          ...(0, ___WEBPACK_IMPORTED_MODULE_14__["牌面属性"])(牌面),
+          ...(0, ___WEBPACK_IMPORTED_MODULE_15__["牌面属性"])(牌面),
           "data-配色": 当前配色(),
           "data-省电": (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])().省电 ? "是" : "否",
           "data-说明": (0, ___WEBPACK_IMPORTED_MODULE_0__["读取显示偏好"])().显示说明 ? "开" : "关",
@@ -15411,7 +15825,7 @@ var __webpack_modules__ = {
         if (状态.页 === "设置") 收进阶设置($遮罩);
         装展开钮();
         $遮罩.append($浮层);
-        const 遮罩图 = (0, ___WEBPACK_IMPORTED_MODULE_14__["像遮罩"])(牌面);
+        const 遮罩图 = (0, ___WEBPACK_IMPORTED_MODULE_15__["像遮罩"])(牌面);
         if (遮罩图) $遮罩[0].style.setProperty("--xp-像", 遮罩图); else $遮罩[0].style.removeProperty("--xp-像");
         if (状态.页 === "直播") {
           if (本次配图) $遮罩.find("[data-配图]").attr("src", 本次配图.地址);
@@ -15526,7 +15940,7 @@ var __webpack_modules__ = {
         attributes: true,
         attributeFilter: [ "src" ]
       });
-      const 退订队列 = (0, ___WEBPACK_IMPORTED_MODULE_38__["订阅工坊"])(() => $遮罩.find(".xp-队列").html(队列条()));
+      const 退订队列 = (0, ___WEBPACK_IMPORTED_MODULE_39__["订阅工坊"])(() => $遮罩.find(".xp-队列").html(队列条()));
       let 等配色;
       const 看主题 = new window.parent.MutationObserver(() => {
         clearTimeout(等配色);
@@ -15570,7 +15984,7 @@ var __webpack_modules__ = {
         });
         if (状态.来路.length > 20) 状态.来路.shift();
         状态.编辑 = null;
-        const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])();
+        const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
         if (类 === "人物") {
           const 名册 = Object.keys(当前?.变量?.人物 ?? {});
           状态.页 = "人物";
@@ -15579,9 +15993,9 @@ var __webpack_modules__ = {
           if (名册.includes(名)) {
             状态.人物分页 = "档案";
             状态.展开.add(名);
-            const 顺序 = 排好的人物(状态, 当前?.变量?.人物 ?? {}, (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()).map(([一]) => 一);
+            const 顺序 = 排好的人物(状态, 当前?.变量?.人物 ?? {}, (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()).map(([一]) => 一);
             状态.人物页码 = Math.floor(Math.max(0, 顺序.indexOf(名)) / 每页人数);
-          } else 状态.人物分页 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取未相识"])()[名] ? "档案" : "认识";
+          } else 状态.人物分页 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取未相识"])()[名] ? "档案" : "认识";
           状态.定位到 = `人物:${名}`;
         } else if (类 === "组织") {
           状态.页 = "社会";
@@ -15596,7 +16010,7 @@ var __webpack_modules__ = {
           状态.档案分页 = "荣誉";
         } else if (类 === "地点") {
           状态.页 = "地图";
-          const 点 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取存档地点"])().find(一 => 一.名 === 名);
+          const 点 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取存档地点"])().find(一 => 一.名 === 名);
           if (点?.图) 状态.地图键 = 点.图;
           状态.选中地点 = 名;
         } else if (类 === "排行") {
@@ -15623,7 +16037,7 @@ var __webpack_modules__ = {
       const 报错 = error => toastr.error(error instanceof Error ? error.message : String(error), "洗牌");
       const 改 = async 一条 => {
         try {
-          const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])(一条);
+          const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])(一条);
           状态.编辑 = null;
           toastr.success(说明, "洗牌");
         } catch (error) {
@@ -15643,7 +16057,7 @@ var __webpack_modules__ = {
       };
       const 工坊 = async (名称, 执行) => {
         状态.编辑 = null;
-        const 进行 = (0, ___WEBPACK_IMPORTED_MODULE_38__["排队"])(名称, 执行);
+        const 进行 = (0, ___WEBPACK_IMPORTED_MODULE_39__["排队"])(名称, 执行);
         setTimeout(() => 已打开?.刷新(), 50);
         try {
           toastr.success(await 进行, "洗牌");
@@ -15652,27 +16066,27 @@ var __webpack_modules__ = {
         }
         已打开?.刷新();
       };
-      const 记黑市账 = 账 => (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+      const 记黑市账 = 账 => (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
         类型: "黑市账目",
         ...账
       });
       const 改设置 = async 改动 => {
-        await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])(改动);
+        await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])(改动);
         刷新();
       };
       const 改题材 = async 修改 => {
-        const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])();
+        const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])();
         修改(设置.题材);
-        await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])({
+        await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])({
           题材: 设置.题材
         });
         状态.编辑 = null;
         刷新();
       };
       const 生成档案 = (名称, 任务, 考官, 来源, 最近正文 = 0, 成功, 要求 = "", 选项 = {}) => 工坊(名称, async 活 => {
-        const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["请求档案"])({
+        const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["请求档案"])({
           名称,
-          条目: 考官 ? ___WEBPACK_IMPORTED_MODULE_44__["设定条目"].考官人物 : ___WEBPACK_IMPORTED_MODULE_44__["设定条目"].人物,
+          条目: 考官 ? ___WEBPACK_IMPORTED_MODULE_45__["设定条目"].考官人物 : ___WEBPACK_IMPORTED_MODULE_45__["设定条目"].人物,
           任务,
           最近正文,
           活
@@ -15680,11 +16094,11 @@ var __webpack_modules__ = {
         if (结果.档案.length === 0) throw new Error(`模型没有按格式返回档案，已经自动重试过一次。${结果.问题.join(" ")}`);
         if (选项.带亲密) {
           for (const 档案 of 结果.档案) {
-            const 亲密 = (0, ___WEBPACK_IMPORTED_MODULE_37__["不是未成年"])(档案) ? (0, ___WEBPACK_IMPORTED_MODULE_37__["解析亲密"])(结果.原文, 档案.姓名) : null;
+            const 亲密 = (0, ___WEBPACK_IMPORTED_MODULE_38__["不是未成年"])(档案) ? (0, ___WEBPACK_IMPORTED_MODULE_38__["解析亲密"])(结果.原文, 档案.姓名) : null;
             if (亲密) 档案.亲密 = 亲密;
           }
         }
-        await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])().filter(项 => !结果.档案.some(新 => 新.姓名 === 项.姓名)), ...结果.档案 ]);
+        await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])().filter(项 => !结果.档案.some(新 => 新.姓名 === 项.姓名)), ...结果.档案 ]);
         状态.人物分页 = "待定";
         if (结果.档案.length === 1) 状态.展开.add(`待:${结果.档案[0].姓名}`);
         const 提醒 = 结果.问题.length > 0 ? `（有些栏写得偏短：${结果.问题.join("；")}）` : "";
@@ -15693,7 +16107,7 @@ var __webpack_modules__ = {
       const 记赌场账 = async (执行, 楼层, 账) => {
         try {
           await 执行();
-          if (账 && 楼层 !== undefined) await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入赌场账"])(楼层, 账);
+          if (账 && 楼层 !== undefined) await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入赌场账"])(楼层, 账);
           return true;
         } catch (error) {
           状态.赌桌.忙 = false;
@@ -15710,9 +16124,9 @@ var __webpack_modules__ = {
           闲: 牌局.局.闲.length,
           庄: 牌局.局.完 ? 牌局.局.庄.length : 1
         };
-        const 当 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])();
+        const 当 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
         try {
-          await (0, ___WEBPACK_IMPORTED_MODULE_8__["播放赌桌"])($遮罩, 桌, {
+          await (0, ___WEBPACK_IMPORTED_MODULE_9__["播放赌桌"])($遮罩, 桌, {
             ...当 ? 赌场本钱(当.变量) : {
               底注: 0,
               筹码: 0
@@ -15726,8 +16140,8 @@ var __webpack_modules__ = {
         刷新();
       };
       const 打开规则 = 桌 => {
-        const 当 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])();
-        const {题, 内} = (0, ___WEBPACK_IMPORTED_MODULE_8__["规则内容"])(桌, 当 ? 赌场本钱(当.变量).底注 : 0);
+        const 当 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
+        const {题, 内} = (0, ___WEBPACK_IMPORTED_MODULE_9__["规则内容"])(桌, 当 ? 赌场本钱(当.变量).底注 : 0);
         const 原焦点 = document.activeElement;
         const $层 = $(`<div class="xp-大编辑 xp-规则层" role="dialog" aria-modal="true" aria-label="${文本(题)}">\n      <div class="xp-大编辑-框 xp-规则框">\n        <div class="xp-大编辑-题">${文本(题)}</div>\n        <div class="xp-规则文">${内}</div>\n        <div class="xp-钮组">${图标钮("对勾", "看完了，关掉", {
           规则: "关"
@@ -15751,7 +16165,7 @@ var __webpack_modules__ = {
       const 处理 = async $钮 => {
         const 动作 = $钮.attr("data-动作");
         const $物 = $钮.closest(".xp-物");
-        const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])();
+        const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])();
         const 属性 = 名 => String($钮.attr(`data-${名}`) ?? "");
         switch (动作) {
          case "关闭":
@@ -15804,7 +16218,7 @@ var __webpack_modules__ = {
          case "存席位":
           {
             const 席 = 属性("席");
-            const {表} = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取席位"])();
+            const {表} = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取席位"])();
             if (!表?.[席]) return 刷新();
             const $块 = $钮.closest(".xp-物");
             const 新 = {
@@ -15815,7 +16229,7 @@ var __webpack_modules__ = {
             状态.编辑 = null;
             return 试(async () => {
               const 轮次 = Number(当前?.变量?.世界?.当前洗牌轮次) || 1;
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入席位"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入席位"])({
                 ...表,
                 [席]: 新
               }, [ {
@@ -15846,8 +16260,8 @@ var __webpack_modules__ = {
          case "刷新排行":
           if (!当前) return;
           return 工坊("刷新排行榜", async 活 => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入排行"])(await (0, ___WEBPACK_IMPORTED_MODULE_38__["生成排行"])(当前.变量, (0, 
-            ___WEBPACK_IMPORTED_MODULE_36__["读取排行"])(), 活, _.mapValues((0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])(), 资料 => 资料.资产)));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入排行"])(await (0, ___WEBPACK_IMPORTED_MODULE_39__["生成排行"])(当前.变量, (0, 
+            ___WEBPACK_IMPORTED_MODULE_37__["读取排行"])(), 活, _.mapValues((0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])(), 资料 => 资料.资产)));
             return "三个排行榜都更新了。";
           });
 
@@ -15863,11 +16277,11 @@ var __webpack_modules__ = {
           if (!当前) return;
           return 工坊(`「${属性("板块")}」生成新一页`, async 活 => {
             const 板 = 属性("板块");
-            const 新帖 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["生成帖子"])(板, 当前.变量, 活);
-            const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])();
-            const 新页 = ((0, ___WEBPACK_IMPORTED_MODULE_39__["页码们"])(已有, 板).at(-1) ?? 0) + 1;
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["合并帖子"])(已有, (0, 
-            ___WEBPACK_IMPORTED_MODULE_39__["放到页"])(新帖, 新页)));
+            const 新帖 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["生成帖子"])(板, 当前.变量, 活);
+            const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])();
+            const 新页 = ((0, ___WEBPACK_IMPORTED_MODULE_40__["页码们"])(已有, 板).at(-1) ?? 0) + 1;
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["合并帖子"])(已有, (0, 
+            ___WEBPACK_IMPORTED_MODULE_40__["放到页"])(新帖, 新页)));
             状态.论坛页 = 新页;
             状态.论坛筛选 = "这一页";
             return `「${板}」第 ${新页} 页，刷出 ${新帖.length} 个帖子。`;
@@ -15879,15 +16293,15 @@ var __webpack_modules__ = {
             const 板 = 属性("板块");
             const 页 = Number(属性("页"));
             return 工坊(`刷新「${板}」第 ${页} 页`, async 活 => {
-              const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])();
+              const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])();
               const 范围帖 = 已有.filter(帖 => 帖.板块 === 板 && (帖.来源 === "工坊" && (帖.页 || 1) === 页 || 帖.来源 === "我" || 帖.来源 === "正文" && 帖.回复.some(回 => 回.我写的)));
               if (范围帖.length === 0) throw new Error("这一页没有帖子。");
-              const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
-              const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["生成新回复"])(板, 范围帖, 网名, 当前.变量, 活);
+              const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
+              const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["生成新回复"])(板, 范围帖, 网名, 当前.变量, 活);
               const 之前 = _.sumBy(范围帖, 帖 => 帖.回复.length);
-              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_39__["并入新回复"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])(), 回复, 范围帖.map(帖 => 帖.号));
+              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_40__["并入新回复"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])(), 回复, 范围帖.map(帖 => 帖.号));
               const 之后 = _.sumBy(新.filter(帖 => 范围帖.some(范 => 范.号 === 帖.号)), 帖 => 帖.回复.length);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])(新);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])(新);
               return 之后 > 之前 ? `多了 ${之后 - 之前} 条回复。` : "这一阵没人回帖。可以再刷新一次。";
             });
           }
@@ -15895,20 +16309,20 @@ var __webpack_modules__ = {
          case "论坛删页":
           状态.编辑 = null;
           return 试(async () => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["删页"])((0, 
-            ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])(), 属性("板块"), Number(属性("页"))));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["删页"])((0, 
+            ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])(), 属性("板块"), Number(属性("页"))));
             状态.论坛页 = 0;
             return "这一页删干净了。";
           });
 
          case "帖子操作":
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["切换帖子"])((0, 
-          ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])(), 属性("帖"), 属性("值")));
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["切换帖子"])((0, 
+          ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])(), 属性("帖"), 属性("值")));
           return 刷新();
 
          case "评论赞":
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["切换评论赞"])((0, 
-          ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])(), 属性("帖"), 属性("评")));
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["切换评论赞"])((0, 
+          ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])(), 属性("帖"), 属性("评")));
           return 刷新();
 
          case "发评论":
@@ -15918,15 +16332,15 @@ var __webpack_modules__ = {
             const 评号 = 属性("评");
             const 内容 = 取输入($钮.closest(评号 ? ".xp-评" : ".xp-帖"), 评号 ? "回复内容" : "评论内容").trim();
             if (!内容) return 报错(new Error("先写点什么。"));
-            const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
+            const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
             return 试(async () => {
-              const 帖子们 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])();
+              const 帖子们 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])();
               const 帖 = 帖子们.find(项 => 项.号 === 帖号);
               if (!帖) throw new Error("这个帖子已经不在了。");
               const 被回 = 评号 ? 帖.回复.find(回 => 回.号 === 评号)?.作者 : "";
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["加评论"])(帖子们, 帖号, 网名, 内容, 评号 || undefined));
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["加评论"])(帖子们, 帖号, 网名, 内容, 评号 || undefined));
               状态.编辑 = null;
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "意向",
                 文字: `玩家用网名「${网名}」在${帖.板块}《${帖.标题}》下${被回 ? `回复「${被回}」` : "评论"}：“${内容}”`
               });
@@ -15943,15 +16357,15 @@ var __webpack_modules__ = {
             const 内容 = 取输入($区, "帖内容");
             const 配图 = $区.find('[data-输入="帖配图"]').map((_序, 元素) => String($(元素).val() ?? "").trim()).get().filter(Boolean);
             const 提及 = $区.find('input[data-at="发帖"]:checked').map((_序, 元素) => String($(元素).val())).get();
-            const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
+            const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["发帖"])((0, 
-              ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])(), 板, 网名, 标题, 内容, Number(当前.变量.世界?.当前洗牌轮次) || 1, String(当前.变量.世界?.现实时间 ?? ""), {
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["发帖"])((0, 
+              ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])(), 板, 网名, 标题, 内容, Number(当前.变量.世界?.当前洗牌轮次) || 1, String(当前.变量.世界?.现实时间 ?? ""), {
                 配图,
                 提及
               }));
               状态.论坛筛选 = "我发的";
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "意向",
                 文字: `玩家用网名「${网名}」在${板}发了帖子《${标题 || 内容.slice(0, 16)}》：“${内容.slice(0, 300)}”${配图.length ? `（配图：${配图.map((张, 序) => `${配图.length > 1 ? `图${序 + 1} ` : ""}${张}`).join("；")}）` : ""}${提及.length ? `，@ 了 ${提及.join("、")}（他们会看到，可能来回复或私下找玩家）` : ""}`
               });
@@ -15981,13 +16395,13 @@ var __webpack_modules__ = {
             const $区 = $钮.closest(".xp-转发表");
             const 评语 = 取输入($区, "转发评语").trim();
             const 提及 = $区.find('input[data-at="转发"]:checked').map((_序, 元素) => String($(元素).val())).get();
-            const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
-            const 原 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])().find(帖 => 帖.号 === 帖号);
+            const 网名 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取网名"])() || String((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官?.原名 : 当前.变量.玩家?.姓名) ?? "我");
+            const 原 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])().find(帖 => 帖.号 === 帖号);
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["转发帖"])((0, 
-              ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])(), 帖号, 网名, 评语, Number(当前.变量.世界?.当前洗牌轮次) || 1, String(当前.变量.世界?.现实时间 ?? ""), 提及));
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["转发帖"])((0, 
+              ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])(), 帖号, 网名, 评语, Number(当前.变量.世界?.当前洗牌轮次) || 1, String(当前.变量.世界?.现实时间 ?? ""), 提及));
               状态.编辑 = null;
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "意向",
                 文字: `玩家用网名「${网名}」转发了 ${原?.作者 ?? ""} 的帖子《${原?.标题 ?? ""}》${评语 ? `，配话：“${评语.slice(0, 200)}”` : ""}${提及.length ? `，@ 了 ${提及.join("、")}` : ""}`
               });
@@ -15997,20 +16411,20 @@ var __webpack_modules__ = {
 
          case "删帖":
           return 试(async () => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_39__["删帖"])((0, 
-            ___WEBPACK_IMPORTED_MODULE_36__["读取论坛"])(), 属性("帖")));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_40__["删帖"])((0, 
+            ___WEBPACK_IMPORTED_MODULE_37__["读取论坛"])(), 属性("帖")));
             return "帖子删掉了。";
           });
 
          case "存网名":
           return 试(async () => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入网名"])(取输入($钮.closest("details"), "网名"));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入网名"])(取输入($钮.closest("details"), "网名"));
             return "网名改好了。";
           });
 
          case "复制请求日志":
           {
-            const 文字 = (0, ___WEBPACK_IMPORTED_MODULE_24__["读请求日志"])().map(项 => `[${new Date(项.时间).toLocaleString()}] ${项.结果} ${项.名称}（${项.档} · ${项.方式} · ${项.模型}${项.秒 !== undefined ? ` · ${项.秒} 秒` : ""} · 发出 ${项.发出字} 字${项.收到字 !== undefined ? ` · 收到 ${项.收到字}` : ""}）${项.错误 ? `\n${项.错误}` : ""}`).join("\n\n");
+            const 文字 = (0, ___WEBPACK_IMPORTED_MODULE_25__["读请求日志"])().map(项 => `[${new Date(项.时间).toLocaleString()}] ${项.结果} ${项.名称}（${项.档} · ${项.方式} · ${项.模型}${项.秒 !== undefined ? ` · ${项.秒} 秒` : ""} · 发出 ${项.发出字} 字${项.收到字 !== undefined ? ` · 收到 ${项.收到字}` : ""}）${项.错误 ? `\n${项.错误}` : ""}`).join("\n\n");
             try {
               await window.parent.navigator.clipboard.writeText(文字);
               toastr.success("请求日志已复制。", "洗牌");
@@ -16022,15 +16436,15 @@ var __webpack_modules__ = {
 
          case "清空请求日志":
           ;
-          (0, ___WEBPACK_IMPORTED_MODULE_24__["清空请求日志"])();
+          (0, ___WEBPACK_IMPORTED_MODULE_25__["清空请求日志"])();
           return 刷新();
 
          case "选打算":
           {
             const 文字 = 属性("文字");
-            const 选过 = 待发通知(当前?.变量 ?? {}).includes((0, ___WEBPACK_IMPORTED_MODULE_15__["打算通知"])(文字));
+            const 选过 = 待发通知(当前?.变量 ?? {}).includes((0, ___WEBPACK_IMPORTED_MODULE_16__["打算通知"])(文字));
             try {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "打算",
                 键: 属性("键"),
                 文字
@@ -16081,9 +16495,9 @@ var __webpack_modules__ = {
          case "逛地摊":
           if (!当前) return;
           return 工坊("逛一圈地摊", async 活 => {
-            const 摊 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["逛地摊"])(当前.变量, 活);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])({
-              ...(0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(),
+            const 摊 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["逛地摊"])(当前.变量, 活);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])({
+              ...(0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(),
               地摊: 摊,
               地摊时间: (new Date).toLocaleString()
             });
@@ -16095,9 +16509,9 @@ var __webpack_modules__ = {
             if (!当前) return;
             const $货 = $钮.closest(".xp-货");
             return 试(async () => {
-              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_42__["地摊买入"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), Number(属性("摊")), Number(属性("货")), Number(取输入($货, "购买数量")) || 1, Number(当前.变量.玩家?.筹码) || 0);
+              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_43__["地摊买入"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), Number(属性("摊")), Number(属性("货")), Number(取输入($货, "购买数量")) || 1, Number(当前.变量.玩家?.筹码) || 0);
               const 说明 = await 记黑市账(结果.账);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(结果.状态);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(结果.状态);
               return 说明;
             });
           }
@@ -16105,19 +16519,19 @@ var __webpack_modules__ = {
          case "讲价":
           {
             if (!当前) return;
-            const 黑 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])();
+            const 黑 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])();
             const 摊 = 黑.地摊[Number(属性("摊"))];
             const 货 = 摊?.货[Number(属性("货"))];
             const 出价 = Math.floor(Number(取输入($钮.closest(".xp-货"), "讲价")));
             if (!摊 || !货) return 刷新();
             if (!(出价 > 0)) return 报错(new Error("先在左边填你想出的价。"));
             return 工坊(`和「${摊.摊主}」讲价`, async 活 => {
-              const 回应 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["讲价"])(当前.变量, 摊, 货, 出价, 活);
-              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])();
+              const 回应 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["讲价"])(当前.变量, 摊, 货, 出价, 活);
+              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])();
               const 那件 = 新.地摊.find(项 => 项.摊主 === 摊.摊主)?.货.find(项 => 项.名 === 货.名);
               if (!那件) throw new Error("这件货已经不在了。");
               那件.议价 = 回应;
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(新);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(新);
               return 回应.价 === null ? `「${摊.摊主}」不肯让价。` : 回应.价 === 出价 ? `「${摊.摊主}」答应了 ${出价}，可以按这个价买。` : `「${摊.摊主}」还价 ${回应.价}。`;
             });
           }
@@ -16129,10 +16543,10 @@ var __webpack_modules__ = {
             const 物 = (当前.变量.玩家?.背包 ?? {})[名];
             if (!物) return 刷新();
             return 工坊(`问问谁收「${名}」`, async 活 => {
-              const 报价 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["问收购"])(当前.变量, 名, 物, 活);
-              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])();
+              const 报价 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["问收购"])(当前.变量, 名, 物, 活);
+              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])();
               新.收购[名] = 报价;
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(新);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(新);
               return `问到 ${报价.length} 个人愿意收「${名}」。`;
             });
           }
@@ -16140,9 +16554,9 @@ var __webpack_modules__ = {
          case "卖给摊贩":
           if (!当前) return;
           return 试(async () => {
-            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_42__["卖给摊贩"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 属性("物品"), Number(属性("序")), 当前.变量.玩家?.背包 ?? {});
+            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_43__["卖给摊贩"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 属性("物品"), Number(属性("序")), 当前.变量.玩家?.背包 ?? {});
             const 说明 = await 记黑市账(结果.账);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(结果.状态);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(结果.状态);
             return 说明;
           });
 
@@ -16152,8 +16566,8 @@ var __webpack_modules__ = {
             const 名 = 属性("物品");
             const 数量 = Number(取输入($钮.closest(".xp-行"), "回收数量")) || 1;
             return 试(async () => {
-              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_42__["卖给系统"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 名, 数量, 当前.变量.玩家?.背包 ?? {}, (0, 
-              ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])()?.货架.find(项 => 项.名 === 名)?.价格);
+              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_43__["卖给系统"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 名, 数量, 当前.变量.玩家?.背包 ?? {}, (0, 
+              ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])()?.货架.find(项 => 项.名 === 名)?.价格);
               return 记黑市账(结果.账);
             });
           }
@@ -16161,16 +16575,16 @@ var __webpack_modules__ = {
          case "系统估价":
           {
             if (!当前) return;
-            const 黑 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])();
-            const 货架 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])()?.货架 ?? [];
+            const 黑 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])();
+            const 货架 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])()?.货架 ?? [];
             const 要估 = Object.entries((当前.变量.系统?.路线 === "考官" ? 当前.变量.考官 : 当前.变量.玩家)?.背包 ?? {}).filter(([名, 物]) => !Number(物.价值) && !黑.估价[名] && !货架.some(项 => 项.名 === 名));
             if (要估.length === 0) return 刷新();
             return 工坊("给背包估价", async 活 => {
-              const 估 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["系统估价"])(当前.变量, 要估, 活);
-              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])();
+              const 估 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["系统估价"])(当前.变量, 要估, 活);
+              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])();
               Object.assign(新.估价, 估);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(新);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(新);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "定价值",
                 价值: 估
               });
@@ -16188,10 +16602,10 @@ var __webpack_modules__ = {
             const 价格 = Number(取输入($区, "上架价格"));
             const 背包 = 当前.变量.玩家?.背包 ?? {};
             return 试(async () => {
-              const 结果 = 动作 === "摆摊" ? (0, ___WEBPACK_IMPORTED_MODULE_42__["摆摊"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 名, 数量, 价格, 背包) : (0, 
-              ___WEBPACK_IMPORTED_MODULE_42__["挂拍"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 名, 数量, 价格, 背包, Number(当前.变量.世界?.当前洗牌轮次) || 1, String(当前.变量.玩家?.姓名 ?? "玩家"));
+              const 结果 = 动作 === "摆摊" ? (0, ___WEBPACK_IMPORTED_MODULE_43__["摆摊"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 名, 数量, 价格, 背包) : (0, 
+              ___WEBPACK_IMPORTED_MODULE_43__["挂拍"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 名, 数量, 价格, 背包, Number(当前.变量.世界?.当前洗牌轮次) || 1, String(当前.变量.玩家?.姓名 ?? "玩家"));
               const 说明 = await 记黑市账(结果.账);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(结果.状态);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(结果.状态);
               return 说明;
             });
           }
@@ -16199,36 +16613,36 @@ var __webpack_modules__ = {
          case "收摊":
          case "接受还价":
           return 试(async () => {
-            const 结果 = (动作 === "收摊" ? ___WEBPACK_IMPORTED_MODULE_42__["收摊"] : ___WEBPACK_IMPORTED_MODULE_42__["接受还价"])((0, 
-            ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 属性("物品"));
+            const 结果 = (动作 === "收摊" ? ___WEBPACK_IMPORTED_MODULE_43__["收摊"] : ___WEBPACK_IMPORTED_MODULE_43__["接受还价"])((0, 
+            ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 属性("物品"));
             const 说明 = await 记黑市账(结果.账);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(结果.状态);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(结果.状态);
             return 说明;
           });
 
          case "拒绝还价":
           return 试(async () => {
-            const 新 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])();
+            const 新 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])();
             const 项 = 新.我的摊.find(一件 => 一件.名 === 属性("物品"));
             if (项) delete 项.还价;
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(新);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(新);
             return "没卖。";
           });
 
          case "撤拍":
           return 试(async () => {
-            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_42__["撤拍"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 属性("号"));
+            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_43__["撤拍"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 属性("号"));
             const 说明 = await 记黑市账(结果.账);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(结果.状态);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(结果.状态);
             return 说明;
           });
 
          case "立即落槌":
           if (!当前) return;
           return 试(async () => {
-            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_42__["立即落槌"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 属性("号"), String(当前.变量.玩家?.姓名 ?? "玩家"), Number(当前.变量.玩家?.筹码) || 0);
+            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_43__["立即落槌"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 属性("号"), String(当前.变量.玩家?.姓名 ?? "玩家"), Number(当前.变量.玩家?.筹码) || 0);
             const 说明 = 结果.账 ? await 记黑市账(结果.账) : "落槌了。";
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(结果.状态);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(结果.状态);
             return 说明;
           });
 
@@ -16236,22 +16650,22 @@ var __webpack_modules__ = {
           if (!当前) return;
           return 试(async () => {
             const 价 = Number(取输入($钮.closest(".xp-物"), "出价"));
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])((0, ___WEBPACK_IMPORTED_MODULE_42__["我出价"])((0, 
-            ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 属性("号"), 价, String(当前.变量.玩家?.姓名 ?? "玩家"), Number(当前.变量.玩家?.筹码) || 0));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])((0, ___WEBPACK_IMPORTED_MODULE_43__["我出价"])((0, 
+            ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 属性("号"), 价, String(当前.变量.玩家?.姓名 ?? "玩家"), Number(当前.变量.玩家?.筹码) || 0));
             return `出价 ${价}。落槌时才扣筹码。`;
           });
 
          case "刷新行情":
           if (!当前) return;
           return 工坊("刷新黑市行情", async 活 => {
-            const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["刷新行情"])(当前.变量, (0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 活);
-            const 现在 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量 ?? 当前.变量;
+            const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["刷新行情"])(当前.变量, (0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 活);
+            const 现在 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量 ?? 当前.变量;
             const 骰子们 = Array.from({
               length: 12
             }, () => 1 + Math.floor(Math.random() * 100));
-            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_42__["应用行情"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 回复, (0, 
-            ___WEBPACK_IMPORTED_MODULE_42__["认识的人们"])(现在), String(现在.玩家?.姓名 ?? "玩家"), Number(现在.玩家?.筹码) || 0, Number(现在.世界?.当前洗牌轮次) || 1, 骰子们);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入黑市"])(结果.状态);
+            const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_43__["应用行情"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 回复, (0, 
+            ___WEBPACK_IMPORTED_MODULE_43__["认识的人们"])(现在), String(现在.玩家?.姓名 ?? "玩家"), Number(现在.玩家?.筹码) || 0, Number(现在.世界?.当前洗牌轮次) || 1, 骰子们);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入黑市"])(结果.状态);
             const 失败 = [];
             for (const 一笔 of 结果.账) {
               try {
@@ -16276,7 +16690,7 @@ var __webpack_modules__ = {
          case "刷新货架":
           if (!当前) return;
           return 工坊("换一批货", async 活 => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入商店"])(await (0, ___WEBPACK_IMPORTED_MODULE_38__["刷新货架"])(当前.变量, 活));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入商店"])(await (0, ___WEBPACK_IMPORTED_MODULE_39__["刷新货架"])(当前.变量, 活));
             return "商店上了一批新货。";
           });
 
@@ -16290,7 +16704,7 @@ var __webpack_modules__ = {
          case "购物车":
           {
             const 名 = 属性("名");
-            const 项 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])()?.货架.find(货 => 货.名 === 名);
+            const 项 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])()?.货架.find(货 => 货.名 === 名);
             if (!项) return 刷新();
             const 数 = _.clamp((状态.购物车[名] ?? 0) + Number(属性("变")), 0, 项.库存);
             if (数 > 0) 状态.购物车[名] = 数; else delete 状态.购物车[名];
@@ -16304,11 +16718,11 @@ var __webpack_modules__ = {
          case "结账":
           {
             if (!当前) return;
-            const 店 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])();
-            const 车 = 购物车明细(状态, 店, (0, ___WEBPACK_IMPORTED_MODULE_43__["副本加价"])(当前.变量));
+            const 店 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])();
+            const 车 = 购物车明细(状态, 店, (0, ___WEBPACK_IMPORTED_MODULE_44__["副本加价"])(当前.变量));
             if (!店 || 车.length === 0) return 刷新();
             return 试(async () => {
-              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "结账",
                 货: 车.map(一 => ({
                   商品: 一.项,
@@ -16323,7 +16737,7 @@ var __webpack_modules__ = {
                   库存: 店.货架[位].库存 - 一.数量
                 };
               }
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入商店"])(店);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入商店"])(店);
               状态.购物车 = {};
               return 说明;
             });
@@ -16333,11 +16747,11 @@ var __webpack_modules__ = {
           {
             if (!当前) return;
             const 对象 = 属性("对象");
-            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()[对象];
+            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()[对象];
             const 关系 = 当前.变量.关系?.[对象];
             const 资料 = 档案 ? [ "身份", "阶级", "所属组织", "性格", "当前状态" ].map(栏 => 档案[栏] ? `${栏}: ${档案[栏]}` : "").filter(Boolean).join("\n") : 关系 ? `身份: ${关系.身份}\n和玩家的关系: ${关系.关系描述}` : "";
             return 工坊("看看对方身上有什么", async 活 => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入他人背包"])(对象, await (0, ___WEBPACK_IMPORTED_MODULE_38__["生成背包"])(对象, 资料, 当前.变量, 活));
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入他人背包"])(对象, await (0, ___WEBPACK_IMPORTED_MODULE_39__["生成背包"])(对象, 资料, 当前.变量, 活));
               return `看清了「${对象}」身上带的东西。`;
             });
           }
@@ -16357,19 +16771,19 @@ var __webpack_modules__ = {
               对象,
               给物品: 状态.交易方式 === "交易" ? 收("给") : [],
               给筹码: 状态.交易方式 === "交易" ? Math.max(0, Math.floor(Number(取输入($遮罩, "给筹码")) || 0)) : 0,
-              要物品: (0, ___WEBPACK_IMPORTED_MODULE_43__["合并清单"])([ ...收("要"), ...(0, ___WEBPACK_IMPORTED_MODULE_43__["读物品清单"])(取输入($遮罩, "要道具")) ]),
+              要物品: (0, ___WEBPACK_IMPORTED_MODULE_44__["合并清单"])([ ...收("要"), ...(0, ___WEBPACK_IMPORTED_MODULE_44__["读物品清单"])(取输入($遮罩, "要道具")) ]),
               要筹码: Math.max(0, Math.floor(Number(取输入($遮罩, "要筹码")) || 0)),
-              之前背包: (0, ___WEBPACK_IMPORTED_MODULE_43__["数量表"])(我的),
+              之前背包: (0, ___WEBPACK_IMPORTED_MODULE_44__["数量表"])(我的),
               之前筹码: Number(身份?.筹码) || 0
             };
-            const 问题 = (0, ___WEBPACK_IMPORTED_MODULE_43__["检查意向"])(意向, 我的, 意向.之前筹码, (0, ___WEBPACK_IMPORTED_MODULE_36__["读取他人背包"])(对象));
+            const 问题 = (0, ___WEBPACK_IMPORTED_MODULE_44__["检查意向"])(意向, 我的, 意向.之前筹码, (0, ___WEBPACK_IMPORTED_MODULE_37__["读取他人背包"])(对象));
             if (问题.length > 0) return 报错(new Error(问题.join(" ")));
             return 试(async () => {
-              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "意向",
-                文字: (0, ___WEBPACK_IMPORTED_MODULE_43__["意向通知"])(意向)
+                文字: (0, ___WEBPACK_IMPORTED_MODULE_44__["意向通知"])(意向)
               });
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入意向"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入意向"])({
                 ...意向,
                 楼层: getLastMessageId()
               });
@@ -16378,7 +16792,7 @@ var __webpack_modules__ = {
           }
 
          case "撤回意向":
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入意向"])(null);
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入意向"])(null);
           return 刷新();
 
          case "背包出售":
@@ -16387,8 +16801,8 @@ var __webpack_modules__ = {
             const 名 = 属性("物品");
             const 身份 = 当前.变量.系统?.路线 === "考官" ? 当前.变量.考官 : 当前.变量.玩家;
             const 数量 = Number(取输入($物, "丢弃数量")) || 1;
-            return 试(async () => 记黑市账((0, ___WEBPACK_IMPORTED_MODULE_42__["卖给系统"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 名, 数量, 身份?.背包 ?? {}, (0, 
-            ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])()?.货架.find(项 => 项.名 === 名)?.价格).账));
+            return 试(async () => 记黑市账((0, ___WEBPACK_IMPORTED_MODULE_43__["卖给系统"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 名, 数量, 身份?.背包 ?? {}, (0, 
+            ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])()?.货架.find(项 => 项.名 === 名)?.价格).账));
           }
 
          case "赠与":
@@ -16397,17 +16811,17 @@ var __webpack_modules__ = {
             const 对象 = 取输入($物, "送给");
             const 数量 = Math.max(1, Number(取输入($物, "送几个")) || 1);
             return 试(async () => {
-              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "赠与",
                 物品: 物品名,
                 数量,
                 对象
               });
               const 旧 = (当前?.变量.系统?.路线 === "考官" ? 当前?.变量.考官 : 当前?.变量.玩家)?.背包?.[物品名];
-              const 对方 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取他人背包"])(对象);
+              const 对方 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取他人背包"])(对象);
               if (对方) {
                 const 有 = 对方[物品名];
-                await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入他人背包"])(对象, {
+                await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入他人背包"])(对象, {
                   ...对方,
                   [物品名]: {
                     ...旧 ?? {},
@@ -16440,8 +16854,8 @@ var __webpack_modules__ = {
               toastr.info("还没勾选要卖的东西。", "洗牌");
               return;
             }
-            const 货架价 = Object.fromEntries(((0, ___WEBPACK_IMPORTED_MODULE_36__["读取商店"])()?.货架 ?? []).map(项 => [ 项.名, 项.价格 ]));
-            return 试(async () => 记黑市账((0, ___WEBPACK_IMPORTED_MODULE_42__["批量卖给系统"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取黑市"])(), 清单, 身份?.背包 ?? {}, 货架价).账));
+            const 货架价 = Object.fromEntries(((0, ___WEBPACK_IMPORTED_MODULE_37__["读取商店"])()?.货架 ?? []).map(项 => [ 项.名, 项.价格 ]));
+            return 试(async () => 记黑市账((0, ___WEBPACK_IMPORTED_MODULE_43__["批量卖给系统"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取黑市"])(), 清单, 身份?.背包 ?? {}, 货架价).账));
           }
 
          case "丢弃":
@@ -16485,8 +16899,8 @@ var __webpack_modules__ = {
 
          case "撤销":
           return 试(async () => {
-            const 撤的 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取撤销"])()?.说明;
-            const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_6__["撤销"])();
+            const 撤的 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])()?.说明;
+            const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_7__["撤销"])();
             if (牌局 && !牌局.局.完 && 牌局.扣款记号 && 撤的 === 牌局.扣款记号) {
               牌局 = null;
               return `已撤销：${说明}（这手 21 点作废，本金已退回）`;
@@ -16564,8 +16978,8 @@ var __webpack_modules__ = {
 
          case "预设选开着的":
           {
-            const 开着 = (0, ___WEBPACK_IMPORTED_MODULE_38__["可带的预设条目"])().filter(条 => 条.启用).map(条 => 条.标识);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])({
+            const 开着 = (0, ___WEBPACK_IMPORTED_MODULE_39__["可带的预设条目"])().filter(条 => 条.启用).map(条 => 条.标识);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])({
               工坊预设条目: 开着
             });
             toastr.success(`选上了预设里正在开着的 ${开着.length} 条。`, "洗牌");
@@ -16573,7 +16987,7 @@ var __webpack_modules__ = {
           }
 
          case "预设全不选":
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])({
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])({
             工坊预设条目: []
           });
           return 刷新();
@@ -16587,11 +17001,11 @@ var __webpack_modules__ = {
             const 名 = 属性("姓名");
             const 世界 = String(SillyTavern.getCurrentChatId() ?? "");
             try {
-              const 引用 = await (0, ___WEBPACK_IMPORTED_MODULE_34__["上传头像"])(世界, 名);
+              const 引用 = await (0, ___WEBPACK_IMPORTED_MODULE_35__["上传头像"])(世界, 名);
               if (!引用) return;
-              const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取头像表"])()[名];
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入头像"])(名, 引用);
-              if (旧) await (0, ___WEBPACK_IMPORTED_MODULE_34__["删头像"])(旧);
+              const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取头像表"])()[名];
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入头像"])(名, 引用);
+              if (旧) await (0, ___WEBPACK_IMPORTED_MODULE_35__["删头像"])(旧);
               toastr.success(`「${名}」的头像换好了。`, "洗牌");
             } catch (error) {
               报错(error);
@@ -16602,9 +17016,9 @@ var __webpack_modules__ = {
          case "删头像":
           {
             const 名 = 属性("姓名");
-            const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取头像表"])()[名];
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入头像"])(名, null);
-            if (旧) await (0, ___WEBPACK_IMPORTED_MODULE_34__["删头像"])(旧);
+            const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取头像表"])()[名];
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入头像"])(名, null);
+            if (旧) await (0, ___WEBPACK_IMPORTED_MODULE_35__["删头像"])(旧);
             return 刷新();
           }
 
@@ -16612,17 +17026,17 @@ var __webpack_modules__ = {
           {
             if (!当前) return;
             const 时刻 = 属性("值") === "掀桌" ? "掀桌" : "入座";
-            const 局 = (0, ___WEBPACK_IMPORTED_MODULE_30__["判结局"])(时刻, {
+            const 局 = (0, ___WEBPACK_IMPORTED_MODULE_31__["判结局"])(时刻, {
               变量: 当前.变量,
               之前: 当前.变量,
-              名声: (0, ___WEBPACK_IMPORTED_MODULE_36__["读取名声"])().值,
-              对局数: (0, ___WEBPACK_IMPORTED_MODULE_36__["读取对局"])().length
+              名声: (0, ___WEBPACK_IMPORTED_MODULE_37__["读取名声"])().值,
+              对局数: (0, ___WEBPACK_IMPORTED_MODULE_37__["读取对局"])().length
             });
             状态.编辑 = null;
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["记下结局"])({
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["记下结局"])({
               键: 局.键,
               名: 局.名,
-              世: (0, ___WEBPACK_IMPORTED_MODULE_36__["读取前世"])().length + 1,
+              世: (0, ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])().length + 1,
               轮次: Number(当前.变量.世界?.当前洗牌轮次) || 1,
               时间: Date.now(),
               人: String(当前.变量.玩家?.姓名 ?? "")
@@ -16678,12 +17092,12 @@ var __webpack_modules__ = {
             const 名 = 取输入($块, "地点名").trim();
             if (!名) return 报错(new Error("先给地点起个名字。"));
             const 原名 = 属性("原名");
-            const 全部 = (0, ___WEBPACK_IMPORTED_MODULE_32__["全部地点"])(地图缓存);
+            const 全部 = (0, ___WEBPACK_IMPORTED_MODULE_33__["全部地点"])(地图缓存);
             const 原 = 全部.find(点 => 点.名 === (原名 || 名) && 点.图 === 状态.地图键);
             if (!原名 && 全部.some(点 => 点.名 === 名 && 点.图 === 状态.地图键)) return 报错(new Error("这张图上已经有同名的地点了。"));
             const 新 = {
               ...原 ?? {
-                ...(0, ___WEBPACK_IMPORTED_MODULE_31__["空地点"])(名, 状态.地图键),
+                ...(0, ___WEBPACK_IMPORTED_MODULE_32__["空地点"])(名, 状态.地图键),
                 出现: Number(当前?.变量?.世界?.当前洗牌轮次) || 1
               },
               名,
@@ -16694,8 +17108,8 @@ var __webpack_modules__ = {
               介绍: 取输入($块, "地点介绍").trim(),
               知道: 取输入($块, "地点知道") || "已知"
             };
-            const 存 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取存档地点"])().filter(点 => !(点.图 === 状态.地图键 && (点.名 === 名 || 点.名 === 原名)));
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入存档地点"])([ ...存, 新 ]);
+            const 存 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取存档地点"])().filter(点 => !(点.图 === 状态.地图键 && (点.名 === 名 || 点.名 === 原名)));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入存档地点"])([ ...存, 新 ]);
             状态.编辑 = null;
             状态.选中地点 = 名;
             if (新.x === null) 状态.放置中 = 名;
@@ -16705,7 +17119,7 @@ var __webpack_modules__ = {
          case "删地点":
           {
             const 名 = 属性("名");
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入存档地点"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取存档地点"])().filter(点 => !(点.图 === 状态.地图键 && 点.名 === 名)));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入存档地点"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取存档地点"])().filter(点 => !(点.图 === 状态.地图键 && 点.名 === 名)));
             状态.选中地点 = "";
             return 刷新();
           }
@@ -16753,38 +17167,45 @@ var __webpack_modules__ = {
             值: 取输入($钮.closest(".xp-编辑"), "值")
           });
 
+         case "组队申请":
+          return 改({
+            类型: "组队申请",
+            姓名: 属性("姓名"),
+            撤回: 属性("撤回") === "是"
+          });
+
          case "移除人物":
-          return 试(() => (0, ___WEBPACK_IMPORTED_MODULE_36__["移除人物"])(属性("姓名")));
+          return 试(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["移除人物"])(属性("姓名")));
 
          case "初次相识":
-          return 试(async () => await (0, ___WEBPACK_IMPORTED_MODULE_36__["初次相识"])(属性("姓名")) ?? "这个人已经在名册里了。");
+          return 试(async () => await (0, ___WEBPACK_IMPORTED_MODULE_37__["初次相识"])(属性("姓名")) ?? "这个人已经在名册里了。");
 
          case "删未相识":
           return 试(async () => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["删除未相识"])(属性("姓名"));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["删除未相识"])(属性("姓名"));
             return `「${属性("姓名")}」的档案删掉了。`;
           });
 
          case "存进档案库":
           {
-            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()[属性("姓名")];
+            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()[属性("姓名")];
             if (!档案) return 报错(new Error("这个人还没有详细档案，先写一份再存。"));
-            return 试(() => (0, ___WEBPACK_IMPORTED_MODULE_36__["存进跨存档"])(档案));
+            return 试(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["存进跨存档"])(档案));
           }
 
          case "从档案库带入":
           {
-            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取跨存档"])().find(项 => 项.姓名 === 属性("姓名"));
+            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取跨存档"])().find(项 => 项.姓名 === 属性("姓名"));
             if (!档案) return 刷新();
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])().filter(项 => 项.姓名 !== 档案.姓名), _.cloneDeep(档案) ]);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])().filter(项 => 项.姓名 !== 档案.姓名), _.cloneDeep(档案) ]);
               return `「${档案.姓名}」放进了“等你决定”，选好定位再收录。`;
             });
           }
 
          case "从档案库删除":
           try {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["移出跨存档"])(属性("姓名"));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["移出跨存档"])(属性("姓名"));
             toastr.success(`「${属性("姓名")}」已从档案库删掉。`, "洗牌");
           } catch (error) {
             报错(error);
@@ -16793,10 +17214,10 @@ var __webpack_modules__ = {
 
          case "收录":
           {
-            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])()[Number(属性("序号"))];
+            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])()[Number(属性("序号"))];
             if (!档案) return 刷新();
             return 试(async () => {
-              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_36__["收录人物"])(档案, 取输入($物, "定位"), $物.find('[data-输入="可攻略"]').prop("checked") === true);
+              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_37__["收录人物"])(档案, 取输入($物, "定位"), $物.find('[data-输入="可攻略"]').prop("checked") === true);
               状态.展开.add(档案.姓名);
               return 说明;
             });
@@ -16805,25 +17226,25 @@ var __webpack_modules__ = {
          case "锁栏":
           {
             const 序号 = Number(属性("序号"));
-            const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])();
+            const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])();
             if (!列表[序号]) return 刷新();
             列表[序号].锁定 = _.xor(列表[序号].锁定 ?? [], [ 属性("栏") ]);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])(列表);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])(列表);
             return 刷新();
           }
 
          case "存待收录":
           {
             const 序号 = Number(属性("序号"));
-            const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])();
-            const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_37__["解析档案"])(取输入($物, "档案文字"), 列表[序号]?.来源 ?? "手写");
+            const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])();
+            const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_38__["解析档案"])(取输入($物, "档案文字"), 列表[序号]?.来源 ?? "手写");
             if (!列表[序号] || 解析.档案.length === 0) return 报错(new Error("至少要保留“姓名: ”这一栏。"));
             列表[序号] = {
               ...解析.档案[0],
               来源: 列表[序号].来源,
               锁定: 列表[序号].锁定
             };
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])(列表);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])(列表);
             状态.编辑 = null;
             return 刷新();
           }
@@ -16832,22 +17253,22 @@ var __webpack_modules__ = {
           {
             if (!当前) return;
             const 序号 = Number(属性("序号"));
-            const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])()[序号];
+            const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])()[序号];
             if (!旧) return 刷新();
-            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_44__["重写任务"])(旧, 世界现状(当前.变量), 取输入($物, "重写要求"));
+            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_45__["重写任务"])(旧, 世界现状(当前.变量), 取输入($物, "重写要求"));
             return 工坊(`重写「${旧.姓名}」`, async 活 => {
-              const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["请求档案"])({
+              const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["请求档案"])({
                 名称: `重写「${旧.姓名}」`,
-                条目: ___WEBPACK_IMPORTED_MODULE_44__["设定条目"].人物,
+                条目: ___WEBPACK_IMPORTED_MODULE_45__["设定条目"].人物,
                 任务,
                 活
               }, 旧.来源);
               if (结果.档案.length === 0) throw new Error("模型没有按格式返回档案。");
-              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_37__["合并重写"])(旧, 结果.档案[0]);
-              const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])();
+              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_38__["合并重写"])(旧, 结果.档案[0]);
+              const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])();
               const 位 = 列表.findIndex(项 => 项.姓名 === 旧.姓名);
               if (位 >= 0) 列表[位] = 新; else 列表.push(新);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])(列表);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])(列表);
               return `「${新.姓名}」重写好了${旧.锁定?.length ? `，锁住的 ${旧.锁定.length} 栏没动` : ""}。`;
             });
           }
@@ -16855,19 +17276,19 @@ var __webpack_modules__ = {
          case "弃档":
           {
             const 序号 = Number(属性("序号"));
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])().filter((_项, 位) => 位 !== 序号));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])().filter((_项, 位) => 位 !== 序号));
             return 刷新();
           }
 
          case "手写人物":
           {
-            const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_37__["解析档案"])(取输入($物, "档案文字"), "手写");
+            const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_38__["解析档案"])(取输入($物, "档案文字"), "手写");
             if (解析.档案.length === 0) return 报错(new Error("至少要写上“姓名: 某某”。"));
-            const 亲密 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读亲密文字"])(取输入($物, "亲密文字"));
-            if (亲密 && !(0, ___WEBPACK_IMPORTED_MODULE_37__["不是未成年"])(解析.档案[0])) return 报错(new Error("这个人物写的是未成年，不能写亲密设定。"));
+            const 亲密 = (0, ___WEBPACK_IMPORTED_MODULE_38__["读亲密文字"])(取输入($物, "亲密文字"));
+            if (亲密 && !(0, ___WEBPACK_IMPORTED_MODULE_38__["不是未成年"])(解析.档案[0])) return 报错(new Error("这个人物写的是未成年，不能写亲密设定。"));
             if (亲密) 解析.档案[0].亲密 = 亲密;
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])().filter(项 => 项.姓名 !== 解析.档案[0].姓名), 解析.档案[0] ]);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])().filter(项 => 项.姓名 !== 解析.档案[0].姓名), 解析.档案[0] ]);
               return `「${解析.档案[0].姓名}」写好了，在“等你决定”里选定位后收录。`;
             });
           }
@@ -16875,14 +17296,14 @@ var __webpack_modules__ = {
          case "存档案":
           {
             const 姓名 = 属性("姓名");
-            const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_37__["解析档案"])(取输入($物, "档案文字"), "手写");
+            const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_38__["解析档案"])(取输入($物, "档案文字"), "手写");
             if (解析.档案.length === 0) return 报错(new Error("至少要保留“姓名: ”这一栏。"));
-            const 亲密 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读亲密文字"])(取输入($物, "亲密文字"));
-            if (亲密 && !(0, ___WEBPACK_IMPORTED_MODULE_37__["不是未成年"])(解析.档案[0])) return 报错(new Error("这个人物写的是未成年，不能写亲密设定。"));
+            const 亲密 = (0, ___WEBPACK_IMPORTED_MODULE_38__["读亲密文字"])(取输入($物, "亲密文字"));
+            if (亲密 && !(0, ___WEBPACK_IMPORTED_MODULE_38__["不是未成年"])(解析.档案[0])) return 报错(new Error("这个人物写的是未成年，不能写亲密设定。"));
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["修改档案"])(姓名, 档案 => {
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["修改档案"])(姓名, 档案 => {
                 if (亲密) 档案.亲密 = 亲密; else delete 档案.亲密;
-                for (const 栏 of ___WEBPACK_IMPORTED_MODULE_37__["档案栏目"]) if (栏 !== "姓名") 档案[栏] = 解析.档案[0][栏];
+                for (const 栏 of ___WEBPACK_IMPORTED_MODULE_38__["档案栏目"]) if (栏 !== "姓名") 档案[栏] = 解析.档案[0][栏];
               });
               return `「${姓名}」的档案已保存。`;
             });
@@ -16894,13 +17315,13 @@ var __webpack_modules__ = {
             const 姓名 = 属性("姓名");
             const 关系 = 当前.变量.关系?.[姓名] ?? {};
             const 档案 = {
-              ...(0, ___WEBPACK_IMPORTED_MODULE_37__["空档案"])("手写"),
+              ...(0, ___WEBPACK_IMPORTED_MODULE_38__["空档案"])("手写"),
               姓名,
               身份: String(关系.身份 ?? ""),
               与玩家的关系: String(关系.关系描述 ?? "")
             };
             return 试(async () => {
-              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_36__["收录人物"])(档案, "常驻", false);
+              const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_37__["收录人物"])(档案, "常驻", false);
               状态.展开.add(姓名);
               return `${说明}。TA 还没有详细档案，可以点“补全”让 AI 按剧情写一份。`;
             });
@@ -16910,26 +17331,26 @@ var __webpack_modules__ = {
           {
             if (!当前) return;
             const 姓名 = 属性("姓名");
-            const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()[姓名];
+            const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()[姓名];
             const 选的 = $物.find("input[data-回炉栏]:checked").map((_序号, 元素) => String($(元素).attr("data-回炉栏"))).get();
             if (!已有) return 刷新();
             if (选的.length === 0) return 报错(new Error("至少勾一栏。"));
             const 关系 = 当前.变量.关系?.[姓名];
             const 说明 = [ 关系?.身份, 已有.身份 ].filter(Boolean).join("；");
             return 工坊(`回炉「${姓名}」`, async 活 => {
-              const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["工坊请求"])({
+              const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["工坊请求"])({
                 活,
                 名称: `回炉「${姓名}」的 ${选的.length} 栏`,
-                条目: ___WEBPACK_IMPORTED_MODULE_44__["设定条目"].人物,
-                任务: (0, ___WEBPACK_IMPORTED_MODULE_44__["建档任务"])(姓名, 说明, 世界现状(当前.变量)) + (0, ___WEBPACK_IMPORTED_MODULE_44__["回炉说明"])(已有, 选的),
+                条目: ___WEBPACK_IMPORTED_MODULE_45__["设定条目"].人物,
+                任务: (0, ___WEBPACK_IMPORTED_MODULE_45__["建档任务"])(姓名, 说明, 世界现状(当前.变量)) + (0, ___WEBPACK_IMPORTED_MODULE_45__["回炉说明"])(已有, 选的),
                 最近正文: 6
               });
-              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_37__["解析档案"])(回复, "自动").档案[0];
+              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_38__["解析档案"])(回复, "自动").档案[0];
               if (!新) throw new Error("模型没有按格式返回档案，档案没有改动。");
               const 改了 = 选的.filter(栏 => String(新[栏] ?? "").trim() && 新[栏] !== 已有[栏]);
               const 没写 = 选的.filter(栏 => !String(新[栏] ?? "").trim());
               if (改了.length === 0) throw new Error("模型没有写出勾选的栏，档案没有改动。");
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["修改档案"])(姓名, 档案 => {
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["修改档案"])(姓名, 档案 => {
                 for (const 栏 of 改了) 档案[栏] = 新[栏];
               });
               return `「${姓名}」改了 ${改了.length} 栏：${改了.join("、")}。没勾的栏没动。${没写.length ? `模型没写：${没写.join("、")}（保留原样）。` : ""}`;
@@ -16942,22 +17363,22 @@ var __webpack_modules__ = {
             if (!当前) return;
             const 姓名 = 属性("姓名");
             const 关系 = 当前.变量.关系?.[姓名];
-            const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()[姓名];
+            const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()[姓名];
             const 说明 = [ 关系?.身份, 已有?.身份 ].filter(Boolean).join("；");
             if (动作 === "建档") {
-              return 生成档案(`为「${姓名}」建档`, (0, ___WEBPACK_IMPORTED_MODULE_44__["建档任务"])(姓名, 说明, 世界现状(当前.变量)), false, "自动", 6, 档案 => `「${档案[0].姓名}」的档案写好了，在“等你决定”里。`);
+              return 生成档案(`为「${姓名}」建档`, (0, ___WEBPACK_IMPORTED_MODULE_45__["建档任务"])(姓名, 说明, 世界现状(当前.变量)), false, "自动", 6, 档案 => `「${档案[0].姓名}」的档案写好了，在“等你决定”里。`);
             }
             return 工坊(`为「${姓名}」建档`, async 活 => {
-              const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["请求档案"])({
+              const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["请求档案"])({
                 名称: `补全「${姓名}」的档案`,
-                条目: ___WEBPACK_IMPORTED_MODULE_44__["设定条目"].人物,
-                任务: (0, ___WEBPACK_IMPORTED_MODULE_44__["建档任务"])(姓名, 说明, 世界现状(当前.变量)),
+                条目: ___WEBPACK_IMPORTED_MODULE_45__["设定条目"].人物,
+                任务: (0, ___WEBPACK_IMPORTED_MODULE_45__["建档任务"])(姓名, 说明, 世界现状(当前.变量)),
                 最近正文: 6,
                 活
               }, "自动");
               const 新 = 结果.档案[0];
               if (!新) throw new Error("模型没有按格式返回档案。");
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])(), {
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])(), {
                 ...新,
                 姓名
               } ]);
@@ -16968,12 +17389,12 @@ var __webpack_modules__ = {
          case "补亲密":
           {
             const 姓名 = 属性("姓名");
-            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()[姓名];
+            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()[姓名];
             if (!档案) return 报错(new Error("这个人还没有详细档案，先补全档案。"));
-            if (!(0, ___WEBPACK_IMPORTED_MODULE_37__["不是未成年"])(档案)) return 报错(new Error(`「${姓名}」的年龄写的是未成年，不能生成亲密设定。`));
+            if (!(0, ___WEBPACK_IMPORTED_MODULE_38__["不是未成年"])(档案)) return 报错(new Error(`「${姓名}」的年龄写的是未成年，不能生成亲密设定。`));
             return 工坊(`补写「${姓名}」的亲密设定`, async 活 => {
-              const 亲密 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["请求亲密"])(档案, 活);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["修改档案"])(姓名, 一份 => {
+              const 亲密 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["请求亲密"])(档案, 活);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["修改档案"])(姓名, 一份 => {
                 一份.亲密 = 亲密;
               });
               return `「${姓名}」的亲密设定写好了。TA 在场或组队时会按设置里的选项发给 AI。`;
@@ -16991,7 +17412,7 @@ var __webpack_modules__ = {
             const 全部 = $物.find("[data-生成栏]").length;
             const 栏 = 勾的.length && 勾的.length < 全部 ? 勾的 : undefined;
             const 带亲密 = $物.find('[data-输入="带亲密"]').prop("checked") === true;
-            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_44__["人物任务"])({
+            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_45__["人物任务"])({
               标签: [ ...状态.选中标签 ],
               栏目: 栏,
               带亲密,
@@ -17000,7 +17421,7 @@ var __webpack_modules__ = {
               要求: 取输入($物, "要求"),
               口味: 偏好说明,
               现状: 世界现状(当前.变量),
-              已有姓名: [ ...Object.keys(当前.变量.人物 ?? {}), ...(0, ___WEBPACK_IMPORTED_MODULE_36__["读取待收录"])().map(项 => 项.姓名) ]
+              已有姓名: [ ...Object.keys(当前.变量.人物 ?? {}), ...(0, ___WEBPACK_IMPORTED_MODULE_37__["读取待收录"])().map(项 => 项.姓名) ]
             });
             return 生成档案(`生成 ${数量} 个人物`, 任务, 身份 === "考官", "生成", 0, 档案 => `生成了 ${档案.length} 个人物，在“等你决定”里。${带亲密 ? `其中 ${档案.filter(项 => 项.亲密).length} 个写了亲密设定。` : ""}`, 取输入($物, "要求"), {
               只看: 栏,
@@ -17014,7 +17435,7 @@ var __webpack_modules__ = {
             const 原设定 = 取输入($物, "原设定");
             if (原设定.trim().length < 10) return 报错(new Error("先把人物设定粘贴进来。"));
             const 身份 = 取输入($物, "身份");
-            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_44__["同伴任务"])({
+            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_45__["同伴任务"])({
               原设定,
               身份,
               要求: 取输入($物, "要求"),
@@ -17030,7 +17451,7 @@ var __webpack_modules__ = {
           return;
 
          case "一起发":
-          (0, ___WEBPACK_IMPORTED_MODULE_38__["一起发"])();
+          (0, ___WEBPACK_IMPORTED_MODULE_39__["一起发"])();
           return 刷新();
 
          case "存文风提示":
@@ -17054,7 +17475,7 @@ var __webpack_modules__ = {
               新[String($(元素).attr("data-自己"))] = String($(元素).val() ?? "").trim();
             });
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入自己"])(新);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入自己"])(新);
               return "我的设定存好了，从下一次回复起发给 AI。";
             });
           }
@@ -17067,14 +17488,14 @@ var __webpack_modules__ = {
 
          case "恢复推荐设置":
           状态.编辑 = null;
-          return 改设置((0, ___WEBPACK_IMPORTED_MODULE_36__["推荐玩法设置"])());
+          return 改设置((0, ___WEBPACK_IMPORTED_MODULE_37__["推荐玩法设置"])());
 
          case "全部恢复提示词":
           状态.编辑 = null;
           return 试(async () => {
-            for (const 项 of ___WEBPACK_IMPORTED_MODULE_11__["提示词表"]) if ((0, ___WEBPACK_IMPORTED_MODULE_13__["改过了"])(项.键)) await (0, 
+            for (const 项 of ___WEBPACK_IMPORTED_MODULE_12__["提示词表"]) if ((0, ___WEBPACK_IMPORTED_MODULE_14__["改过了"])(项.键)) await (0, 
             ___WEBPACK_IMPORTED_MODULE_0__["写入提示词改动"])(项.键, null);
-            (0, ___WEBPACK_IMPORTED_MODULE_13__["设提示覆盖"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取提示词改动"])());
+            (0, ___WEBPACK_IMPORTED_MODULE_14__["设提示覆盖"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取提示词改动"])());
             return "提示词全部用回默认了，从下一次请求起生效。";
           });
 
@@ -17082,13 +17503,13 @@ var __webpack_modules__ = {
          case "恢复提示词":
           {
             const 键 = 属性("键");
-            const 项 = ___WEBPACK_IMPORTED_MODULE_11__["提示词表"].find(一 => 一.键 === 键);
+            const 项 = ___WEBPACK_IMPORTED_MODULE_12__["提示词表"].find(一 => 一.键 === 键);
             if (!项) return 刷新();
             const 文字 = 动作 === "存提示词" ? String($钮.closest("[data-提示键]").find('[data-输入="提示词"]').val() ?? "") : "";
             const 存 = 文字.trim() && 文字.trim() !== 项.默认.trim() ? 文字 : null;
             return 试(async () => {
               await (0, ___WEBPACK_IMPORTED_MODULE_0__["写入提示词改动"])(键, 存);
-              (0, ___WEBPACK_IMPORTED_MODULE_13__["设提示覆盖"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取提示词改动"])());
+              (0, ___WEBPACK_IMPORTED_MODULE_14__["设提示覆盖"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取提示词改动"])());
               return 存 ? `「${项.名}」改好了，从下一次请求起生效。` : `「${项.名}」用回默认了。`;
             });
           }
@@ -17098,7 +17519,7 @@ var __webpack_modules__ = {
             const 档名 = 属性("键");
             await (0, ___WEBPACK_IMPORTED_MODULE_0__["写入档位存档"])({
               [档名]: {
-                ...(0, ___WEBPACK_IMPORTED_MODULE_10__["整理档位"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取档位存档"])()[档名]),
+                ...(0, ___WEBPACK_IMPORTED_MODULE_11__["整理档位"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读取档位存档"])()[档名]),
                 方式: 属性("值")
               }
             });
@@ -17113,7 +17534,7 @@ var __webpack_modules__ = {
               await (0, ___WEBPACK_IMPORTED_MODULE_0__["写入档位存档"])({
                 [档名]: 新
               });
-              return `${档名}档存好了：${(0, ___WEBPACK_IMPORTED_MODULE_10__["档位描述"])(新)}。`;
+              return `${档名}档存好了：${(0, ___WEBPACK_IMPORTED_MODULE_11__["档位描述"])(新)}。`;
             });
           }
 
@@ -17125,7 +17546,7 @@ var __webpack_modules__ = {
               await (0, ___WEBPACK_IMPORTED_MODULE_0__["写入档位存档"])({
                 [档名]: 新
               });
-              const 列表 = await (0, ___WEBPACK_IMPORTED_MODULE_12__["拉模型"])(新);
+              const 列表 = await (0, ___WEBPACK_IMPORTED_MODULE_13__["拉模型"])(新);
               模型缓存[档名] = 列表;
               return `拉到 ${列表.length} 个模型，在「模型」里选一个再保存。`;
             });
@@ -17142,7 +17563,7 @@ var __webpack_modules__ = {
             try {
               测试结果[档名] = {
                 好: true,
-                话: await (0, ___WEBPACK_IMPORTED_MODULE_12__["测试连接"])(新)
+                话: await (0, ___WEBPACK_IMPORTED_MODULE_13__["测试连接"])(新)
               };
             } catch (error) {
               测试结果[档名] = {
@@ -17170,7 +17591,7 @@ var __webpack_modules__ = {
             const 内容 = 取输入($钮.closest("details"), "骨架").trim();
             if (!内容) return 报错(new Error("骨架是空的。"));
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入骨架"])(属性("编号"), 内容);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入骨架"])(属性("编号"), 内容);
               return "幕后骨架存好了，从下一次回复起按这一份来。";
             });
           }
@@ -17178,7 +17599,7 @@ var __webpack_modules__ = {
          case "设计副本":
           {
             if (!当前) return;
-            const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])();
+            const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])();
             const 种子 = (0, ___WEBPACK_IMPORTED_MODULE_3__["题材种子"])(String(SillyTavern.getCurrentChatId() ?? ""), 当前.变量);
             const $区 = $钮.closest("details");
             const 参数 = {
@@ -17192,33 +17613,33 @@ var __webpack_modules__ = {
               标签: [ ...状态.选中标签 ]
             };
             return 工坊("设计一个副本", async 活 => {
-              const 设计 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["设计副本"])(参数, 当前.变量, 活);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入副本草稿"])(设计);
+              const 设计 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["设计副本"])(参数, 当前.变量, 活);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入副本草稿"])(设计);
               return `设计好了「${设计.名}」，在副本页“刚设计好的”里，剧透已经折起来了。`;
             });
           }
 
          case "草稿存库":
           return 试(async () => {
-            const 草稿 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取副本草稿"])();
+            const 草稿 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取副本草稿"])();
             if (!草稿) throw new Error("没有刚设计的副本。");
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["存进副本库"])(草稿);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入副本草稿"])(null);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["存进副本库"])(草稿);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入副本草稿"])(null);
             return `「${草稿.名}」存进副本库了。`;
           });
 
          case "丢草稿":
           return 试(async () => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入副本草稿"])(null);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入副本草稿"])(null);
             return "扔掉了。";
           });
 
          case "用副本":
           return 试(async () => {
-            const 设计 = 属性("来源") === "草稿" ? (0, ___WEBPACK_IMPORTED_MODULE_36__["读取副本草稿"])() : (0, 
-            ___WEBPACK_IMPORTED_MODULE_36__["读取副本库"])().find(项 => 项.号 === 属性("号"));
+            const 设计 = 属性("来源") === "草稿" ? (0, ___WEBPACK_IMPORTED_MODULE_37__["读取副本草稿"])() : (0, 
+            ___WEBPACK_IMPORTED_MODULE_37__["读取副本库"])().find(项 => 项.号 === 属性("号"));
             if (!设计) throw new Error("这份设计已经不在了。");
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待用副本"])(设计);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待用副本"])(设计);
             const 我 = 当前?.变量.系统?.路线 === "考官" ? String(当前.变量.考官?.花色 ?? "") : "";
             const 那份 = String(设计.花色 ?? "");
             if (我 && 那份 && 那份 !== "不限" && !那份.includes(我)) {
@@ -17232,13 +17653,13 @@ var __webpack_modules__ = {
 
          case "取消待用副本":
           return 试(async () => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入待用副本"])(null);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入待用副本"])(null);
             return "下一个副本交回给抽签。";
           });
 
          case "删副本设计":
           return 试(async () => {
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["移出副本库"])(属性("号"));
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["移出副本库"])(属性("号"));
             return "从副本库删掉了。";
           });
 
@@ -17253,8 +17674,8 @@ var __webpack_modules__ = {
               旧: null
             }));
             return 工坊(`一键补全 ${缺.length} 个组织`, async 活 => {
-              const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["补全多个组织"])(项们, 当前.变量, 活);
-              for (const [名, 资料] of Object.entries(结果)) await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入组织资料"])(名, 资料);
+              const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["补全多个组织"])(项们, 当前.变量, 活);
+              for (const [名, 资料] of Object.entries(结果)) await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入组织资料"])(名, 资料);
               const 漏 = 缺.filter(名 => !结果[名]);
               return `写好了 ${Object.keys(结果).length} 个组织的资料${漏.length ? `；${漏.join("、")} 没写出来，可以单独补` : ""}。`;
             });
@@ -17266,9 +17687,9 @@ var __webpack_modules__ = {
             const 名 = 属性("组织");
             const {简介, 额外} = 组织补全参数(名, 当前.变量);
             return 工坊(`补全「${名}」的资料`, async 活 => {
-              const 资料 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["补全组织资料"])(名, 简介, 当前.变量, (0, 
-              ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])()[名] ?? null, 额外, 活);
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入组织资料"])(名, 资料);
+              const 资料 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["补全组织资料"])(名, 简介, 当前.变量, (0, 
+              ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])()[名] ?? null, 额外, 活);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入组织资料"])(名, 资料);
               return `「${名}」的资料写好了。`;
             });
           }
@@ -17276,12 +17697,12 @@ var __webpack_modules__ = {
          case "存组织资料":
           {
             const 名 = 属性("组织");
-            const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])()[名];
-            const 资料 = (0, ___WEBPACK_IMPORTED_MODULE_9__["解析资料"])(取输入($钮.closest("details"), "资料文字"), Number(当前?.变量.世界?.当前洗牌轮次) || 1);
+            const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])()[名];
+            const 资料 = (0, ___WEBPACK_IMPORTED_MODULE_10__["解析资料"])(取输入($钮.closest("details"), "资料文字"), Number(当前?.变量.世界?.当前洗牌轮次) || 1);
             if (!资料) return 报错(new Error("至少写上首领、高层、规模、资产或近况其中一样。"));
             状态.编辑 = null;
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入组织资料"])(名, {
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入组织资料"])(名, {
                 ...资料,
                 成员职位: 旧?.成员职位 ?? {}
               });
@@ -17295,16 +17716,16 @@ var __webpack_modules__ = {
             const 人 = 属性("人");
             const 职位 = 取输入($钮.closest("[data-成员]"), "成员职位").trim();
             return 试(async () => {
-              const 资料 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])()[名] ?? (0, ___WEBPACK_IMPORTED_MODULE_9__["空资料"])(Number(当前?.变量.世界?.当前洗牌轮次) || 1);
+              const 资料 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])()[名] ?? (0, ___WEBPACK_IMPORTED_MODULE_10__["空资料"])(Number(当前?.变量.世界?.当前洗牌轮次) || 1);
               const 成员职位 = {
                 ...资料.成员职位
               };
               if (职位) 成员职位[人] = 职位; else delete 成员职位[人];
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入组织资料"])(名, {
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入组织资料"])(名, {
                 ...资料,
                 成员职位
               });
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "意向",
                 文字: 职位 ? `玩家任命「${人}」为自己的组织「${名}」的${职位}` : `玩家撤掉了「${人}」在组织「${名}」里的职位`
               });
@@ -17316,7 +17737,7 @@ var __webpack_modules__ = {
           {
             const 路人 = 属性("值") === "路人";
             $钮.closest(".xp-物").find("[data-生成栏]").each((_序, 元素) => {
-              $(元素).prop("checked", !路人 || ___WEBPACK_IMPORTED_MODULE_37__["路人栏目"].includes(String($(元素).attr("data-生成栏"))));
+              $(元素).prop("checked", !路人 || ___WEBPACK_IMPORTED_MODULE_38__["路人栏目"].includes(String($(元素).attr("data-生成栏"))));
             });
             return;
           }
@@ -17352,8 +17773,8 @@ var __webpack_modules__ = {
           {
             if (!当前) return;
             const 玩家 = 当前.变量.玩家;
-            const 自己 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取自己"])();
-            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_37__["空档案"])("手写");
+            const 自己 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取自己"])();
+            const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_38__["空档案"])("手写");
             Object.assign(档案, {
               姓名: String(玩家?.姓名 ?? ""),
               性别: String(玩家?.性别 ?? ""),
@@ -17368,7 +17789,7 @@ var __webpack_modules__ = {
               当前状态: "已死亡"
             });
             if (!档案.姓名) return 报错(new Error("这个角色没有名字。"));
-            return 试(() => (0, ___WEBPACK_IMPORTED_MODULE_36__["存进跨存档"])(档案));
+            return 试(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["存进跨存档"])(档案));
           }
 
          case "存本世简介":
@@ -17376,9 +17797,9 @@ var __webpack_modules__ = {
             const 文字 = 取输入($遮罩, "本世简介").trim();
             const 死法 = 取输入($遮罩, "本世死法").trim();
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入本世简介"])(文字);
-              const 死 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取本世死亡"])();
-              if (死 || 死法) await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入本世死亡"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入本世简介"])(文字);
+              const 死 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取本世死亡"])();
+              if (死 || 死法) await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入本世死亡"])({
                 ...死 ?? {
                   轮次: Number(当前?.变量?.世界?.当前洗牌轮次) || 0,
                   地点: String(当前?.变量?.世界?.当前地点 ?? ""),
@@ -17395,28 +17816,28 @@ var __webpack_modules__ = {
           {
             状态.编辑 = null;
             const 框里 = 取输入($遮罩, "本世简介").trim();
-            if (框里) await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入本世简介"])(框里);
+            if (框里) await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入本世简介"])(框里);
             const 框里死法 = 取输入($遮罩, "本世死法").trim();
-            const 死 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取本世死亡"])();
-            const 简介 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取本世简介"])().trim();
+            const 死 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取本世死亡"])();
+            const 简介 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取本世简介"])().trim();
             const 旧 = 当前?.变量;
-            const 回响 = 旧 ? (0, ___WEBPACK_IMPORTED_MODULE_27__["回响档案"])(旧, (0, ___WEBPACK_IMPORTED_MODULE_36__["读取自己"])()) : null;
+            const 回响 = 旧 ? (0, ___WEBPACK_IMPORTED_MODULE_28__["回响档案"])(旧, (0, ___WEBPACK_IMPORTED_MODULE_37__["读取自己"])()) : null;
             if (回响 && 简介) 回响.背景 += `\n生前的简介：${简介}`;
             const 旧名册 = 旧?.人物 ?? {};
-            const 档案们 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])();
+            const 档案们 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])();
             const 陌生 = Object.entries(旧名册).filter(([名, 人]) => 人?.存活 !== false && 档案们[名]).map(([名, 人]) => ({
               名,
               定位: 人._定位 ?? "常驻"
             }));
-            const 旧名声 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取名声"])().值;
+            const 旧名声 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取名声"])().值;
             await 改({
               类型: "换人继续",
               陌生: 陌生.map(项 => 项.名)
             });
-            const 换成了 = ![ "玩家", "考官" ].includes(String((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.系统?.路线 ?? ""));
+            const 换成了 = ![ "玩家", "考官" ].includes(String((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量?.系统?.路线 ?? ""));
             if (!换成了 || !旧) return;
             const 考官线 = 旧.系统?.路线 === "考官";
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["记下前世"])({
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["记下前世"])({
               名: String((考官线 ? 旧.考官?.原名 : 旧.玩家?.姓名) ?? "无名者"),
               路线: 考官线 ? "考官" : "玩家",
               身份: 考官线 ? `${旧.考官?.花色 ?? ""}${旧.考官?.点数 ?? ""}考官` : String(旧.玩家?.阶级 ?? ""),
@@ -17426,14 +17847,14 @@ var __webpack_modules__ = {
               死法: 框里死法 || 死?.死法 || "",
               地点: 死?.地点 || String(旧.世界?.当前地点 ?? ""),
               现实时间: 死?.现实时间 || Date.now(),
-              游玩秒: 死?.游玩秒 ?? Math.round((0, ___WEBPACK_IMPORTED_MODULE_36__["读取游玩"])().总秒 - (0, 
-              ___WEBPACK_IMPORTED_MODULE_36__["读取游玩"])().这一世起),
+              游玩秒: 死?.游玩秒 ?? Math.round((0, ___WEBPACK_IMPORTED_MODULE_37__["读取游玩"])().总秒 - (0, 
+              ___WEBPACK_IMPORTED_MODULE_37__["读取游玩"])().这一世起),
               名声: 旧名声
             });
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["改回陌生人"])(陌生);
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["清空名声"])();
-            if (回响 && !(0, ___WEBPACK_IMPORTED_MODULE_36__["读取档案"])()[回响.姓名]) {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["存为未相识"])([ 回响 ]);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["改回陌生人"])(陌生);
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["清空名声"])();
+            if (回响 && !(0, ___WEBPACK_IMPORTED_MODULE_37__["读取档案"])()[回响.姓名]) {
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["存为未相识"])([ 回响 ]);
               toastr.info(`「${回响.姓名}」留在了这个世界的副本里。以后也许会撞见。`, "洗牌");
             }
             return 刷新();
@@ -17445,8 +17866,8 @@ var __webpack_modules__ = {
             if (!名) return 报错(new Error("先给方案起个名字。"));
             const 存档 = (0, ___WEBPACK_IMPORTED_MODULE_0__["读取工坊方案"])();
             if (存档.方案.some(项 => 项.名 === 名)) return 报错(new Error("已经有同名的方案了。"));
-            const 勾的 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])().工坊预设条目;
-            const 条目 = (0, ___WEBPACK_IMPORTED_MODULE_38__["抄预设条目"])(勾的.length ? 勾的 : undefined);
+            const 勾的 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])().工坊预设条目;
+            const 条目 = (0, ___WEBPACK_IMPORTED_MODULE_39__["抄预设条目"])(勾的.length ? 勾的 : undefined);
             return 试(async () => {
               await (0, ___WEBPACK_IMPORTED_MODULE_0__["写入工坊方案"])({
                 当前: 名,
@@ -17544,14 +17965,14 @@ var __webpack_modules__ = {
          case "摆筹码":
           {
             if (!当前 || 状态.赌桌.忙) return;
-            const 关 = (0, ___WEBPACK_IMPORTED_MODULE_7__["赌场开不开"])(当前.变量);
+            const 关 = (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场开不开"])(当前.变量);
             if (关) return 报错(new Error(关));
             const 桌 = 属性("桌");
             const 格 = 属性("格");
             if (桌 === "21点" && 牌局 && !牌局.局.完) return 报错(new Error("这手还没打完，先要牌或停牌。"));
             const {底注, 筹码} = 赌场本钱(当前.变量);
-            const 已摆 = (0, ___WEBPACK_IMPORTED_MODULE_8__["桌上合计"])(状态.赌桌, 桌);
-            const 选 = 状态.赌桌.面额 || String((0, ___WEBPACK_IMPORTED_MODULE_8__["面额们"])(底注, 筹码)[0] ?? "全押");
+            const 已摆 = (0, ___WEBPACK_IMPORTED_MODULE_9__["桌上合计"])(状态.赌桌, 桌);
+            const 选 = 状态.赌桌.面额 || String((0, ___WEBPACK_IMPORTED_MODULE_9__["面额们"])(底注, 筹码)[0] ?? "全押");
             const 这枚 = 选 === "全押" ? 筹码 - 已摆 : Math.floor(Number(选 === "手填" ? 状态.赌桌.手填 : 选) || 0);
             if (这枚 <= 0) return 报错(new Error(选 === "手填" ? "先在“手填”框里写押多少。" : `手上的筹码（${数字(筹码)}）已经都摆上这张桌了。`));
             if (已摆 + 这枚 > 筹码) return 报错(new Error(`押注不能超过手上的筹码（${数字(筹码)}）：这张桌已经摆了 ${数字(已摆)}，还能再押 ${数字(Math.max(0, 筹码 - 已摆))}。`));
@@ -17579,7 +18000,7 @@ var __webpack_modules__ = {
          case "开赌局":
           {
             if (!当前 || 状态.赌桌.忙) return;
-            const 关 = (0, ___WEBPACK_IMPORTED_MODULE_7__["赌场开不开"])(当前.变量);
+            const 关 = (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场开不开"])(当前.变量);
             if (关) return 报错(new Error(关));
             const 桌 = 属性("桌");
             const 路线 = String(当前.变量.系统?.路线);
@@ -17596,13 +18017,13 @@ var __webpack_modules__ = {
                 本金: _.sum(列)
               }));
               const 掷 = 面 => Math.floor(Math.random() * 面);
-              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_7__["开一局"])(注们, 桌 === "骰宝" ? [ 掷(6) + 1, 掷(6) + 1, 掷(6) + 1 ] : [ 掷(37) ]);
-              const 账 = (0, ___WEBPACK_IMPORTED_MODULE_7__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取赌场账"])(楼层), 结果);
+              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_8__["开一局"])(注们, 桌 === "骰宝" ? [ 掷(6) + 1, 掷(6) + 1, 掷(6) + 1 ] : [ 掷(37) ]);
+              const 账 = (0, ___WEBPACK_IMPORTED_MODULE_8__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取赌场账"])(楼层), 结果);
               状态.赌桌.忙 = true;
-              if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "赌局",
                 赔: 结果.赔,
-                通知: (0, ___WEBPACK_IMPORTED_MODULE_7__["赌场通知"])(账, 路线)
+                通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场通知"])(账, 路线)
               }), 楼层, 账)) return;
               const 记 = {
                 桌,
@@ -17621,7 +18042,7 @@ var __webpack_modules__ = {
               const 旧角 = 状态.赌桌.盘角;
               if (桌 === "轮盘") {
                 状态.赌桌.旧盘角 = 旧角;
-                状态.赌桌.盘角 = (0, ___WEBPACK_IMPORTED_MODULE_8__["盘角"])(结果.骰子们[0]);
+                状态.赌桌.盘角 = (0, ___WEBPACK_IMPORTED_MODULE_9__["盘角"])(结果.骰子们[0]);
               }
               return 演一局(桌, {
                 旧角,
@@ -17630,16 +18051,16 @@ var __webpack_modules__ = {
             }
             if (桌 === "21点") {
               if (牌局 && !牌局.局.完) return 报错(new Error("这手还没打完。"));
-              const 局 = (0, ___WEBPACK_IMPORTED_MODULE_7__["发牌"])(总, (0, ___WEBPACK_IMPORTED_MODULE_7__["新牌靴"])());
+              const 局 = (0, ___WEBPACK_IMPORTED_MODULE_8__["发牌"])(总, (0, ___WEBPACK_IMPORTED_MODULE_8__["新牌靴"])());
               状态.赌桌.注["21点"] = {};
               状态.赌桌.忙 = true;
               if (局.完) {
-                const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_7__["二十一点开奖"])(局);
-                const 账 = (0, ___WEBPACK_IMPORTED_MODULE_7__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取赌场账"])(楼层), 结果);
-                if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+                const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_8__["二十一点开奖"])(局);
+                const 账 = (0, ___WEBPACK_IMPORTED_MODULE_8__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取赌场账"])(楼层), 结果);
+                if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                   类型: "赌局",
                   赔: 结果.赔,
-                  通知: (0, ___WEBPACK_IMPORTED_MODULE_7__["赌场通知"])(账, 路线)
+                  通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场通知"])(账, 路线)
                 }), 楼层, 账)) return;
                 牌局 = {
                   局,
@@ -17651,15 +18072,15 @@ var __webpack_modules__ = {
                 };
                 状态.赌场流水.push(牌局.结果);
               } else {
-                const 暂账 = (0, ___WEBPACK_IMPORTED_MODULE_7__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取赌场账"])(楼层), {
+                const 暂账 = (0, ___WEBPACK_IMPORTED_MODULE_8__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取赌场账"])(楼层), {
                   赢: false,
                   赔: -总,
                   说明: `21 点押 ${总}，这手还没打完（本金已经扣了）`
                 });
-                if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+                if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                   类型: "赌局",
                   赔: -总,
-                  通知: (0, ___WEBPACK_IMPORTED_MODULE_7__["赌场通知"])(暂账, 路线)
+                  通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场通知"])(暂账, 路线)
                 }))) return;
                 牌局 = {
                   局,
@@ -17667,7 +18088,7 @@ var __webpack_modules__ = {
                     闲: 0,
                     庄: 0
                   },
-                  扣款记号: (0, ___WEBPACK_IMPORTED_MODULE_6__["读取撤销"])()?.说明 ?? ""
+                  扣款记号: (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])()?.说明 ?? ""
                 };
               }
               return 演一局("21点");
@@ -17677,17 +18098,17 @@ var __webpack_modules__ = {
             const 新注们 = 摆.map(([格, 列], 序) => {
               const 题 = 题们.find(项 => `${项.键}|是` === 格 || `${项.键}|否` === 格);
               if (!题) throw new Error("有一道题已经不在了（比如那个人刚死），先收回那一格的筹码。");
-              return (0, ___WEBPACK_IMPORTED_MODULE_7__["押生还"])(题, 格.endsWith("|是"), _.sum(列), 轮次, `${Date.now().toString(36)}-${序}`);
+              return (0, ___WEBPACK_IMPORTED_MODULE_8__["押生还"])(题, 格.endsWith("|是"), _.sum(列), 轮次, `${Date.now().toString(36)}-${序}`);
             });
-            const 全部 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_36__["读取生还盘口"])(), ...新注们 ];
+            const 全部 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_37__["读取生还盘口"])(), ...新注们 ];
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "赌局",
                 赔: -总,
-                通知: (0, ___WEBPACK_IMPORTED_MODULE_7__["生还通知"])(全部, 路线, 楼层),
+                通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["生还通知"])(全部, 路线, 楼层),
                 主题: "生还盘口"
               });
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入生还盘口"])(全部);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入生还盘口"])(全部);
               状态.赌桌.注.生还 = {};
               状态.赌场流水.push({
                 桌: "生还",
@@ -17708,18 +18129,18 @@ var __webpack_modules__ = {
          case "二十一点":
           {
             if (!当前 || !牌局 || 牌局.局.完 || 状态.赌桌.忙) return;
-            const 新局 = 属性("值") === "要牌" ? (0, ___WEBPACK_IMPORTED_MODULE_7__["要牌"])(牌局.局) : (0, 
-            ___WEBPACK_IMPORTED_MODULE_7__["停牌"])(牌局.局);
+            const 新局 = 属性("值") === "要牌" ? (0, ___WEBPACK_IMPORTED_MODULE_8__["要牌"])(牌局.局) : (0, 
+            ___WEBPACK_IMPORTED_MODULE_8__["停牌"])(牌局.局);
             const 已翻 = 牌局.已翻;
             状态.赌桌.忙 = true;
             if (新局.完) {
-              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_7__["二十一点开奖"])(新局);
+              const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_8__["二十一点开奖"])(新局);
               const 楼层 = 当前.楼层;
-              const 账 = (0, ___WEBPACK_IMPORTED_MODULE_7__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_36__["读取赌场账"])(楼层), 结果);
-              if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              const 账 = (0, ___WEBPACK_IMPORTED_MODULE_8__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取赌场账"])(楼层), 结果);
+              if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "赌局",
                 赔: 新局.本金 + (新局.净 ?? 0),
-                通知: (0, ___WEBPACK_IMPORTED_MODULE_7__["赌场通知"])(账, String(当前.变量.系统?.路线))
+                通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场通知"])(账, String(当前.变量.系统?.路线))
               }), 楼层, 账)) return;
               牌局 = {
                 局: 新局,
@@ -17738,20 +18159,20 @@ var __webpack_modules__ = {
          case "结生还":
           {
             if (!当前) return;
-            const 列 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取生还盘口"])();
+            const 列 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取生还盘口"])();
             const 注 = 列.find(项 => 项.号 === 属性("号"));
             if (!注) return 刷新();
             const 楼层 = 当前.楼层;
-            const {注: 新, 返还, 说明} = (0, ___WEBPACK_IMPORTED_MODULE_7__["结算生还"])(注, 属性("值"), 楼层);
+            const {注: 新, 返还, 说明} = (0, ___WEBPACK_IMPORTED_MODULE_8__["结算生还"])(注, 属性("值"), 楼层);
             const 全部 = 列.map(项 => 项.号 === 新.号 ? 新 : 项);
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["执行并记录"])({
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "赌局",
                 赔: 返还,
-                通知: (0, ___WEBPACK_IMPORTED_MODULE_7__["生还通知"])(全部, String(当前.变量.系统?.路线), 楼层),
+                通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["生还通知"])(全部, String(当前.变量.系统?.路线), 楼层),
                 主题: "生还盘口"
               });
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入生还盘口"])(全部);
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入生还盘口"])(全部);
               状态.赌场流水.push({
                 桌: "生还",
                 骰子们: [],
@@ -17769,24 +18190,24 @@ var __webpack_modules__ = {
           }
 
          case "忽略认识":
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["切换忽略认识"])(属性("姓名"));
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["切换忽略认识"])(属性("姓名"));
           return 刷新();
 
          case "取消工坊":
-          (0, ___WEBPACK_IMPORTED_MODULE_38__["取消工坊"])(属性("号") ? Number(属性("号")) : undefined);
+          (0, ___WEBPACK_IMPORTED_MODULE_39__["取消工坊"])(属性("号") ? Number(属性("号")) : undefined);
           return 刷新();
 
          case "重新核算":
           核算结果 = null;
           return 工坊("重新核算", async 活 => {
-            核算结果 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["重新核算"])(活);
+            核算结果 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["重新核算"])(活);
             return 核算结果.变化.length === 0 ? "重新核算完成：和原来一样。" : `重新核算完成：和原来有 ${核算结果.变化.length} 处不同，看过再决定采不采用。`;
           });
 
          case "原单重算":
           核算结果 = null;
           return 试(async () => {
-            核算结果 = await (0, ___WEBPACK_IMPORTED_MODULE_38__["原单重算"])();
+            核算结果 = await (0, ___WEBPACK_IMPORTED_MODULE_39__["原单重算"])();
             return 核算结果.变化.length === 0 ? "按原改动单重算：和现在一样，没有要改的。" : `按原改动单重算：和现在有 ${核算结果.变化.length} 处不同，看过再决定采不采用。`;
           });
 
@@ -17806,7 +18227,7 @@ var __webpack_modules__ = {
             类型: "改势力",
             势力: 属性("势力"),
             改: {
-              简介: 取输入($物, "势力简介").trim() === (___WEBPACK_IMPORTED_MODULE_15__["原有势力"].find(项 => 项.名 === 属性("势力"))?.简介 ?? "") ? "" : 取输入($物, "势力简介").trim()
+              简介: 取输入($物, "势力简介").trim() === (___WEBPACK_IMPORTED_MODULE_16__["原有势力"].find(项 => 项.名 === 属性("势力"))?.简介 ?? "") ? "" : 取输入($物, "势力简介").trim()
             }
           });
 
@@ -17837,12 +18258,12 @@ var __webpack_modules__ = {
               组织: 组织名,
               宗旨: 取输入($物, "组织宗旨")
             });
-            if (标签.length && 组织名 && (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.组织?.[组织名]) {
-              const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取组织资料"])()[组织名];
-              const 我名 = String(((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])().变量.系统?.路线 === "考官" ? (0, 
-              ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])().变量.考官?.原名 : (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])().变量.玩家?.姓名) ?? "");
-              await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入组织资料"])(组织名, {
-                ...旧 ?? (0, ___WEBPACK_IMPORTED_MODULE_9__["空资料"])(Number((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])().变量.世界?.当前洗牌轮次) || 1),
+            if (标签.length && 组织名 && (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])()?.变量?.组织?.[组织名]) {
+              const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取组织资料"])()[组织名];
+              const 我名 = String(((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])().变量.系统?.路线 === "考官" ? (0, 
+              ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])().变量.考官?.原名 : (0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])().变量.玩家?.姓名) ?? "");
+              await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入组织资料"])(组织名, {
+                ...旧 ?? (0, ___WEBPACK_IMPORTED_MODULE_10__["空资料"])(Number((0, ___WEBPACK_IMPORTED_MODULE_7__["读取当前"])().变量.世界?.当前洗牌轮次) || 1),
                 首领: 旧?.首领 || 我名,
                 标签
               });
@@ -17993,7 +18414,7 @@ var __webpack_modules__ = {
          case "存对局":
           {
             const $表 = $钮.closest(".xp-行");
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["修改对局"])(Number(属性("序号")), 一局 => {
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["修改对局"])(Number(属性("序号")), 一局 => {
               一局.副本 = 取输入($表, "对局副本").trim() || 一局.副本;
               一局.评级 = 取输入($表, "对局评级");
               一局.筹码 = Math.round(Number(取输入($表, "对局筹码")) || 0);
@@ -18007,7 +18428,7 @@ var __webpack_modules__ = {
          case "存主持":
           {
             const $表 = $钮.closest(".xp-行");
-            await (0, ___WEBPACK_IMPORTED_MODULE_36__["修改对局"])(Number(属性("序号")), 一局 => {
+            await (0, ___WEBPACK_IMPORTED_MODULE_37__["修改对局"])(Number(属性("序号")), 一局 => {
               一局.副本 = 取输入($表, "对局副本").trim() || 一局.副本;
               一局.同行 = 取输入($表, "对局同行").split(/[、，,\s]+/).map(人 => 人.trim()).filter(Boolean);
               一局.备注 = 取输入($表, "对局备注").trim();
@@ -18017,7 +18438,7 @@ var __webpack_modules__ = {
           }
 
          case "删对局":
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["修改对局"])(Number(属性("序号")), () => "delete");
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["修改对局"])(Number(属性("序号")), () => "delete");
           return 刷新();
         }
       };
@@ -18058,12 +18479,12 @@ var __webpack_modules__ = {
         const x = _.round(_.clamp((原.clientX - 层.left) / 层.width * 100, 0, 100), 1);
         const y = _.round(_.clamp((原.clientY - 层.top) / 层.height * 100, 0, 100), 1);
         const 名 = 状态.放置中;
-        const 原点 = (0, ___WEBPACK_IMPORTED_MODULE_32__["全部地点"])(地图缓存).find(点 => 点.名 === 名 && 点.图 === 状态.地图键);
+        const 原点 = (0, ___WEBPACK_IMPORTED_MODULE_33__["全部地点"])(地图缓存).find(点 => 点.名 === 名 && 点.图 === 状态.地图键);
         if (!原点) return;
-        const 存 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取存档地点"])().filter(点 => !(点.图 === 状态.地图键 && 点.名 === 名));
+        const 存 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取存档地点"])().filter(点 => !(点.图 === 状态.地图键 && 点.名 === 名));
         状态.放置中 = null;
         状态.选中地点 = 名;
-        void (0, ___WEBPACK_IMPORTED_MODULE_36__["写入存档地点"])([ ...存, {
+        void (0, ___WEBPACK_IMPORTED_MODULE_37__["写入存档地点"])([ ...存, {
           ...原点,
           x,
           y,
@@ -18217,15 +18638,15 @@ var __webpack_modules__ = {
           return 刷新();
         }
         if (动作 === "工坊并发") {
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])({
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])({
             工坊并发: Number(值)
           });
-          (0, ___WEBPACK_IMPORTED_MODULE_38__["重排工坊"])();
+          (0, ___WEBPACK_IMPORTED_MODULE_39__["重排工坊"])();
           return 刷新();
         }
         if (动作 === "工坊分组") {
           const 数 = Number(值);
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])({
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])({
             工坊分组: 数 === 2 || 数 === 3 || 数 === 4 ? 数 : 0
           });
           return 刷新();
@@ -18254,12 +18675,12 @@ var __webpack_modules__ = {
       });
       $遮罩.on("change", "input[data-预设条目]", async function() {
         const 标识 = String($(this).attr("data-预设条目"));
-        const 已选 = (0, ___WEBPACK_IMPORTED_MODULE_36__["读取设置"])().工坊预设条目;
+        const 已选 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取设置"])().工坊预设条目;
         const 新 = $(this).prop("checked") === true ? _.uniq([ ...已选, 标识 ]) : 已选.filter(项 => 项 !== 标识);
-        await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])({
+        await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])({
           工坊预设条目: 新
         });
-        const 有效 = 新.filter(项 => (0, ___WEBPACK_IMPORTED_MODULE_38__["可带的预设条目"])().some(条 => 条.标识 === 项)).length;
+        const 有效 = 新.filter(项 => (0, ___WEBPACK_IMPORTED_MODULE_39__["可带的预设条目"])().some(条 => 条.标识 === 项)).length;
         $(this).closest("details").find("> summary span").text(`带上预设里的这些条目（已选 ${有效} 条）`);
       });
       $遮罩.on("change", "input[data-键]", async function() {
@@ -18270,10 +18691,10 @@ var __webpack_modules__ = {
           开: 已选
         });
         if (键 === "工坊合并") {
-          await (0, ___WEBPACK_IMPORTED_MODULE_36__["写入设置"])({
+          await (0, ___WEBPACK_IMPORTED_MODULE_37__["写入设置"])({
             工坊合并: 已选
           });
-          (0, ___WEBPACK_IMPORTED_MODULE_38__["重排工坊"])();
+          (0, ___WEBPACK_IMPORTED_MODULE_39__["重排工坊"])();
           return 刷新();
         }
         if ([ "自动建档", "命运骰", "行动检定", "副本骨架", "骨架补写", "异变骰", "事件骰" ].includes(键)) return 改设置({
@@ -19065,26 +19486,27 @@ let __webpack_exports__ = {};
   var ___WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./经济 */ "./src/洗牌/脚本/核心/经济.ts");
   var ___WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./副本库 */ "./src/洗牌/脚本/核心/副本库.ts");
   var ___WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./组织 */ "./src/洗牌/脚本/核心/组织.ts");
-  var ___WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./势力 */ "./src/洗牌/脚本/核心/势力.ts");
-  var ___WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
-  var ___WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./事件 */ "./src/洗牌/脚本/核心/事件.ts");
-  var ___WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./每轮大事 */ "./src/洗牌/脚本/核心/每轮大事.ts");
-  var _txt_raw__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../../世界书/体系/每轮大事.txt?raw */ "./src/洗牌/世界书/体系/每轮大事.txt?raw");
-  var ___WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./考绩 */ "./src/洗牌/脚本/核心/考绩.ts");
-  var ___WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./进场 */ "./src/洗牌/脚本/核心/进场.ts");
-  var ___WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./点数骰 */ "./src/洗牌/脚本/核心/点数骰.ts");
-  var ___WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./调度 */ "./src/洗牌/脚本/核心/调度.ts");
-  var ___WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./面板 */ "./src/洗牌/脚本/核心/面板.ts");
-  var ___WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./自带人物 */ "./src/洗牌/脚本/核心/自带人物.ts");
-  var ___WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./成就 */ "./src/洗牌/脚本/核心/成就.ts");
-  var ___WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./结局 */ "./src/洗牌/脚本/核心/结局.ts");
-  var ___WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./评级 */ "./src/洗牌/脚本/核心/评级.ts");
-  var ___WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./评语 */ "./src/洗牌/脚本/核心/评语.ts");
-  var ___WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./地图 */ "./src/洗牌/脚本/核心/地图.ts");
-  var ___WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./地图存取 */ "./src/洗牌/脚本/核心/地图存取.ts");
-  var ___WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
-  var ___WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./皮肤 */ "./src/洗牌/脚本/核心/皮肤.ts");
-  (0, ___WEBPACK_IMPORTED_MODULE_27__["设大事文字"])(_txt_raw__WEBPACK_IMPORTED_MODULE_28__);
+  var ___WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./组队 */ "./src/洗牌/脚本/核心/组队.ts");
+  var ___WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./势力 */ "./src/洗牌/脚本/核心/势力.ts");
+  var ___WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
+  var ___WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./事件 */ "./src/洗牌/脚本/核心/事件.ts");
+  var ___WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./每轮大事 */ "./src/洗牌/脚本/核心/每轮大事.ts");
+  var _txt_raw__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../../世界书/体系/每轮大事.txt?raw */ "./src/洗牌/世界书/体系/每轮大事.txt?raw");
+  var ___WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./考绩 */ "./src/洗牌/脚本/核心/考绩.ts");
+  var ___WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./进场 */ "./src/洗牌/脚本/核心/进场.ts");
+  var ___WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./点数骰 */ "./src/洗牌/脚本/核心/点数骰.ts");
+  var ___WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./调度 */ "./src/洗牌/脚本/核心/调度.ts");
+  var ___WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./面板 */ "./src/洗牌/脚本/核心/面板.ts");
+  var ___WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./自带人物 */ "./src/洗牌/脚本/核心/自带人物.ts");
+  var ___WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./成就 */ "./src/洗牌/脚本/核心/成就.ts");
+  var ___WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./结局 */ "./src/洗牌/脚本/核心/结局.ts");
+  var ___WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./评级 */ "./src/洗牌/脚本/核心/评级.ts");
+  var ___WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./评语 */ "./src/洗牌/脚本/核心/评语.ts");
+  var ___WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./地图 */ "./src/洗牌/脚本/核心/地图.ts");
+  var ___WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./地图存取 */ "./src/洗牌/脚本/核心/地图存取.ts");
+  var ___WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
+  var ___WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./皮肤 */ "./src/洗牌/脚本/核心/皮肤.ts");
+  (0, ___WEBPACK_IMPORTED_MODULE_28__["设大事文字"])(_txt_raw__WEBPACK_IMPORTED_MODULE_29__);
   function 新一轮开始(变量楼层) {
     const 楼们 = [];
     for (let 楼 = 变量楼层; 楼 >= Math.max(0, 变量楼层 - 40); 楼--) {
@@ -19103,13 +19525,13 @@ let __webpack_exports__ = {};
         break;
       }
     }
-    return (0, ___WEBPACK_IMPORTED_MODULE_27__["是新一轮"])(楼们);
+    return (0, ___WEBPACK_IMPORTED_MODULE_28__["是新一轮"])(楼们);
   }
   async function 读每轮大事() {
     try {
       const 书名 = getCharWorldbookNames("current").primary;
       const 条 = 书名 ? (await getWorldbook(书名)).find(一 => 一.name === "每轮大事") : undefined;
-      if (条?.content?.trim()) (0, ___WEBPACK_IMPORTED_MODULE_27__["设大事文字"])(条.content);
+      if (条?.content?.trim()) (0, ___WEBPACK_IMPORTED_MODULE_28__["设大事文字"])(条.content);
     } catch {}
   }
   function 场内最强(数据, 路线) {
@@ -19167,13 +19589,13 @@ let __webpack_exports__ = {};
   }
   function 读取规则状态(楼层) {
     try {
-      return (0, ___WEBPACK_IMPORTED_MODULE_32__["规则状态"])(_.get(getVariables({
+      return (0, ___WEBPACK_IMPORTED_MODULE_33__["规则状态"])(_.get(getVariables({
         type: "message",
         message_id: 楼层
       }), "stat_data", {}));
     } catch (error) {
       console.warn(`[洗牌核心] 读取第 ${楼层} 楼变量失败, 变量规则按未开局处理`, error);
-      return (0, ___WEBPACK_IMPORTED_MODULE_32__["规则状态"])({});
+      return (0, ___WEBPACK_IMPORTED_MODULE_33__["规则状态"])({});
     }
   }
   function 读之前变量(楼层) {
@@ -19220,7 +19642,7 @@ let __webpack_exports__ = {};
     }
   }
   let 地图缓存 = null;
-  const 刷新地图缓存 = () => void (0, ___WEBPACK_IMPORTED_MODULE_40__["读地图资料"])().then(资料 => 地图缓存 = 资料).catch(() => undefined);
+  const 刷新地图缓存 = () => void (0, ___WEBPACK_IMPORTED_MODULE_41__["读地图资料"])().then(资料 => 地图缓存 = 资料).catch(() => undefined);
   const 本路线的图 = 路线 => 路线 === "考官" ? "牌靴" : "城市";
   function 改写条目(条目组, 世界书名, 变量楼层) {
     const 结果 = {
@@ -19247,10 +19669,10 @@ let __webpack_exports__ = {};
     const 偏好 = 已开局 ? (0, ___WEBPACK_IMPORTED_MODULE_5__["偏好文字"])(数据.系统._偏好) : "";
     if (偏好) 附加.push(偏好);
     if (已开局) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_21__["经济指示"])(轮次, 设置.难度));
-    if (已开局) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_25__["名声指示"])());
+    if (已开局) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_26__["名声指示"])());
     if (已开局 && !在副本里(数据) && 地图缓存?.配置[本路线的图(路线)]?.图) {
-      const 附近 = (0, ___WEBPACK_IMPORTED_MODULE_39__["可见地点"])((0, ___WEBPACK_IMPORTED_MODULE_40__["全部地点"])(地图缓存), 本路线的图(路线), 轮次).filter(点 => 点.x !== null).map(点 => 点.名).slice(0, 20);
-      附加.push((0, ___WEBPACK_IMPORTED_MODULE_39__["地点指示"])(附近));
+      const 附近 = (0, ___WEBPACK_IMPORTED_MODULE_40__["可见地点"])((0, ___WEBPACK_IMPORTED_MODULE_41__["全部地点"])(地图缓存), 本路线的图(路线), 轮次).filter(点 => 点.x !== null).map(点 => 点.名).slice(0, 20);
+      附加.push((0, ___WEBPACK_IMPORTED_MODULE_40__["地点指示"])(附近));
     }
     const 自己 = 已开局 ? (0, ___WEBPACK_IMPORTED_MODULE_18__["自己文字"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取自己"])(), String((路线 === "考官" ? 数据.考官?.原名 : 数据.玩家?.姓名) ?? "玩家")) : "";
     if (自己) 附加.push(自己);
@@ -19260,16 +19682,32 @@ let __webpack_exports__ = {};
       const 资料表 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取组织资料"])();
       const 最近 = 读最近对话(变量楼层, 3);
       const 所属 = String(数据.玩家?.所属组织 ?? "");
+      const 自建表 = _.isPlainObject(数据.组织) ? 数据.组织 : {};
       const 我名 = String((路线 === "考官" ? 数据.考官?.原名 : 数据.玩家?.姓名) ?? "");
-      for (const 名 of Object.keys(_.isPlainObject(数据.组织) ? 数据.组织 : {})) {
+      for (const 名 of Object.keys(自建表)) {
         if (!资料表[名]?.首领 && 我名) 资料表[名] = {
           ...资料表[名] ?? (0, ___WEBPACK_IMPORTED_MODULE_23__["空资料"])(Number(数据.世界?.当前洗牌轮次) || 1),
           首领: 我名
         };
       }
       const 提到 = Object.keys(资料表).filter(名 => 名 === 所属 || 最近.includes(名));
-      const 资料段 = (0, ___WEBPACK_IMPORTED_MODULE_23__["组织资料指示"])(资料表, 提到);
+      const 已知组织 = _.uniq([ ...___WEBPACK_IMPORTED_MODULE_25__["全部势力"].map(势 => 势.名), ...Object.keys(资料表), ...Object.keys(自建表) ]);
+      const 申请表 = 数据.系统._组队申请;
+      const 档 = (0, ___WEBPACK_IMPORTED_MODULE_23__["组织说明档"])({
+        待邀请: (0, ___WEBPACK_IMPORTED_MODULE_5__["有效通知"])(数据.系统._通知, 变量楼层).some(内容 => /加入自己的组织/.test(内容)),
+        待申请: Object.keys(_.isPlainObject(申请表) ? 申请表 : {}).some(名 => 名册[名] && (0, ___WEBPACK_IMPORTED_MODULE_24__["等答复"])(申请表, 名, 名册[名].组队 === true, 变量楼层)),
+        最近文: 最近,
+        玩家发言: 最新玩家发言(变量楼层),
+        我的组织: [ ...已知组织.filter(名 => 所属.includes(名)), ...Object.keys(自建表) ],
+        自建成员: _.mapValues(自建表, 会 => Object.keys(_.isPlainObject(会?.成员) ? 会.成员 : {})),
+        身边: Object.entries(名册).filter(([, 人]) => 人?.在场 || 人?.组队).map(([名]) => 名),
+        已知组织,
+        附资料: 提到.length > 0
+      });
+      const 说明 = 档.档 === "完整" ? [ ___WEBPACK_IMPORTED_MODULE_23__["随文组织说明"], 路线 === "玩家" ? ___WEBPACK_IMPORTED_MODULE_23__["自己入会说明"] : "" ].filter(Boolean).join("\n") : 档.档 === "简短" ? ___WEBPACK_IMPORTED_MODULE_23__["组织短说明"] : "";
+      const 资料段 = (0, ___WEBPACK_IMPORTED_MODULE_23__["组织资料指示"])(资料表, 提到, 说明) || (说明 ? `<组织变动>\n${说明}\n</组织变动>` : "");
       if (资料段) 附加.push(资料段);
+      console.info(`[洗牌核心] 组织说明: ${档.档}（${档.因}）`);
     }
     if (已开局 && (0, ___WEBPACK_IMPORTED_MODULE_12__["提到排行"])(读最近对话(变量楼层, 1))) {
       const 说明 = (0, ___WEBPACK_IMPORTED_MODULE_12__["排行说明"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取排行"])(), 数据);
@@ -19284,7 +19722,8 @@ let __webpack_exports__ = {};
       const 说明 = (0, ___WEBPACK_IMPORTED_MODULE_13__["论坛说明"])(路线, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取论坛"])());
       if (说明) 附加.push(说明);
     }
-    const 通知 = (0, ___WEBPACK_IMPORTED_MODULE_5__["有效通知"])(数据.系统._通知, 变量楼层);
+    const 通知 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_5__["有效通知"])(数据.系统._通知, 变量楼层), ...已开局 ? (0, 
+    ___WEBPACK_IMPORTED_MODULE_24__["组队申请请求"])(数据.系统._组队申请, 名册, 变量楼层) : [] ];
     结果.通知数 = 通知.length;
     if (通知.length > 0) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_5__["通知文字"])(通知));
     if (已开局) {
@@ -19317,7 +19756,7 @@ let __webpack_exports__ = {};
       }
       if (设置.事件骰) {
         const 名册们 = _.isPlainObject(数据.人物) ? 数据.人物 : {};
-        const 事件 = (0, ___WEBPACK_IMPORTED_MODULE_26__["掷随机事件"])(聊天, 变量楼层, 重掷, {
+        const 事件 = (0, ___WEBPACK_IMPORTED_MODULE_27__["掷随机事件"])(聊天, 变量楼层, 重掷, {
           路线,
           阶段: String(数据.世界?.当前阶段 ?? ""),
           轮次: Number(数据.世界?.当前洗牌轮次) || 1,
@@ -19326,14 +19765,14 @@ let __webpack_exports__ = {};
         });
         if (事件) {
           结果.事件 = 事件.名;
-          附加.push((0, ___WEBPACK_IMPORTED_MODULE_26__["随机事件指示"])(事件));
+          附加.push((0, ___WEBPACK_IMPORTED_MODULE_27__["随机事件指示"])(事件));
           console.info(`[洗牌核心] 随机事件: ${事件.名}`);
         }
       }
       if (路线 === "玩家" || 路线 === "考官") 附加.push(时刻说明);
       if ((路线 === "玩家" || 路线 === "考官") && 新一轮开始(变量楼层)) {
-        const 大事 = (0, ___WEBPACK_IMPORTED_MODULE_27__["大事指示"])(轮次, (0, ___WEBPACK_IMPORTED_MODULE_27__["本轮大事"])((0, 
-        ___WEBPACK_IMPORTED_MODULE_27__["大事表"])(), 轮次, 路线), 路线);
+        const 大事 = (0, ___WEBPACK_IMPORTED_MODULE_28__["大事指示"])(轮次, (0, ___WEBPACK_IMPORTED_MODULE_28__["本轮大事"])((0, 
+        ___WEBPACK_IMPORTED_MODULE_28__["大事表"])(), 轮次, 路线), 路线);
         if (大事) {
           附加.push(大事);
           console.info(`[洗牌核心] 第 ${轮次} 轮的大事附给 AI`);
@@ -19344,27 +19783,27 @@ let __webpack_exports__ = {};
         花色: String(数据.考官.花色 ?? ""),
         点数: String(数据.考官.点数 ?? "2")
       }, 轮次, 设计花色, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取席位"])().表) : "";
-      const 进场 = 路线 === "玩家" ? (0, ___WEBPACK_IMPORTED_MODULE_30__["该进副本"])(数据, 最新玩家发言(变量楼层)) : null;
+      const 进场 = 路线 === "玩家" ? (0, ___WEBPACK_IMPORTED_MODULE_31__["该进副本"])(数据, 最新玩家发言(变量楼层)) : null;
       if (路线 === "玩家" && (0, ___WEBPACK_IMPORTED_MODULE_3__["该提示题材"])(数据) && !进场) {
-        if ((0, ___WEBPACK_IMPORTED_MODULE_30__["临近归零"])(数据)) 附加.push(___WEBPACK_IMPORTED_MODULE_30__["归零停笔说明"]);
+        if ((0, ___WEBPACK_IMPORTED_MODULE_31__["临近归零"])(数据)) 附加.push(___WEBPACK_IMPORTED_MODULE_31__["归零停笔说明"]);
       } else if (待用) {
         结果.题材 = `副本库：${待用.名}`;
         if (路线 === "玩家") {
           void (0, ___WEBPACK_IMPORTED_MODULE_11__["写入骨架"])(___WEBPACK_IMPORTED_MODULE_11__["待定骨架"], 待用.骨架).catch(error => console.warn("[洗牌核心] 预存骨架失败", error));
-          附加.push((0, ___WEBPACK_IMPORTED_MODULE_30__["已指定进场指示"])(待用, 进场));
+          附加.push((0, ___WEBPACK_IMPORTED_MODULE_31__["已指定进场指示"])(待用, 进场));
         } else 附加.push((0, ___WEBPACK_IMPORTED_MODULE_22__["指定副本指示"])(待用, 主持(待用.花色)));
       } else if ((0, ___WEBPACK_IMPORTED_MODULE_3__["该提示题材"])(数据)) {
         const 种子 = (0, ___WEBPACK_IMPORTED_MODULE_3__["题材种子"])(聊天, 数据);
         const 题材们 = (0, ___WEBPACK_IMPORTED_MODULE_3__["抽题材组"])(设置.题材, 种子);
         结果.题材 = 题材们.map(项 => 项.名).join(" + ");
         const 原花色 = 路线 === "考官" ? "" : 设置.题材.花色 === "跟随" ? (0, ___WEBPACK_IMPORTED_MODULE_3__["玩家花色"])(数据) : 设置.题材.花色 === "随机" ? "" : 设置.题材.花色;
-        const 调去 = 路线 === "玩家" ? (0, ___WEBPACK_IMPORTED_MODULE_31__["掷补员"])(种子, 轮次, 设置.题材.重抽, 原花色, 设置.难度) : null;
+        const 调去 = 路线 === "玩家" ? (0, ___WEBPACK_IMPORTED_MODULE_32__["掷补员"])(种子, 轮次, 设置.题材.重抽, 原花色, 设置.难度) : null;
         const 花色 = 调去 ?? 原花色;
-        if (调去) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_31__["补员指示"])(原花色, 调去));
-        if (路线 === "玩家" && (0, ___WEBPACK_IMPORTED_MODULE_31__["掷狩猎"])(种子, 轮次, 设置.题材.重抽, (0, 
-        ___WEBPACK_IMPORTED_MODULE_31__["狩猎几率"])(轮次, String(数据.玩家?.阶级 ?? ""), (0, ___WEBPACK_IMPORTED_MODULE_25__["档位"])((0, 
+        if (调去) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_32__["补员指示"])(原花色, 调去));
+        if (路线 === "玩家" && (0, ___WEBPACK_IMPORTED_MODULE_32__["掷狩猎"])(种子, 轮次, 设置.题材.重抽, (0, 
+        ___WEBPACK_IMPORTED_MODULE_32__["狩猎几率"])(轮次, String(数据.玩家?.阶级 ?? ""), (0, ___WEBPACK_IMPORTED_MODULE_26__["档位"])((0, 
         ___WEBPACK_IMPORTED_MODULE_11__["读取名声"])().值.名气 ?? 0), 设置.难度))) {
-          附加.push(___WEBPACK_IMPORTED_MODULE_31__["狩猎指示"]);
+          附加.push(___WEBPACK_IMPORTED_MODULE_32__["狩猎指示"]);
           结果.题材 += " · 联合狩猎";
         }
         const 多花色 = 路线 === "玩家" ? (0, ___WEBPACK_IMPORTED_MODULE_4__["抽多花色"])({
@@ -19376,10 +19815,10 @@ let __webpack_exports__ = {};
         }) : null;
         if (多花色) 结果.题材 += ` · ${多花色.花色.join("+")}`;
         if (路线 === "玩家") {
-          const 点 = (0, ___WEBPACK_IMPORTED_MODULE_31__["掷点数"])(种子, 轮次, 设置.题材.重抽, String(数据.玩家?.阶级 ?? ""), 设置.难度);
+          const 点 = (0, ___WEBPACK_IMPORTED_MODULE_32__["掷点数"])(种子, 轮次, 设置.题材.重抽, String(数据.玩家?.阶级 ?? ""), 设置.难度);
           结果.题材 += ` · ${点.点数}点(${点.档})`;
-          附加.push((0, ___WEBPACK_IMPORTED_MODULE_31__["点数指示"])(点, String(数据.玩家?.阶级 ?? ""), (0, 
-          ___WEBPACK_IMPORTED_MODULE_31__["谁来主持"])(种子, 轮次, 点.点数)));
+          附加.push((0, ___WEBPACK_IMPORTED_MODULE_32__["点数指示"])(点, String(数据.玩家?.阶级 ?? ""), (0, 
+          ___WEBPACK_IMPORTED_MODULE_32__["谁来主持"])(种子, 轮次, 点.点数)));
         }
         附加.push((0, ___WEBPACK_IMPORTED_MODULE_3__["题材指示"])(题材们, (0, ___WEBPACK_IMPORTED_MODULE_3__["抽元素"])(设置.题材, 种子), {
           人数: 设置.题材.人数,
@@ -19397,12 +19836,12 @@ let __webpack_exports__ = {};
               战绩: (0, ___WEBPACK_IMPORTED_MODULE_11__["读取战绩"])(编号),
               打赏收入: Number(数据.直播?.个人打赏收入) || 0
             };
-            附加.push((0, ___WEBPACK_IMPORTED_MODULE_37__["评级指示"])((0, ___WEBPACK_IMPORTED_MODULE_37__["算评级"])(数据.玩家副本, 已存 ?? "", 数据.玩家 ?? {}, 额外), (0, 
+            附加.push((0, ___WEBPACK_IMPORTED_MODULE_38__["评级指示"])((0, ___WEBPACK_IMPORTED_MODULE_38__["算评级"])(数据.玩家副本, 已存 ?? "", 数据.玩家 ?? {}, 额外), (0, 
             ___WEBPACK_IMPORTED_MODULE_3__["副本花色组"])(数据.玩家副本).全部));
           }
         }
         if (路线 === "考官" && _.isPlainObject(数据.考官副本) && 数据.考官副本.状态 === "运行中" && _.isPlainObject(数据.考官)) {
-          附加.push((0, ___WEBPACK_IMPORTED_MODULE_29__["考绩指示"])((0, ___WEBPACK_IMPORTED_MODULE_29__["算考绩"])(数据.考官副本, 数据.直播 ?? {}), Number(数据.考官.考绩) || 0, (0, 
+          附加.push((0, ___WEBPACK_IMPORTED_MODULE_30__["考绩指示"])((0, ___WEBPACK_IMPORTED_MODULE_30__["算考绩"])(数据.考官副本, 数据.直播 ?? {}), Number(数据.考官.考绩) || 0, (0, 
           _schema__WEBPACK_IMPORTED_MODULE_2__["下一级点数"])(String(数据.考官.点数 ?? "2"))));
         }
         const 副本 = 路线 === "考官" ? 数据.考官副本 : 数据.玩家副本;
@@ -19443,13 +19882,13 @@ let __webpack_exports__ = {};
     const 带亲密 = 设置.亲密发送 === "总是" || 数据.系统.文风 === "NSFW";
     const 文字 = (0, ___WEBPACK_IMPORTED_MODULE_17__["名册文字"])(名册, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取档案"])(), 带亲密, 最近文本, 点到, 轮次, (0, 
     ___WEBPACK_IMPORTED_MODULE_11__["读取未相识"])());
-    const 当前文风条目 = ___WEBPACK_IMPORTED_MODULE_32__["文风条目"][String(数据.系统.文风 ?? "")];
+    const 当前文风条目 = ___WEBPACK_IMPORTED_MODULE_33__["文风条目"][String(数据.系统.文风 ?? "")];
     const 文风自定 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读取文风提示"])()[String(数据.系统.文风 ?? "")];
     for (const 组 of 条目组) {
       for (const 条目 of 组 ?? []) {
         if (!世界书名.includes(条目.world)) continue;
         if (当前文风条目 && 条目.comment === 当前文风条目) {
-          条目.content = (0, ___WEBPACK_IMPORTED_MODULE_32__["套用文风提示"])(String(条目.content ?? ""), 文风自定);
+          条目.content = (0, ___WEBPACK_IMPORTED_MODULE_33__["套用文风提示"])(String(条目.content ?? ""), 文风自定);
         } else if (条目.comment === 变量条目名) {
           条目.content = 变量内容;
         } else if (条目.comment === 同伴条目名) {
@@ -19497,15 +19936,15 @@ let __webpack_exports__ = {};
           type: "message",
           message_id: 变量楼层
         }), "stat_data");
-        花色特色 = (0, ___WEBPACK_IMPORTED_MODULE_32__["应启用花色特色"])((0, ___WEBPACK_IMPORTED_MODULE_32__["花色特色状态"])(当前, 读之前变量(变量楼层), {
+        花色特色 = (0, ___WEBPACK_IMPORTED_MODULE_33__["应启用花色特色"])((0, ___WEBPACK_IMPORTED_MODULE_33__["花色特色状态"])(当前, 读之前变量(变量楼层), {
           玩家发言: 最新玩家发言(变量楼层),
           随机事件: 附带.事件
         }));
       } catch (error) {
         console.warn("[洗牌核心] 读取花色副本特色的开关状态失败, 本回合不发", error);
       }
-      const 启用 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_32__["应启用条目"])(系统), ...(0, ___WEBPACK_IMPORTED_MODULE_32__["应启用规则条目"])(规则), ...花色特色 ];
-      const 变化 = (0, ___WEBPACK_IMPORTED_MODULE_32__["套用调度"])(条目组, 世界书名, 启用);
+      const 启用 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_33__["应启用条目"])(系统), ...(0, ___WEBPACK_IMPORTED_MODULE_33__["应启用规则条目"])(规则), ...花色特色 ];
+      const 变化 = (0, ___WEBPACK_IMPORTED_MODULE_33__["套用调度"])(条目组, 世界书名, 启用);
       最近登场 = 附带.登场;
       最近检定 = 附带.检定;
       最近调度 = {
@@ -19527,14 +19966,14 @@ let __webpack_exports__ = {};
     await waitGlobalInitialized("Mvu");
     eventOn(Mvu.events.COMMAND_PARSED, (variables, commands) => {
       const 指令 = commands;
-      const 被拦截 = (0, ___WEBPACK_IMPORTED_MODULE_32__["拦截整块重写"])(variables.stat_data, 指令);
+      const 被拦截 = (0, ___WEBPACK_IMPORTED_MODULE_33__["拦截整块重写"])(variables.stat_data, 指令);
       if (被拦截.length > 0) {
         const 块名 = _.uniq(被拦截).join("、");
         console.warn(`[洗牌核心] 已拦截对「${块名}」的整块重写 (身份已建立, 只接受逐项修改)`);
         toastr.warning(`AI 想把「${块名}」整块重写, 已拦下以免数据被打回默认值。其余改动照常生效。`, "洗牌");
       }
-      const 人物被拦截 = (0, ___WEBPACK_IMPORTED_MODULE_32__["拦截名册改动"])(variables.stat_data, 指令, "人物");
-      const 组织被拦截 = (0, ___WEBPACK_IMPORTED_MODULE_32__["拦截名册改动"])(variables.stat_data, 指令, "组织");
+      const 人物被拦截 = (0, ___WEBPACK_IMPORTED_MODULE_33__["拦截名册改动"])(variables.stat_data, 指令, "人物");
+      const 组织被拦截 = (0, ___WEBPACK_IMPORTED_MODULE_33__["拦截名册改动"])(variables.stat_data, 指令, "组织");
       if (人物被拦截.length + 组织被拦截.length > 0) {
         console.warn(`[洗牌核心] 已拦截 AI 对人物档案或组织的增删: ${_.uniq([ ...人物被拦截, ...组织被拦截 ]).join("、")} (有谁、有哪些组织由玩家决定)`);
       }
@@ -19641,11 +20080,11 @@ let __webpack_exports__ = {};
         const 后在 = 数据.世界?.当前阶段 === "副本中";
         if (后在 && (!前在 || !!前编号 && !!后编号 && 前编号 !== 后编号)) {
           await 写(___WEBPACK_IMPORTED_MODULE_11__["记下进场"])(后编号 || ___WEBPACK_IMPORTED_MODULE_11__["待定骨架"], (0, 
-          ___WEBPACK_IMPORTED_MODULE_37__["进场快照"])(回合前, 楼层));
+          ___WEBPACK_IMPORTED_MODULE_38__["进场快照"])(回合前, 楼层));
           console.info(`[洗牌核心] 进场: 记下${后编号 ? `副本「${后编号}」` : "(编号还没出现, 先记为待定)"}的进场背包和打赏`);
         }
         if (后在 && 后编号) await 写(___WEBPACK_IMPORTED_MODULE_11__["认领待定战绩"])(后编号, ___WEBPACK_IMPORTED_MODULE_11__["待定骨架"]);
-        const 发现 = 前在 || 后在 ? (0, ___WEBPACK_IMPORTED_MODULE_37__["解析发现"])((0, ___WEBPACK_IMPORTED_MODULE_18__["纯正文"])(正文), 楼层) : [];
+        const 发现 = 前在 || 后在 ? (0, ___WEBPACK_IMPORTED_MODULE_38__["解析发现"])((0, ___WEBPACK_IMPORTED_MODULE_18__["纯正文"])(正文), 楼层) : [];
         if (发现.length) {
           await 写(___WEBPACK_IMPORTED_MODULE_11__["记下发现"])((后在 ? 后编号 : 前编号) || ___WEBPACK_IMPORTED_MODULE_11__["待定骨架"], 发现);
           console.info(`[洗牌核心] 发现: ${发现.map(项 => `${项.类}「${项.文字}」`).join("；")}`);
@@ -19656,7 +20095,7 @@ let __webpack_exports__ = {};
       if (对局?.来源 === "主持") {
         对局.楼层 = 楼层;
         const 账 = 对局.主持;
-        对局.评语 = (0, ___WEBPACK_IMPORTED_MODULE_38__["挑考官评语"])({
+        对局.评语 = (0, ___WEBPACK_IMPORTED_MODULE_39__["挑考官评语"])({
           初始: 账.初始,
           死亡: 账.死亡,
           人气: 账.人气,
@@ -19665,7 +20104,7 @@ let __webpack_exports__ = {};
           种子: `${聊天}|${对局.副本}`
         }).话;
         对局.战绩摘要 = `放进 ${账.初始} 人 · 死 ${账.死亡} · 活 ${账.存活} · 净 ${账.净 < 0 ? "-" : "+"}${(0, 
-        ___WEBPACK_IMPORTED_MODULE_37__["打赏文字"])(Math.abs(账.净))}`;
+        ___WEBPACK_IMPORTED_MODULE_38__["打赏文字"])(Math.abs(账.净))}`;
         await 写(___WEBPACK_IMPORTED_MODULE_11__["追加对局"])([ 对局 ]);
         console.info(`[洗牌核心] 记下一场主持: ${对局.副本}, 死亡 ${对局.主持?.死亡}, 净收益 ${对局.主持?.净}`);
       } else if (对局) {
@@ -19675,7 +20114,7 @@ let __webpack_exports__ = {};
         const 战绩 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取战绩"])(那局编号);
         const 局副本 = _.isPlainObject(数据.玩家副本) ? 数据.玩家副本 : 回合前.玩家副本 ?? {};
         const 打赏收入 = Math.max(Number(数据.直播?.个人打赏收入) || 0, Number(回合前.直播?.个人打赏收入) || 0);
-        const 评 = (0, ___WEBPACK_IMPORTED_MODULE_37__["算评级"])(局副本, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(那局编号) ?? "", 数据.玩家 ?? {}, {
+        const 评 = (0, ___WEBPACK_IMPORTED_MODULE_38__["算评级"])(局副本, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(那局编号) ?? "", 数据.玩家 ?? {}, {
           战绩,
           打赏收入
         });
@@ -19685,18 +20124,18 @@ let __webpack_exports__ = {};
         const 进场楼 = 战绩?.进场楼层 ?? -1;
         const 人们 = _.isPlainObject(数据.人物) ? 数据.人物 : {};
         const 同行死了 = 对局.同行.some(名 => 人们[名]?.存活 === false) || 进场楼 >= 0 && (0, ___WEBPACK_IMPORTED_MODULE_11__["读取人物死亡"])().some(项 => 项.楼层 >= 进场楼) || (Number(局副本.初始玩家数) || 0) >= 3 && (Number(局副本.存活人数) || 0) <= 1;
-        对局.评语 = (0, ___WEBPACK_IMPORTED_MODULE_38__["挑评语"])({
+        对局.评语 = (0, ___WEBPACK_IMPORTED_MODULE_39__["挑评语"])({
           评级: 评.评级,
           摘要: 评.摘要,
           用时比: 评.用时比,
-          重伤: (0, ___WEBPACK_IMPORTED_MODULE_37__["是重伤"])(数据.玩家?.伤势),
+          重伤: (0, ___WEBPACK_IMPORTED_MODULE_38__["是重伤"])(数据.玩家?.伤势),
           同行死了,
           种子: `${聊天}|${那局编号}`
         }).话;
-        对局.战绩摘要 = (0, ___WEBPACK_IMPORTED_MODULE_37__["战绩摘要文字"])(评.摘要);
-        if ((0, ___WEBPACK_IMPORTED_MODULE_37__["高评级"])(评.评级)) {
+        对局.战绩摘要 = (0, ___WEBPACK_IMPORTED_MODULE_38__["战绩摘要文字"])(评.摘要);
+        if ((0, ___WEBPACK_IMPORTED_MODULE_38__["高评级"])(评.评级)) {
           const {值} = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取名声"])();
-          const {新} = (0, ___WEBPACK_IMPORTED_MODULE_25__["加名声"])(值, "名气", 1);
+          const {新} = (0, ___WEBPACK_IMPORTED_MODULE_26__["加名声"])(值, "名气", 1);
           await 写(___WEBPACK_IMPORTED_MODULE_11__["写入名声"])(新, [ {
             轮次,
             方向: "名气",
@@ -19711,10 +20150,10 @@ let __webpack_exports__ = {};
       if (地图缓存 && !在副本里(回合前) && !在副本里(数据)) {
         const 图 = 本路线的图(String(数据.系统?.路线 ?? ""));
         const 配置 = 地图缓存.配置[图];
-        const 标签们 = (0, ___WEBPACK_IMPORTED_MODULE_39__["解析地点标签"])((0, ___WEBPACK_IMPORTED_MODULE_18__["纯正文"])(正文));
+        const 标签们 = (0, ___WEBPACK_IMPORTED_MODULE_40__["解析地点标签"])((0, ___WEBPACK_IMPORTED_MODULE_18__["纯正文"])(正文));
         if (标签们.length && 配置.图) {
-          const 全部 = (0, ___WEBPACK_IMPORTED_MODULE_40__["全部地点"])(地图缓存).filter(点 => 点.图 === 图);
-          const 查 = await (0, ___WEBPACK_IMPORTED_MODULE_40__["掩码查地形"])(配置.掩码) ?? (() => "未知");
+          const 全部 = (0, ___WEBPACK_IMPORTED_MODULE_41__["全部地点"])(地图缓存).filter(点 => 点.图 === 图);
+          const 查 = await (0, ___WEBPACK_IMPORTED_MODULE_41__["掩码查地形"])(配置.掩码) ?? (() => "未知");
           const 新增 = [];
           for (const 标签 of 标签们) {
             if ([ ...全部, ...新增 ].some(点 => 点.名 === 标签.名)) continue;
@@ -19725,7 +20164,7 @@ let __webpack_exports__ = {};
               x: _.meanBy(同区, 点 => 点.x),
               y: _.meanBy(同区, 点 => 点.y)
             } : null;
-            const 落 = (0, ___WEBPACK_IMPORTED_MODULE_39__["算落点"])(标签, 参照 ?? null, 配置.宽米, 已定, 查, 区中心);
+            const 落 = (0, ___WEBPACK_IMPORTED_MODULE_40__["算落点"])(标签, 参照 ?? null, 配置.宽米, 已定, 查, 区中心);
             新增.push({
               名: 标签.名,
               图,
@@ -19761,8 +20200,8 @@ let __webpack_exports__ = {};
       }
       {
         const 路线名 = 数据.系统?.路线 === "考官" ? "考官" : "玩家";
-        const 笔们 = (0, ___WEBPACK_IMPORTED_MODULE_25__["解析名声标签"])((0, ___WEBPACK_IMPORTED_MODULE_18__["纯正文"])(正文));
-        const 结局 = (0, ___WEBPACK_IMPORTED_MODULE_25__["考官副本结局"])(回合前, 数据);
+        const 笔们 = (0, ___WEBPACK_IMPORTED_MODULE_26__["解析名声标签"])((0, ___WEBPACK_IMPORTED_MODULE_18__["纯正文"])(正文));
+        const 结局 = (0, ___WEBPACK_IMPORTED_MODULE_26__["考官副本结局"])(回合前, 数据);
         if (结局 === "全灭") 笔们.push({
           方向: "残忍",
           加: 1,
@@ -19777,7 +20216,7 @@ let __webpack_exports__ = {};
           let {值} = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取名声"])();
           const 记录 = [];
           for (const 笔 of 笔们) {
-            const {新, 跨档} = (0, ___WEBPACK_IMPORTED_MODULE_25__["加名声"])(值, 笔.方向, 笔.加);
+            const {新, 跨档} = (0, ___WEBPACK_IMPORTED_MODULE_26__["加名声"])(值, 笔.方向, 笔.加);
             值 = 新;
             记录.push({
               轮次,
@@ -19787,7 +20226,7 @@ let __webpack_exports__ = {};
               楼层
             });
             for (const 档 of 跨档) {
-              const 话 = `【名声·${___WEBPACK_IMPORTED_MODULE_25__["线名"][路线名][笔.方向].线}·${___WEBPACK_IMPORTED_MODULE_25__["线名"][路线名][笔.方向].称号[档 - 1]}】${___WEBPACK_IMPORTED_MODULE_25__["跨档反应"][路线名][笔.方向][档 - 1]}`;
+              const 话 = `【名声·${___WEBPACK_IMPORTED_MODULE_26__["线名"][路线名][笔.方向].线}·${___WEBPACK_IMPORTED_MODULE_26__["线名"][路线名][笔.方向].称号[档 - 1]}】${___WEBPACK_IMPORTED_MODULE_26__["跨档反应"][路线名][笔.方向][档 - 1]}`;
               await 记改动({
                 类型: "名声跨档",
                 通知: 话
@@ -19812,10 +20251,10 @@ let __webpack_exports__ = {};
         }
       }
       {
-        const 时刻 = (0, ___WEBPACK_IMPORTED_MODULE_36__["收场时刻"])(回合前, 数据);
+        const 时刻 = (0, ___WEBPACK_IMPORTED_MODULE_37__["收场时刻"])(回合前, 数据);
         if (时刻) {
           const 这轮死去 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取人物死亡"])().filter(项 => 项.轮次 === 轮次).map(项 => 项.名);
-          const 局 = (0, ___WEBPACK_IMPORTED_MODULE_36__["判结局"])(时刻, {
+          const 局 = (0, ___WEBPACK_IMPORTED_MODULE_37__["判结局"])(时刻, {
             变量: 数据,
             之前: 回合前,
             名声: (0, ___WEBPACK_IMPORTED_MODULE_11__["读取名声"])().值,
@@ -19980,7 +20419,7 @@ let __webpack_exports__ = {};
       }
       {
         const 变量 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量 ?? {};
-        const 认得 = new Set([ ...___WEBPACK_IMPORTED_MODULE_24__["全部势力"].map(势 => 势.名), ...Object.keys(_.isPlainObject(变量.组织) ? 变量.组织 : {}), ...Object.keys((0, 
+        const 认得 = new Set([ ...___WEBPACK_IMPORTED_MODULE_25__["全部势力"].map(势 => 势.名), ...Object.keys(_.isPlainObject(变量.组织) ? 变量.组织 : {}), ...Object.keys((0, 
         ___WEBPACK_IMPORTED_MODULE_11__["读取组织资料"])()) ]);
         const 改们 = (0, ___WEBPACK_IMPORTED_MODULE_23__["解析随文组织"])(正文).filter(一 => 认得.has(一.名));
         const 改了 = await 写(___WEBPACK_IMPORTED_MODULE_11__["随文改组织"])(改们, 楼层, Number(变量.世界?.当前洗牌轮次) || 1);
@@ -19988,6 +20427,40 @@ let __webpack_exports__ = {};
           console.info("[洗牌核心] 剧情里更新了组织资料", 改了);
           toastr.info(改了.map(一 => `「${一.名}」${一.栏.join("、")}`).join("；"), "组织资料随剧情更新了");
         }
+        const 自建表 = _.isPlainObject(变量.组织) ? 变量.组织 : {};
+        const 人事 = 改们.flatMap(一 => 一.人事.filter(项 => 自建表[一.名] ? !!自建表[一.名].成员?.[项.人] !== 项.加入 : true).map(项 => ({
+          楼层,
+          组织: 一.名,
+          人: 项.人,
+          加入: 项.加入,
+          ...项.开除 ? {
+            开除: true
+          } : {}
+        })));
+        if (人事.length) {
+          await 写(___WEBPACK_IMPORTED_MODULE_11__["记下成员变动"])(人事, Object.keys(自建表));
+          for (const 项 of 人事.filter(一 => 自建表[一.组织])) {
+            await 记改动({
+              类型: "组织成员",
+              组织: 项.组织,
+              人: 项.人,
+              加入: 项.加入,
+              静默: true
+            }).catch(error => console.warn("[洗牌核心] 改自建组织成员失败", error));
+          }
+          console.info(`[洗牌核心] 剧情里的组织成员变动: ${人事.map(项 => `${项.人}${项.加入 ? "加入" : "离开"}${项.组织}`).join("；")}`);
+        }
+      }
+      {
+        const 现名册 = _.isPlainObject((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.人物) ? (0, 
+        ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])().变量.人物 : 名册;
+        const 申请 = (0, ___WEBPACK_IMPORTED_MODULE_24__["结清申请"])((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.系统?._组队申请, 现名册, 楼层);
+        for (const 名 of 申请.去掉) await 记改动({
+          类型: "组队申请",
+          姓名: 名,
+          撤回: true
+        }).catch(() => undefined);
+        if (申请.作废.length) toastr.info(`${申请.作废.join("、")}没有答应您的组队申请，申请作废了。想再试可以在人物卡上重新申请。`, "洗牌");
       }
       {
         const 现名册 = _.isPlainObject((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.人物) ? (0, 
@@ -20027,12 +20500,12 @@ let __webpack_exports__ = {};
     });
   }
   function 注册面板() {
-    const $样式 = $("<style>").attr("data-洗牌", "面板").text(`${___WEBPACK_IMPORTED_MODULE_41__["样式"]}\n${___WEBPACK_IMPORTED_MODULE_42__["皮肤"]}`).appendTo("head");
+    const $样式 = $("<style>").attr("data-洗牌", "面板").text(`${___WEBPACK_IMPORTED_MODULE_42__["样式"]}\n${___WEBPACK_IMPORTED_MODULE_43__["皮肤"]}`).appendTo("head");
     $(window).on("pagehide", () => {
-      (0, ___WEBPACK_IMPORTED_MODULE_33__["收起面板"])();
+      (0, ___WEBPACK_IMPORTED_MODULE_34__["收起面板"])();
       $样式.remove();
     });
-    const 打开 = () => errorCatched(___WEBPACK_IMPORTED_MODULE_33__["打开面板"])(版本, () => ({
+    const 打开 = () => errorCatched(___WEBPACK_IMPORTED_MODULE_34__["打开面板"])(版本, () => ({
       调度: 最近调度,
       登场: 最近登场,
       检定: 最近检定
@@ -20051,7 +20524,7 @@ let __webpack_exports__ = {};
     eventOn(tavern_events.CHAT_CHANGED, 新聊天 => {
       if (新聊天 === 聊天) return;
       聊天 = 新聊天;
-      (0, ___WEBPACK_IMPORTED_MODULE_33__["换聊天重置面板"])();
+      (0, ___WEBPACK_IMPORTED_MODULE_34__["换聊天重置面板"])();
       const 作废 = (0, ___WEBPACK_IMPORTED_MODULE_15__["换聊天清场"])();
       if (作废) toastr.info(`换了聊天：工坊里没做完的 ${作废} 件已经作废，不会写进这个聊天。`, "洗牌");
     });
@@ -20062,11 +20535,11 @@ let __webpack_exports__ = {};
   }
   function 注册自带人物() {
     const 试 = () => setTimeout(async () => {
-      await errorCatched(___WEBPACK_IMPORTED_MODULE_34__["带入组织资料"])();
-      await errorCatched(___WEBPACK_IMPORTED_MODULE_34__["迁移相识"])();
-      await errorCatched(___WEBPACK_IMPORTED_MODULE_34__["带入自带人物"])();
-      await errorCatched(___WEBPACK_IMPORTED_MODULE_34__["同步席位"])();
-      await errorCatched(___WEBPACK_IMPORTED_MODULE_34__["补开局前"])();
+      await errorCatched(___WEBPACK_IMPORTED_MODULE_35__["带入组织资料"])();
+      await errorCatched(___WEBPACK_IMPORTED_MODULE_35__["迁移相识"])();
+      await errorCatched(___WEBPACK_IMPORTED_MODULE_35__["带入自带人物"])();
+      await errorCatched(___WEBPACK_IMPORTED_MODULE_35__["同步席位"])();
+      await errorCatched(___WEBPACK_IMPORTED_MODULE_35__["补开局前"])();
       await errorCatched(读每轮大事)();
     }, 2e3);
     试();
@@ -20084,7 +20557,7 @@ let __webpack_exports__ = {};
         ...游,
         开始: 游.开始 || 现在,
         上次: 现在,
-        总秒: (0, ___WEBPACK_IMPORTED_MODULE_35__["累计游玩"])(游.总秒, 游.上次, 现在)
+        总秒: (0, ___WEBPACK_IMPORTED_MODULE_36__["累计游玩"])(游.总秒, 游.上次, 现在)
       });
     };
     const 查成就 = async () => {
@@ -20102,7 +20575,7 @@ let __webpack_exports__ = {};
       };
       const 世 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1;
       const 记录 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取成就"])();
-      const 新 = (0, ___WEBPACK_IMPORTED_MODULE_35__["新达成"])(上, (0, ___WEBPACK_IMPORTED_MODULE_35__["本世已解锁"])(记录, 世));
+      const 新 = (0, ___WEBPACK_IMPORTED_MODULE_36__["新达成"])(上, (0, ___WEBPACK_IMPORTED_MODULE_36__["本世已解锁"])(记录, 世));
       if (!新.length) return;
       const 楼层 = 回复楼层;
       回复楼层 = undefined;
@@ -20110,7 +20583,7 @@ let __webpack_exports__ = {};
       (0, ___WEBPACK_IMPORTED_MODULE_9__["弹出解锁"])(新.map(项 => ({
         类: "成就",
         名: 项.名,
-        说明: (0, ___WEBPACK_IMPORTED_MODULE_35__["成就的话"])(项, 记录[项.键], 世)
+        说明: (0, ___WEBPACK_IMPORTED_MODULE_36__["成就的话"])(项, 记录[项.键], 世)
       })));
       重画解锁横幅();
       console.info(`[洗牌核心] 成就: ${新.map(项 => 项.名).join("、")}`);
@@ -20139,7 +20612,7 @@ let __webpack_exports__ = {};
     const 接口 = {
       版本,
       最近调度: () => 最近调度,
-      应启用条目: ___WEBPACK_IMPORTED_MODULE_32__["应启用条目"]
+      应启用条目: ___WEBPACK_IMPORTED_MODULE_33__["应启用条目"]
     };
     initializeGlobal(___WEBPACK_IMPORTED_MODULE_1__["核心接口名"], 接口);
     注册保护();
