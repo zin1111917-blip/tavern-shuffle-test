@@ -11794,12 +11794,14 @@ var __webpack_modules__ = {
       套用文风提示: () => 套用文风提示,
       套用调度: () => 套用调度,
       应启用条目: () => 应启用条目,
+      应启用王座条目: () => 应启用王座条目,
       应启用花色特色: () => 应启用花色特色,
       应启用规则条目: () => 应启用规则条目,
       拦截名册改动: () => 拦截名册改动,
       拦截整块重写: () => 拦截整块重写,
       文风条目: () => 文风条目,
       条目人名: () => 条目人名,
+      王座条目: () => 王座条目,
       花色特色条目: () => 花色特色条目,
       花色特色状态: () => 花色特色状态,
       规则条目: () => 规则条目,
@@ -11908,7 +11910,7 @@ var __webpack_modules__ = {
       return 四花色名.filter(名 => (输入.本场花色 ?? []).includes(名)).map(特色);
     }
     function 套用调度(条目组, 世界书名, 启用) {
-      const 受管 = new Set([ ...受管条目, ...规则条目, ...花色特色条目 ]);
+      const 受管 = new Set([ ...受管条目, ...规则条目, ...花色特色条目, 王座条目 ]);
       const 启用集合 = new Set(启用);
       const 开 = [];
       const 关 = [];
@@ -12018,6 +12020,13 @@ var __webpack_modules__ = {
           条目名
         } ];
       });
+    }
+    const 王座条目 = "考官晋升体系_王座与加冕";
+    const 王座点数 = [ "9", "10", "J", "Q", "K", "红王", "黑王" ];
+    function 应启用王座条目(数据) {
+      const 变量 = _.isPlainObject(数据) ? 数据 : {};
+      if (变量.系统?.路线 !== "考官" || !_.isPlainObject(变量.考官)) return [];
+      return 王座点数.includes(String(变量.考官.点数 ?? "").trim().toUpperCase()) ? [ 王座条目 ] : [];
     }
   },
   "./src/洗牌/脚本/核心/赌场.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -19936,10 +19945,10 @@ let __webpack_exports__ = {};
           type: "message",
           message_id: 变量楼层
         }), "stat_data");
-        花色特色 = (0, ___WEBPACK_IMPORTED_MODULE_33__["应启用花色特色"])((0, ___WEBPACK_IMPORTED_MODULE_33__["花色特色状态"])(当前, 读之前变量(变量楼层), {
+        花色特色 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_33__["应启用花色特色"])((0, ___WEBPACK_IMPORTED_MODULE_33__["花色特色状态"])(当前, 读之前变量(变量楼层), {
           玩家发言: 最新玩家发言(变量楼层),
           随机事件: 附带.事件
-        }));
+        })), ...(0, ___WEBPACK_IMPORTED_MODULE_33__["应启用王座条目"])(当前) ];
       } catch (error) {
         console.warn("[洗牌核心] 读取花色副本特色的开关状态失败, 本回合不发", error);
       }
