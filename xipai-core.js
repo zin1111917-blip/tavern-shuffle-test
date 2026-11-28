@@ -143,7 +143,8 @@ var __webpack_modules__ = {
         主题: zod__WEBPACK_IMPORTED_MODULE_0__.z.string().optional()
       })).catch([]).prefault([]),
       _组队申请: zod__WEBPACK_IMPORTED_MODULE_0__.z.record(zod__WEBPACK_IMPORTED_MODULE_0__.z.string().describe("人名"), zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
-        至: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number()
+        至: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number(),
+        答应: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().optional()
       })).catch({}).prefault({})
     });
     const 玩家结构 = zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
@@ -3452,6 +3453,9 @@ var __webpack_modules__ = {
       });
     }
     async function 记下进场(编号, 快照) {
+      if (编号 !== 待定骨架 && _.isPlainObject(_.get(读格(), [ "战绩", 待定骨架 ]))) await 写格(格 => {
+        delete 格.战绩[待定骨架];
+      });
       if (编号 !== 待定骨架 && 读取战绩(编号)?.进场背包) return;
       await 改战绩(编号, 绩 => {
         if (编号 === 待定骨架) 绩.发现 = [];
@@ -3904,10 +3908,9 @@ var __webpack_modules__ = {
           if (!自建.includes(变.组织) && _.isPlainObject(档案)) {
             const 原 = String(档案.所属组织 ?? "");
             const 新 = (0, ___WEBPACK_IMPORTED_MODULE_7__["改所属"])(原, 变.组织, 变.加入, 变.开除 === true);
-            if (新 !== 原) {
-              旧所属 = 原;
-              档案.所属组织 = 新;
-            }
+            if (新 === 原) continue;
+            旧所属 = 原;
+            档案.所属组织 = 新;
           }
           格.成员变动.push({
             ...变,
@@ -5578,6 +5581,7 @@ var __webpack_modules__ = {
     __webpack_require__.d(__webpack_exports__, {
       执行改动: () => 执行改动,
       撤销: () => 撤销,
+      替换撤销: () => 替换撤销,
       读取当前: () => 读取当前,
       读取撤销: () => 读取撤销
     });
@@ -5588,6 +5592,18 @@ var __webpack_modules__ = {
     var zod__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! zod */ "zod");
     var zod__WEBPACK_IMPORTED_MODULE_4___default = __webpack_require__.n(zod__WEBPACK_IMPORTED_MODULE_4__);
     const 撤销路径 = "洗牌.撤销";
+    const 赌局聊天格 = [ "洗牌.赌场账", "洗牌.生还盘口" ];
+    function 聊天快照(路径们) {
+      const 聊天 = getVariables({
+        type: "chat"
+      });
+      return Object.fromEntries(路径们.map(路径 => [ 路径, _.has(聊天, 路径) ? {
+        有: true,
+        值: _.cloneDeep(_.get(聊天, 路径))
+      } : {
+        有: false
+      } ]));
+    }
     function 读楼层(楼层) {
       const 数据 = _.get(getVariables({
         type: "message",
@@ -5665,7 +5681,11 @@ var __webpack_modules__ = {
         时间: (new Date).toLocaleTimeString(),
         说明,
         最新楼层: 最新,
-        楼层: Object.fromEntries(有变化.map(项 => [ String(项.楼层), 项.原样 ]))
+        楼层: Object.fromEntries(有变化.map(项 => [ String(项.楼层), 项.原样 ])),
+        号: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+        ...一条.类型 === "赌局" ? {
+          聊天: 聊天快照(赌局聊天格)
+        } : {}
       };
       if (!选项.仅最新 && !选项.不占撤销) insertOrAssignVariables(_.set({}, 撤销路径, 记录), {
         type: "chat"
@@ -5683,11 +5703,22 @@ var __webpack_modules__ = {
       if (!_.isPlainObject(记录) || !_.isPlainObject(记录.楼层)) return null;
       return 记录.最新楼层 === getLastMessageId() ? 记录 : null;
     }
+    async function 替换撤销(记录) {
+      await updateVariablesWith(变量 => {
+        if (记录) _.set(变量, 撤销路径, 记录); else _.unset(变量, 撤销路径);
+        return 变量;
+      }, {
+        type: "chat"
+      });
+    }
     async function 撤销() {
       const 记录 = 读取撤销();
       if (!记录) throw new Error("没有可以撤销的改动（只能撤销最近一步，而且之后不能有新的楼层）。");
       for (const [楼层, 数据] of Object.entries(记录.楼层)) await 写楼层(Number(楼层), 数据);
       await updateVariablesWith(变量 => {
+        for (const [路径, 原] of Object.entries(记录.聊天 ?? {})) {
+          if (原.有) _.set(变量, 路径, 原.值); else _.unset(变量, 路径);
+        }
         _.unset(变量, 撤销路径);
         return 变量;
       }, {
@@ -8298,6 +8329,7 @@ var __webpack_modules__ = {
         {
           const 人 = 变量.人物?.[一条.姓名];
           if (!_.isPlainObject(人)) throw new Error(`名册里没有「${一条.姓名}」。`);
+          if (一条.键 === "组队" && _.isPlainObject(变量.系统?._组队申请)) delete 变量.系统._组队申请[一条.姓名];
           const 旧值 = 人[一条.键];
           let 值 = 一条.值;
           switch (一条.键) {
@@ -8673,6 +8705,22 @@ var __webpack_modules__ = {
               变量,
               通知,
               说明: `撤回了对「${名}」的组队申请`
+            };
+          }
+          if (一条.答应) {
+            if (!表[名]) return {
+              变量,
+              通知,
+              说明: "没有这份组队申请"
+            };
+            表[名] = {
+              ...表[名],
+              答应: true
+            };
+            return {
+              变量,
+              通知,
+              说明: `「${名}」答应了组队申请`
             };
           }
           const 人 = 变量.人物?.[名];
@@ -9836,7 +9884,7 @@ var __webpack_modules__ = {
     function 申请阶段(表, 名, 组队, 变量楼层) {
       const 项 = _.isPlainObject(表) ? 表[名] : undefined;
       if (!项) return "无";
-      if (组队) return "已同意";
+      if (组队 || 项.答应) return "已同意";
       const 至 = Number(项.至) || 0;
       if (变量楼层 > 至) return "作废";
       return 变量楼层 <= 至 - (申请等几次 - 1) * 2 ? "首发" : "跟进";
@@ -9859,9 +9907,11 @@ var __webpack_modules__ = {
     function 结清申请(表, 名册, 回复楼层) {
       const 去掉 = [];
       const 作废 = [];
+      const 答应 = [];
       if (!_.isPlainObject(表)) return {
         去掉,
-        作废
+        作废,
+        答应
       };
       for (const 名 of Object.keys(表)) {
         const 人 = 名册[名];
@@ -9869,13 +9919,17 @@ var __webpack_modules__ = {
           去掉.push(名);
           continue;
         }
-        if (申请阶段(表, 名, false, 回复楼层 + 1) !== "作废") continue;
+        const 答应过 = 表[名]?.答应 === true;
+        if (!答应过 && 人.组队 === true) 答应.push(名);
+        const 至 = Number(表[名]?.至) || 0;
+        if (回复楼层 + 1 <= 至) continue;
         去掉.push(名);
-        if (人.组队 !== true) 作废.push(名);
+        if (!答应过 && 人.组队 !== true) 作废.push(名);
       }
       return {
         去掉,
-        作废
+        作废,
+        答应
       };
     }
   },
@@ -16908,9 +16962,9 @@ var __webpack_modules__ = {
 
          case "撤销":
           return 试(async () => {
-            const 撤的 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])()?.说明;
+            const 撤的 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])()?.号;
             const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_7__["撤销"])();
-            if (牌局 && !牌局.局.完 && 牌局.扣款记号 && 撤的 === 牌局.扣款记号) {
+            if (牌局 && 撤的 && (!牌局.局.完 && 撤的 === 牌局.发牌号 || 牌局.局.完 && 撤的 === 牌局.整手号)) {
               牌局 = null;
               return `已撤销：${说明}（这手 21 点作废，本金已退回）`;
             }
@@ -18091,13 +18145,15 @@ var __webpack_modules__ = {
                   赔: -总,
                   通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场通知"])(暂账, 路线)
                 }))) return;
+                const 发牌记录 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])() ?? undefined;
                 牌局 = {
                   局,
                   已翻: {
                     闲: 0,
                     庄: 0
                   },
-                  扣款记号: (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])()?.说明 ?? ""
+                  发牌号: 发牌记录?.号,
+                  发牌记录
                 };
               }
               return 演一局("21点");
@@ -18146,21 +18202,38 @@ var __webpack_modules__ = {
               const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_8__["二十一点开奖"])(新局);
               const 楼层 = 当前.楼层;
               const 账 = (0, ___WEBPACK_IMPORTED_MODULE_8__["记一局"])((0, ___WEBPACK_IMPORTED_MODULE_37__["读取赌场账"])(楼层), 结果);
+              const 发牌 = 牌局.发牌记录;
+              const 发牌还是上一步 = !!发牌?.号 && (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])()?.号 === 发牌.号;
               if (!await 记赌场账(() => (0, ___WEBPACK_IMPORTED_MODULE_37__["执行并记录"])({
                 类型: "赌局",
                 赔: 新局.本金 + (新局.净 ?? 0),
                 通知: (0, ___WEBPACK_IMPORTED_MODULE_8__["赌场通知"])(账, String(当前.变量.系统?.路线))
               }), 楼层, 账)) return;
+              const 结算 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读取撤销"])();
+              let 整手号;
+              if (发牌还是上一步 && 发牌 && 结算) {
+                整手号 = 结算.号;
+                await (0, ___WEBPACK_IMPORTED_MODULE_7__["替换撤销"])({
+                  ...结算,
+                  说明: `21 点这一手（押 ${数字(新局.本金)}）`,
+                  楼层: {
+                    ...结算.楼层,
+                    ...发牌.楼层
+                  },
+                  聊天: 发牌.聊天 ?? 结算.聊天
+                });
+              } else await (0, ___WEBPACK_IMPORTED_MODULE_7__["替换撤销"])(null);
               牌局 = {
                 局: 新局,
                 已翻,
-                结果: 二十一点记录(新局)
+                结果: 二十一点记录(新局),
+                整手号
               };
               状态.赌场流水.push(牌局.结果);
             } else 牌局 = {
+              ...牌局,
               局: 新局,
-              已翻,
-              扣款记号: 牌局.扣款记号
+              已翻
             };
             return 演一局("21点");
           }
@@ -20120,7 +20193,7 @@ let __webpack_exports__ = {};
         const 那局编号 = 当前副本编号(回合前);
         const 那局阵营 = (0, ___WEBPACK_IMPORTED_MODULE_3__["玩家阵营"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(那局编号));
         if (那局阵营) 对局.阵营 = 那局阵营;
-        const 战绩 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取战绩"])(那局编号);
+        const 战绩 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取战绩"])(那局编号 || ___WEBPACK_IMPORTED_MODULE_11__["待定骨架"]);
         const 局副本 = _.isPlainObject(数据.玩家副本) ? 数据.玩家副本 : 回合前.玩家副本 ?? {};
         const 打赏收入 = Math.max(Number(数据.直播?.个人打赏收入) || 0, Number(回合前.直播?.个人打赏收入) || 0);
         const 评 = (0, ___WEBPACK_IMPORTED_MODULE_38__["算评级"])(局副本, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(那局编号) ?? "", 数据.玩家 ?? {}, {
@@ -20132,7 +20205,7 @@ let __webpack_exports__ = {};
         对局.备注 = [ 对局.备注, 评.说明 ].filter(Boolean).join("；");
         const 进场楼 = 战绩?.进场楼层 ?? -1;
         const 人们 = _.isPlainObject(数据.人物) ? 数据.人物 : {};
-        const 同行死了 = 对局.同行.some(名 => 人们[名]?.存活 === false) || 进场楼 >= 0 && (0, ___WEBPACK_IMPORTED_MODULE_11__["读取人物死亡"])().some(项 => 项.楼层 >= 进场楼) || (Number(局副本.初始玩家数) || 0) >= 3 && (Number(局副本.存活人数) || 0) <= 1;
+        const 同行死了 = 对局.同行.some(名 => 人们[名]?.存活 === false) || 进场楼 >= 0 && (0, ___WEBPACK_IMPORTED_MODULE_11__["读取人物死亡"])().some(项 => 项.楼层 >= 进场楼 && 对局.同行.includes(项.名)) || (Number(局副本.初始玩家数) || 0) >= 3 && (Number(局副本.存活人数) || 0) <= 1;
         对局.评语 = (0, ___WEBPACK_IMPORTED_MODULE_39__["挑评语"])({
           评级: 评.评级,
           摘要: 评.摘要,
@@ -20464,6 +20537,11 @@ let __webpack_exports__ = {};
         const 现名册 = _.isPlainObject((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.人物) ? (0, 
         ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])().变量.人物 : 名册;
         const 申请 = (0, ___WEBPACK_IMPORTED_MODULE_24__["结清申请"])((0, ___WEBPACK_IMPORTED_MODULE_6__["读取当前"])()?.变量?.系统?._组队申请, 现名册, 楼层);
+        for (const 名 of 申请.答应.filter(名 => !申请.去掉.includes(名))) await 记改动({
+          类型: "组队申请",
+          姓名: 名,
+          答应: true
+        }).catch(() => undefined);
         for (const 名 of 申请.去掉) await 记改动({
           类型: "组队申请",
           姓名: 名,
