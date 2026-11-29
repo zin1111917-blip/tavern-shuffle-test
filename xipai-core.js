@@ -902,6 +902,132 @@ var __webpack_modules__ = {
       return [ "<本回合随机事件>", `这一回合发生：${事件.名}。${事件.说明}`, "自然地写进正文（可以在这一回合的后半段发生），不要写“随机事件”这几个字。玩家可以回应，也可以不理；不理就让它过去，或者留个后续。", "</本回合随机事件>" ].join("\n");
     }
   },
+  "./src/洗牌/脚本/核心/人命.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+    __webpack_require__.r(__webpack_exports__);
+    __webpack_require__.d(__webpack_exports__, {
+      人命规则: () => 人命规则,
+      判杀救: () => 判杀救,
+      同化死因: () => 同化死因,
+      当前杀救: () => 当前杀救,
+      找同化: () => 找同化,
+      杀救倍数: () => 杀救倍数,
+      杀救条件: () => 杀救条件,
+      玩家杀救: () => 玩家杀救,
+      考官杀救: () => 考官杀救,
+      解析人命: () => 解析人命
+    });
+    const 人命规则 = '主角亲手杀死（或故意害死）了别的玩家，在这一行名声标签里再加 杀="人数"；主角救下了本来会死的玩家，加 救="人数"（如 <名声 方向="残忍" 加="1" 原因="把 7 号推下天台" 杀="1"/>）。只算主角自己的手，队友或副本杀的不算。';
+    function 解析人命(正文) {
+      const 结果 = [];
+      for (const 配 of String(正文 ?? "").matchAll(/<名声\s+([^>]*?)\/?>/g)) {
+        const 属性 = 名 => 配[1].match(new RegExp(`(?:^|\\s)${名}\\s*=\\s*"([^"]*)"`))?.[1]?.trim();
+        const 原因 = 属性("原因") ?? "";
+        for (const 类 of [ "杀", "救" ]) {
+          const 值 = 属性(类);
+          if (值 === undefined || 值 === "" || /^(0|否|无|没有|false)$/i.test(值)) continue;
+          const 数 = Number(值.match(/\d+/)?.[0] ?? 1);
+          if (数 > 0) 结果.push({
+            类,
+            数: _.clamp(Math.round(数), 1, 30),
+            原因
+          });
+        }
+      }
+      return 结果;
+    }
+    function 玩家杀救(记录们, 世) {
+      const 这世 = (记录们 ?? []).filter(项 => (Number(项?.世) || 1) === 世);
+      return {
+        屠杀: _.sumBy(这世.filter(项 => 项.类 === "杀"), 项 => Number(项.数) || 0),
+        仁慈: _.sumBy(这世.filter(项 => 项.类 === "救"), 项 => Number(项.数) || 0)
+      };
+    }
+    function 考官杀救(对局们, 世, 进行中) {
+      const 这世 = (对局们 ?? []).filter(局 => 局?.主持 && 局.来源 !== "开局前" && (Number(局.世) || 1) === 世);
+      const 值 = {
+        屠杀: _.sumBy(这世, 局 => Math.max(0, Number(局.主持?.死亡) || 0)),
+        仁慈: _.sumBy(这世, 局 => Math.max(0, Number(局.主持?.存活) || 0))
+      };
+      if (_.isPlainObject(进行中) && 进行中.状态 === "运行中") 值.屠杀 += Math.max(0, Number(进行中.死亡人数) || 0);
+      return 值;
+    }
+    function 当前杀救(变量, 对局们, 人命们, 世) {
+      return 变量?.系统?.路线 === "考官" ? 考官杀救(对局们, 世, 变量?.考官副本) : 玩家杀救(人命们, 世);
+    }
+    const 杀救倍数 = 3;
+    const 档话 = {
+      考官: {
+        完美屠杀: "你手下没有一个人活着出去。账面干净得像一张白纸，只是纸是红的。",
+        伪善: "偶尔放走几个，好让观众觉得你有人性？账本不会骗人。",
+        血观音: "杀人是这份工作，可你放走的远比杀掉的多。菩萨低眉的时候，手里也攥着刀。",
+        圣母: "真是完美的圣母呢。一个人都不杀，到底是怎么活下来的。"
+      },
+      玩家: {
+        完美屠杀: "你杀过的人都死透了，你救过的人一个都没有。很纯粹。",
+        伪善: "救几个人，好让杀人的时候心安一点？算盘打得挺响。",
+        血观音: "手上沾着血，还是救下了那么多人。菩萨低眉的时候，手里也攥着刀。",
+        圣母: "真是完美的圣母呢。一个人都不杀，到底是怎么活下来的。"
+      }
+    };
+    const 杀救条件 = {
+      完美屠杀: "杀过人，一个都没救过（考官线：主持的副本里死过人、没有一个人活着出去）",
+      伪善: `杀过也救过，杀的是救的 ${杀救倍数} 倍以上`,
+      血观音: `杀过也救过，救的是杀的 ${杀救倍数} 倍以上`,
+      圣母: "救过人，一个都没杀过（考官线：主持的副本里没死过人）"
+    };
+    function 判杀救(值, 路线) {
+      const 杀 = Math.max(0, Number(值?.屠杀) || 0);
+      const 救 = Math.max(0, Number(值?.仁慈) || 0);
+      let 键 = null;
+      if (杀 > 0 && 救 === 0) 键 = "完美屠杀"; else if (杀 === 0 && 救 > 0) 键 = "圣母"; else if (杀 > 0 && 救 > 0 && 杀 >= 救 * 杀救倍数) 键 = "伪善"; else if (杀 > 0 && 救 > 0 && 救 >= 杀 * 杀救倍数) 键 = "血观音";
+      if (!键) return null;
+      return {
+        键,
+        名: 键,
+        条件: 杀救条件[键],
+        话: 档话[路线][键]
+      };
+    }
+    const 完成态 = [ {
+      式: /已经?被(?:彻底|完全)?同化|被(?:彻底|完全)同化|(?:彻底|完全)同化|同化完成|被同化了/,
+      死因: "被副本同化"
+    }, {
+      式: /(?:彻底|完全|已经|已)失智/,
+      死因: "彻底失智"
+    }, {
+      式: /(?:(?:成为|沦为|变成|变为)了?|成了|已成|已是)[^，。,；;！!？?]{0,8}?傀儡(?![师戏线])/,
+      死因: "成为傀儡"
+    } ];
+    const 没发生 = /未|没|不会|不要|不想|不能|不愿|不曾|不至于|差点|险些|几乎|快|即将|将要|正在|濒临|接近|避免|防止|抵抗|抗拒|拒绝|以免|免得|怕|担心|可能|或许|疑似|似乎|躲|逃|免于|摆脱/;
+    function 同化死因(文字) {
+      const 字 = String(文字 ?? "");
+      if (!字.trim()) return null;
+      for (const {式, 死因} of 完成态) {
+        for (const 配 of 字.matchAll(new RegExp(式.source, "g"))) {
+          const 起 = 配.index ?? 0;
+          const 前 = 字.slice(Math.max(0, 起 - 4), 起);
+          const 后 = 字.slice(起 + 配[0].length, 起 + 配[0].length + 1);
+          if (没发生.test(前)) continue;
+          if (/^[的者度率%％]/.test(后)) continue;
+          return 死因;
+        }
+      }
+      return null;
+    }
+    function 找同化(数据) {
+      const 名册 = _.isPlainObject(数据?.人物) ? 数据.人物 : {};
+      const 人物 = Object.entries(名册).filter(([, 人]) => _.isPlainObject(人) && 人.存活 !== false).map(([名, 人]) => ({
+        名,
+        死因: 同化死因(人.状态)
+      })).filter(项 => !!项.死因);
+      const 主角 = 数据?.玩家;
+      const 玩家 = 数据?.系统?.路线 === "玩家" && _.isPlainObject(主角) && 主角.已死亡 !== true ? [ "伤势", "异化特征", "心理印记" ].map(栏 => 同化死因(主角[栏])).find(Boolean) ?? null : null;
+      return {
+        人物,
+        玩家
+      };
+    }
+  },
   "./src/洗牌/脚本/核心/人头图.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
@@ -2956,6 +3082,7 @@ var __webpack_modules__ = {
       写入排行: () => 写入排行,
       写入本世死亡: () => 写入本世死亡,
       写入本世简介: () => 写入本世简介,
+      写入模式记录: () => 写入模式记录,
       写入游玩: () => 写入游玩,
       写入生还盘口: () => 写入生还盘口,
       写入直播记录: () => 写入直播记录,
@@ -2989,6 +3116,7 @@ var __webpack_modules__ = {
       移除人物: () => 移除人物,
       认领待定战绩: () => 认领待定战绩,
       记一次建档: () => 记一次建档,
+      记下人命: () => 记下人命,
       记下人物死亡: () => 记下人物死亡,
       记下前世: () => 记下前世,
       记下发现: () => 记下发现,
@@ -3000,6 +3128,7 @@ var __webpack_modules__ = {
       记下迁移标记: () => 记下迁移标记,
       记下进场: () => 记下进场,
       记下遇见回响: () => 记下遇见回响,
+      读取人命: () => 读取人命,
       读取人物死亡: () => 读取人物死亡,
       读取他人背包: () => 读取他人背包,
       读取全部战绩: () => 读取全部战绩,
@@ -3028,6 +3157,7 @@ var __webpack_modules__ = {
       读取本世死亡: () => 读取本世死亡,
       读取本世简介: () => 读取本世简介,
       读取档案: () => 读取档案,
+      读取模式记录: () => 读取模式记录,
       读取游玩: () => 读取游玩,
       读取生还盘口: () => 读取生还盘口,
       读取直播记录: () => 读取直播记录,
@@ -3533,6 +3663,8 @@ var __webpack_modules__ = {
         留("结局们", 项 => 项.楼层 !== 楼层);
         留("地点", 项 => 项.楼层 !== 楼层);
         留("人物死亡", 项 => 项.楼层 !== 楼层);
+        留("人命", 项 => 项.楼层 !== 楼层);
+        留("模式记录", 项 => 项.楼层 !== 楼层);
         if (Array.isArray(格.组织资料变更)) {
           const 这楼 = 格.组织资料变更.filter(项 => 项.楼层 === 楼层);
           if (这楼.length) {
@@ -3742,6 +3874,25 @@ var __webpack_modules__ = {
       if (!新.length) return;
       await 写格(格 => {
         格.人物死亡 = [ ...Array.isArray(格.人物死亡) ? 格.人物死亡 : [], ...新 ].slice(-200);
+      });
+    }
+    function 读取人命() {
+      const 列 = 读格().人命;
+      return Array.isArray(列) ? 列 : [];
+    }
+    async function 记下人命(新) {
+      if (!新.length) return;
+      await 写格(格 => {
+        格.人命 = [ ...Array.isArray(格.人命) ? 格.人命 : [], ...新 ].slice(-500);
+      });
+    }
+    function 读取模式记录() {
+      const 列 = 读格().模式记录;
+      return Array.isArray(列) ? 列 : [];
+    }
+    async function 写入模式记录(列) {
+      await 写格(格 => {
+        格.模式记录 = 列;
       });
     }
     function 读取遇见回响() {
@@ -5766,6 +5917,41 @@ var __webpack_modules__ = {
       return 记录.说明;
     }
   },
+  "./src/洗牌/脚本/核心/对账.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+    __webpack_require__.r(__webpack_exports__);
+    __webpack_require__.d(__webpack_exports__, {
+      考官结算对账: () => 考官结算对账
+    });
+    const 数 = 值 => Number(值) || 0;
+    const 容差 = 基 => Math.max(2, Math.abs(基) * .01);
+    function 考官结算对账(回合前, 回合后, 单人 = true) {
+      const 后副本 = 回合后?.考官副本;
+      const 账 = _.isPlainObject(后副本) ? 后副本 : _.isPlainObject(回合前?.考官副本) ? 回合前.考官副本 : {};
+      const 致死 = 数(账.致死收益);
+      const 人气折算 = 数(账.人气折算收益);
+      const 税 = 数(账.频道管理税);
+      const 灰色 = 数(账.灰色收益);
+      const 写的净 = 数(账.本场净收益);
+      const 筹码变化 = 数(回合后?.考官?.筹码) - 数(回合前?.考官?.筹码);
+      const 收入变化 = 数(回合后?.考官?.累计收入) - 数(回合前?.考官?.累计收入);
+      const 人气 = Math.max(数(回合前?.直播?.实时人气), 数(回合后?.直播?.实时人气));
+      const 问题 = [];
+      const 人气入账 = !(人气 > 0 && 人气折算 <= 0);
+      if (!人气入账) 问题.push(`实时人气 ${人气}，人气折算收益却是 0（人气没有算进收益）`);
+      if (人气折算 > 0 && Math.abs(税 - 人气折算 * .2) > 容差(人气折算 * .2)) 问题.push(`频道管理税写的 ${税}，应是人气折算收益的 20%（${Math.round(人气折算 * .2)}）`);
+      const 应净 = 单人 ? 致死 + 人气折算 - 税 + 灰色 : null;
+      if (应净 !== null && Math.abs(写的净 - 应净) > 容差(应净)) 问题.push(`本场净收益写的 ${写的净}，按账（致死 + 人气折算 − 税 + 灰色）应是 ${应净}`);
+      if (Math.abs(筹码变化 - 写的净) > 容差(写的净)) 问题.push(`本场净收益 ${写的净} 没有照数进考官筹码（筹码这一回合变了 ${筹码变化}）`);
+      if (写的净 > 0 && 收入变化 + 容差(写的净) < 写的净) 问题.push(`累计收入只加了 ${收入变化}，少于本场净收益 ${写的净}`);
+      return {
+        应净,
+        写的净,
+        筹码变化,
+        人气入账,
+        问题
+      };
+    }
+  },
   "./src/洗牌/脚本/核心/工坊.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
@@ -7170,6 +7356,7 @@ var __webpack_modules__ = {
       闲置上限秒: () => 闲置上限秒
     });
     var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
+    var ___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./模式记录 */ "./src/洗牌/脚本/核心/模式记录.ts");
     const 玩 = 上 => 上.变量?.玩家 ?? {};
     const 考 = 上 => 上.变量?.考官 ?? {};
     const 阶级序 = [ "未觉醒", "一阶", "二阶", "三阶", "空白牌" ];
@@ -7427,6 +7614,14 @@ var __webpack_modules__ = {
       话: "镜子里那个是你，以前的你。",
       一次: true,
       判定: 上 => 上.遇见回响
+    }, {
+      键: "天生卢克",
+      名: "天生卢克",
+      说明: "打过至少 3 场副本，每一场都没落下那点私心",
+      隐藏: true,
+      话: "你是来闯副本的，还是来……算了，观众爱看。",
+      再话: "又是这样。看来不是一时兴起，是天性。",
+      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_1__["是天生卢克"])(上.对局们)
     }, {
       键: "十小时",
       名: "泡在牌桌上",
@@ -8198,6 +8393,7 @@ var __webpack_modules__ = {
       赠与: false,
       定价值: false,
       换人继续: false,
+      同化死亡: false,
       赌局: false,
       名声跨档: false
     };
@@ -8622,6 +8818,40 @@ var __webpack_modules__ = {
             变量,
             通知,
             说明: 赔 >= 0 ? `赢了 ${赔}` : `输了 ${-赔}`
+          };
+        }
+
+       case "同化死亡":
+        {
+          const 死因 = String(一条.死因 ?? "").trim() || "被副本同化";
+          if (一条.姓名) {
+            const 人 = 变量.人物?.[一条.姓名];
+            if (!_.isPlainObject(人)) throw new Error(`名册里没有「${一条.姓名}」。`);
+            if (人.存活 === false) return {
+              变量,
+              通知,
+              说明: "没有变化"
+            };
+            人.存活 = false;
+            人.在场 = false;
+            通知.push(`「${一条.姓名}」${死因}，活不了了，按死亡算（存活已改为 false）`);
+            return {
+              变量,
+              通知,
+              说明: `${一条.姓名}：${死因}，按死亡算`
+            };
+          }
+          if (!_.isPlainObject(变量.玩家) || 变量.玩家.已死亡 === true) return {
+            变量,
+            通知,
+            说明: "没有变化"
+          };
+          变量.玩家.已死亡 = true;
+          通知.push(`主角${死因}，活不了了，按死亡算（已死亡已改为 true）`);
+          return {
+            变量,
+            通知,
+            说明: `主角${死因}，按死亡算`
           };
         }
 
@@ -9168,6 +9398,52 @@ var __webpack_modules__ = {
       const 型 = 配置.模型 ? ` · 模型 ${配置.模型}` : "";
       if (配置.方式 === "自定义") return 配置.地址 ? `自定义地址${配置.模型 ? ` · ${配置.模型}` : ""}${配置.密钥 ? " · 已填密钥" : ""}` : "自定义（还没填地址）";
       return `跟随酒馆${型}`;
+    }
+  },
+  "./src/洗牌/脚本/核心/模式记录.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+    __webpack_require__.r(__webpack_exports__);
+    __webpack_require__.d(__webpack_exports__, {
+      上次结算楼: () => 上次结算楼,
+      天生卢克场数: () => 天生卢克场数,
+      是天生卢克: () => 是天生卢克,
+      模式统计: () => 模式统计,
+      模式记录上限: () => 模式记录上限,
+      记模式: () => 记模式,
+      这场模式: () => 这场模式
+    });
+    const 模式记录上限 = 1e3;
+    const 算场 = 局 => 局?.来源 === "实打" || 局?.来源 === "主持";
+    function 上次结算楼(对局们, 楼层) {
+      const 楼们 = (对局们 ?? []).filter(局 => 算场(局) && typeof 局.楼层 === "number" && 局.楼层 < 楼层).map(局 => 局.楼层);
+      return 楼们.length ? Math.max(...楼们) : -1;
+    }
+    function 记模式(列, 楼层, 模式, 起楼) {
+      const 名们 = _.uniq((Array.isArray(模式) ? 模式 : String(模式 ?? "").split(/[、,，+＋|｜]/)).map(名 => String(名 ?? "").trim()).filter(名 => 名 && 名 !== "未选择"));
+      const 原 = Array.isArray(列) ? 列 : [];
+      const 新 = 名们.filter(名 => !原.some(项 => 项.模式 === 名 && 项.楼层 > 起楼 && 项.楼层 <= 楼层)).map(名 => ({
+        楼层,
+        模式: 名
+      }));
+      return 新.length ? [ ...原, ...新 ].slice(-模式记录上限) : null;
+    }
+    function 这场模式(列, 起楼, 止楼) {
+      return _.uniq(_.sortBy((Array.isArray(列) ? 列 : []).filter(项 => 项.楼层 > 起楼 && 项.楼层 <= 止楼), 项 => 项.楼层).map(项 => 项.模式));
+    }
+    function 模式统计(对局们) {
+      const 有记 = (对局们 ?? []).filter(局 => 算场(局) && Array.isArray(局.模式));
+      const 计 = _.countBy(有记.flatMap(局 => _.uniq(局.模式 ?? [])));
+      return {
+        场数: 有记.length,
+        各: _.sortBy(Object.entries(计), ([, 数]) => -数).map(([模式, 场数]) => ({
+          模式,
+          场数
+        }))
+      };
+    }
+    const 天生卢克场数 = 3;
+    function 是天生卢克(对局们) {
+      const 场们 = (对局们 ?? []).filter(算场);
+      return 场们.length >= 天生卢克场数 && 场们.every(局 => Array.isArray(局.模式) && 局.模式.includes("NSFW"));
     }
   },
   "./src/洗牌/脚本/核心/正文样式.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -10130,14 +10406,22 @@ var __webpack_modules__ = {
     __webpack_require__.d(__webpack_exports__, {
       判结局: () => 判结局,
       收场时刻: () => 收场时刻,
+      玩家杀救结局人数: () => 玩家杀救结局人数,
       结局表: () => 结局表
     });
     var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
+    var ___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./人命 */ "./src/洗牌/脚本/核心/人命.ts");
     const 玩 = 上 => 上.变量?.玩家 ?? {};
     const 考 = 上 => 上.变量?.考官 ?? {};
     const 轮 = 上 => Number(上.变量?.世界?.当前洗牌轮次) || 1;
     const 副本中 = 上 => 上.之前?.世界?.当前阶段 === "副本中" || 上.变量?.世界?.当前阶段 === "副本中";
     const 副本点数 = 上 => Number((上.之前?.玩家副本 ?? 上.变量?.玩家副本)?.点数) || 0;
+    const 杀救档 = 上 => (0, ___WEBPACK_IMPORTED_MODULE_1__["判杀救"])(上.杀救 ?? {
+      屠杀: 0,
+      仁慈: 0
+    }, 上.变量?.系统?.路线 === "考官" ? "考官" : "玩家")?.键 ?? null;
+    const 玩家杀救结局人数 = 3;
+    const 玩家杀救够 = 上 => (上.杀救?.屠杀 ?? 0) + (上.杀救?.仁慈 ?? 0) >= 玩家杀救结局人数;
     const 爱人同死 = 上 => (上.这轮死去 ?? []).some(名 => {
       const 人 = 上.之前?.人物?.[名] ?? 上.变量?.人物?.[名];
       return 人?._可攻略 === true && Number(人?.爱意) >= 60;
@@ -10180,18 +10464,18 @@ var __webpack_modules__ = {
       键: "收割者末路",
       名: "收割者的末路",
       时刻: "玩家死亡",
-      条件: "残忍名声到顶（第三档）时死去",
+      条件: `残忍名声到顶（第三档）时死去；或者亲手杀过至少 ${玩家杀救结局人数} 个玩家、一个都没救过（完美屠杀）`,
       判词: "割了一辈子麦子，最后发现自己也是麦子。",
       话: "你收割过很多人，这次轮到你了。",
-      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.残忍) >= 3
+      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.残忍) >= 3 || 杀救档(上) === "完美屠杀" && 玩家杀救够(上)
     }, {
       键: "圣徒之死",
       名: "圣徒之死",
       时刻: "玩家死亡",
-      条件: "仁慈名声到顶（第三档）时死去",
+      条件: `仁慈名声到顶（第三档）时死去；或者救下过至少 ${玩家杀救结局人数} 个玩家、一个都没杀过（圣母）`,
       判词: "救了那么多人，轮到你的时候，一个都没来。",
       话: "你救过的人里，有人会记住你。",
-      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.仁慈) >= 3
+      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.仁慈) >= 3 || 杀救档(上) === "圣母" && 玩家杀救够(上)
     }, {
       键: "顶流陨落",
       名: "顶流陨落",
@@ -10277,18 +10561,18 @@ var __webpack_modules__ = {
       键: "屠夫报应",
       名: "屠夫的报应",
       时刻: "考官抹杀",
-      条件: "残忍名声到顶（第三档）时被抹杀",
+      条件: "残忍名声到顶（第三档）时被抹杀；或者主持的副本里死过人、没有一个人活着出去（完美屠杀）",
       判词: "红小丑玩腻了。玩具的下场，你比谁都清楚。",
       话: "红小丑很喜欢你，直到不喜欢为止。",
-      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.残忍) >= 3
+      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.残忍) >= 3 || 杀救档(上) === "完美屠杀"
     }, {
       键: "放水代价",
       名: "放水的代价",
       时刻: "考官抹杀",
-      条件: "仁慈名声到第二档以上时被抹杀",
+      条件: "仁慈名声到第二档以上时被抹杀；或者主持的副本里有人活着出去、一个都没死过（圣母）",
       判词: "心软是要付钱的。你付的是命。",
       话: "黑小丑终于找到了那个证据。",
-      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.仁慈) >= 2
+      判定: 上 => (0, ___WEBPACK_IMPORTED_MODULE_0__["档位"])(上.名声.仁慈) >= 2 || 杀救档(上) === "圣母"
     }, {
       键: "报废",
       名: "报废",
@@ -10297,6 +10581,15 @@ var __webpack_modules__ = {
       判词: "砖头不需要名字。",
       话: "你成了牌靴最底层的一块砖。",
       判定: () => true
+    }, {
+      键: "无人生还",
+      名: "无人生还",
+      时刻: "加冕",
+      条件: "坐上红王或黑王的位子时，这一世主持过的副本里死过人、没有一个人活着出去（完美屠杀）",
+      隐藏: true,
+      判词: "完美。连红小丑都挑不出毛病——这正是他该害怕的地方。",
+      话: "你主持过的每一场，都没有人走出来。王座下面垫着的，全是名字。",
+      判定: 上 => 杀救档(上) === "完美屠杀"
     }, {
       键: "新王",
       名: "新王",
@@ -12009,9 +12302,9 @@ var __webpack_modules__ = {
       读条目人物: () => 读条目人物
     });
     var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./副本 */ "./src/洗牌/脚本/核心/副本.ts");
-    const 受管条目 = [ "玩家体系", "玩家死亡机制", "玩家经济体系", "考官体系", "考官晋升体系", "考官经济体系", "NPC_双王态度_玩家_低阶", "NPC_双王态度_玩家_高阶", "NPC_双王态度_考官_低阶", "NPC_双王态度_考官_高阶", "玩家线游玩节奏", "考官线游玩节奏", "模式_日常风", "模式_真实恐怖", "模式_怪诞美学", "模式_nsfw" ];
+    const 受管条目 = [ "玩家力量体系", "社会体系", "玩家体系", "玩家死亡机制", "玩家经济体系", "考官体系", "考官晋升体系", "考官经济体系", "NPC_双王态度_玩家_低阶", "NPC_双王态度_玩家_高阶", "NPC_双王态度_考官_低阶", "NPC_双王态度_考官_高阶", "玩家线游玩节奏", "考官线游玩节奏", "模式_日常风", "模式_真实恐怖", "模式_怪诞美学", "模式_nsfw" ];
     const 路线条目 = {
-      玩家: [ "玩家体系", "玩家死亡机制", "玩家经济体系", "玩家线游玩节奏" ],
+      玩家: [ "玩家力量体系", "社会体系", "玩家体系", "玩家死亡机制", "玩家经济体系", "玩家线游玩节奏" ],
       考官: [ "考官体系", "考官晋升体系", "考官经济体系", "考官线游玩节奏" ]
     };
     const 文风条目 = {
@@ -13451,6 +13744,8 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./提示词 */ "./src/洗牌/脚本/核心/提示词.ts");
     var ___WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
     var ___WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./关系词 */ "./src/洗牌/脚本/核心/关系词.ts");
+    var ___WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./人命 */ "./src/洗牌/脚本/核心/人命.ts");
+    var ___WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./模式记录 */ "./src/洗牌/脚本/核心/模式记录.ts");
     const 发送侧正则名 = "不发送变量更新";
     const 保留时的最小深度 = 2;
     const 本卡正则 = [ "正文卡片", "时刻与投票", "论坛", "隐藏变量更新", "状态栏", "去掉随文标签", "开局页", 发送侧正则名 ];
@@ -13899,7 +14194,9 @@ var __webpack_modules__ = {
         const 局 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取结局们"])().filter(项 => 项.世 === (0, 
         ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])().length + 1).pop();
         const 定义 = 局 ? ___WEBPACK_IMPORTED_MODULE_31__["结局表"].find(项 => 项.键 === 局.键) : undefined;
-        return 定义 ? `<div class="xp-结局"><b>结局：${文本(定义.名)}</b><div>${文本(定义.话)}</div><div class="xp-注">${文本(定义.条件)}</div></div>` : "";
+        const 档 = 局?.杀救 ? (0, ___WEBPACK_IMPORTED_MODULE_48__["判杀救"])(局.杀救, 考官线 ? "考官" : "玩家") : null;
+        const 称号 = 档 ? `<div><b>${文本(档.名)}</b>（屠杀 ${局.杀救.屠杀} · 仁慈 ${局.杀救.仁慈}）：${文本(档.话)}</div>` : "";
+        return 定义 ? `<div class="xp-结局"><b>结局：${文本(定义.名)}</b><div>${文本(定义.话)}</div>${称号}<div class="xp-注">${文本(定义.条件)}</div></div>` : "";
       })()}\n    <div class="xp-提示" data-要紧="是">${考官线 ? "这位考官已经被抹杀。" : "这个角色已经死了。"}下面是 TA 走过的路。</div>\n    ${简行("死于", `第 ${变量.世界?.当前洗牌轮次 ?? "?"} 轮 · ${变量.世界?.当前地点 || "未知的地方"}${!考官线 && 块.伤势 && 块.伤势 !== "无" ? ` · ${块.伤势}` : ""}`)}\n    ${考官线 ? 简行("最后的身份", `${块.花色}${块.点数}`) : 简行("活过", `${块.存活轮次} 轮 · ${块.阶级}${块.主序花色 && 块.主序花色 !== "无" ? ` · ${块.主序花色}` : ""}`)}\n    ${简行(考官线 ? "主持过的副本" : "打过的副本", `${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["场数合计"])(对局)} ${考官线 ? "场" : "个"} · 筹码净${净 >= 0 ? "赚" : "亏"} ${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["万"])(Math.abs(净))}`)}\n    ${简行("认识的人", `${认识} 个`)}\n    ${!考官线 && 块.所属组织 && 块.所属组织 !== "无" ? 简行("组织", 块.所属组织) : ""}\n    ${(() => {
@@ -13953,7 +14250,11 @@ var __webpack_modules__ = {
       return `<div class="xp-节">游玩记录</div>\n    ${游.开始 ? 简行("开档时间", new Date(游.开始).toLocaleString("zh-CN", {
         hour12: false
       })) : ""}\n    ${对局.length ? 对局汇总(对局) : 简行(路线 === "考官" ? "主持过的副本" : "打过的副本", "还没有")}\n    ${简行("累计游玩（真实时间）", `${(0, 
-      ___WEBPACK_IMPORTED_MODULE_30__["时长文字"])(游.总秒)}${游.这一世起 ? ` · 这一世 ${(0, ___WEBPACK_IMPORTED_MODULE_30__["时长文字"])(游.总秒 - 游.这一世起)}` : ""}`)}\n    <div class="xp-注">挂机超过 15 分钟的那段不计。</div>\n    ${折叠(`成就（${已得} / ${可见.length}）`, `<div class="xp-成就组">${格子}</div>`, "皇冠", "成就")}`;
+      ___WEBPACK_IMPORTED_MODULE_30__["时长文字"])(游.总秒)}${游.这一世起 ? ` · 这一世 ${(0, ___WEBPACK_IMPORTED_MODULE_30__["时长文字"])(游.总秒 - 游.这一世起)}` : ""}`)}\n    <div class="xp-注">挂机超过 15 分钟的那段不计。</div>\n    ${(() => {
+        const 统 = (0, ___WEBPACK_IMPORTED_MODULE_49__["模式统计"])(对局);
+        if (!统.场数) return "";
+        return 折叠(`叙事模式统计（共 ${统.场数} 场）`, `${统.各.map(项 => 简行(`含 ${项.模式} 模式`, `${项.场数} 场`)).join("")}<div class="xp-注">只算记了模式的场次（这个统计加上之前打的不算）。中途换过模式的一场，用过的每个模式都算一次。</div>`, "档案", "模式统计");
+      })()}\n    ${折叠(`成就（${已得} / ${可见.length}）`, `<div class="xp-成就组">${格子}</div>`, "皇冠", "成就")}`;
     }
     function 结局块(状态, 变量) {
       const 这里 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取结局们"])();
@@ -13977,7 +14278,7 @@ var __webpack_modules__ = {
         const 条件 = 见过 || !项.隐藏 ? 项.条件 : "隐藏结局";
         return `<div class="xp-成就" data-得="${见过 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_46__["图标"][见过 ? "皇冠" : "锁"]}<div><b>${文本(名)}</b><div class="xp-注">${文本(`${项.时刻} · ${条件}`)}${见过 ? ` · 见过 ${见过.次数} 次` : ""}</div></div></div>`;
       }).join("");
-      return `<div class="xp-节">结局</div>\n    ${这里.length ? 这里.map(项 => 简行(`第 ${项.世} 世`, `${项.名} · ${项.人 || "—"} · 第 ${项.轮次} 轮`)).join("") : '<div class="xp-注">这个世界还没有人走到结局。结局只在收场的那一刻判：死亡、被抹杀、加冕、一人双王，或者空白牌的掀桌 / 入座。</div>'}\n    ${宣告}\n    ${折叠(`结局图鉴（你的酒馆账号见过 ${___WEBPACK_IMPORTED_MODULE_31__["结局表"].filter(项 => 鉴[项.键]).length} / ${___WEBPACK_IMPORTED_MODULE_31__["结局表"].length}）`, `<div class="xp-成就组">${图鉴}</div>`, "皇冠", "结局图鉴")}`;
+      return `<div class="xp-节">结局</div>\n    ${这里.length ? 这里.map(项 => 简行(`第 ${项.世} 世`, `${项.名}${项.称号 ? `（${项.称号}）` : ""} · ${项.人 || "—"} · 第 ${项.轮次} 轮`)).join("") : '<div class="xp-注">这个世界还没有人走到结局。结局只在收场的那一刻判：死亡、被抹杀、加冕、一人双王，或者空白牌的掀桌 / 入座。</div>'}\n    ${宣告}\n    ${折叠(`结局图鉴（你的酒馆账号见过 ${___WEBPACK_IMPORTED_MODULE_31__["结局表"].filter(项 => 鉴[项.键]).length} / ${___WEBPACK_IMPORTED_MODULE_31__["结局表"].length}）`, `<div class="xp-成就组">${图鉴}</div>`, "皇冠", "结局图鉴")}`;
     }
     function 前世块() {
       const 列 = (0, ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])();
@@ -14001,7 +14302,16 @@ var __webpack_modules__ = {
         return `<div class="xp-砖 xp-名声砖">${标}<div class="xp-砖-值">${值[向]}</div><div class="xp-砖-名">${文本(向)}${档 > 0 ? ` · ${文本(定义.称号[档 - 1])}` : ""}</div>\n        <div class="xp-状态条-注">${下一 ? `下一档 ${下一}：「${文本(定义.称号[档 === 0 ? 0 : 档])}」` : "已经到顶"}</div></div>`;
       }).join("");
       const 来历 = 记录.length ? 折叠(`每一笔的来历（${记录.length}）`, `<div class="xp-码">${记录.slice().reverse().map(项 => `第 ${项.轮次} 轮 · ${项.方向} +${项.加} · ${项.原因}`).map(文本).join("\n")}</div>`, "档案", "名声来历") : "";
-      return `<div class="xp-节">名声${线 ? ` · 你走在${文本(线.线)}上（${文本(线.称号)}）` : ""}</div><div class="xp-砖组">${行们}</div>${来历}\n    <div class="xp-提示">做了残忍、仁慈或出风头的事会攒名声；考官主持的副本全灭或全员生还也算。哪个方向最高，你就走在哪条线上，每跨一档世界会有反应。</div>`;
+      return `<div class="xp-节">名声${线 ? ` · 你走在${文本(线.线)}上（${文本(线.称号)}）` : ""}</div><div class="xp-砖组">${行们}</div>${来历}\n    <div class="xp-提示">做了残忍、仁慈或出风头的事会攒名声；考官主持的副本全灭或全员生还也算。哪个方向最高，你就走在哪条线上，每跨一档世界会有反应。</div>\n    ${杀救块(变量)}`;
+    }
+    function 杀救块(变量) {
+      const 路线 = 变量.系统?.路线 === "考官" ? "考官" : "玩家";
+      const 值 = (0, ___WEBPACK_IMPORTED_MODULE_48__["当前杀救"])(变量, (0, ___WEBPACK_IMPORTED_MODULE_37__["读取对局"])(), (0, 
+      ___WEBPACK_IMPORTED_MODULE_37__["读取人命"])(), (0, ___WEBPACK_IMPORTED_MODULE_37__["读取前世"])().length + 1);
+      const 档 = (0, ___WEBPACK_IMPORTED_MODULE_48__["判杀救"])(值, 路线);
+      const 来源 = 路线 === "考官" ? "从你主持过的副本算：屠杀是死在里面的玩家，仁慈是活着出去的玩家（这一世，累计）。" : "屠杀是你亲手害死的玩家，仁慈是你救下的玩家（这一世，正文里记下的）。";
+      const 条件 = Object.keys(___WEBPACK_IMPORTED_MODULE_48__["杀救条件"]).map(键 => 简行(键, ___WEBPACK_IMPORTED_MODULE_48__["杀救条件"][键])).join("");
+      return `<div class="xp-节">手上的人命${档 ? ` · ${文本(档.名)}` : ""}</div>\n    <div class="xp-砖组"><div class="xp-砖"><div class="xp-砖-值">${值.屠杀}</div><div class="xp-砖-名">屠杀</div></div><div class="xp-砖"><div class="xp-砖-值">${值.仁慈}</div><div class="xp-砖-名">仁慈</div></div></div>\n    ${档 ? `<div class="xp-提示">${文本(档.话)}</div>` : ""}\n    ${折叠("称号怎么来的", `${条件}<div class="xp-注">${文本(来源)}两样都有、差得不到 ${___WEBPACK_IMPORTED_MODULE_48__["杀救倍数"]} 倍的，没有称号。</div>`, "眼睛", "杀救条件")}`;
     }
     function 状态条(名, 值, 色, 注 = "", 满 = 100) {
       const 比 = _.clamp((Number(值) || 0) / 满, 0, 1) * 100;
@@ -19766,6 +20076,9 @@ let __webpack_exports__ = {};
   var ___WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./地图存取 */ "./src/洗牌/脚本/核心/地图存取.ts");
   var ___WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
   var ___WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./皮肤 */ "./src/洗牌/脚本/核心/皮肤.ts");
+  var ___WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./人命 */ "./src/洗牌/脚本/核心/人命.ts");
+  var ___WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./模式记录 */ "./src/洗牌/脚本/核心/模式记录.ts");
+  var ___WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./对账 */ "./src/洗牌/脚本/核心/对账.ts");
   (0, ___WEBPACK_IMPORTED_MODULE_28__["设大事文字"])(_txt_raw__WEBPACK_IMPORTED_MODULE_29__);
   function 新一轮开始(变量楼层) {
     const 楼们 = [];
@@ -19929,7 +20242,8 @@ let __webpack_exports__ = {};
     const 偏好 = 已开局 ? (0, ___WEBPACK_IMPORTED_MODULE_5__["偏好文字"])(数据.系统._偏好) : "";
     if (偏好) 附加.push(偏好);
     if (已开局) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_21__["经济指示"])(轮次, 设置.难度));
-    if (已开局) 附加.push((0, ___WEBPACK_IMPORTED_MODULE_26__["名声指示"])());
+    if (已开局) 附加.push(路线 === "玩家" ? (0, ___WEBPACK_IMPORTED_MODULE_26__["名声指示"])().replace("</名声规则>", `${___WEBPACK_IMPORTED_MODULE_44__["人命规则"]}</名声规则>`) : (0, 
+    ___WEBPACK_IMPORTED_MODULE_26__["名声指示"])());
     if (已开局 && !在副本里(数据) && 地图缓存?.配置[本路线的图(路线)]?.图) {
       const 附近 = (0, ___WEBPACK_IMPORTED_MODULE_40__["可见地点"])((0, ___WEBPACK_IMPORTED_MODULE_41__["全部地点"])(地图缓存), 本路线的图(路线), 轮次).filter(点 => 点.x !== null).map(点 => 点.名).slice(0, 20);
       附加.push((0, ___WEBPACK_IMPORTED_MODULE_40__["地点指示"])(附近));
@@ -20350,10 +20664,26 @@ let __webpack_exports__ = {};
           console.info(`[洗牌核心] 发现: ${发现.map(项 => `${项.类}「${项.文字}」`).join("；")}`);
         }
       }
+      const 这一世 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1;
+      if (在副本里(回合前) || 在副本里(数据)) {
+        const 新模式 = (0, ___WEBPACK_IMPORTED_MODULE_45__["记模式"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取模式记录"])(), 楼层, 回合前.系统?.文风, (0, 
+        ___WEBPACK_IMPORTED_MODULE_45__["上次结算楼"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取对局"])(), 楼层));
+        if (新模式) await 写(___WEBPACK_IMPORTED_MODULE_11__["写入模式记录"])(新模式);
+      }
       const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_3__["识别结算"])(回合前, 数据) ?? (0, ___WEBPACK_IMPORTED_MODULE_3__["识别考官结算"])(回合前, 数据, (0, 
       ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(当前副本编号(回合前)) ?? "");
+      if (对局) {
+        对局.世 = 这一世;
+        对局.模式 = (0, ___WEBPACK_IMPORTED_MODULE_45__["这场模式"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取模式记录"])(), (0, 
+        ___WEBPACK_IMPORTED_MODULE_45__["上次结算楼"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取对局"])(), 楼层), 楼层);
+      }
       if (对局?.来源 === "主持") {
         对局.楼层 = 楼层;
+        const 对不上 = (0, ___WEBPACK_IMPORTED_MODULE_46__["考官结算对账"])(回合前, 数据, !/联合/.test(对局.主持?.方式 ?? "")).问题;
+        if (对不上.length) {
+          对局.备注 = [ 对局.备注, `对账：${对不上.join("；")}` ].filter(Boolean).join("；");
+          console.warn(`[洗牌核心] 考官结算对不上: ${对不上.join("；")}`);
+        }
         const 账 = 对局.主持;
         对局.评语 = (0, ___WEBPACK_IMPORTED_MODULE_39__["挑考官评语"])({
           初始: 账.初始,
@@ -20498,12 +20828,51 @@ let __webpack_exports__ = {};
           console.info(`[洗牌核心] 名声: ${记录.map(项 => `${项.方向}+${项.加}（${项.原因}）`).join("；")}`);
         }
       }
+      if (数据.系统?.路线 === "玩家") {
+        const 人命们 = (0, ___WEBPACK_IMPORTED_MODULE_44__["解析人命"])((0, ___WEBPACK_IMPORTED_MODULE_18__["纯正文"])(正文));
+        if (人命们.length) await 写(___WEBPACK_IMPORTED_MODULE_11__["记下人命"])(人命们.map(项 => ({
+          ...项,
+          轮次,
+          楼层,
+          世: 这一世
+        })));
+      }
+      const 同化死因 = {};
+      let 主角同化 = "";
+      {
+        const 同 = (0, ___WEBPACK_IMPORTED_MODULE_44__["找同化"])(数据);
+        for (const 项 of 同.人物) {
+          await 记改动({
+            类型: "同化死亡",
+            姓名: 项.名,
+            死因: 项.死因
+          }).catch(error => console.warn(`[洗牌核心] 把「${项.名}」按死亡处理失败`, error));
+          if (_.isPlainObject(名册[项.名])) 名册[项.名].存活 = false;
+          同化死因[项.名] = 项.死因;
+        }
+        if (同.玩家) {
+          await 记改动({
+            类型: "同化死亡",
+            死因: 同.玩家
+          }).catch(error => console.warn("[洗牌核心] 把主角按死亡处理失败", error));
+          数据.玩家.已死亡 = true;
+          主角同化 = 同.玩家;
+        }
+        const 谁 = [ ...同.人物.map(项 => `「${项.名}」${项.死因}`), ...同.玩家 ? [ `你${同.玩家}` ] : [] ];
+        if (谁.length) {
+          toastr.warning(`${谁.join("、")}，按死亡算。`, "洗牌");
+          console.info(`[洗牌核心] 同化算死亡: ${谁.join("、")}`);
+        }
+      }
       {
         const 前名册 = _.isPlainObject(回合前.人物) ? 回合前.人物 : {};
         const 死了 = Object.entries(名册).filter(([名, 人]) => 人?.存活 === false && 前名册[名]?.存活 !== false).map(([名]) => ({
           名,
           轮次,
-          楼层
+          楼层,
+          ...同化死因[名] ? {
+            死因: 同化死因[名]
+          } : {}
         }));
         if (死了.length) {
           await 写(___WEBPACK_IMPORTED_MODULE_11__["记下人物死亡"])(死了);
@@ -20514,22 +20883,34 @@ let __webpack_exports__ = {};
         const 时刻 = (0, ___WEBPACK_IMPORTED_MODULE_37__["收场时刻"])(回合前, 数据);
         if (时刻) {
           const 这轮死去 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取人物死亡"])().filter(项 => 项.轮次 === 轮次).map(项 => 项.名);
+          const 运行中 = 副 => _.isPlainObject(副) && 副.状态 === "运行中";
+          const 还在打 = 对局 ? undefined : 运行中(数据.考官副本) ? 数据.考官副本 : 回合前.考官副本;
+          const 杀救 = (0, ___WEBPACK_IMPORTED_MODULE_44__["当前杀救"])({
+            ...数据,
+            考官副本: 还在打
+          }, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取对局"])(), (0, ___WEBPACK_IMPORTED_MODULE_11__["读取人命"])(), 这一世);
           const 局 = (0, ___WEBPACK_IMPORTED_MODULE_37__["判结局"])(时刻, {
             变量: 数据,
             之前: 回合前,
             名声: (0, ___WEBPACK_IMPORTED_MODULE_11__["读取名声"])().值,
             对局数: (0, ___WEBPACK_IMPORTED_MODULE_11__["读取对局"])().length,
-            这轮死去
+            这轮死去,
+            杀救
           });
           const 考官线 = 数据.系统?.路线 === "考官";
+          const 称号 = (0, ___WEBPACK_IMPORTED_MODULE_44__["判杀救"])(杀救, 考官线 ? "考官" : "玩家")?.名;
           await 写(___WEBPACK_IMPORTED_MODULE_11__["记下结局"])({
             键: 局.键,
             名: 局.名,
-            世: (0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1,
+            世: 这一世,
             轮次,
             时间: Date.now(),
             人: String((考官线 ? 数据.考官?.原名 : 数据.玩家?.姓名) ?? ""),
-            楼层
+            楼层,
+            杀救,
+            ...称号 ? {
+              称号
+            } : {}
           });
           (0, ___WEBPACK_IMPORTED_MODULE_9__["弹出解锁"])([ {
             类: "结局",
@@ -20551,7 +20932,7 @@ let __webpack_exports__ = {};
           await 写(___WEBPACK_IMPORTED_MODULE_11__["写入本世死亡"])({
             轮次,
             地点: String(数据.世界?.当前地点 ?? ""),
-            死法: 伤 && 伤 !== "无" ? 伤 : 考官线 ? "被抹杀" : "",
+            死法: 主角同化 || (伤 && 伤 !== "无" ? 伤 : 考官线 ? "被抹杀" : ""),
             现实时间: Date.now(),
             游玩秒: Math.round(游.总秒 - 游.这一世起),
             楼层
