@@ -137,6 +137,7 @@ var __webpack_modules__ = {
         覆灭: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().optional()
       })).catch({}).prefault({}),
       _作弊: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().prefault(false),
+      _叠加模式: zod__WEBPACK_IMPORTED_MODULE_0__.z.array(zod__WEBPACK_IMPORTED_MODULE_0__.z.string()).catch([]).prefault([]),
       _通知: zod__WEBPACK_IMPORTED_MODULE_0__.z.array(zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
         至楼层: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number(),
         内容: zod__WEBPACK_IMPORTED_MODULE_0__.z.string(),
@@ -8364,6 +8365,7 @@ var __webpack_modules__ = {
       return 结果;
     }
     const 需要作弊 = {
+      叠加模式: false,
       设值: true,
       改任意: true,
       加物品: true,
@@ -8479,6 +8481,18 @@ var __webpack_modules__ = {
             变量,
             通知,
             说明: 旧值 === 一条.值 ? `${叫法}没有变化` : `${叫法}：${旧值} → ${一条.值}`
+          };
+        }
+
+       case "叠加模式":
+        {
+          if (!系统选项.文风?.includes(一条.模式) || 一条.模式 === "未选择") throw new Error(`没有「${一条.模式}」这个模式。`);
+          const 现有 = Array.isArray(变量.系统._叠加模式) ? 变量.系统._叠加模式 : [];
+          变量.系统._叠加模式 = 一条.开 ? _.uniq([ ...现有, 一条.模式 ]) : 现有.filter(项 => 项 !== 一条.模式);
+          return {
+            变量,
+            通知,
+            说明: `${一条.开 ? "叠加" : "取消叠加"}「${一条.模式}」`
           };
         }
 
@@ -12280,8 +12294,10 @@ var __webpack_modules__ = {
   "./src/洗牌/脚本/核心/调度.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
+      全部模式: () => 全部模式,
       受保护块: () => 受保护块,
       受管条目: () => 受管条目,
+      叠加规则: () => 叠加规则,
       可能生成副本: () => 可能生成副本,
       套用文风提示: () => 套用文风提示,
       套用调度: () => 套用调度,
@@ -12322,6 +12338,7 @@ var __webpack_modules__ = {
       }
       const 文风 = 文风条目[系统.文风 ?? "未选择"];
       if (文风) 结果.push(文风);
+      for (const 模 of 系统.叠加 ?? []) if (模 !== 系统.文风 && 文风条目[模]) 结果.push(文风条目[模]);
       return 结果;
     }
     const 规则 = 名 => `[mvu_update]变量规则_${名}`;
@@ -12519,6 +12536,18 @@ var __webpack_modules__ = {
       const 变量 = _.isPlainObject(数据) ? 数据 : {};
       if (变量.系统?.路线 !== "考官" || !_.isPlainObject(变量.考官)) return [];
       return 王座点数.includes(String(变量.考官.点数 ?? "").trim().toUpperCase()) ? [ 王座条目 ] : [];
+    }
+    function 全部模式(主, 叠加) {
+      const 列 = [ String(主 ?? ""), ...Array.isArray(叠加) ? 叠加.map(String) : [] ].filter(模 => 文风条目[模]);
+      return _.uniq(列);
+    }
+    function 叠加规则(模式们) {
+      if (模式们.length < 2) return "";
+      const 段 = [ `<叙事模式叠加>同时开着：${模式们.join("、")}。同一个场面同时用这几种笔法写，每一种要的东西都在场。外貌按 NSFW，其次怪诞美学。怪诞美学和真实恐怖同开：血肉照直写，写得好看。日常和别的模式同开：口吻冷淡家常，浓度按另一个模式。</叙事模式叠加>` ];
+      if (模式们.includes("NSFW") && 模式们.includes("真实恐怖")) {
+        段.push('<叙事模式叠加 组合="NSFW+真实恐怖">暴力和情色写在同一处、同一具身体上：伤口和断面照解剖学写准，再写它的温度、湿度和形状，像身体的某个部位、像某种体液；器官用熟透的食物来写（饱满、多汁、垂下），破裂用性来写（挺翘、湿、喷涌），过程用暴力来写（砍、撕、挤、碾）。口吻越冷越平静，色调血红、黑，加一点发白的肉色。手法可参考白井智之、伊藤润二、丸尾末广、平山梦明。例：眼球像泡发的海绵膨胀、爆裂，被挤压着从眼眶流出来，像果实成熟垂下。</叙事模式叠加>');
+      }
+      return 段.join("\n");
     }
   },
   "./src/洗牌/脚本/核心/赌场.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -16181,7 +16210,7 @@ var __webpack_modules__ = {
         目标: "确认推荐设置"
       }, "", "恢复推荐设置")}${图标钮("刷新", "面板卡住或不对劲时: 重新载入洗牌脚本 (不刷新酒馆页面, 不动存档)", {
         动作: "重载脚本"
-      }, "", "重载脚本")}</div>\n    ${分节("API 档位（便宜档 / 聪明档）", 档位摘要(), 档位块(), "档位")}\n    ${已开局 ? `${分节("模式", String(系统.文风 ?? ""), `${选项组("系统设置", "文风", _schema__WEBPACK_IMPORTED_MODULE_1__["文风列表"].filter(项 => 项 !== "未选择"), 系统.文风)}\n           <div class="xp-提示">从下一次回复起生效。</div>\n           ${文风提示块(String(系统.文风 ?? ""))}\n           `, "模式")}${分节("扮演偏好（可选）", String(扮演偏好.取向 || "") || (扮演偏好.备注 ? "写了备注" : "没填"), `\n           <div class="xp-小题">取向（可以多选，再点一次取消）</div>\n           ${选项组("选取向", "取向", _.uniq([ ...___WEBPACK_IMPORTED_MODULE_2__["取向列表"], ...(0, 
+      }, "", "重载脚本")}</div>\n    ${分节("API 档位（便宜档 / 聪明档）", 档位摘要(), 档位块(), "档位")}\n    ${已开局 ? `${分节("模式", [ 系统.文风, ...(系统._叠加模式 ?? []).filter(模 => 模 !== 系统.文风) ].filter(Boolean).join(" + "), `${选项组("系统设置", "文风", _schema__WEBPACK_IMPORTED_MODULE_1__["文风列表"].filter(项 => 项 !== "未选择"), 系统.文风)}\n           <div class="xp-小题">叠加（可以再开几个，和上面的一起写；再点一次取消）</div>\n           ${选项组("叠加模式", "模式", _schema__WEBPACK_IMPORTED_MODULE_1__["文风列表"].filter(项 => 项 !== "未选择" && 项 !== 系统.文风), 系统._叠加模式 ?? [])}\n           <div class="xp-提示">从下一次回复起生效。</div>\n           ${文风提示块(String(系统.文风 ?? ""))}\n           `, "模式")}${分节("扮演偏好（可选）", String(扮演偏好.取向 || "") || (扮演偏好.备注 ? "写了备注" : "没填"), `\n           <div class="xp-小题">取向（可以多选，再点一次取消）</div>\n           ${选项组("选取向", "取向", _.uniq([ ...___WEBPACK_IMPORTED_MODULE_2__["取向列表"], ...(0, 
       ___WEBPACK_IMPORTED_MODULE_2__["已选取向"])(String(扮演偏好.取向 ?? "")) ]), (0, ___WEBPACK_IMPORTED_MODULE_2__["已选取向"])(String(扮演偏好.取向 ?? "")))}\n           <div class="xp-编辑"><input class="xp-in" data-输入="自定义取向" type="text" maxlength="20" placeholder="列表里没有的，自己写（可以用顿号写几个）">${图标钮("加号", "加上", {
         动作: "加取向"
       }, "xp-主")}</div>\n           <div class="xp-编辑"><input class="xp-in" data-输入="偏好备注" type="text" maxlength="200" value="${文本(扮演偏好.备注)}" placeholder="备注：喜欢什么样的人物、什么癖好，随便写">${图标钮("对勾", "保存备注", {
@@ -16761,6 +16790,17 @@ var __webpack_modules__ = {
             键: 属性("键"),
             值: 属性("值")
           });
+
+         case "叠加模式":
+          {
+            const 模 = 属性("值");
+            const 已开 = (当前?.变量?.系统?._叠加模式 ?? []).includes(模);
+            return 改({
+              类型: "叠加模式",
+              模式: 模,
+              开: !已开
+            });
+          }
 
          case "换配图":
           状态.配图序 += Number(属性("值")) || 0;
@@ -20157,7 +20197,8 @@ let __webpack_exports__ = {};
     return {
       路线: 文本("路线", "未选择"),
       文风: 文本("文风", "未选择"),
-      阶段: 文本("阶段", "低阶")
+      阶段: 文本("阶段", "低阶"),
+      叠加: Array.isArray(原始?._叠加模式) ? 原始._叠加模式.map(String) : []
     };
   }
   function 读取规则状态(楼层) {
@@ -20453,16 +20494,21 @@ let __webpack_exports__ = {};
     const 变量内容 = `<status_current_variables>\n${YAML.stringify((0, ___WEBPACK_IMPORTED_MODULE_5__["去掉脚本字段"])(数据)).trimEnd()}\n</status_current_variables>` + 附加.map(一段 => `\n${一段}`).join("");
     const 最近文本 = 读最近对话(变量楼层, 4);
     const 点到 = 结果.登场?.命中 ? [ 结果.登场.命中 ] : [];
-    const 带亲密 = 设置.亲密发送 === "总是" || 数据.系统.文风 === "NSFW";
+    const 模式们 = (0, ___WEBPACK_IMPORTED_MODULE_33__["全部模式"])(数据.系统.文风, 数据.系统._叠加模式);
+    const 带亲密 = 设置.亲密发送 === "总是" || 模式们.includes("NSFW");
     const 文字 = (0, ___WEBPACK_IMPORTED_MODULE_17__["名册文字"])(名册, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取档案"])(), 带亲密, 最近文本, 点到, 轮次, (0, 
     ___WEBPACK_IMPORTED_MODULE_11__["读取未相识"])());
     const 当前文风条目 = ___WEBPACK_IMPORTED_MODULE_33__["文风条目"][String(数据.系统.文风 ?? "")];
-    const 文风自定 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读取文风提示"])()[String(数据.系统.文风 ?? "")];
+    const 模式自定 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读取文风提示"])();
+    const 叠加条目 = Object.fromEntries(模式们.filter(模 => 模 !== 数据.系统.文风).map(模 => [ ___WEBPACK_IMPORTED_MODULE_33__["文风条目"][模], 模 ]));
+    const 叠加文字 = (0, ___WEBPACK_IMPORTED_MODULE_33__["叠加规则"])(模式们);
     for (const 组 of 条目组) {
       for (const 条目 of 组 ?? []) {
         if (!世界书名.includes(条目.world)) continue;
         if (当前文风条目 && 条目.comment === 当前文风条目) {
-          条目.content = (0, ___WEBPACK_IMPORTED_MODULE_33__["套用文风提示"])(String(条目.content ?? ""), 文风自定);
+          条目.content = (0, ___WEBPACK_IMPORTED_MODULE_33__["套用文风提示"])(String(条目.content ?? ""), 模式自定[String(数据.系统.文风 ?? "")]) + (叠加文字 ? `\n${叠加文字}` : "");
+        } else if (条目.comment && 叠加条目[条目.comment]) {
+          条目.content = (0, ___WEBPACK_IMPORTED_MODULE_33__["套用文风提示"])(String(条目.content ?? ""), 模式自定[叠加条目[条目.comment]]);
         } else if (条目.comment === 变量条目名) {
           条目.content = 变量内容;
         } else if (条目.comment === 同伴条目名) {
@@ -20666,8 +20712,9 @@ let __webpack_exports__ = {};
       }
       const 这一世 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1;
       if (在副本里(回合前) || 在副本里(数据)) {
-        const 新模式 = (0, ___WEBPACK_IMPORTED_MODULE_45__["记模式"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取模式记录"])(), 楼层, 回合前.系统?.文风, (0, 
-        ___WEBPACK_IMPORTED_MODULE_45__["上次结算楼"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取对局"])(), 楼层));
+        const 新模式 = (0, ___WEBPACK_IMPORTED_MODULE_45__["记模式"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取模式记录"])(), 楼层, (0, 
+        ___WEBPACK_IMPORTED_MODULE_33__["全部模式"])(回合前.系统?.文风, 回合前.系统?._叠加模式), (0, ___WEBPACK_IMPORTED_MODULE_45__["上次结算楼"])((0, 
+        ___WEBPACK_IMPORTED_MODULE_11__["读取对局"])(), 楼层));
         if (新模式) await 写(___WEBPACK_IMPORTED_MODULE_11__["写入模式记录"])(新模式);
       }
       const 对局 = (0, ___WEBPACK_IMPORTED_MODULE_3__["识别结算"])(回合前, 数据) ?? (0, ___WEBPACK_IMPORTED_MODULE_3__["识别考官结算"])(回合前, 数据, (0, 
