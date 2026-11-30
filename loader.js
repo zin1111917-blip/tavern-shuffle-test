@@ -79,19 +79,37 @@
   // 1. jsDelivr 的标签列表 (每次发布打一个 v日期-序号 的标签, 最多晚 5 分钟);
   // 2. 公开仓库里的 version.txt (走 jsDelivr 的 @main, 有时会晚几个小时);
   // 3. 问 GitHub; 4. 都不行就用这台设备上存的.
-  let 版 = '';
-  try {
-    const 回 = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${仓}`, { cache: 'no-store', signal: AbortSignal.timeout?.(6000) });
-    const 号们 = 回.ok ? ((await 回.json()).versions ?? []).map(一 => String(一?.version ?? '')).filter(号 => /^\d{8}-\d+$/.test(号)) : [];
-    号们.sort((甲, 乙) => {
-      const [甲日, 甲序] = 甲.split('-').map(Number);
-      const [乙日, 乙序] = 乙.split('-').map(Number);
-      return 乙日 - 甲日 || 乙序 - 甲序;
-    });
-    if (号们[0]) 版 = `v${号们[0]}`;
-  } catch {
-    // 换下一种查法
-  }
+  // jsDelivr 的标签列表 (国内能连, 但发布后最多晚几分钟) 和 GitHub 上的版本号 (有梯子时一两秒就回来, 发布后立刻是新的) 同时问,
+  // 取新的那个; GitHub 最多等 3 秒, 没梯子的玩家照旧用 jsDelivr (2026-11-30: 作者开着梯子也要等列表更新)
+  const 新旧 = (甲, 乙) => {
+    const 拆 = 号 => String(号 ?? '').match(/(\d{8})-(\d+)/)?.slice(1).map(Number);
+    const 甲拆 = 拆(甲);
+    const 乙拆 = 拆(乙);
+    if (!甲拆) return 乙拆 ? -1 : 0;
+    if (!乙拆) return 1;
+    return 甲拆[0] - 乙拆[0] || 甲拆[1] - 乙拆[1];
+  };
+  const 问列表 = (async () => {
+    try {
+      const 回 = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${仓}`, { cache: 'no-store', signal: AbortSignal.timeout?.(6000) });
+      const 号们 = 回.ok ? ((await 回.json()).versions ?? []).map(一 => String(一?.version ?? '')).filter(号 => /^\d{8}-\d+$/.test(号)) : [];
+      号们.sort((甲, 乙) => 新旧(乙, 甲));
+      return 号们[0] ? `v${号们[0]}` : '';
+    } catch {
+      return '';
+    }
+  })();
+  const 问GitHub = (async () => {
+    try {
+      const 回 = await fetch(`https://raw.githubusercontent.com/${仓}/main/version.txt`, { cache: 'no-store', signal: AbortSignal.timeout?.(3000) });
+      const 字 = 回.ok ? (await 回.text()).trim() : '';
+      return /^v\d{8}-\d+$/.test(字) ? 字 : '';
+    } catch {
+      return '';
+    }
+  })();
+  const [列表版, GitHub版] = await Promise.all([问列表, 问GitHub]);
+  let 版 = 新旧(GitHub版, 列表版) > 0 ? GitHub版 : 列表版;
   if (!版) 版 = ((await 抢(`/gh/${仓}@main/version.txt`, 6, 字 => /^[\w.-]{1,64}$/.test(字.trim()), true))?.字 ?? '').trim();
   if (!版) {
     try {
@@ -104,6 +122,8 @@
 
   const 旧 = await 读存的();
   if (版 && 旧?.版 === 版 && 旧.文) return 跑(旧.文, 版, '这台设备存的（版本没变，没有重新下载）');
+  // 这台设备存的比查到的还新 (比如列表还没更新): 用存的, 不被旧版盖掉
+  if (版 && 旧?.文 && 新旧(旧.版, 版) > 0) return 跑(旧.文, 旧.版, '这台设备存的（比查到的还新）');
   // 版本号哪儿都查不到、这台设备也没存过: 试试 main 上的那一版
   const 取 = 版 || (旧?.文 ? '' : 'main');
   const 得 = 取 ? await 抢(`/gh/${仓}@${取}/xipai-core.js`, 60, 字 => 字.length > 1000) : undefined;

@@ -428,7 +428,7 @@ var __webpack_modules__ = {
       }), 显示偏好键, {});
       const 位置 = 原始.悬浮牌位置;
       return {
-        省电: 原始.省电手选 === true && 原始.省电 === true,
+        省电: 原始.省电手选 === true ? 原始.省电 === true : true,
         省电手选: 原始.省电手选 === true,
         显示变量更新: 原始.显示变量更新 === true,
         配色: 原始.配色 === "夜" || 原始.配色 === "日" ? 原始.配色 : "跟随",
@@ -8349,9 +8349,10 @@ var __webpack_modules__ = {
         const 类 = 元素.getAttribute("data-跳");
         if (类) (0, ___WEBPACK_IMPORTED_MODULE_2__["面板跳到"])(类, 元素.getAttribute("data-名") ?? "", 打开);
       };
-      $(顶().body).on("click.洗牌场景", "#chat .xp-事件[data-跳]", function() {
+      const 事件名 = `.洗牌场景${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      $(顶().body).on(`click${事件名}`, "#chat .xp-事件[data-跳]", function() {
         跳(this);
-      }).on("keydown.洗牌场景", "#chat .xp-事件[data-跳]", function(事件) {
+      }).on(`keydown${事件名}`, "#chat .xp-事件[data-跳]", function(事件) {
         if (事件.key === "Enter" || 事件.key === " ") {
           事件.preventDefault();
           跳(this);
@@ -8361,7 +8362,7 @@ var __webpack_modules__ = {
       $(window).on("pagehide", () => {
         稍后画.cancel();
         远楼.disconnect();
-        $(顶().body).off(".洗牌场景");
+        $(顶().body).off(事件名);
         摘掉全部();
         $样式.remove();
       });
@@ -12598,6 +12599,7 @@ var __webpack_modules__ = {
       副本类型: false,
       养成升级: false,
       副本维护: false,
+      副本修正: false,
       保留联合: false,
       副本重建: false,
       养成价目: false,
@@ -13441,6 +13443,39 @@ var __webpack_modules__ = {
             ..._.isPlainObject(一条.原样) ? {
               原样副本: 副本
             } : {}
+          };
+        }
+
+       case "副本修正":
+        {
+          if (!_.isPlainObject(变量.考官副本)) throw new Error("还没有自己的副本。");
+          const 副本 = 变量.考官副本;
+          const 规则 = _.isPlainObject(副本.规则设计) ? 副本.规则设计 : 副本.规则设计 = {};
+          const 键 = String(一条.键 ?? "").trim();
+          const 内容 = String(一条.内容 ?? "").trim().slice(0, 300);
+          if (/[/~]/.test(键) || 键.length > 24) throw new Error("编号最多 24 个字，不能带 / 和 ~。");
+          let 做了 = "";
+          if (一条.栏 === "底层通关条件") {
+            if (!内容) throw new Error("通关条件要写内容。");
+            规则.底层通关条件 = 内容;
+            做了 = `通关条件改为：${内容}`;
+          } else {
+            const 表 = _.isPlainObject(规则[一条.栏]) ? 规则[一条.栏] : 规则[一条.栏] = {};
+            if (!内容) {
+              if (!键 || !(键 in 表)) throw new Error(`${一条.栏}里没有「${键}」这一条。`);
+              delete 表[键];
+              做了 = `删掉${一条.栏}「${键}」`;
+            } else {
+              const 号 = 键 || `${Object.keys(表).length + 1}`;
+              做了 = `${一条.栏}「${号}」${号 in 表 ? "改为" : "新加"}：${内容}`;
+              表[号] = 内容;
+            }
+          }
+          通知.push(`考官亲手改了自己副本「${副本.编号}」的设计：${做了}。从这一回合起照新的写，已经发生的不改${(0, ___WEBPACK_IMPORTED_MODULE_7__["运行中"])(副本) ? "；副本正在运行，改动要在剧情里有个说法（比如广播更正、规则牌上的字变了）" : ""}`);
+          return {
+            变量,
+            通知,
+            说明: 做了
           };
         }
 
@@ -14813,7 +14848,8 @@ var __webpack_modules__ = {
       });
       const 聊天 = 顶.getElementById("chat");
       const $聊天 = 聊天 ? $(聊天) : $();
-      $聊天.off("click.洗牌正文").on("click.洗牌正文", ".custom-xp-看", function(事件) {
+      const 事件名 = `.洗牌正文${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      $聊天.on(`click${事件名}`, ".custom-xp-看", function(事件) {
         事件.preventDefault();
         事件.stopPropagation();
         const $按钮 = $(this);
@@ -14824,18 +14860,18 @@ var __webpack_modules__ = {
         } else if ($卡.hasClass("custom-xp-副本骨架")) (0, ___WEBPACK_IMPORTED_MODULE_5__["面板跳到"])("副本", "", 打开); else if ($按钮.closest(".custom-xp-帖").length) (0, 
         ___WEBPACK_IMPORTED_MODULE_5__["面板跳到"])("论坛", "", 打开);
       });
-      $聊天.on("click.洗牌正文", ".custom-xp-论坛帖 :is(.custom-xp-赞, .custom-xp-藏, .custom-xp-评, .custom-xp-转)", function(事件) {
+      $聊天.on(`click${事件名}`, ".custom-xp-论坛帖 :is(.custom-xp-赞, .custom-xp-藏, .custom-xp-评, .custom-xp-转)", function(事件) {
         事件.preventDefault();
         const 题 = $(this).closest(".custom-xp-论坛帖").find(".custom-xp-题").first().text().trim();
         (0, ___WEBPACK_IMPORTED_MODULE_5__["面板跳到"])("论坛", 题, 打开);
       });
-      $聊天.off("click.洗牌通讯").on("click.洗牌通讯", ".xp-讯框-钮", function(事件) {
+      $聊天.on(`click${事件名}`, ".xp-讯框-钮", function(事件) {
         事件.preventDefault();
         const $钮 = $(this);
         通讯缓存 = null;
         (0, ___WEBPACK_IMPORTED_MODULE_5__["面板通讯答复"])(String($钮.attr("data-对话") ?? ""), String($钮.attr("data-号") ?? ""), $钮.attr("data-同意") === "是", 打开);
       });
-      $聊天.on("click.洗牌通讯", ".xp-语音", function(事件) {
+      $聊天.on(`click${事件名}`, ".xp-语音", function(事件) {
         事件.preventDefault();
         $(this).attr("aria-expanded", $(this).attr("aria-expanded") === "true" ? "false" : "true");
       });
@@ -14870,8 +14906,7 @@ var __webpack_modules__ = {
         看楼层.disconnect();
         clearTimeout(等配色);
         clearTimeout(等数);
-        $聊天.off("click.洗牌正文");
-        $聊天.off("click.洗牌通讯");
+        $聊天.off(事件名);
         $样式.remove();
         顶.body.removeAttribute(配色属性);
       });
@@ -18278,20 +18313,21 @@ var __webpack_modules__ = {
         eventOn(事件, 稍后画);
       }
       const 去荣誉 = 元素 => (0, ___WEBPACK_IMPORTED_MODULE_4__["面板跳到"])("荣誉", `${元素.getAttribute("data-类") === "成就" ? "成就" : "结局"}:${元素.getAttribute("data-名") ?? ""}`, 打开);
-      $(顶().body).on("click.洗牌解锁", ".xp-解锁条", function() {
+      const 事件名 = `.洗牌解锁${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      $(顶().body).on(`click${事件名}`, ".xp-解锁条", function() {
         去荣誉(this);
-      }).on("keydown.洗牌解锁", ".xp-解锁条", function(事件) {
+      }).on(`keydown${事件名}`, ".xp-解锁条", function(事件) {
         if (事件.key === "Enter" || 事件.key === " ") {
           事件.preventDefault();
           去荣誉(this);
         }
-      }).on("click.洗牌解锁", ".xp-解锁弹", function() {
+      }).on(`click${事件名}`, ".xp-解锁弹", function() {
         去荣誉(this);
       });
       稍后画();
       $(window).on("pagehide", () => {
         稍后画.cancel();
-        $(顶().body).off(".洗牌解锁");
+        $(顶().body).off(事件名);
         $(顶()).find("#chat .xp-解锁条组, body > .xp-解锁栈").remove();
       });
       return 稍后画;
@@ -26375,6 +26411,38 @@ var __webpack_modules__ = {
         目标: "地点:"
       }, "", "加地点")}</div>\n    ${未定列表}${全列表}`;
     }
+    function 可改规则(状态, 栏, 规则) {
+      const 项 = _.isPlainObject(规则) ? Object.entries(规则) : [];
+      const 表单 = (键, 值) => `<div class="xp-编辑"><input class="xp-in" data-输入="修正内容" type="text" maxlength="300" value="${文本(值)}" placeholder="规则内容（清空再保存 = 删掉这一条）" aria-label="规则内容">${图标钮("对勾", "保存（不扣钱，下一回合告诉 AI）", {
+        动作: "副本修正",
+        栏,
+        键
+      }, "xp-主")}${图标钮("关闭", "取消", {
+        动作: "取消编辑"
+      })}</div>`;
+      const 行们 = 项.map(([编号, 内容]) => 状态.编辑 === `修正:${栏}:${编号}` ? `<div class="xp-小题">${文本(编号)}</div>${表单(编号, 内容)}` : `<div class="xp-行"><div class="xp-行-名">${文本(编号)}</div><div class="xp-行-值">${文本(内容)}</div>${图标钮("铅笔", "改这一条", {
+        动作: "编辑",
+        目标: `修正:${栏}:${编号}`
+      })}</div>`);
+      const 加 = 状态.编辑 === `修正:${栏}:` ? 表单("", "") : 图标钮("加号", `加一条${栏}`, {
+        动作: "编辑",
+        目标: `修正:${栏}:`
+      }, "xp-小", "加一条");
+      return `${行们.join("") || '<div class="xp-提示" data-要紧="是">还没有。</div>'}<div class="xp-钮组">${加}</div>`;
+    }
+    function 可改通关(状态, 值) {
+      if (状态.编辑 === "修正:底层通关条件:") return `<div class="xp-小题">通关条件</div><div class="xp-编辑"><input class="xp-in" data-输入="修正内容" type="text" maxlength="300" value="${文本(值)}" aria-label="通关条件">${图标钮("对勾", "保存（不扣钱，下一回合告诉 AI）", {
+        动作: "副本修正",
+        栏: "底层通关条件",
+        键: ""
+      }, "xp-主")}${图标钮("关闭", "取消", {
+        动作: "取消编辑"
+      })}</div>`;
+      return `<div class="xp-行"><div class="xp-行-名">通关条件</div><div class="xp-行-值">${文本(值 || "还没有定")}</div>${图标钮("铅笔", "改通关条件", {
+        动作: "编辑",
+        目标: "修正:底层通关条件:"
+      })}</div>`;
+    }
     function 规则列表(规则) {
       const 项 = _.isPlainObject(规则) ? Object.entries(规则) : [];
       return 项.length === 0 ? '<div class="xp-提示" data-要紧="是">还没有。</div>' : 项.map(([编号, 内容]) => 简行(编号, 内容)).join("");
@@ -26573,7 +26641,7 @@ var __webpack_modules__ = {
       return `<div class="xp-头牌">\n    <div class="xp-节">人头牌桌面 · ${文本((0, ___WEBPACK_IMPORTED_MODULE_37__["桌面名"])(点))}</div>\n    <div class="xp-提示" data-要紧="是">${文本(`威望 ${值}/${___WEBPACK_IMPORTED_MODULE_37__["威望上限"]}（${档}）：${(0, 
       ___WEBPACK_IMPORTED_MODULE_37__["小丑态度"])(档, 点)}`)}</div>\n    ${监块}\n    <div class="xp-提示">${文本(`第 ${环境.轮次} 轮的待办。任务卡可以“前往”降临；桌面上的点一下就处理，钱由脚本改，下一回合告诉 AI。威望越高，下一轮的活越重。`)}</div>\n    <div class="xp-头牌-桌">${卡们 || '<div class="xp-空">这一轮桌上没有待办。</div>'}</div>\n    <div class="xp-节">牌靴产业</div>\n    <div class="xp-提示" data-要紧="是">${文本(业行)}</div>\n    <div class="xp-钮组">${业钮}</div>\n  </div>`;
     }
-    function 考官经营台(变量) {
+    function 考官经营台(状态, 变量) {
       const 副本 = _.isPlainObject(变量.考官副本) ? 变量.考官副本 : null;
       const 考官 = 变量.考官 ?? {};
       const 筹码 = Number(考官.筹码) || 0;
@@ -26594,12 +26662,16 @@ var __webpack_modules__ = {
       return `\n    <div class="xp-格">\n      <div class="xp-块"><div class="xp-块-名">${(0, 
       ___WEBPACK_IMPORTED_MODULE_14__["图"])("牌." + String(副本.花色 || "黑桃") + "实心", "xp-牌图")}副本</div><div class="xp-块-值 xp-字">${文本(副本.编号 || 副本.模板名 || "未命名")}</div><div class="xp-注">${文本(`${(0, 
       ___WEBPACK_IMPORTED_MODULE_8__["副本花色组"])(副本).底.join(" + ") || 副本.花色 || ""}${副本.点数 ?? ""} · ${副本.状态}`)}</div></div>\n      <div class="xp-块"><div class="xp-块-名">存活 / 初始</div><div class="xp-块-值">${数字(存活)} / ${数字(初始)}</div>${初始 ? `<div class="xp-条"><i style="width:${(存活 / 初始 * 100).toFixed(1)}%"></i></div>` : ""}</div>\n    </div>\n    ${简行("时间", `${副本.副本内时间}（已运行 ${副本.已运行时长}，时限 ${副本.时限}）`)}\n    ${副本.异变状态 && 副本.异变状态 !== "无" ? 简行("异变", 副本.异变状态) : ""}\n    <div class="xp-节">这场的账</div>\n    <div class="xp-砖组">\n      ${收("致死收益", 副本.致死收益, "副本.死亡")}${收("人气折算", 副本.人气折算收益, "资源.人气")}${收("灰色收入", 副本.灰色收益, "社会.对赌")}${收("管理税", 副本.频道管理税, "社会.考官内网", true)}${收("维护费", 副本.场景维护费, "牌靴.控制台", true)}\n    </div>\n    <div class="xp-物-头 xp-标题行"><span class="xp-小题">本场净收益</span><span class="xp-物-量">${Number(副本.本场净收益) < 0 ? "-" : ""}${(0, 
-      ___WEBPACK_IMPORTED_MODULE_8__["万"])(Math.abs(Number(副本.本场净收益) || 0))}</span></div>\n    ${考绩行(副本, 变量)}\n    ${线}\n    ${养成}\n    ${主持}\n    <div class="xp-节">你设计的规则</div>\n    <div class="xp-格 xp-并排">\n      <div class="xp-并排-列"><div class="xp-小题">表层（开场必须宣读）</div>${规则列表(副本.规则设计?.表层规则)}</div>\n      <div class="xp-并排-列"><div class="xp-小题">隐层（让玩家自己发现）</div>${规则列表(副本.规则设计?.隐层规则)}</div>\n    </div>\n    ${简行("通关条件", 副本.规则设计?.底层通关条件 || "还没有定")}\n    <div class="xp-钮组 xp-红线">${[ "不能暴露自己曾是地球人", "不能隐瞒或篡改通关条件", "不能亲手攻击玩家" ].map(字 => `<span class="xp-签">${(0, 
+      ___WEBPACK_IMPORTED_MODULE_8__["万"])(Math.abs(Number(副本.本场净收益) || 0))}</span></div>\n    ${考绩行(副本, 变量)}\n    ${线}\n    ${养成}\n    ${主持}\n    <div class="xp-节">你设计的规则</div>\n    <div class="xp-格 xp-并排">\n      <div class="xp-并排-列"><div class="xp-小题">表层（开场必须宣读）</div>${可改规则(状态, "表层规则", 副本.规则设计?.表层规则)}</div>\n      <div class="xp-并排-列"><div class="xp-小题">隐层（让玩家自己发现）</div>${可改规则(状态, "隐层规则", 副本.规则设计?.隐层规则)}</div>\n    </div>\n    ${可改通关(状态, String(副本.规则设计?.底层通关条件 ?? ""))}\n    <div class="xp-钮组 xp-红线">${[ "不能暴露自己曾是地球人", "不能隐瞒或篡改通关条件", "不能亲手攻击玩家" ].map(字 => `<span class="xp-签">${(0, 
       ___WEBPACK_IMPORTED_MODULE_14__["图"])("副本.隐层规则", "xp-牌图")}${字}</span>`).join("")}</div>\n    <div class="xp-节">场内玩家</div>\n    ${玩家.length === 0 ? '<div class="xp-提示" data-要紧="是">还没有记录。</div>' : 玩家.map(([名, 评估]) => 简行(名, 评估)).join("")}\n    ${副本.编号 ? 阵营表块((0, 
-      ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(String(副本.编号)), String(副本.编号), true) : ""}\n    ${副本记录块(副本)}`;
+      ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(String(副本.编号)), String(副本.编号), true) : ""}\n    ${考官骨架块(副本.编号 ? (0, 
+      ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(String(副本.编号)) : null)}\n    ${副本记录块(副本)}`;
     }
-    function 当前副本块(变量) {
-      if (变量.系统?.路线 === "考官") return 考官经营台(变量);
+    function 考官骨架块(骨架) {
+      return `<div class="xp-节">幕后设定（完整骨架）</div>${骨架 ? 折叠("故事背景、核心机制、路线、隐层规则、阵营、隐藏任务……", `<div class="xp-物-述" style="white-space:pre-wrap;overflow-wrap:anywhere">${文本(骨架)}</div>`, "副本", "考官:骨架").replace('<details class="xp-折"', '<details open class="xp-折"') : '<div class="xp-提示">这个副本的幕后骨架还没存下来。AI 生成副本那一回合会附上，存好后就显示在这里。</div>'}`;
+    }
+    function 当前副本块(状态, 变量) {
+      if (变量.系统?.路线 === "考官") return 考官经营台(状态, 变量);
       const 副本 = 变量.玩家副本;
       if (!_.isPlainObject(副本)) return '<div class="xp-空">现在不在副本里。</div>';
       const 骨架 = 副本.编号 ? (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(String(副本.编号)) : null;
@@ -26971,7 +27043,7 @@ var __webpack_modules__ = {
           })}</div>`;
         }).join(""), "档案", "对局")}`;
       }
-      return `${导航}\n    <div class="xp-节">${变量.系统?.路线 === "考官" ? "我的副本" : "当前副本"}</div>\n    ${当前副本块(变量)}\n`;
+      return `${导航}\n    <div class="xp-节">${变量.系统?.路线 === "考官" ? "我的副本" : "当前副本"}</div>\n    ${当前副本块(状态, 变量)}\n`;
     }
     function 体检块(变量) {
       const 结果 = [ ...环境体检(), ...变量 ? (0, ___WEBPACK_IMPORTED_MODULE_40__["体检"])(变量) : [ {
@@ -27147,7 +27219,7 @@ var __webpack_modules__ = {
         动作: "预设选开着的"
       }, "", "选上开着的")}${图标钮("关闭", "一条都不带", {
         动作: "预设全不选"
-      }, "", "全不选")}</div>` + 预设条目.map(条 => `<label class="xp-开关" data-条名="${文本(条.名称)}"><input type="checkbox" data-预设条目=""${文本(条.标识)}" ${设置.工坊预设条目.includes(条.标识) ? "checked" : ""}><span>${文本(条.名称)}<small>${数字(条.字数)} 字${条.启用 ? "" : "，预设里是关着的"}</small></span></label>`).join(""), "设置", "预设条目") : '<div class="xp-提示" data-要紧="是">读不到当前预设的条目。</div>'}\n    ${方案块(状态)}\n    `, "工坊")}${分节("提示词（生成人物、副本）", 提示词摘要(), 提示词块(状态.编辑), "提示词")}${分节("显示", `字号${偏好.字号} · 配色${偏好.配色}${偏好.省电 ? " · 省电" : ""}${偏好.悬浮牌 ? "" : " · 不显示悬浮牌"}${偏好.面板按钮 ? "" : " · 不显示面板按钮"}`, `\n    <div class="xp-小题">字号</div>\n    ${选项组("字号", "字号", [ "标准", "大", "特大" ], 偏好.字号)}\n    <div class="xp-提示">整个面板一起放大（字、图标、间距一起），放大后面板宽高按屏幕重新算，不会超出屏幕。</div>\n    <div class="xp-小题">面板配色</div>\n    ${选项组("配色", "配色", [ "跟随", "夜", "日" ], 偏好.配色)}\n    <div class="xp-提示">“跟随”会看酒馆当前的主题是深色还是浅色。状态栏的字体始终跟随酒馆。</div>\n    ${开关("省电", 偏好.省电, "省电档", "关掉状态栏、面板里的循环动画（直播弹幕照常飘），手机发烫或卡顿时打开。默认关。")}\n    ${开关("悬浮牌", 偏好.悬浮牌, "显示悬浮的小王牌", "点它打开本面板，可以拖到顺手的位置。")}\n    ${开关("面板按钮", 偏好.面板按钮, "显示输入框上方的「洗牌面板」按钮", "和小王牌是两个打开面板的入口，至少要留一个开着。")}\n    ${开关("场景条", 偏好.场景条, "正文开头的场景条", "每条 AI 回复的正文前面画一行：地点、时间、阶段、倒计时或存活人数、洗牌轮次，和上一条回复比变了的会标出来（存活减少标红、带箭头）。下面再列这一楼新认识的人、新帖子、新地点、组织资料更新、排行榜名次变化、刚进的副本，点一下在面板里看。只是显示，不改消息，也不发给 AI。")}\n    ${开关("显示变量更新", 偏好.显示变量更新, "在楼层里显示变量更新明细", "排错用。平时关着，楼层更干净。")}\n    `, "显示")}${分节("发给 AI 的内容（对这张卡的所有存档生效）", 保留 === null ? "" : 保留 ? "保留最近 1 条改动单" : "不保留改动单", `\n    ${保留 === null ? '<div class="xp-提示" data-要紧="是">没找到「不发送变量更新」这条正则，无法调整。</div>' : 开关("保留改动单", 保留, "历史里保留最近 1 条变量更新", "默认不保留，省字数。AI 写变量的格式不稳定时再打开。")}\n    `, "发送")}${分节("体检", 体检摘要(变量), `\n    ${体检块(变量)}\n    `, "体检", [ ...环境体检(), ...变量 ? (0, 
+      }, "", "全不选")}</div>` + 预设条目.map(条 => `<label class="xp-开关" data-条名="${文本(条.名称)}"><input type="checkbox" data-预设条目=""${文本(条.标识)}" ${设置.工坊预设条目.includes(条.标识) ? "checked" : ""}><span>${文本(条.名称)}<small>${数字(条.字数)} 字${条.启用 ? "" : "，预设里是关着的"}</small></span></label>`).join(""), "设置", "预设条目") : '<div class="xp-提示" data-要紧="是">读不到当前预设的条目。</div>'}\n    ${方案块(状态)}\n    `, "工坊")}${分节("提示词（生成人物、副本）", 提示词摘要(), 提示词块(状态.编辑), "提示词")}${分节("显示", `字号${偏好.字号} · 配色${偏好.配色}${偏好.省电 ? " · 省电" : ""}${偏好.悬浮牌 ? "" : " · 不显示悬浮牌"}${偏好.面板按钮 ? "" : " · 不显示面板按钮"}`, `\n    <div class="xp-小题">字号</div>\n    ${选项组("字号", "字号", [ "标准", "大", "特大" ], 偏好.字号)}\n    <div class="xp-提示">整个面板一起放大（字、图标、间距一起），放大后面板宽高按屏幕重新算，不会超出屏幕。</div>\n    <div class="xp-小题">面板配色</div>\n    ${选项组("配色", "配色", [ "跟随", "夜", "日" ], 偏好.配色)}\n    <div class="xp-提示">“跟随”会看酒馆当前的主题是深色还是浅色。状态栏的字体始终跟随酒馆。</div>\n    ${开关("省电", 偏好.省电, "省电档", "关掉状态栏、面板里的循环动画（直播弹幕照常飘）。默认开着，想看全部动效就关掉。")}\n    ${开关("悬浮牌", 偏好.悬浮牌, "显示悬浮的小王牌", "点它打开本面板，可以拖到顺手的位置。")}\n    ${开关("面板按钮", 偏好.面板按钮, "显示输入框上方的「洗牌面板」按钮", "和小王牌是两个打开面板的入口，至少要留一个开着。")}\n    ${开关("场景条", 偏好.场景条, "正文开头的场景条", "每条 AI 回复的正文前面画一行：地点、时间、阶段、倒计时或存活人数、洗牌轮次，和上一条回复比变了的会标出来（存活减少标红、带箭头）。下面再列这一楼新认识的人、新帖子、新地点、组织资料更新、排行榜名次变化、刚进的副本，点一下在面板里看。只是显示，不改消息，也不发给 AI。")}\n    ${开关("显示变量更新", 偏好.显示变量更新, "在楼层里显示变量更新明细", "排错用。平时关着，楼层更干净。")}\n    `, "显示")}${分节("发给 AI 的内容（对这张卡的所有存档生效）", 保留 === null ? "" : 保留 ? "保留最近 1 条改动单" : "不保留改动单", `\n    ${保留 === null ? '<div class="xp-提示" data-要紧="是">没找到「不发送变量更新」这条正则，无法调整。</div>' : 开关("保留改动单", 保留, "历史里保留最近 1 条变量更新", "默认不保留，省字数。AI 写变量的格式不稳定时再打开。")}\n    `, "发送")}${分节("体检", 体检摘要(变量), `\n    ${体检块(变量)}\n    `, "体检", [ ...环境体检(), ...变量 ? (0, 
       ___WEBPACK_IMPORTED_MODULE_40__["体检"])(变量) : [] ].some(项 => 项.级别 === "问题"))}${分节("排错", "", `\n    <div class="xp-码">${调度 ? `上次组装提示词：${文本(调度.时间)}，读第 ${文本(调度.变量楼层)} 楼，${文本(调度.路线)} / ${文本(调度.阶段)} / ${文本(调度.文风)}\n启用的条目（${调度.启用.length}）：${文本(调度.启用.join("、") || "无")}` : "这次打开酒馆后还没有组装过提示词。"}\n下一次回复要告诉 AI 的改动（${待发通知.length}）：${文本(待发通知.join("；").replaceAll(___WEBPACK_IMPORTED_MODULE_40__["请求前缀"], "（要处理）") || "无")}\n${文本((0, 
       ___WEBPACK_IMPORTED_MODULE_0__["版本信息文字"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读加载信息"])()))}</div>\n    ${请求日志块()}`, "排错")}`;
     }
@@ -30818,6 +30890,14 @@ var __webpack_modules__ = {
               } : {}
             });
           }
+
+         case "副本修正":
+          return 改({
+            类型: "副本修正",
+            栏: 属性("栏"),
+            键: 属性("键"),
+            内容: 取输入($钮.closest(".xp-编辑"), "修正内容")
+          });
 
          case "删维护":
           {
@@ -35019,6 +35099,48 @@ let __webpack_exports__ = {};
         }
       } else if (编号 && !(0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架原样"])(编号) && (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(编号)) {
         await 写(___WEBPACK_IMPORTED_MODULE_11__["写入骨架"])(编号, (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(编号));
+      }
+      if (数据.系统?.路线 === "考官" && 编号) {
+        const 骨 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(编号);
+        const 这楼 = Mvu.getMvuData({
+          type: "message",
+          message_id: 楼层
+        });
+        const 副 = 这楼?.stat_data?.考官副本;
+        if (骨 && _.isPlainObject(副)) {
+          const 规 = _.isPlainObject(副.规则设计) ? 副.规则设计 : {};
+          const 隐空 = !_.isPlainObject(规.隐层规则) || Object.keys(规.隐层规则).length === 0;
+          const 通空 = !String(规.底层通关条件 ?? "").trim();
+          const 隐文 = (0, ___WEBPACK_IMPORTED_MODULE_3__["骨架栏"])(骨, "隐层规则").trim();
+          const 通文 = (0, ___WEBPACK_IMPORTED_MODULE_3__["骨架栏"])(骨, "通关条件").split("\n")[0].trim();
+          const 拆 = 文 => Object.fromEntries(文.split(/\s*(?:^|[；;\n])\s*\d+[.、．)）]\s*|\s+\d+[.、．]\s+/).map(一 => 一.replace(/[；;。]\s*$/, "").trim()).filter(一 => 一 && !/^无$/.test(一)).map((一, 序) => [ String(序 + 1), 一 ]));
+          const 新隐 = 隐空 && 隐文 && !/^无$/.test(隐文) ? 拆(隐文) : null;
+          const 新通 = 通空 && 通文 && !/^无$/.test(通文) ? 通文 : "";
+          if (新隐 && Object.keys(新隐).length || 新通) {
+            const 新 = _.cloneDeep(这楼);
+            const 规2 = {
+              ...规,
+              ...新隐 && Object.keys(新隐).length ? {
+                隐层规则: 新隐
+              } : {},
+              ...新通 ? {
+                底层通关条件: 新通
+              } : {}
+            };
+            _.set(新, "stat_data.考官副本.规则设计", 规2);
+            const 检 = _schema__WEBPACK_IMPORTED_MODULE_2__.Schema.safeParse(新.stat_data);
+            if (检.success) {
+              await 写(Mvu.replaceMvuData)({
+                ...新,
+                stat_data: 检.data
+              }, {
+                type: "message",
+                message_id: 楼层
+              });
+              console.info(`[洗牌核心] 考官副本的规则设计从骨架补上了: ${[ 新隐 ? `隐层 ${Object.keys(新隐).length} 条` : "", 新通 ? "通关条件" : "" ].filter(Boolean).join("、")}`);
+            }
+          }
+        }
       }
       const 补充 = (0, ___WEBPACK_IMPORTED_MODULE_3__["解析骨架补充"])(正文);
       if (补充 && 编号) {
