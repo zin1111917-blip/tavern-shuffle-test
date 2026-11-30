@@ -293,7 +293,24 @@ var __webpack_modules__ = {
         花色: 宽松枚举(花色列表, 花色符号).prefault("黑桃"),
         点数: 副本点数.prefault(2),
         模板名: zod__WEBPACK_IMPORTED_MODULE_0__.z.string().prefault(""),
-        状态: 宽松枚举([ "准备中", "运行中", "已结算" ]).prefault("准备中"),
+        状态: 宽松枚举([ "准备中", "运行中", "已结算" ], {
+          进行中: "运行中",
+          进行: "运行中",
+          开始: "运行中",
+          开启: "运行中",
+          直播中: "运行中",
+          主持中: "运行中",
+          运行: "运行中",
+          未开始: "准备中",
+          待开始: "准备中",
+          准备: "准备中",
+          筹备中: "准备中",
+          已结束: "已结算",
+          结束: "已结算",
+          结算中: "已结算",
+          结算: "已结算",
+          完成: "已结算"
+        }).catch("运行中").prefault("准备中"),
         场景维护费: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().prefault(0),
         违规: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().prefault(0),
         时间比例: 宽松文本.prefault("1:1"),
@@ -5056,10 +5073,10 @@ var __webpack_modules__ = {
         发生: [ 副本.状态 ? `状态：${副本.状态}，副本内 ${副本.副本内时间 ?? ""}（已运行 ${副本.已运行时长 ?? ""}）；存活 ${副本.存活人数 ?? 0} / 初始 ${副本.初始人数 ?? 0}` : "", ...阵营记录.slice(-6).map(条 => `第 ${条.楼层} 楼阵营：${条.内容}`), ...记录 ].filter(Boolean)
       };
     }
-    function 副本升级任务(原, 现状, 要求 = "") {
+    function 副本升级任务(原, 现状, 要求 = "", 养成 = "") {
       const 条 = (名, 项们) => 项们.length ? `${名}：\n${项们.map(项 => `- ${项}`).join("\n")}` : "";
       return (0, ___WEBPACK_IMPORTED_MODULE_2__["去空行"])([ `任务：考官「${现状.玩家名}」要在自己的副本「${原.编号}」（${原.花色}${原.点数}）上做一次升级。${(0, 
-      ___WEBPACK_IMPORTED_MODULE_2__["时间线"])(现状)}`, "- 原样保留：原来的规则（已公布的和隐层的）、场景、通关条件、路线、彩蛋、阵营表，以及下面“已经发生的”。", "- 往上加两三处：新的机制、新的阶段或新的隐层规则，和原副本咬合，致死方式照这个花色的口径。", 要求.trim() ? `- 考官的要求（照办）：${要求.trim()}` : "", "<原副本>", 条("表层规则", 原.表层), 条("隐层规则", 原.隐层), 原.通关 ? `通关条件：${原.通关}` : "", `<副本骨架>\n${原.骨架}\n</副本骨架>`, "</原副本>", 原.发生.length ? `<已经发生的>\n${原.发生.join("\n")}\n</已经发生的>` : "", "", "输出格式：只输出下面两块。<升级说明> 每行一条这次新加的东西，把规则本身写清楚。<副本设计> 里的骨架是完整的新版：原有内容照抄，新加的写进对应的栏目。", "<升级说明>", "（每行一条：新机制 / 新阶段 / 新隐层规则）", "</升级说明>", `<副本设计 名="（原名，可以加个后缀）" 花色="${原.花色 || "（黑桃/红心/梅花/方块）"}" 点数="${原.点数 || "（2～10）"}">`, "简介:", "（玩家进场能看到的：场景、开场情形、表层规则；新阶段到时才公布的不写）", "<副本骨架>", "（照原骨架的栏目写全）", "</副本骨架>", "</副本设计>" ]);
+      ___WEBPACK_IMPORTED_MODULE_2__["时间线"])(现状)}`, "- 原样保留：原来的规则（已公布的和隐层的）、场景、通关条件、路线、彩蛋、阵营表，以及下面“已经发生的”。", "- 往上加两三处：新的机制、新的阶段或新的隐层规则，和原副本咬合，致死方式照这个花色的口径。", 养成 ? `- 考官现在的副本养成：${养成}。新加的东西放在这么大的场地里（区域数不超过这个），玩家人数不超过收容上限，考官干预只用已解锁的权限。` : "", 要求.trim() ? `- 考官的要求（照办）：${要求.trim()}` : "", "<原副本>", 条("表层规则", 原.表层), 条("隐层规则", 原.隐层), 原.通关 ? `通关条件：${原.通关}` : "", `<副本骨架>\n${原.骨架}\n</副本骨架>`, "</原副本>", 原.发生.length ? `<已经发生的>\n${原.发生.join("\n")}\n</已经发生的>` : "", "", "输出格式：只输出下面两块。<升级说明> 每行一条这次新加的东西，把规则本身写清楚。<副本设计> 里的骨架是完整的新版：原有内容照抄，新加的写进对应的栏目。", "<升级说明>", "（每行一条：新机制 / 新阶段 / 新隐层规则）", "</升级说明>", `<副本设计 名="（原名，可以加个后缀）" 花色="${原.花色 || "（黑桃/红心/梅花/方块）"}" 点数="${原.点数 || "（2～10）"}">`, "简介:", "（玩家进场能看到的：场景、开场情形、表层规则；新阶段到时才公布的不写）", "<副本骨架>", "（照原骨架的栏目写全）", "</副本骨架>", "</副本设计>" ]);
     }
     function 解析副本升级(回复, 原, 路线, 号) {
       const 设计 = 解析副本设计(回复, {
@@ -9204,11 +9221,12 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./改动 */ "./src/洗牌/脚本/核心/改动.ts");
     var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./档位 */ "./src/洗牌/脚本/核心/档位.ts");
     var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./组织 */ "./src/洗牌/脚本/核心/组织.ts");
-    var ___WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./论坛 */ "./src/洗牌/脚本/核心/论坛.ts");
-    var ___WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./请求日志 */ "./src/洗牌/脚本/核心/请求日志.ts");
-    var ___WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./黑市 */ "./src/洗牌/脚本/核心/黑市.ts");
-    var zod__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! zod */ "zod");
-    var zod__WEBPACK_IMPORTED_MODULE_14___default = __webpack_require__.n(zod__WEBPACK_IMPORTED_MODULE_14__);
+    var ___WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./考官养成 */ "./src/洗牌/脚本/核心/考官养成.ts");
+    var ___WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./论坛 */ "./src/洗牌/脚本/核心/论坛.ts");
+    var ___WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./请求日志 */ "./src/洗牌/脚本/核心/请求日志.ts");
+    var ___WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./黑市 */ "./src/洗牌/脚本/核心/黑市.ts");
+    var zod__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! zod */ "zod");
+    var zod__WEBPACK_IMPORTED_MODULE_15___default = __webpack_require__.n(zod__WEBPACK_IMPORTED_MODULE_15__);
     const 队列 = [];
     let 下一个号 = 1;
     const 订阅者 = new Set;
@@ -9490,7 +9508,7 @@ var __webpack_modules__ = {
       const 接口 = (0, ___WEBPACK_IMPORTED_MODULE_9__["接口参数"])(配置);
       console.info(`[洗牌工坊] ${选项.名称}: ${档名}档（${配置.方式}）, 设定 ${设定.length} 字, 任务 ${选项.任务.length} 字, 预设条目 ${预设条目.length} 条` + (带历史 ? `, 带最近 ${选项.最近正文} 条正文` : ""));
       const 发出 = [ (0, ___WEBPACK_IMPORTED_MODULE_7__["系统说明"])(), 设定, 选项.任务, ...预设条目.map(项 => String(项.content ?? "")) ].join("").length;
-      const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_12__["记一次请求"])({
+      const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_13__["记一次请求"])({
         名称: 选项.名称,
         档: 档名,
         方式: 配置.方式,
@@ -9648,12 +9666,12 @@ var __webpack_modules__ = {
       const 回复 = await 工坊请求({
         名称: `刷新「${板块名}」`,
         条目: ___WEBPACK_IMPORTED_MODULE_7__["设定条目"].论坛,
-        任务: (0, ___WEBPACK_IMPORTED_MODULE_7__["论坛任务"])(板块名, (0, ___WEBPACK_IMPORTED_MODULE_11__["板块生态"])(板块名), 现状自(变量), 此刻, 5),
+        任务: (0, ___WEBPACK_IMPORTED_MODULE_7__["论坛任务"])(板块名, (0, ___WEBPACK_IMPORTED_MODULE_12__["板块生态"])(板块名), 现状自(变量), 此刻, 5),
         活,
         用途: "论坛",
         最近正文: 3
       });
-      const 帖 = (0, ___WEBPACK_IMPORTED_MODULE_11__["解析帖子"])(回复, 板块名, Number(变量?.世界?.当前洗牌轮次) || 1, String(变量?.世界?.现实时间 ?? ""));
+      const 帖 = (0, ___WEBPACK_IMPORTED_MODULE_12__["解析帖子"])(回复, 板块名, Number(变量?.世界?.当前洗牌轮次) || 1, String(变量?.世界?.现实时间 ?? ""));
       if (帖.length === 0) throw new Error("模型没有按格式写出帖子。可以再刷新一次。");
       return 帖.map(项 => ({
         ...项,
@@ -9679,7 +9697,8 @@ var __webpack_modules__ = {
       const 回复 = await 工坊请求({
         名称: `升级副本「${原.编号}」`,
         条目: [ "世界观", "副本体系", "副本入口", "副本运行", "副本生成与场景库", "花色副本特色_通用" ],
-        任务: (0, ___WEBPACK_IMPORTED_MODULE_3__["副本升级任务"])(原, 现状, 要求),
+        任务: (0, ___WEBPACK_IMPORTED_MODULE_3__["副本升级任务"])(原, 现状, 要求, (0, ___WEBPACK_IMPORTED_MODULE_11__["养成现状"])((0, 
+        ___WEBPACK_IMPORTED_MODULE_11__["读等级"])(变量?.考官), (0, ___WEBPACK_IMPORTED_MODULE_11__["读价目"])(变量?.系统?._养成价目))),
         最近正文: 在跑 ? 3 : 0,
         活,
         用途: "副本"
@@ -9762,13 +9781,13 @@ var __webpack_modules__ = {
     async function 逛地摊(变量, 活) {
       const 回复 = await 工坊请求({
         名称: "逛一圈地摊",
-        条目: ___WEBPACK_IMPORTED_MODULE_13__["黑市条目"],
-        任务: (0, ___WEBPACK_IMPORTED_MODULE_13__["地摊任务"])(现状自(变量), 玩家简介(变量), (0, ___WEBPACK_IMPORTED_MODULE_13__["认识的人们"])(变量)),
+        条目: ___WEBPACK_IMPORTED_MODULE_14__["黑市条目"],
+        任务: (0, ___WEBPACK_IMPORTED_MODULE_14__["地摊任务"])(现状自(变量), 玩家简介(变量), (0, ___WEBPACK_IMPORTED_MODULE_14__["认识的人们"])(变量)),
         活,
         用途: "黑市"
       });
       const 现状 = 现状自(变量);
-      const 摊 = (0, ___WEBPACK_IMPORTED_MODULE_13__["夹地摊"])((0, ___WEBPACK_IMPORTED_MODULE_13__["解析地摊"])(回复), {
+      const 摊 = (0, ___WEBPACK_IMPORTED_MODULE_14__["夹地摊"])((0, ___WEBPACK_IMPORTED_MODULE_14__["解析地摊"])(回复), {
         轮次: 现状.轮次,
         难度: 现状.难度 ?? "普通"
       });
@@ -9778,28 +9797,28 @@ var __webpack_modules__ = {
     async function 讲价(变量, 摊, 货, 出价, 活) {
       const 回复 = await 工坊请求({
         名称: `和「${摊.摊主}」讲价`,
-        条目: ___WEBPACK_IMPORTED_MODULE_13__["黑市条目"],
-        任务: (0, ___WEBPACK_IMPORTED_MODULE_13__["讲价任务"])(现状自(变量), 摊, 货, 出价),
+        条目: ___WEBPACK_IMPORTED_MODULE_14__["黑市条目"],
+        任务: (0, ___WEBPACK_IMPORTED_MODULE_14__["讲价任务"])(现状自(变量), 摊, 货, 出价),
         活,
         用途: "黑市"
       });
-      const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_13__["解析讲价"])(回复, 出价);
+      const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_14__["解析讲价"])(回复, 出价);
       if (!结果) throw new Error("模型没有按格式回应。可以再讲一次。");
       return 结果.价 === null ? 结果 : {
         ...结果,
-        价: (0, ___WEBPACK_IMPORTED_MODULE_13__["夹还价"])(结果.价, 出价, 货.价格)
+        价: (0, ___WEBPACK_IMPORTED_MODULE_14__["夹还价"])(结果.价, 出价, 货.价格)
       };
     }
     async function 问收购(变量, 物品名, 物, 活, 估价 = 0) {
       const 回复 = await 工坊请求({
         名称: `问问谁收「${物品名}」`,
-        条目: ___WEBPACK_IMPORTED_MODULE_13__["黑市条目"],
-        任务: (0, ___WEBPACK_IMPORTED_MODULE_13__["收购任务"])(现状自(变量), 物品名, 物),
+        条目: ___WEBPACK_IMPORTED_MODULE_14__["黑市条目"],
+        任务: (0, ___WEBPACK_IMPORTED_MODULE_14__["收购任务"])(现状自(变量), 物品名, 物),
         活,
         用途: "黑市"
       });
       const 现状 = 现状自(变量);
-      const 报价 = (0, ___WEBPACK_IMPORTED_MODULE_13__["夹收购"])((0, ___WEBPACK_IMPORTED_MODULE_13__["解析收购"])(回复), 物, Number(物?.价值) || 估价, {
+      const 报价 = (0, ___WEBPACK_IMPORTED_MODULE_14__["夹收购"])((0, ___WEBPACK_IMPORTED_MODULE_14__["解析收购"])(回复), 物, Number(物?.价值) || 估价, {
         轮次: 现状.轮次,
         难度: 现状.难度 ?? "普通"
       });
@@ -9809,20 +9828,20 @@ var __webpack_modules__ = {
     async function 系统估价(变量, 物品们, 活) {
       const 回复 = await 工坊请求({
         名称: "给背包估价",
-        条目: ___WEBPACK_IMPORTED_MODULE_13__["黑市条目"],
-        任务: (0, ___WEBPACK_IMPORTED_MODULE_13__["估价任务"])(现状自(变量), 物品们),
+        条目: ___WEBPACK_IMPORTED_MODULE_14__["黑市条目"],
+        任务: (0, ___WEBPACK_IMPORTED_MODULE_14__["估价任务"])(现状自(变量), 物品们),
         活,
         用途: "估价"
       });
-      const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_13__["解析估价"])(回复, 物品们.map(([名]) => 名));
+      const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_14__["解析估价"])(回复, 物品们.map(([名]) => 名));
       if (Object.keys(结果).length === 0) throw new Error("模型没有按格式给出估价。可以再试一次。");
       return 结果;
     }
     async function 刷新行情(变量, 状态, 活) {
       return 工坊请求({
         名称: "刷新黑市行情",
-        条目: ___WEBPACK_IMPORTED_MODULE_13__["黑市条目"],
-        任务: (0, ___WEBPACK_IMPORTED_MODULE_13__["行情任务"])(现状自(变量), 状态, (0, ___WEBPACK_IMPORTED_MODULE_13__["认识的人们"])(变量), String(变量?.玩家?.姓名 ?? "玩家")),
+        条目: ___WEBPACK_IMPORTED_MODULE_14__["黑市条目"],
+        任务: (0, ___WEBPACK_IMPORTED_MODULE_14__["行情任务"])(现状自(变量), 状态, (0, ___WEBPACK_IMPORTED_MODULE_14__["认识的人们"])(变量), String(变量?.玩家?.姓名 ?? "玩家")),
         活,
         用途: "黑市"
       });
@@ -9846,7 +9865,7 @@ var __webpack_modules__ = {
       const 新变量 = await Mvu.parseMessage(块, _.cloneDeep(回合前));
       if (!新变量 || !_.isPlainObject(新变量.stat_data)) throw new Error("改动单里没有能生效的改动，这一回合的变量没有动。");
       const 检查 = _schema__WEBPACK_IMPORTED_MODULE_0__.Schema.safeParse(新变量.stat_data);
-      if (!检查.success) throw new Error(`核算结果没通过变量检查，没有保存：\n${zod__WEBPACK_IMPORTED_MODULE_14__.z.prettifyError(检查.error)}`);
+      if (!检查.success) throw new Error(`核算结果没通过变量检查，没有保存：\n${zod__WEBPACK_IMPORTED_MODULE_15__.z.prettifyError(检查.error)}`);
       const 原变量 = Mvu.getMvuData({
         type: "message",
         message_id: 楼层
