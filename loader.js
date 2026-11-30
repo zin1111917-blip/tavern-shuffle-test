@@ -75,8 +75,24 @@
     }
   };
 
-  // 最新是哪一版: 先读公开仓库里的版本号 (走 jsDelivr, 不用翻墙), 读不到再问 GitHub
-  let 版 = ((await 抢(`/gh/${仓}@main/version.txt`, 6, 字 => /^[\w.-]{1,64}$/.test(字.trim()), true))?.字 ?? '').trim();
+  // 最新是哪一版 (都不用翻墙的先试):
+  // 1. jsDelivr 的标签列表 (每次发布打一个 v日期-序号 的标签, 最多晚 5 分钟);
+  // 2. 公开仓库里的 version.txt (走 jsDelivr 的 @main, 有时会晚几个小时);
+  // 3. 问 GitHub; 4. 都不行就用这台设备上存的.
+  let 版 = '';
+  try {
+    const 回 = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${仓}`, { cache: 'no-store', signal: AbortSignal.timeout?.(6000) });
+    const 号们 = 回.ok ? ((await 回.json()).versions ?? []).map(一 => String(一?.version ?? '')).filter(号 => /^\d{8}-\d+$/.test(号)) : [];
+    号们.sort((甲, 乙) => {
+      const [甲日, 甲序] = 甲.split('-').map(Number);
+      const [乙日, 乙序] = 乙.split('-').map(Number);
+      return 乙日 - 甲日 || 乙序 - 甲序;
+    });
+    if (号们[0]) 版 = `v${号们[0]}`;
+  } catch {
+    // 换下一种查法
+  }
+  if (!版) 版 = ((await 抢(`/gh/${仓}@main/version.txt`, 6, 字 => /^[\w.-]{1,64}$/.test(字.trim()), true))?.字 ?? '').trim();
   if (!版) {
     try {
       const 回 = await fetch(`https://api.github.com/repos/${仓}/commits/main`, { cache: 'no-store', signal: AbortSignal.timeout?.(4000) });
