@@ -11838,8 +11838,9 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./副本 */ "./src/洗牌/脚本/核心/副本.ts");
     var ___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./登场规则 */ "./src/洗牌/脚本/核心/登场规则.ts");
     var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./世界人口 */ "./src/洗牌/脚本/核心/世界人口.ts");
-    var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./开局前 */ "./src/洗牌/脚本/核心/开局前.ts");
-    var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./人物此刻 */ "./src/洗牌/脚本/核心/人物此刻.ts");
+    var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./点数骰 */ "./src/洗牌/脚本/核心/点数骰.ts");
+    var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./开局前 */ "./src/洗牌/脚本/核心/开局前.ts");
+    var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./人物此刻 */ "./src/洗牌/脚本/核心/人物此刻.ts");
     function 散(文字) {
       let 和 = 0;
       for (const 字 of 文字) 和 = 和 * 31 + 字.codePointAt(0) >>> 0;
@@ -11885,18 +11886,32 @@ var __webpack_modules__ = {
       地狱: 2.5
     };
     function 身家下限(身份, 名, 轮次, 档位) {
-      const 基 = (0, ___WEBPACK_IMPORTED_MODULE_5__["药费基准"])(身份);
+      const 基 = (0, ___WEBPACK_IMPORTED_MODULE_6__["药费基准"])(身份);
       if (!基) return 0;
       return Math.round((0, ___WEBPACK_IMPORTED_MODULE_0__["开销价"])(基, 轮次, 档位) * (身家药费倍数[档位] ?? 4) * (1 + 散(`${名}|身家`) * .5) / 1e3) * 1e3;
     }
     function 校正玩家榜(状态, 档位) {
-      const 榜 = 状态.玩家榜.map(项 => 项.是你 || 项.真名 ? 项 : {
+      const 没人觉醒 = (0, ___WEBPACK_IMPORTED_MODULE_3__["阶级分布"])(状态.轮次).未觉醒 >= 100;
+      const 榜 = 状态.玩家榜.map(项 => 没人觉醒 && !项.是你 ? {
+        ...项,
+        身份: 项.身份.replace(/[一二三]阶|空白牌/g, "未觉醒")
+      } : 项).map(项 => 项.是你 || 项.真名 ? 项 : {
         ...项,
         数值: Math.max(项.数值, 身家下限(项.身份, 项.名, 状态.轮次, 档位))
       }).sort((甲, 乙) => 乙.数值 - 甲.数值);
+      const 最高 = (0, ___WEBPACK_IMPORTED_MODULE_4__["最高考官点数"])(状态.轮次);
+      const 压点 = 字 => 字.replace(/(\d+)(?=\s*(?:点|考官|$|[（(·]))/g, 数 => String(Math.min(Number(数), 最高)));
+      const 考官榜 = 状态.考官榜.map(项 => 项.是你 ? 项 : {
+        ...项,
+        身份: 压点(项.身份),
+        ...项.真名 ? {} : {
+          名: 压点(项.名)
+        }
+      });
       return {
         ...状态,
-        玩家榜: 榜
+        玩家榜: 榜,
+        考官榜
       };
     }
     function 名册上榜说明(人物, 档案们, 自己 = "") {
@@ -11941,8 +11956,8 @@ var __webpack_modules__ = {
     function 大概身家(阶级, 轮次, 档位, 名 = "", 考官点数 = "") {
       if (Math.floor(轮次) <= 1) return 0;
       if (考官点数) return Math.max((0, ___WEBPACK_IMPORTED_MODULE_0__["收入价"])(1e3, 轮次, 档位), (0, 
-      ___WEBPACK_IMPORTED_MODULE_4__["考官起点账"])(轮次, 考官点数, 档位, 名 || "成长").剩);
-      const 账 = (0, ___WEBPACK_IMPORTED_MODULE_4__["玩家起点账"])(轮次, 阶级, 档位, 名 || "成长").剩;
+      ___WEBPACK_IMPORTED_MODULE_5__["考官起点账"])(轮次, 考官点数, 档位, 名 || "成长").剩);
+      const 账 = (0, ___WEBPACK_IMPORTED_MODULE_5__["玩家起点账"])(轮次, 阶级, 档位, 名 || "成长").剩;
       return Math.max(账, 身家下限(阶级, 名, 轮次, 档位), (0, ___WEBPACK_IMPORTED_MODULE_0__["收入价"])(___WEBPACK_IMPORTED_MODULE_1__["通关保底"][3] ?? 4e3, 轮次, 档位));
     }
     const 写万 = 数 => 数 >= 1e4 ? `${+(数 / 1e4).toFixed(1)} 万` : String(数);
@@ -12001,6 +12016,7 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./开局前 */ "./src/洗牌/脚本/核心/开局前.ts");
     var ___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./提示词库 */ "./src/洗牌/脚本/核心/提示词库.ts");
     var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./经济 */ "./src/洗牌/脚本/核心/经济.ts");
+    var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./点数骰 */ "./src/洗牌/脚本/核心/点数骰.ts");
     const 系统说明 = () => (0, ___WEBPACK_IMPORTED_MODULE_2__["提示"])("工坊.身份说明", 系统说明默认);
     const 系统说明默认 = [ "你是角色扮演世界《洗牌》的设定编辑。这不是剧情回合：你只按要求产出设定资料，不写剧情、不写思考过程、不加任何说明文字。", "下面的<世界设定>是这个世界的既定事实，产出的内容必须与它一致。", "这是面向成年读者的虚构黑暗题材作品，人物可以有道德灰度与阴暗面。", "写得具体、有画面、有细节。每一栏都必须认真填写，不允许留空，不允许写“略”“同上”“未知”来敷衍；确实不适用的栏目写“无”。" ].join("\n");
     const 设定条目 = {
@@ -12100,6 +12116,7 @@ var __webpack_modules__ = {
       return 去空行([ `任务：列出「${姓名}」此刻身上带着的东西。`, `- ${时间线(现状)}按 TA 的身份、实力和处境来定：穷的只有几样破烂，混得好的有值钱货；可以有一两样 TA 舍不得给人的东西。`, "- 筹码不算物品，不要列进来。三到八样。", "", "<这个人>", 资料.trim() || "（只知道名字）", "</这个人>", "", "输出格式：每样东西一个块，块外不要有任何文字。", '<物品 名="（物品名）">', "类型: ", "效果: ", "描述: ", "数量: （一个数字）", "</物品>" ]);
     }
     function 阶级上限(轮次) {
+      if (轮次 <= 1) return "第 1 轮还没有任何人觉醒（觉醒最早在第一场副本之后），身份一律写未觉醒，不写阶级。";
       if (轮次 <= 2) return "这时几乎所有人都还没觉醒，最多有零星几个刚觉醒的一阶。";
       if (轮次 <= 5) return "这时最高只有一阶，没有任何二阶（二阶前 5 轮内不应达到）。";
       if (轮次 <= 7) return "这时一阶是主流，二阶极少。";
@@ -12112,7 +12129,8 @@ var __webpack_modules__ = {
     }
     function 排行任务(榜名, 榜说明, 现状, 数量, 已用名字 = [], 上一期, 额外 = "") {
       const 组织榜 = 榜名 === "组织榜";
-      return 去空行([ `任务：写出第 ${现状.轮次} 轮公布的「${榜名}」前 ${数量} 名（${榜说明}）。`, `- ${时间线(现状)}${组织榜 ? "" : 阶级上限(现状.轮次)}`, `- 数值要合乎这个时间点的经济水平。${(0, 
+      return 去空行([ `任务：写出第 ${现状.轮次} 轮公布的「${榜名}」前 ${数量} 名（${榜说明}）。`, `- ${时间线(现状)}${组织榜 ? "" : 阶级上限(现状.轮次)}`, 榜名 === "考官榜" ? `- 这一轮考官最高只有 ${(0, 
+      ___WEBPACK_IMPORTED_MODULE_4__["最高考官点数"])(现状.轮次)} 点，身份里的点数只能在 2～${(0, ___WEBPACK_IMPORTED_MODULE_4__["最高考官点数"])(现状.轮次)} 之间。数值是累计收入：每结算一场副本才加一次，第 ${现状.轮次} 轮的考官最多结算过 ${Math.max(0, 现状.轮次 - 1)} 场。` : "", `- 数值要合乎这个时间点的经济水平。${(0, 
       ___WEBPACK_IMPORTED_MODULE_3__["物价参考"])(现状.轮次, 现状.难度 ?? "普通", 现状.路线)}`, 组织榜 ? "- 上榜的是组织：原卡的势力只在它出现的轮次之后才上榜；也可以有各国新冒出来的组织。数值是总资产，从高到低。" : `- 第 ${现状.轮次} 轮时个人榜首大约在 ${榜首参考(现状.轮次).toLocaleString("en-US")} 的两三倍以内（按上面的物价水平换算），往下依次递减。上榜的人来自各个国家（用甲国、乙国这样的代号）、各种花色，有组织的也有散人；数值从高到低。`, 额外 ? `- ${额外}` : "", 已用名字.length > 0 ? `- 另一个榜上已经有这些人，不要重名：${已用名字.join("、")}。` : "", 上一期 && 上一期.榜.length > 0 ? [ `- 下面是第 ${上一期.轮次} 轮公布的这个榜。这一次要在它的基础上变化，不许凭空另写一份：按${现状.轮次 > 上一期.轮次 ? `过去的 ${现状.轮次 - 上一期.轮次} 轮` : "这段时间"}里可能发生的事，让有人往上冲、有人被挤下去、死了的除名、新人冲进来；数值随时间变化；每人的传闻也跟着更新（比如谁被谁挤了下去）。还在榜上的人身份要和上一期连得上。`, ...上一期.榜.map((项, 序) => `  第 ${序 + 1}：${项.名}｜${项.身份}｜${项.数值}｜${项.一句话}`) ].join("\n") : "", "", `输出格式：输出 ${数量} 个下面这样的块，块外不要有任何文字。`, 组织榜 ? '<上榜 名="（组织名）">' : '<上榜 名="（代号：清算所公布用的名号，真名不上榜）">', 组织榜 ? "身份: （首领、人数、定位，一句话）" : "身份: （阶级和花色，或考官的花色点数；可带所属组织，但棱镜、翻牌者这类不公开身份的组织不写）", "数值: （一个数字）", "一句话: （这个人的传闻，一句）", "</上榜>" ]);
     }
     function 公告说明(板块名) {
@@ -15608,8 +15626,25 @@ var __webpack_modules__ = {
       for (const [倍, 率] of 表) if ((落 -= 率) < 0) return 倍;
       return 表[0][0];
     };
-    function 打赏基准(点数, 轮次, 难度) {
-      return Math.max(10, (0, ___WEBPACK_IMPORTED_MODULE_1__["收入价"])((___WEBPACK_IMPORTED_MODULE_2__["通关保底"][Math.min(10, Math.max(2, Math.round(点数) || 2))] ?? 2e3) / 20, 轮次, 难度));
+    const 打赏难度 = {
+      简单: .8,
+      普通: 1,
+      困难: 1.3,
+      地狱: 1.6
+    };
+    const 打赏阶段 = {
+      锚定: .7,
+      探索: 1,
+      激化: 1.5,
+      终局: 2,
+      结算: 1
+    };
+    function 打赏基准(点数, 轮次, 难度, 阶段 = "", 实时人气) {
+      const 点 = Math.min(10, Math.max(2, Math.round(点数) || 2));
+      const 平均 = 点 * 15e4;
+      const 精彩 = 实时人气 === undefined ? 1 : Math.min(2, Math.max(.6, Math.sqrt(Math.max(1, 实时人气) / 平均)));
+      const 基 = (___WEBPACK_IMPORTED_MODULE_2__["通关保底"][点] ?? 2e3) / 8 * (0, ___WEBPACK_IMPORTED_MODULE_1__["通胀系数"])(轮次, 难度) * (打赏难度[难度] ?? 1) * (打赏阶段[阶段] ?? 1) * 精彩;
+      return Math.max(10, Math.round(基 / 10) * 10);
     }
     function 掷直播(输入) {
       const 随 = 键 => (0, ___WEBPACK_IMPORTED_MODULE_0__["伪随机"])(`${输入.种子}|直播|${键}|${输入.楼层}|${输入.重掷}`);
@@ -15620,7 +15655,7 @@ var __webpack_modules__ = {
       };
       if (!输入.对象们.length) return 结果;
       const 人气 = Math.min(30, Math.max(0, 输入.在线观众) / 1e3 * 3);
-      const 基 = 打赏基准(输入.点数, 输入.轮次, 输入.难度);
+      const 基 = 打赏基准(输入.点数, 输入.轮次, 输入.难度, 输入.阶段, 输入.实时人气);
       const 对象们 = 输入.路线 === "玩家" && 输入.对象们.length === 1 ? [ ...输入.对象们, "同场的另一个玩家" ] : 输入.对象们;
       const 挑对象 = 键 => {
         const 权 = 对象们.map((_名, 序) => 输入.路线 === "玩家" && 序 === 0 ? 2 : 1);
@@ -17568,8 +17603,10 @@ var __webpack_modules__ = {
       考绩分项: () => 考绩分项,
       考绩指示: () => 考绩指示,
       读主持人数: () => 读主持人数,
+      读分钟: () => 读分钟,
       还差考绩: () => 还差考绩,
-      连续低分: () => 连续低分
+      连续低分: () => 连续低分,
+      频道排名: () => 频道排名
     });
     const 晋升考绩 = {
       3: 60,
@@ -17684,6 +17721,32 @@ var __webpack_modules__ = {
         return `<本回合结算预估>这一场是 ${人} 名考官联合主持。如果这一回合结算：总池 ${账}，按出资平分，{{user}}分到 ${我的} 筹码；{{user}}自己的灰色收益（卖线索、对赌赢的）另加。结算时把分到的这份加上灰色收益，一次性 delta 进 /考官/筹码，累计收入同加；本场净收益只记{{user}}分到的那份。</本回合结算预估>`;
       }
       return `<本回合结算预估>如果这一回合结算：${账}；灰色收益（卖线索、对赌赢的）另加。结算时把这个数加上灰色收益，一次性 delta 进 /考官/筹码，累计收入同加。</本回合结算预估>`;
+    }
+    function 读分钟(值) {
+      if (typeof 值 === "number") return Number.isFinite(值) ? 值 : 0;
+      const 字 = String(值 ?? "");
+      const 时 = Number(字.match(/(\d+(?:\.\d+)?)\s*(?:小时|h)/i)?.[1] ?? 0);
+      const 分 = Number(字.match(/(\d+)\s*(?:分|min)/i)?.[1] ?? 0);
+      if (时 || 分) return 时 * 60 + 分;
+      const 纯 = Number(字.trim());
+      return Number.isFinite(纯) ? 纯 : 0;
+    }
+    function 正态累积(z) {
+      const t = 1 / (1 + .2316419 * Math.abs(z));
+      const d = .3989423 * Math.exp(-z * z / 2);
+      const p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    }
+    function 频道排名(实时人气, 点数, 进度, 频道数) {
+      const 点 = _.clamp(Math.round(点数) || 2, 2, 10);
+      const 平均 = 点 * 3e5 * _.clamp(进度, .1, 1);
+      const z = (Math.log(Math.max(1, 实时人气)) - Math.log(平均)) / 1;
+      const 前 = 1 - 正态累积(z);
+      const 总 = Math.max(1, Math.round(频道数));
+      const 名次 = Math.min(总, Math.max(1, Math.round(前 * 总) + 1));
+      if (名次 <= 100) return `第 ${名次} 名`;
+      if (前 > .95) return "排在末尾";
+      return `前 ${Math.max(1, Math.ceil(前 * 100))}%`;
     }
   },
   "./src/洗牌/脚本/核心/自带人物.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -25885,7 +25948,7 @@ var __webpack_modules__ = {
       };
       return `\n    <div class="xp-物-头 xp-标题行"><span class="xp-物-名">排行榜</span>${图标钮("刷新", "让三个榜整体重排一次、补新面孔（会调用三次模型）；平时开局后自动出榜，每次回复后自动同步", {
         动作: "刷新排行"
-      }, "", "刷新")}</div>\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_42__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span></div>` : ""}\n    ${世界概况块(变量)}\n    ${代号行}\n    ${排行 ? `<div class="xp-码">第 ${数字(排行.轮次)} 轮公布的榜${排行.轮次 !== 轮次 ? `（现在已经是第 ${轮次} 轮了）` : ""}。你自己的位置按你现在的真实数值算。</div>\n      <div class="xp-榜并排"><div class="xp-并排-列">${一榜("玩家榜")}</div><div class="xp-并排-列">${一榜("考官榜")}</div></div>\n      ${组织榜块(变量)}` : '<div class="xp-空">榜正在生成，下一次回复后就有（也可以点右上角刷新）。</div>'}\n    <div class="xp-提示">三个榜浮在每个人脑子里，玩家和考官都看得到。开局后自动出榜，每次回复后同步名册里的人；每进入新一轮，榜上的数值和名次会自动推进，有人死了就下榜；榜上人少了或隔了 3 轮，会在后台补新面孔。名字旁的魔杖：生成这个人的档案，生成好进“等你决定”，收下就进人物档案；已经有档案的直接点名字看。榜上写的都是代号，建出来的档案把代号记进别名、标上“还不知道真名”；前三名连代号也只露第一个字。组织榜和组织页的势力榜是同一份：按组织资料里的资产排，刷新榜时可能有新组织冒出来（带基础资料，你加入后会自动补全高层和职位）。提到“排行”“榜单”或新一轮公布新榜时，脚本把前五名告诉 AI；平时只告诉它你自己的名次和最近出现的人里谁上了榜。</div>`;
+      }, "", "刷新")}</div>\n    ${忙 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_42__["图标"].魔杖}<span>正在${文本(忙.名称)}…</span></div>` : ""}\n    ${世界概况块(变量)}\n    ${代号行}\n    ${轮次 < 2 ? '<div class="xp-空">第 1 轮还没有人结算过副本，排行榜从第 2 轮起公布（第一场副本结算之后）。</div>' : 排行 ? `<div class="xp-码">第 ${数字(排行.轮次)} 轮公布的榜${排行.轮次 !== 轮次 ? `（现在已经是第 ${轮次} 轮了）` : ""}。你自己的位置按你现在的真实数值算。</div>\n      <div class="xp-榜并排"><div class="xp-并排-列">${一榜("玩家榜")}</div><div class="xp-并排-列">${一榜("考官榜")}</div></div>\n      ${组织榜块(变量)}` : '<div class="xp-空">榜正在生成，下一次回复后就有（也可以点右上角刷新）。</div>'}\n    <div class="xp-提示">三个榜浮在每个人脑子里，玩家和考官都看得到。开局后自动出榜，每次回复后同步名册里的人；每进入新一轮，榜上的数值和名次会自动推进，有人死了就下榜；榜上人少了或隔了 3 轮，会在后台补新面孔。名字旁的魔杖：生成这个人的档案，生成好进“等你决定”，收下就进人物档案；已经有档案的直接点名字看。榜上写的都是代号，建出来的档案把代号记进别名、标上“还不知道真名”；前三名连代号也只露第一个字。组织榜和组织页的势力榜是同一份：按组织资料里的资产排，刷新榜时可能有新组织冒出来（带基础资料，你加入后会自动补全高层和职位）。提到“排行”“榜单”或新一轮公布新榜时，脚本把前五名告诉 AI；平时只告诉它你自己的名次和最近出现的人里谁上了榜。</div>`;
     }
     function 组织榜块(变量) {
       const 在 = 公会们(变量).filter(会 => !会.还没出现 && !会.覆灭).slice(0, 10);
@@ -28921,6 +28984,7 @@ var __webpack_modules__ = {
 
          case "刷新排行":
           if (!当前) return;
+          if ((Number(当前.变量.世界?.当前洗牌轮次) || 1) < 2) return 报错(new Error("第 1 轮还没有人结算过副本，排行榜从第 2 轮起公布。"));
           return 工坊("刷新排行榜", async 活 => {
             const 变 = 当前.变量;
             const 我 = String((变.系统?.路线 === "考官" ? 变.考官?.原名 : 变.玩家?.姓名) ?? "");
@@ -32526,8 +32590,20 @@ var __webpack_modules__ = {
           return 刷新();
         }
       };
+      let 按在遮罩 = false;
+      const 离面板远 = 事件 => {
+        const 板 = $遮罩.find(".xp-panel")[0]?.getBoundingClientRect();
+        if (!板) return true;
+        const 横 = Math.max(板.left - 事件.clientX, 0, 事件.clientX - 板.right);
+        const 竖 = Math.max(板.top - 事件.clientY, 0, 事件.clientY - 板.bottom);
+        return Math.max(横, 竖) > 24;
+      };
+      $遮罩.on("pointerdown", function(事件) {
+        按在遮罩 = 事件.target === this && 离面板远(事件);
+      });
       $遮罩.on("click", function(事件) {
-        if (事件.target === this) 关闭();
+        if (事件.target === this && 按在遮罩 && 离面板远(事件)) 关闭();
+        按在遮罩 = false;
       });
       let 拖 = null;
       const 设地图激活 = 开 => {
@@ -34476,7 +34552,9 @@ let __webpack_exports__ = {};
             红小丑: Number(数据.双王?.红小丑?.关注) || 0,
             黑小丑: Number(数据.双王?.黑小丑?.关注) || 0
           },
-          未结任务: 未结.length
+          未结任务: 未结.length,
+          阶段: 路线 === "考官" ? (0, ___WEBPACK_IMPORTED_MODULE_21__["考官副本阶段"])(数据.考官副本) : String(数据.玩家副本?.阶段 ?? ""),
+          实时人气: Number(数据.直播?.实时人气) || 0
         });
         附加.push((0, ___WEBPACK_IMPORTED_MODULE_35__["直播骰指示"])(骰, 路线 === "考官" ? "考官" : "玩家"));
         const 提醒 = (0, ___WEBPACK_IMPORTED_MODULE_35__["任务提醒"])(未结.map(项 => ({
@@ -34705,6 +34783,17 @@ let __webpack_exports__ = {};
         ___WEBPACK_IMPORTED_MODULE_11__["读取档案"])()[名]));
         if (说明) 附加.push(说明);
       }
+    }
+    {
+      const 话 = 最新玩家发言(变量楼层);
+      if (已开局 && /(赢|输|赚|亏|收了|付了|花了|拿到|得了|捡了|抢了|被抢|罚)[^。！？\n]{0,12}?\d[\d,.]*\s*(万|亿|千)?\s*(筹码|块)?/.test(话)) {
+        const 块 = 路线 === "考官" ? "考官" : "玩家";
+        附加.push(`<钱的进出>{{user}}这句话里说到了筹码的进出。照正文里这件事的结果，在这一回合用 delta 改 /${块}/筹码（赢、收、拿到为正，输、付、被抢为负；“万”“亿”换成数字）；要是正文里这件事没成（比如没赢、被拦下），就照没成写，不改。</钱的进出>`);
+      }
+    }
+    {
+      const 可攻略在场 = Object.entries(名册).filter(([, 短]) => 短?._可攻略 && 短.存活 !== false && (短.在场 || 短.组队));
+      if (可攻略在场.length) 附加.push(`<关系提醒>可攻略的人此刻在场：${可攻略在场.map(([名, 短]) => `${名}（好感 ${短.好感 ?? 0}，信任 ${短.信任 ?? 0}，爱意 ${短.爱意 ?? 0}）`).join("、")}。这一回合和{{user}}有互动的，按互动的分寸改 TA 的好感、信任、爱意（三项各按各的理由，平常一回合 ±1～5，大事 ±10 上下）；没有互动就不改。</关系提醒>`);
     }
     const 变量内容 = `<status_current_variables>\n${YAML.stringify((0, ___WEBPACK_IMPORTED_MODULE_5__["去掉脚本字段"])(数据)).trimEnd()}\n</status_current_variables>` + 附加.map(一段 => `\n${一段}`).join("");
     const 最近文本 = 读最近对话(变量楼层, 4);
@@ -35211,6 +35300,29 @@ let __webpack_exports__ = {};
           }
         }
       }
+      {
+        const 这楼 = Mvu.getMvuData({
+          type: "message",
+          message_id: 楼层
+        });
+        const 变 = 这楼?.stat_data;
+        const 副 = 变?.系统?.路线 === "考官" ? 变?.考官副本 : 变?.玩家副本;
+        if (变 && 变.世界?.当前阶段 === "副本中" && _.isPlainObject(变.直播) && _.isPlainObject(副)) {
+          const 时限 = (0, ___WEBPACK_IMPORTED_MODULE_51__["读分钟"])(副.时限);
+          const 进度 = 时限 > 0 ? (0, ___WEBPACK_IMPORTED_MODULE_51__["读分钟"])(副.已运行时长) / 时限 : .5;
+          const 轮 = Number(变.世界?.当前洗牌轮次) || 1;
+          const 排名 = (0, ___WEBPACK_IMPORTED_MODULE_51__["频道排名"])(Number(变.直播.实时人气) || 0, Number(副.点数) || 2, 进度, (0, 
+          ___WEBPACK_IMPORTED_MODULE_43__["在岗考官"])(轮) / 4 / 9);
+          if (排名 !== 变.直播.频道排名) {
+            const 新 = _.cloneDeep(这楼);
+            _.set(新, "stat_data.直播.频道排名", 排名);
+            await 写(Mvu.replaceMvuData)(新, {
+              type: "message",
+              message_id: 楼层
+            });
+          }
+        }
+      }
       const 补充 = (0, ___WEBPACK_IMPORTED_MODULE_3__["解析骨架补充"])(正文);
       if (补充 && 编号) {
         const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取骨架"])(编号);
@@ -35682,7 +35794,8 @@ let __webpack_exports__ = {};
         } else if (榜) {
           const 同 = (0, ___WEBPACK_IMPORTED_MODULE_42__["套名册筹码"])(榜, 数据.人物 ?? {}).状态;
           if (!_.isEqual(同, 榜)) await 写(___WEBPACK_IMPORTED_MODULE_11__["写入排行"])(同);
-        } else if ([ "玩家", "考官" ].includes(String(数据.系统?.路线)) && !(0, ___WEBPACK_IMPORTED_MODULE_19__["工坊队列"])().some(项 => 项.名称 === "排行榜首次公布")) {
+        } else if ([ "玩家", "考官" ].includes(String(数据.系统?.路线)) && (Number(数据.世界?.当前洗牌轮次) || 1) >= 2 && !(0, 
+        ___WEBPACK_IMPORTED_MODULE_19__["工坊队列"])().some(项 => 项.名称 === "排行榜首次公布")) {
           (0, ___WEBPACK_IMPORTED_MODULE_19__["排队"])("排行榜首次公布", async 活 => {
             const 我 = String((数据.系统?.路线 === "考官" ? 数据.考官?.原名 : 数据.玩家?.姓名) ?? "");
             const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_19__["生成排行"])(数据, null, 活, 已有组织名(数据), (0, 
