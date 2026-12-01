@@ -233,6 +233,15 @@ var __webpack_modules__ = {
       }).prefault({}),
       背包: 背包结构,
       _志愿: zod__WEBPACK_IMPORTED_MODULE_0__.z.enum([ "", "J", "Q", "K" ]).catch("").prefault(""),
+      _赌场: zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
+        净: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().catch(0).prefault(0),
+        峰: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().catch(0).prefault(0),
+        记过: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().catch(false).prefault(false)
+      }).catch({
+        净: 0,
+        峰: 0,
+        记过: false
+      }).prefault({}),
       _图纸: zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
         题材: zod__WEBPACK_IMPORTED_MODULE_0__.z.array(zod__WEBPACK_IMPORTED_MODULE_0__.z.string()).catch([]).prefault([]),
         模式: zod__WEBPACK_IMPORTED_MODULE_0__.z.array(zod__WEBPACK_IMPORTED_MODULE_0__.z.string()).catch([]).prefault([])
@@ -5415,6 +5424,7 @@ var __webpack_modules__ = {
       删了的自带键: () => 删了的自带键,
       删除未相识: () => 删除未相识,
       副本库键: () => 副本库键,
+      地狱输够: () => 地狱输够,
       存为未相识: () => 存为未相识,
       存进副本库: () => 存进副本库,
       存进跨存档: () => 存进跨存档,
@@ -6235,7 +6245,16 @@ var __webpack_modules__ = {
       });
     }
     async function 执行并记录(一条) {
+      if (一条.类型 === "赌局" && 一条.往世净 === undefined) 一条 = {
+        ...一条,
+        往世净: 读取赌场战绩(读取前世().length + 1).总净
+      };
+      const 筹码 = 变量 => Number(变量?.[变量?.系统?.路线 === "考官" ? "考官" : "玩家"]?.筹码);
+      const 前 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取当前"])()?.变量;
+      const 作弊改 = 前?.系统?._作弊 === true && (一条.类型 === "设值" || 一条.类型 === "改任意");
+      const 前筹 = 筹码(前);
       const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_12__["执行改动"])(一条, 对局 => 追加对局(对局));
+      if (作弊改 && 筹码((0, ___WEBPACK_IMPORTED_MODULE_12__["读取当前"])()?.变量) !== 前筹) await 记下作弊改筹码(读取前世().length + 1).catch(() => undefined);
       if (一条.类型 === "组织成员" || 一条.类型 === "建组织" || 一条.类型 === "删组织" || 一条.类型 === "改势力") await 追加组织记录(结果);
       return 结果;
     }
@@ -6881,7 +6900,13 @@ var __webpack_modules__ = {
         塔赚过: 记.塔赚过 === true,
         塔高处死: 记.塔高处死 === true,
         塔局数: Number(记.塔局数) || 0,
-        塔首局一层死: 记.塔首局一层死 === true
+        塔首局一层死: 记.塔首局一层死 === true,
+        地狱总输: Number(记.地狱总输) || 0,
+        老实: 记.老实 === true,
+        最大输: Number(记.最大输) || 0,
+        峰净: Number(记.峰净) || 0,
+        塔反噬: 记.塔反噬 === true,
+        地狱塔最高: Number(记.地狱塔最高) || 0
       } : {
         世,
         局数: 0,
@@ -6895,11 +6920,13 @@ var __webpack_modules__ = {
         塔赚过: false
       };
     }
-    async function 记塔层数(世, 层, 结果 = "", 净 = 0) {
+    async function 记塔层数(世, 层, 结果 = "", 净 = 0, 反噬 = false, 难度 = "") {
       const 旧 = 读取赌场战绩(世);
       await 写格(格 => {
         格.赌场战绩 = {
           ...旧,
+          塔反噬: 旧.塔反噬 === true || 反噬,
+          地狱塔最高: 难度 === "地狱" ? Math.max(旧.地狱塔最高 ?? 0, 层) : 旧.地狱塔最高 ?? 0,
           塔最高: Math.max(旧.塔最高 ?? 0, 层),
           塔死次: 结果 === "死" ? (旧.塔死次 ?? 0) + 1 : 0,
           塔赚过: 旧.塔赚过 === true || 结果 !== "死" && 净 > 0,
@@ -6951,8 +6978,9 @@ var __webpack_modules__ = {
       }
       return Math.max(0, 档数 - 起点);
     }
-    async function 记赌场战绩(世, 净, 输光) {
+    async function 记赌场战绩(世, 净, 输光, 难度 = "") {
       const 旧 = 读取赌场战绩(世);
+      const 地狱总输 = (旧.地狱总输 ?? 0) + (难度 === "地狱" ? Math.max(0, -净) : 0);
       await 写格(格 => {
         格.赌场战绩 = {
           ...旧,
@@ -6961,10 +6989,15 @@ var __webpack_modules__ = {
           总净: 旧.总净 + 净,
           输光: 旧.输光 + (输光 ? 1 : 0),
           总输: 旧.总输 + Math.max(0, -净),
-          最大赢: Math.max(旧.最大赢 ?? 0, 净)
+          最大赢: Math.max(旧.最大赢 ?? 0, 净),
+          最大输: Math.max(旧.最大输 ?? 0, -净),
+          峰净: Math.max(旧.峰净 ?? 0, 旧.总净 + 净),
+          地狱总输,
+          老实: 旧.老实 === true || 难度 === "简单" && 地狱总输 >= 地狱输够
         };
       });
     }
+    const 地狱输够 = 1e5;
     function 读取生还盘口() {
       const 列 = 读格().生还盘口;
       return Array.isArray(列) ? 列.filter(项 => _.isPlainObject(项) && typeof 项.号 === "string" && Number(项.本金) > 0) : [];
@@ -7411,6 +7444,7 @@ var __webpack_modules__ = {
     __webpack_require__.d(__webpack_exports__, {
       图纸价: () => 图纸价,
       图纸基准: () => 图纸基准,
+      图纸说明: () => 图纸说明,
       图纸锁: () => 图纸锁,
       模式门槛: () => 模式门槛,
       考官题材设置: () => 考官题材设置,
@@ -7493,6 +7527,15 @@ var __webpack_modules__ = {
       模式: 6e3
     };
     const 图纸价 = (类, 轮次, 档位) => (0, ___WEBPACK_IMPORTED_MODULE_0__["开销价"])(图纸基准[类], 轮次, 档位);
+    function 图纸说明(等级, 已购, 前) {
+      const 段 = 类 => {
+        const 全 = Object.keys(类 === "题材" ? 题材门槛 : 模式门槛);
+        const 能 = 全.filter(名 => !图纸锁(类, 名, 等级, 已购));
+        const 新 = 前 ? 能.filter(名 => 图纸锁(类, 名, 前, 已购)) : [];
+        return 能.length ? `进阶${类}能用：${能.join("、")}${新.length ? `（这次新开：${新.join("、")}）` : ""}` : `进阶${类}还没解锁`;
+      };
+      return `图纸库：起步的 28 种题材、9 种模式都能用；${段("题材")}；${段("模式")}。没列出的进阶题材和模式还锁着，不要用。`;
+    }
   },
   "./src/洗牌/脚本/核心/地图.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
@@ -11735,6 +11778,54 @@ var __webpack_modules__ = {
       再话: "又在高处摔下来了。你是真不长记性。",
       判定: 上 => 上.塔高处死 === true
     }, {
+      键: "喜欢装",
+      名: "喜欢装？",
+      说明: "地狱难度下在赌场累计输掉 10 万筹码",
+      隐藏: true,
+      话: "地狱难度的赌桌，坐得还舒服吗？十万筹码，就当是门票。",
+      再话: "换了一世，还是要坐地狱那桌。",
+      判定: 上 => (上.地狱总输 ?? 0) >= 1e5
+    }, {
+      键: "老实了吧",
+      名: "老实了吧",
+      说明: "地狱难度在赌场输够 10 万以后，换到简单难度接着赌",
+      隐藏: true,
+      话: "嘴上说不服，难度倒是调得挺快。",
+      再话: "又调回简单了？这次调得更快。",
+      判定: 上 => 上.老实 === true
+    }, {
+      键: "肉疼",
+      名: "肉疼",
+      说明: "赌场一局输掉 10 万以上",
+      隐藏: true,
+      话: "十万，一眨眼的事。荷官收筹码的手都没停一下。",
+      再话: "又是一把十万。疼过一次的地方，还会再疼。",
+      判定: 上 => (上.最大输 ?? 0) >= 1e5
+    }, {
+      键: "过山车",
+      名: "过山车",
+      说明: "在赌场一度净赢 5 万以上，后来又全输了回去",
+      隐藏: true,
+      话: "赢到最高的时候，你想过走吗？没想过。所以现在一分不剩。",
+      再话: "同一趟过山车，坐了两辈子。",
+      判定: 上 => (上.峰净 ?? 0) >= 5e4 && (上.赌场?.总净 ?? 0) <= 0
+    }, {
+      键: "活路也是死路",
+      名: "活路也是死路",
+      说明: "规则塔里推开了活门，却被这一层的规则反噬",
+      隐藏: true,
+      话: "门选对了，命没选对。规则这东西，从来不讲道理。",
+      再话: "又被反噬了。塔记得你。",
+      判定: 上 => 上.塔反噬 === true
+    }, {
+      键: "地狱攀登",
+      名: "地狱攀登",
+      说明: "地狱难度下规则塔一局爬过 5 层",
+      隐藏: true,
+      话: "地狱难度爬到五层。这塔的规则大概没想到，有人能活着走到这里。",
+      再话: "又在地狱爬上五层了。",
+      判定: 上 => (上.地狱塔最高 ?? 0) >= 5
+    }, {
       键: "喜欢贪",
       名: "喜欢贪？",
       说明: "规则塔连着死了 10 次（中间撤出来一次就重新数）",
@@ -12127,7 +12218,7 @@ var __webpack_modules__ = {
     const 分类表 = {
       生存: [ "第一局", "五轮", "十轮", "二十五轮", "五十轮", "高星", "玩家之死", "考官之死", "第二世" ],
       阶段: [ "觉醒", "二阶", "三阶", "空白牌", "侵蚀满", "凡胎三轮", "凡胎六轮", "凡胎九轮", "凡人神明", "觉悟", "崩溃", "升到5", "升到10", "人头牌", "加冕" ],
-      财富: [ "十万", "百万", "收租的", "一夜暴富", "庄家破产", "天选之子", "见好不收", "喜欢贪", "出师不利", "赌王", "赌神", "押中了", "半仙", "学费", "股东", "输光", "断过药" ],
+      财富: [ "十万", "百万", "收租的", "一夜暴富", "庄家破产", "天选之子", "见好不收", "喜欢贪", "出师不利", "喜欢装", "老实了吧", "肉疼", "过山车", "活路也是死路", "地狱攀登", "赌王", "赌神", "押中了", "半仙", "学费", "股东", "输光", "断过药" ],
       考官: [ "开张", "老主持", "清场", "放生", "教科书", "合伙人", "加班", "一手好牌", "藏一手", "屠宰许可", "图纸", "成为J", "成为Q", "成为K", "第一颗人头", "欲加之罪", "救收视", "门庭若市", "降临", "猎手", "东家", "庄家的庄家", "被盯上" ],
       名声: [ "残忍1", "残忍3", "仁慈1", "仁慈3", "名气1", "名气3", "双面", "第一滴血", "手下留情" ],
       探索: [ "认识十人", "集齐男", "集齐女", "建组织", "赏金猎人", "身价", "送走第一个", "孤家寡人", "遇见回响" ],
@@ -13749,6 +13840,22 @@ var __webpack_modules__ = {
           const 赔 = Math.round(Number(一条.赔) || 0);
           if (Number(块.筹码) + 赔 < 0) throw new Error(`筹码不够：只有 ${块.筹码}。`);
           块.筹码 = Number(块.筹码) + 赔;
+          const 是赌 = [ undefined, "赌场", "生还盘口", "命价行情" ].includes(一条.主题);
+          if (是赌 && 变量.系统?.路线 === "考官" && 块 === 变量.考官) {
+            const 原 = _.isPlainObject(块._赌场) ? 块._赌场 : {};
+            const 账 = 原.记过 ? 原 : {
+              净: Number(一条.往世净) || 0,
+              峰: 0
+            };
+            const 净 = (Number(账.净) || 0) + 赔;
+            const 峰 = Math.max(Number(账.峰) || 0, 0);
+            if (净 > 峰) 块.累计收入 = (Number(块.累计收入) || 0) + (净 - 峰);
+            块._赌场 = {
+              净,
+              峰: Math.max(峰, 净),
+              记过: true
+            };
+          }
           if (块.维生 && _.isPlainObject(块.维生) && Number(块.维生.每轮药费) > 0) {
             块.维生.剩余可维持轮次 = Math.floor(Number(块.筹码) / Number(块.维生.每轮药费));
           }
@@ -14221,7 +14328,10 @@ var __webpack_modules__ = {
           const 考官 = 养成考官(变量);
           if ((0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(变量.考官副本)) throw new Error("副本正在运行，条款锁定；结算后的间歇期再改。");
           const 级 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读等级"])(考官).权限;
+          const 缺条件 = (一条.条款 ?? []).findIndex(项 => !String(项?.条件 ?? "").trim() && (String(项?.做法 ?? "").trim() || String(项?.档 ?? "") && String(项?.档) !== "惩戒"));
+          if (缺条件 >= 0) throw new Error(`第 ${缺条件 + 1} 条还没写触发条件：写了“玩家做了什么就触发”才算一条，后果和做法配着它用。`);
           const 填了 = (一条.条款 ?? []).filter(项 => String(项?.条件 ?? "").trim());
+          if (!填了.length && !(0, ___WEBPACK_IMPORTED_MODULE_8__["读条款"])(考官).length) throw new Error("还没写触发条件，没有可存的。先在“触发条件”里写玩家做了什么会触发。");
           const 超档 = 填了.find(项 => (0, ___WEBPACK_IMPORTED_MODULE_8__["档级"])(String(项.档)) > 级);
           if (超档) throw new Error(`「${超档.档}」要权限 ${(0, ___WEBPACK_IMPORTED_MODULE_8__["档级"])(String(超档.档))} 级，现在是 ${级} 级。`);
           if (填了.length > (0, ___WEBPACK_IMPORTED_MODULE_8__["条款位数"])(级)) throw new Error(`权限 ${级} 级只能写 ${(0, 
@@ -17526,6 +17636,7 @@ var __webpack_modules__ = {
       养成线: () => 养成线,
       区域数: () => 区域数,
       升级价: () => 升级价,
+      升级前等级: () => 升级前等级,
       原样在用: () => 原样在用,
       原样格: () => 原样格,
       去合办花色: () => 去合办花色,
@@ -17953,6 +18064,16 @@ var __webpack_modules__ = {
       return {
         笔们: [ ...账.用于楼 ? [] : 账.笔们, 笔 ].slice(-30)
       };
+    }
+    function 升级前等级(现在, 笔们) {
+      const 前 = {
+        ...现在
+      };
+      for (const 笔 of 笔们) {
+        const 线 = 笔.线;
+        if (线 in 前 && Number(笔.从) > 0) 前[线] = Math.min(前[线], Number(笔.从));
+      }
+      return 前;
     }
     function 待发改造(原, 生成楼) {
       const 账 = 整理改造账(原);
@@ -19260,7 +19381,7 @@ var __webpack_modules__ = {
       简单: 0,
       普通: .03,
       困难: .06,
-      地狱: .1
+      地狱: .08
     };
     const 反噬 = (难度 = "普通") => 塔反噬率[难度] ?? 塔反噬率.普通;
     const 规则库 = [ "不要回头", "听到敲门声别应", "只说真话", "数到三再走", "灯灭时闭上眼", "镜子里的你先动，就跑", "别踩黑色的地砖", "有人叫你的名字，别回答", "把手放在看得见的地方", "不要数楼梯", "红色的门是安全的", "别和穿白衣服的人对视", "心跳超过一百就停下", "笑出声的人会被带走", "门把手是热的，别碰", "先进门的人负责关门", "安静，它在听", "把影子留在门外", "别吃这一层的任何东西", "倒着念你的名字" ];
@@ -21290,44 +21411,44 @@ var __webpack_modules__ = {
     });
     const 老虎机档 = {
       简单: {
-        权重: [ 4, 4, 4, 4, 4, 3, 2, 1.5 ],
+        权重: [ 7, 7, 7, 7, 1, 1, .8, 1.5 ],
         赔表: {
-          ...花赔(12, 15, 50),
-          王冠: [ 13, 25, 90 ],
-          筹码: [ 16, 50, 200 ],
-          鬼牌: [ 36, 180, 1e3 ]
+          ...花赔(9.5, 12, 40),
+          王冠: [ 10.5, 20, 72 ],
+          筹码: [ 13, 40, 160 ],
+          鬼牌: [ 29, 145, 800 ]
         },
-        散布: [ 1.5, 8, 90 ]
+        散布: [ 1.2, 6.5, 72 ]
       },
       普通: {
         权重: [ 4, 4, 4, 4, 4, 3, 2, 1 ],
         赔表: {
-          ...花赔(12, 35, 120),
-          王冠: [ 18, 60, 220 ],
-          筹码: [ 35, 120, 500 ],
-          鬼牌: [ 90, 500, 3e3 ]
+          ...花赔(12, 36, 125),
+          王冠: [ 18, 62, 225 ],
+          筹码: [ 36, 125, 510 ],
+          鬼牌: [ 92, 510, 3050 ]
         },
         散布: [ 1.5, 15, 300 ]
       },
       困难: {
         权重: [ 4, 4, 4, 4, 4, 3, 2, .7 ],
         赔表: {
-          ...花赔(16, 45, 150),
-          王冠: [ 24, 80, 280 ],
-          筹码: [ 45, 150, 650 ],
-          鬼牌: [ 120, 650, 3900 ]
+          ...花赔(15.5, 44, 148),
+          王冠: [ 23.5, 78, 275 ],
+          筹码: [ 44, 148, 635 ],
+          鬼牌: [ 118, 635, 3800 ]
         },
-        散布: [ 2, 20, 400 ]
+        散布: [ 2, 19, 390 ]
       },
       地狱: {
         权重: [ 4, 4, 4, 4, 4, 3, 2, .45 ],
         赔表: {
-          ...花赔(19, 55, 190),
-          王冠: [ 29, 95, 350 ],
-          筹码: [ 55, 190, 800 ],
-          鬼牌: [ 145, 800, 4800 ]
+          ...花赔(18, 53, 183),
+          王冠: [ 28, 92, 337 ],
+          筹码: [ 53, 183, 770 ],
+          鬼牌: [ 140, 770, 4600 ]
         },
-        散布: [ 2.5, 24, 480 ]
+        散布: [ 2.4, 23, 460 ]
       }
     };
     const 虎 = (难度 = "普通") => 老虎机档[难度] ?? 老虎机档.普通;
@@ -21611,7 +21732,7 @@ var __webpack_modules__ = {
       }).join("");
       const 桌 = 参.桌.桌;
       const 主体 = 桌 === "骰宝" ? 骰宝桌(参, 面额) : 桌 === "轮盘" ? 轮盘桌(参, 面额) : 桌 === "21点" ? 二十一点桌(参, 面额) : 桌 === "老虎机" ? 老虎机桌(参, 面额) : 桌 === "盲猜" ? 盲猜桌(参, 面额) : 桌 === "塔" ? 塔桌(参, 面额) : 桌 === "命价" ? 命价桌(参) : 桌 === "额头" ? 额头桌(参, 面额) : 生还桌(参, 面额);
-      return `<div class="xp-赌场"${绒}>\n    <div class="xp-提示">${参.考官线 ? "牌靴里的赌局区" : "清算所开的赔率盘口"}。最低下注 ${数字(参.底注)}（随轮次和难度变），押注不能超过手上的筹码。先点下面的筹码选面额，再点桌上的格子把筹码摆上去（可以叠几枚，点格子上的筹码撤回一枚），最后点“开”。每张桌子右上角的圆圈感叹号是规则。</div>\n    <div class="xp-桌牌组" role="tablist" aria-label="选一张桌子">${桌钮}</div>\n    ${桌 === "命价" ? "" : 筹码架(参, 面额)}\n    ${主体}\n    ${流水区(参)}\n  </div>`;
+      return `<div class="xp-赌场"${绒}>\n    <div class="xp-提示">${参.考官线 ? "牌靴里的赌局区" : "清算所开的赔率盘口"}。最低下注 ${数字(参.底注)}（随轮次和难度变），押注不能超过手上的筹码。先点下面的筹码选面额，再点桌上的格子把筹码摆上去（可以叠几枚，点格子上的筹码撤回一枚），最后点“开”。每张桌子右上角的圆圈感叹号是规则。</div><div class="xp-提示">电脑上可以用键盘：回车在刚才那格再摆一枚，空格开（拉杆、开盅、发牌）；规则塔用 ← ↑ → 推左、中、右三扇门，↓ 撤出。</div>\n    <div class="xp-桌牌组" role="tablist" aria-label="选一张桌子">${桌钮}</div>\n    ${桌 === "命价" ? "" : 筹码架(参, 面额)}\n    ${主体}\n    ${流水区(参)}\n  </div>`;
     }
     const 桌图标 = {
       骰宝: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="10" height="10" rx="2"/><path d="M13 11l5-3 3 5-5 3"/><circle cx="6.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="14.5" r=".9" fill="currentColor"/></svg>`,
@@ -21767,7 +21888,7 @@ var __webpack_modules__ = {
         const 死 = 局.结果 === "死";
         const 层 = 死 ? 局.层 + 1 : 局.层;
         const 拿 = 死 ? 0 : Math.floor(局.本金 * 局.倍);
-        const 结字 = 死 ? 局.反噬 ? `推开的是活路，却被这一层的规则反噬——全没了` : `推开了死门——全没了` : 局.结果 === "登顶" ? `登顶！×${局.倍}，拿走 ${数字(拿)}` : `爬过 ${局.层} 层后撤了，×${局.倍}，拿走 ${数字(拿)}`;
+        const 结字 = 死 ? 局.反噬 ? `推开的是活路，却被这一层的规则反噬（${局.难度 ?? "普通"}难度下每层有 ${Math.round((___WEBPACK_IMPORTED_MODULE_0__["塔反噬率"][局.难度 ?? "普通"] ?? 0) * 100)}% 的机会），全没了` : `推开了死门——全没了` : 局.结果 === "登顶" ? `登顶！×${局.倍}，拿走 ${数字(拿)}` : `爬过 ${局.层} 层后撤了，×${局.倍}，拿走 ${数字(拿)}`;
         const 门们 = 死 && 末 ? `<div class="xp-塔门们 xp-塔亮">${[ 0, 1, 2 ].map(门 => `<div class="xp-塔门" data-门="${末.死门.includes(门) ? "死" : "活"}" data-选="${末.选 === 门 ? "是" : "否"}">${门图}<small>${末.死门.includes(门) ? "死门" : "活路"}</small></div>`).join("")}</div>` : `<div class="xp-塔门们 xp-塔亮 xp-塔收">${[ 0, 1, 2 ].map(门 => `<div class="xp-塔门" data-门="收">${门图}<small>${[ "左", "中", "右" ][门]}</small></div>`).join("")}</div>`;
         return `<div class="xp-台 xp-塔台">\n      ${规则钮("塔")}\n      ${梯(局.档, 死 ? 局.层 : 局.层, 死 ? 局.层 + 1 : null)}\n      <div class="xp-塔层 xp-塔完" data-层="${层}">\n        <div class="xp-塔层-头"><b>第 ${层 || 1} 层</b><span>${死 ? "没过" : `×${局.倍}`}</span></div>\n        <div class="xp-塔规">“${文本((死 ? 末?.规则 : 局.规则们[局.层]) ?? "")}”</div>\n        ${门们}\n        <div class="xp-塔结" data-果="${局.结果}">${结字}</div>\n      </div>\n      <div class="xp-钮组 xp-塔撤">\n        <div class="xp-钮 xp-主" role="button" tabindex="0" data-动作="塔再来" aria-label="同样的档、同样押 ${数字(局.本金)} 再爬一次">再爬一次（押 ${数字(局.本金)}）</div>\n        <div class="xp-钮 xp-小" role="button" tabindex="0" data-动作="塔换押" aria-label="回去换危险档、改押注">换档 / 改押注</div>\n      </div>\n    </div>`;
       }
@@ -21892,7 +22013,7 @@ var __webpack_modules__ = {
           题: "规则塔的规则",
           内: [ 行("入塔", `押一笔（最少 ${数字(底注)}，入塔时先扣），一层层往上爬。`), 行("开门", "每层三扇门，你挑一扇推开：活路就上一层，死门就全没了。死门是推开那一刻才定的，哪扇都一样。"), 行("危险档", `一扇死门：最高 ${___WEBPACK_IMPORTED_MODULE_0__["塔档们"].一死.顶} 层 ×${(0, 
           ___WEBPACK_IMPORTED_MODULE_0__["塔倍"])("一死", ___WEBPACK_IMPORTED_MODULE_0__["塔档们"].一死.顶, 难度)}；两扇死门：最高 ${___WEBPACK_IMPORTED_MODULE_0__["塔档们"].二死.顶} 层 ×${(0, 
-          ___WEBPACK_IMPORTED_MODULE_0__["塔倍"])("二死", ___WEBPACK_IMPORTED_MODULE_0__["塔档们"].二死.顶, 难度)}。`), 行("难度", `跟着游戏难度走：推开活路后被这层规则反噬的机会 简单 0%、普通 3%、困难 6%、地狱 10%（现在 ${Math.round(噬 * 100)}%）。越难越容易死，每层倍数也越高。`), 行("倍数", `每层 ×（1 ÷ 活下来的概率）×（1 − ${Math.round(___WEBPACK_IMPORTED_MODULE_0__["塔抽成"] * 100)}% 抽成），所以越高越值钱，庄家每层抽一点。`), 行("撤", "任何一层都可以撤，带着当前倍数的钱走；爬到顶自动结算。"), 行("门上的字", "每层门上的“规则”只是这层的气氛，不影响哪扇是死门。") ].join("")
+          ___WEBPACK_IMPORTED_MODULE_0__["塔倍"])("二死", ___WEBPACK_IMPORTED_MODULE_0__["塔档们"].二死.顶, 难度)}。`), 行("难度", `跟着游戏难度走：推开活路后被这层规则反噬的机会 简单 0%、普通 3%、困难 6%、地狱 8%（现在 ${Math.round(噬 * 100)}%）。越难越容易死，每层倍数也越高。`), 行("倍数", `每层 ×（1 ÷ 活下来的概率）×（1 − ${Math.round(___WEBPACK_IMPORTED_MODULE_0__["塔抽成"] * 100)}% 抽成），所以越高越值钱，庄家每层抽一点。`), 行("撤", "任何一层都可以撤，带着当前倍数的钱走；爬到顶自动结算。"), 行("门上的字", "每层门上的“规则”只是这层的气氛，不影响哪扇是死门。") ].join("")
         };
       }
       if (桌 === "额头") {
@@ -24461,6 +24582,7 @@ var __webpack_modules__ = {
     let 塔 = null;
     let 收起的上一步 = "";
     let 对准赌桌 = null;
+    let 上次格 = null;
     let 回到卡 = null;
     let 额头 = null;
     let 额头选 = "匹配";
@@ -27773,7 +27895,7 @@ var __webpack_modules__ = {
     function 条款块(考官, 级, 锁) {
       const 条款们 = (0, ___WEBPACK_IMPORTED_MODULE_57__["读条款"])(考官);
       const 险 = (0, ___WEBPACK_IMPORTED_MODULE_57__["条款风险"])(条款们);
-      const 说明 = `<div class="xp-提示">把“你能亲自动手”的条件写进隐层规则：条件满足时你可以现身执行，按牌靴的规矩这算执行规则，不算越权。条件要在场景里留下能被发现的痕迹，通关条件照样能达成。权限每升一级多一个条款位，后果也能写得更狠。</div>`;
+      const 说明 = `<div class="xp-提示" data-要紧="是">怎么用：写触发条件（玩家做了什么就归你处置），选后果，点保存。间歇期能改，副本运行时锁定；下一场开场 AI 把它写进隐层规则，条件满足时你能现身执行，算执行规则、不算越权。</div><div class="xp-提示">条件要在场景里留下能被发现的痕迹，通关条件照样能达成。权限每升一级多一个条款位，后果也能写得更狠。</div>`;
       const 险行 = `<div class="xp-条款-险" data-险="${险.档}">${___WEBPACK_IMPORTED_MODULE_44__["图标"].警告}<span>招眼程度：${险.档}。${文本(险.说)}</span></div>`;
       if (锁) {
         const 列 = 条款们.length ? 条款们.map((项, 序) => `<div class="xp-条款" data-档级="${档级显示(项.档)}"><div class="xp-条款-头"><b>第 ${序 + 1} 条</b><span class="xp-签" data-亮="是">${文本(项.档)}</span></div><div>${文本(项.条件)}</div>${项.做法 ? `<div class="xp-注">${文本(项.做法)}</div>` : ""}</div>`).join("") : '<div class="xp-空">这一场没写暗权条款。</div>';
@@ -29132,6 +29254,7 @@ var __webpack_modules__ = {
         clearTimeout(等刷新);
         $遮罩.remove();
         $(window.parent.document).off("keydown", 按键);
+        window.parent.document.removeEventListener("keydown", 赌场键, true);
         已打开 = null;
       };
       const 跳 = (类, 名) => {
@@ -29209,6 +29332,28 @@ var __webpack_modules__ = {
         跳(去.类, 去.名);
       }
       $(window.parent.document).on("keydown", 按键);
+      const 赌场键 = 事件 => {
+        if (状态.页 !== "背包" || 状态.背包分页 !== "赌场" || 状态.编辑) return;
+        if (事件.ctrlKey || 事件.metaKey || 事件.altKey || 事件.isComposing) return;
+        const 焦 = window.parent.document.activeElement;
+        if (焦?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+        const 找 = 选 => $遮罩.find(选).filter(":visible").filter((_序, 元素) => 元素.getAttribute("aria-disabled") !== "true").first()[0];
+        let 目标;
+        if (事件.key === " ") 目标 = 找('[data-动作="开赌局"]') ?? 找('[data-动作="塔再来"]'); else if (事件.key === "Enter") {
+          const 格们 = $遮罩.find('[data-动作="摆筹码"]').filter(":visible");
+          const 同 = 上次格 ? 格们.filter((_序, 元素) => 元素.getAttribute("data-桌") === 上次格.桌 && 元素.getAttribute("data-格") === 上次格.格)[0] : undefined;
+          目标 = 同 ?? (格们.length === 1 ? 格们[0] : undefined);
+        } else if (事件.key === "ArrowLeft" || 事件.key === "ArrowUp" || 事件.key === "ArrowRight") 目标 = 找(`[data-动作="开门"][data-值="${{
+          ArrowLeft: 0,
+          ArrowUp: 1,
+          ArrowRight: 2
+        }[事件.key]}"]`); else if (事件.key === "ArrowDown") 目标 = 找('[data-动作="撤塔"]');
+        if (!目标) return;
+        事件.preventDefault();
+        事件.stopImmediatePropagation();
+        目标.click();
+      };
+      window.parent.document.addEventListener("keydown", 赌场键, true);
       const 取输入 = ($范围, 名) => String($范围.find(`[data-输入="${名}"]`).val() ?? "");
       const 报错 = error => {
         const 话 = error instanceof Error ? error.message : String(error);
@@ -29439,7 +29584,8 @@ var __webpack_modules__ = {
             await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入赌场账"])(楼层, 账);
             const 当 = (0, ___WEBPACK_IMPORTED_MODULE_21__["读取当前"])();
             const 本 = 当 ? 赌场本钱(当.变量) : null;
-            await (0, ___WEBPACK_IMPORTED_MODULE_11__["记赌场战绩"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1, 这局, 这局 < 0 && !!本 && 本.筹码 < 本.底注);
+            await (0, ___WEBPACK_IMPORTED_MODULE_11__["记赌场战绩"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1, 这局, 这局 < 0 && !!本 && 本.筹码 < 本.底注, (0, 
+            ___WEBPACK_IMPORTED_MODULE_11__["读取设置"])().难度);
           }
           return true;
         } catch (error) {
@@ -32240,8 +32386,12 @@ var __webpack_modules__ = {
             return 工坊(`升级副本「${号}」`, async 活 => {
               const 账 = (0, ___WEBPACK_IMPORTED_MODULE_57__["整理改造账"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取改造账"])());
               const 考 = 当前.变量.考官 ?? {};
-              const 改造 = 账.用于楼 ? "" : (0, ___WEBPACK_IMPORTED_MODULE_57__["改造方向指示"])(号, 账.笔们, (0, 
-              ___WEBPACK_IMPORTED_MODULE_57__["读价目"])(当前.变量.系统?._养成价目), 考.点数, "", String(考.花色 ?? ""));
+              const 待 = 账.用于楼 ? [] : 账.笔们;
+              const 改造 = [ 待.length ? (0, ___WEBPACK_IMPORTED_MODULE_57__["改造方向指示"])(号, 待, (0, 
+              ___WEBPACK_IMPORTED_MODULE_57__["读价目"])(当前.变量.系统?._养成价目), 考.点数, "", String(考.花色 ?? "")) : "", (0, 
+              ___WEBPACK_IMPORTED_MODULE_29__["图纸说明"])((0, ___WEBPACK_IMPORTED_MODULE_57__["读等级"])(考), (0, 
+              ___WEBPACK_IMPORTED_MODULE_29__["读图纸"])(考), (0, ___WEBPACK_IMPORTED_MODULE_57__["升级前等级"])((0, 
+              ___WEBPACK_IMPORTED_MODULE_57__["读等级"])(考), 待)) ].filter(Boolean).join("\n");
               const 设计 = await (0, ___WEBPACK_IMPORTED_MODULE_22__["升级副本"])(原, 要求, 当前.变量, 活, 改造);
               await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入副本草稿"])(设计);
               return `升级好了，在“生成设定”的副本库里（“升级好的”），先看看再决定用不用。`;
@@ -32974,6 +33124,10 @@ var __webpack_modules__ = {
 
          case "摆筹码":
           {
+            上次格 = {
+              桌: 属性("桌"),
+              格: 属性("格")
+            };
             if (!当前 || 状态.赌桌.忙) return;
             const 关 = (0, ___WEBPACK_IMPORTED_MODULE_65__["赌场开不开"])(当前.变量);
             if (关) return 报错(new Error(关));
@@ -33465,7 +33619,7 @@ var __webpack_modules__ = {
               赔: 结.净,
               说明: 结.说明
             });
-            await (0, ___WEBPACK_IMPORTED_MODULE_11__["记塔层数"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1, 新.层, 新.结果, 结.净).catch(() => undefined);
+            await (0, ___WEBPACK_IMPORTED_MODULE_11__["记塔层数"])((0, ___WEBPACK_IMPORTED_MODULE_11__["读取前世"])().length + 1, 新.层, 新.结果, 结.净, 新.反噬 === true, 新.难度 ?? "").catch(() => undefined);
             状态.赌桌.忙 = false;
             return 刷新();
           }
@@ -36087,7 +36241,10 @@ let __webpack_exports__ = {};
         const 骨架 = 用原样 ? 用原样.骨架 : (0, ___WEBPACK_IMPORTED_MODULE_13__["读取骨架"])(String(副本.编号));
         结果.题材 = `沿用：${副本.编号}`;
         const 固定开 = String(数据.考官._养成?.开场 ?? "") === "固定";
-        const 开法 = 固定开 ? "这一场照原设计开：不加新区域、新阶段、新机制，也不另编；只落实下面 <改造方向> 里的维护（没有就是一处不改）。养成等级只当人数上限和能用的干预手段。" : "这一场随正文自动升级：照原设计开，再把没跟上养成等级的补上（可布置的区域数、玩家人数、副本里给已解锁的干预手段留出用得上的地方）；这轮买的见下面 <改造方向>。";
+        const 开法 = 固定开 ? "这一场照原设计开：不加新区域、新阶段、新机制，也不另编；只落实下面 <改造方向> 里的维护（没有就是一处不改）。养成等级只当人数上限和能用的干预手段。" : `这一场随正文自动升级：照原设计开，再把没跟上养成等级的补上（可布置的区域数、玩家人数、副本里给已解锁的干预手段留出用得上的地方）；这轮买的见下面 <改造方向>。扩建时可以加进能用的模式或题材元素（可选）。${(0, 
+        ___WEBPACK_IMPORTED_MODULE_5__["图纸说明"])(等级, (0, ___WEBPACK_IMPORTED_MODULE_5__["读图纸"])(数据.考官), (0, 
+        ___WEBPACK_IMPORTED_MODULE_55__["升级前等级"])(等级, (0, ___WEBPACK_IMPORTED_MODULE_55__["待发改造"])((0, 
+        ___WEBPACK_IMPORTED_MODULE_13__["读取改造账"])(), 生成楼)))}`;
         附加.push((0, ___WEBPACK_IMPORTED_MODULE_55__["沿用指示"])(副本, 骨架, (0, ___WEBPACK_IMPORTED_MODULE_55__["养成现状"])(等级, 价目, String(数据.考官.花色 ?? "")), 人数, [ 开法, 主持("", true) ].filter(Boolean).join("\n"), 用原样));
         const 条款开场 = (0, ___WEBPACK_IMPORTED_MODULE_55__["条款指示"])((0, ___WEBPACK_IMPORTED_MODULE_55__["读条款"])(数据.考官), true);
         if (条款开场) 附加.push(条款开场);
@@ -37871,6 +38028,12 @@ let __webpack_exports__ = {};
             塔赚过: 战.塔赚过 === true,
             塔高处死: 战.塔高处死 === true,
             塔首局一层死: 战.塔首局一层死 === true,
+            地狱总输: 战.地狱总输 ?? 0,
+            老实: 战.老实 === true,
+            最大输: 战.最大输 ?? 0,
+            峰净: 战.峰净 ?? 0,
+            塔反噬: 战.塔反噬 === true,
+            地狱塔最高: 战.地狱塔最高 ?? 0,
             被悬赏: (0, ___WEBPACK_IMPORTED_MODULE_13__["读取悬赏"])().some(单 => 单.目标 === "你" || !!主角 && 单.目标 === 主角),
             断药轮次: (0, ___WEBPACK_IMPORTED_MODULE_13__["读取断药"])(世),
             名册死去: (0, ___WEBPACK_IMPORTED_MODULE_13__["读取人物死亡"])().length,
