@@ -1351,6 +1351,36 @@ var __webpack_modules__ = {
       return 行.length ? `<事件盘>\n${行.join("\n")}\n</事件盘>` : "";
     }
   },
+  "./src/洗牌/脚本/核心/亲密变化.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+    __webpack_require__.r(__webpack_exports__);
+    __webpack_require__.d(__webpack_exports__, {
+      亲密变化指示: () => 亲密变化指示,
+      解析亲密变化: () => 解析亲密变化
+    });
+    var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
+    var ___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./读格式 */ "./src/洗牌/脚本/核心/读格式.ts");
+    function 解析亲密变化(正文) {
+      const 全 = String(正文 ?? "");
+      const 读到 = [];
+      const 收 = (头, 文) => {
+        const 名 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读属性"])(头, "名").trim();
+        const 栏 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读属性"])(头, "栏").trim();
+        const 内容 = String(文 ?? "").replace(/^[\s:：]+/, "").trim();
+        if (名 && ___WEBPACK_IMPORTED_MODULE_0__["亲密栏目"].includes(栏) && 内容) 读到.push({
+          名,
+          栏,
+          文: 内容.slice(0, 600)
+        });
+      };
+      for (const 配 of 全.matchAll(/<!--\s*亲密变化((?:\s+[^\s=]+\s*=\s*["“][^"”]*["”])+)\s*[:：]?([\s\S]*?)-->/g)) 收(配[1], 配[2]);
+      for (const 配 of 全.matchAll(/<亲密变化(\s[^>]*)>([\s\S]*?)<\/亲密变化>/g)) 收(配[1], 配[2]);
+      return _.uniqBy(读到.reverse(), 项 => `${项.名}|${项.栏}`).reverse();
+    }
+    function 亲密变化指示(在场) {
+      if (!在场.length) return "";
+      return [ "<亲密设定会变>", `${在场.join("、")}的亲密设定会随剧情变：第一次的经历、新发现的敏感带或癖好、亲密时的风格和言语变了、禁区松动或收紧。真的有了变化，就在正文后面附一句（页面上不显示）：`, `\x3c!-- 亲密变化 名="姓名" 栏="${___WEBPACK_IMPORTED_MODULE_0__["亲密栏目"].join("|")}"：这一栏改后的完整内容 --\x3e`, "一栏一句，只写这一回合真的变了的；没有变化就不写。", "</亲密设定会变>" ].join("\n");
+    }
+  },
   "./src/洗牌/脚本/核心/人命.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
@@ -5511,6 +5541,7 @@ var __webpack_modules__ = {
       规则引导档列表: () => 规则引导档列表,
       认领待定战绩: () => 认领待定战绩,
       记一次建档: () => 记一次建档,
+      记下亲密变化: () => 记下亲密变化,
       记下人命: () => 记下人命,
       记下人物死亡: () => 记下人物死亡,
       记下作弊改筹码: () => 记下作弊改筹码,
@@ -6333,9 +6364,47 @@ var __webpack_modules__ = {
       if (一条.类型 === "组织成员" || 一条.类型 === "建组织" || 一条.类型 === "删组织" || 一条.类型 === "改势力") await 追加组织记录(结果);
       return 结果;
     }
+    async function 记下亲密变化(楼层, 改们) {
+      await 写格(格 => {
+        if (!_.isPlainObject(格.人物档案)) return;
+        const 记 = Array.isArray(格.亲密变化记) ? 格.亲密变化记 : [];
+        for (const 改 of 改们) {
+          const 档 = 格.人物档案[改.名];
+          if (!_.isPlainObject(档)) continue;
+          const 亲 = _.isPlainObject(档.亲密) ? 档.亲密 : {};
+          记.push({
+            楼层,
+            名: 改.名,
+            栏: 改.栏,
+            旧: 亲[改.栏] ?? null
+          });
+          档.亲密 = {
+            ...亲,
+            [改.栏]: 改.文
+          };
+        }
+        格.亲密变化记 = 记.slice(-200);
+      });
+    }
     async function 撤销楼层记账(楼层) {
       const 撤了 = [];
       await 写格(格 => {
+        if (Array.isArray(格.亲密变化记)) {
+          const 这楼 = 格.亲密变化记.filter(项 => 项.楼层 === 楼层);
+          if (这楼.length) {
+            for (const 项 of [ ...这楼 ].reverse()) {
+              const 档 = 格.人物档案?.[项.名];
+              if (!_.isPlainObject(档)) continue;
+              const 亲 = {
+                ..._.isPlainObject(档.亲密) ? 档.亲密 : {}
+              };
+              if (项.旧 === null) delete 亲[项.栏]; else 亲[项.栏] = 项.旧;
+              档.亲密 = 亲;
+            }
+            格.亲密变化记 = 格.亲密变化记.filter(项 => 项.楼层 !== 楼层);
+            撤了.push(`亲密设定 ${这楼.length} 栏`);
+          }
+        }
         const 留 = (键, 留下) => {
           if (!Array.isArray(格[键])) return;
           const 前 = 格[键].length;
@@ -36064,6 +36133,7 @@ let __webpack_exports__ = {};
   var ___WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(/*! ./模式记录 */ "./src/洗牌/脚本/核心/模式记录.ts");
   var ___WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(/*! ./对账 */ "./src/洗牌/脚本/核心/对账.ts");
   var ___WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(/*! ./物品状态 */ "./src/洗牌/脚本/核心/物品状态.ts");
+  var ___WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(/*! ./亲密变化 */ "./src/洗牌/脚本/核心/亲密变化.ts");
   let 打开面板入口 = () => {};
   (0, ___WEBPACK_IMPORTED_MODULE_48__["设大事文字"])(_txt_raw__WEBPACK_IMPORTED_MODULE_49__);
   (0, ___WEBPACK_IMPORTED_MODULE_38__["设自带副本文字"])(_txt_raw__WEBPACK_IMPORTED_MODULE_50__);
@@ -36926,6 +36996,7 @@ let __webpack_exports__ = {};
     ___WEBPACK_IMPORTED_MODULE_13__["读取组织资料"])()), ...Object.keys(_.isPlainObject(数据.组织) ? 数据.组织 : {}) ]);
     const 文字 = (0, ___WEBPACK_IMPORTED_MODULE_23__["名册文字"])(名册, (0, ___WEBPACK_IMPORTED_MODULE_13__["读取档案"])(), 带亲密, 最近文本, 点到, 轮次, (0, 
     ___WEBPACK_IMPORTED_MODULE_13__["读取未相识"])(), 此刻, 只给要点, 认得的组织);
+    const 亲密指 = 模式们.includes("NSFW") ? (0, ___WEBPACK_IMPORTED_MODULE_73__["亲密变化指示"])(Object.entries(名册).filter(([, 人]) => 人?._可攻略 && 人?.在场 && 人?.存活 !== false).map(([名]) => 名)) : "";
     const 当前文风条目 = ___WEBPACK_IMPORTED_MODULE_58__["文风条目"][String(数据.系统.文风 ?? "")];
     const 模式自定 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读取文风提示"])();
     const 叠加条目 = Object.fromEntries(模式们.filter(模 => 模 !== 数据.系统.文风).map(模 => [ ___WEBPACK_IMPORTED_MODULE_58__["文风条目"][模], 模 ]));
@@ -36946,7 +37017,7 @@ let __webpack_exports__ = {};
           if (文字.同伴) 条目.content = String(条目.content ?? "").replace(同伴档案占位, 文字.同伴);
         } else if (条目.comment === 人物条目名) {
           条目.disable = !文字.人物;
-          if (文字.人物) 条目.content = 文字.人物;
+          if (文字.人物) 条目.content = 亲密指 ? `${文字.人物}\n${亲密指}` : 文字.人物;
         }
       }
     }
@@ -37788,6 +37859,14 @@ let __webpack_exports__ = {};
           await 写(___WEBPACK_IMPORTED_MODULE_13__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_15__["合并帖子"])((0, 
           ___WEBPACK_IMPORTED_MODULE_13__["读取论坛"])(), 新帖));
           console.info(`[洗牌核心] 记下 ${新帖.length} 个论坛帖`);
+        }
+      }
+      {
+        const 改们 = (0, ___WEBPACK_IMPORTED_MODULE_73__["解析亲密变化"])(正文).filter(改 => 名册[改.名]?._可攻略 && (0, 
+        ___WEBPACK_IMPORTED_MODULE_13__["读取档案"])()[改.名]);
+        if (改们.length) {
+          await 写(___WEBPACK_IMPORTED_MODULE_13__["记下亲密变化"])(楼层, 改们);
+          console.info(`[洗牌核心] 亲密设定变了: ${改们.map(改 => `${改.名}·${改.栏}`).join("、")}`);
         }
       }
       if (/<(?:消息|组队申请|入会邀请|认出|揭晓|身份)[\s>/]/.test(正文)) {
