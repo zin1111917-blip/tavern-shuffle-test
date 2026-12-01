@@ -27741,12 +27741,33 @@ var __webpack_modules__ = {
         });
       };
       贴合();
-      可见区?.addEventListener("resize", 贴合);
-      可见区?.addEventListener("scroll", 贴合);
+      let 输入中 = false;
+      let 等贴合;
+      const 稳贴合 = () => {
+        clearTimeout(等贴合);
+        if (!输入中) return 贴合();
+        等贴合 = setTimeout(() => {
+          贴合();
+          const 焦点 = window.parent.document.activeElement;
+          if (焦点 && $遮罩[0]?.contains(焦点)) 焦点.scrollIntoView({
+            block: "nearest"
+          });
+        }, 350);
+      };
+      $遮罩.on("focusin", "input, textarea, select, [contenteditable]", () => {
+        输入中 = true;
+      });
+      $遮罩.on("focusout", "input, textarea, select, [contenteditable]", () => {
+        输入中 = false;
+        clearTimeout(等贴合);
+        等贴合 = setTimeout(贴合, 350);
+      });
+      可见区?.addEventListener("resize", 稳贴合);
+      可见区?.addEventListener("scroll", 稳贴合);
       const 重摆 = () => requestAnimationFrame(贴合);
       const 延迟们 = [ 120, 500, 1200 ].map(毫秒 => setTimeout(贴合, 毫秒));
       const 核对 = setInterval(() => {
-        if (!可见区) return;
+        if (!可见区 || 输入中) return;
         const 现 = $遮罩[0]?.getBoundingClientRect();
         if (现 && (Math.abs(现.height - 可见区.height) > 2 || Math.abs(现.width - 可见区.width) > 2)) 贴合();
       }, 2e3);
@@ -27836,8 +27857,9 @@ var __webpack_modules__ = {
         看配图.disconnect();
         看主题.disconnect();
         clearTimeout(等配色);
-        可见区?.removeEventListener("resize", 贴合);
-        可见区?.removeEventListener("scroll", 贴合);
+        可见区?.removeEventListener("resize", 稳贴合);
+        可见区?.removeEventListener("scroll", 稳贴合);
+        clearTimeout(等贴合);
         延迟们.forEach(clearTimeout);
         clearInterval(核对);
         window.parent.removeEventListener("resize", 重摆);
