@@ -5804,7 +5804,7 @@ var __webpack_modules__ = {
       const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取当前"])();
       const 轮次 = Number(当前?.变量.世界?.当前洗牌轮次) || 0;
       const 原阶 = String(原档案.阶级 ?? "");
-      const 成 = Number(原阶.match(/最高点数的\s*(\d+(?:\.\d+)?)\s*成/)?.[1]);
+      const 成 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读最高几成"])(原阶);
       const 按成长 = 成 > 0 || (0, ___WEBPACK_IMPORTED_MODULE_1__["读前比"])(原阶) > 0 || /第\s*\d+\s*轮/.test(原阶);
       const 档案 = !按成长 && 轮次 <= 1 && /玩家/.test(`${原档案.身份 ?? ""}${原阶}`) && !/未觉醒/.test(原阶) ? {
         ...原档案,
@@ -5819,6 +5819,7 @@ var __webpack_modules__ = {
         短.阶级 = 点 ? `${点}点` : (0, ___WEBPACK_IMPORTED_MODULE_1__["此刻身手"])(原阶, 轮, 原档案.身份).阶级;
         短.筹码 = (0, ___WEBPACK_IMPORTED_MODULE_14__["大概身家"])(点 ? "" : 短.阶级, 轮, 难度, 姓名, 点);
       } else {
+        短.阶级 = (0, ___WEBPACK_IMPORTED_MODULE_1__["净阶级"])(短.阶级) || 短.阶级;
         const 考官点 = /考官/.test(String(档案.身份 ?? "")) ? String(短.阶级 ?? "").match(/\d+|[JQK]/)?.[0] ?? "" : "";
         const 估 = (0, ___WEBPACK_IMPORTED_MODULE_14__["大概身家"])(考官点 ? "" : 短.阶级 && 短.阶级 !== "未知" ? 短.阶级 : "未觉醒", 轮, 难度, 姓名, 考官点);
         短.筹码 = 轮次 <= 1 ? 0 : Number(短.筹码) > 0 ? Math.min(Number(短.筹码), 估 * 3) : 估;
@@ -12681,7 +12682,7 @@ var __webpack_modules__ = {
     const 写万 = 数 => 数 >= 1e4 ? `${+(数 / 1e4).toFixed(1)} 万` : String(数);
     function 成长参考(阶级文字, 身份文字, 轮次, 档位, 名 = "") {
       const 字 = String(阶级文字 ?? "");
-      const 成 = Number(字.match(/最高点数的\s*(\d+(?:\.\d+)?)\s*成/)?.[1]);
+      const 成 = (0, ___WEBPACK_IMPORTED_MODULE_2__["读最高几成"])(字);
       if (成 > 0) {
         const 点 = (0, ___WEBPACK_IMPORTED_MODULE_3__["按成长算点数"])(成 / 10, 轮次);
         return ` ${点} 点考官，身上大概 ${写万(大概身家("", 轮次, 档位, 名, String(点)))} 筹码`;
@@ -12695,6 +12696,7 @@ var __webpack_modules__ = {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
       亲密任务: () => 亲密任务,
+      亲密回炉说明: () => 亲密回炉说明,
       亲密栏目名: () => 亲密栏目名,
       人物任务: () => 人物任务,
       人物通用要求默认: () => 人物通用要求默认,
@@ -12753,7 +12755,7 @@ var __webpack_modules__ = {
       国籍: "（本作的国家都用虚构代号，如甲国、乙国、丙国；非人写来处）",
       身份: "（在这个世界里是玩家还是考官，洗牌前是做什么的）",
       网名: "（TA 在通讯和论坛上用的网名，2～8 个字，像 TA 自己会起的；性格皮的人可以起得好笑，正经人起得正经。和别人的网名不要重复）",
-      阶级: "（此刻的阶级：玩家写未觉醒/一阶/二阶/三阶，考官写点数；后面再写成长快慢：玩家写“大约是活着的玩家里前 N% 的人”（N 用阿拉伯数字，如“前 12%”），考官写“点数大约是这一轮考官能到的最高点数的几成”，脚本照这个换算 TA 以后每一轮大概的水平）",
+      阶级: "（此刻的阶级：玩家写未觉醒/一阶/二阶/三阶，考官写点数；后面再写成长快慢：玩家写“大约是活着的玩家里前 N% 的人”（N 用阿拉伯数字，如“前 12%”），考官写“点数大约是这一轮考官能到的最高点数的 N 成”（N 用阿拉伯数字，如“8 成”），脚本照这个换算 TA 以后每一轮大概的水平）",
       筹码: "（一个数字）",
       所属组织: "（此刻的起点，之后会跟着剧情变。每个组织一行，写成：组织名｜参与（核心、成员、外围、合作、敌对；以前待过的写 主动退出、被驱逐、叛逃）｜一句话。一个都没有就写“无”）",
       对局次数: "（此刻的起点，一个数字：TA 到现在为止经历过多少个副本；一轮一场，不会少于已经过去的场数）",
@@ -12868,6 +12870,10 @@ var __webpack_modules__ = {
       return [ "", "你上一次的输出不合格，问题如下：", ...问题.map(一条 => `- ${一条}`), "请按要求完整重写，每一栏都写够。" ].join("\n");
     }
     const 亲密栏要求 = [ "性经验: （有无经验、态度是放得开还是生涩）", "身体特征: （不少于 40 字：身体与性器官的外观细节，符合 TA 的性别与种族）", "敏感带: （两三处，以及被碰到时的反应）", "偏好的方式与体位: （不少于 30 字：喜欢主导还是被动，偏爱的方式与体位）", "癖好: （一两样；没有就写“无”）", "亲密时的风格: （不少于 30 字：节奏、习惯、事前事后是什么样）", "亲密时的言语: （不少于 20 字：会不会说话、说什么样的话，给一两句示例）", "禁区: （TA 不接受的事）" ];
+    function 亲密回炉说明(已有, 选的) {
+      const 留 = ___WEBPACK_IMPORTED_MODULE_0__["亲密栏目"].filter(栏 => !选的.includes(栏) && 已有?.[栏]);
+      return 去空行([ "", `这次只重写这几栏：${选的.join("、")}。块里照样写全，没选的栏照下面原样抄就行（脚本只采用选了的栏）。`, 留.length ? "<现有的亲密设定（没选的栏，当依据，前后要一致）>" : "", ...留.map(栏 => `${栏}: ${已有[栏]}`), 留.length ? "</现有的亲密设定>" : "" ]);
+    }
     function 亲密任务(档案) {
       const 摘要 = [ "姓名", "性别", "年龄", "种族", "外貌", "性格", "特质", "语言风格与声音", "喜好", "厌恶", "攻略要素" ].filter(栏 => 档案[栏]).map(栏 => `${栏}: ${档案[栏]}`).join("\n");
       return 去空行([ "任务：为下面这个人物补写亲密关系方面的设定，供nsfw向剧情使用。", "- 必须与 TA 的性别、种族、身体特征、性格和说话方式一致；写出 TA 这个人独有的样子，不要套模板。", "- 直白、具体地写，不要用省略号和“不可描述”回避。", "", "<人物>", 摘要, "</人物>", "", "输出格式：只输出下面这一个块，块外不要有任何文字。栏目名照抄；括号里的是填写要求，输出时换成实际内容。", "<亲密设定>", ...亲密栏要求, "</亲密设定>" ]);
@@ -16430,10 +16436,12 @@ var __webpack_modules__ = {
   "./src/洗牌/脚本/核心/登场规则.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
+      净阶级: () => 净阶级,
       性别权: () => 性别权,
       此刻身手: () => 此刻身手,
       登场分量: () => 登场分量,
       读前比: () => 读前比,
+      读最高几成: () => 读最高几成,
       读花色: () => 读花色,
       阶数: () => 阶数
     });
@@ -16462,6 +16470,14 @@ var __webpack_modules__ = {
       if (!配[2]) return 配[1] ? 位.indexOf(配[1]) : NaN;
       return (配[1] ? 位.indexOf(配[1]) : 1) * 10 + (配[3] ? 位.indexOf(配[3]) : 0);
     }
+    function 读最高几成(文字) {
+      const 配 = String(文字 ?? "").match(/最高点数的\s*([\d.]+|[一二三四五六七八九十两]+)\s*成(半)?/);
+      if (!配) return 0;
+      const 汉 = "零一二三四五六七八九";
+      const 数 = /^[\d.]+$/.test(配[1]) ? Number(配[1]) : 配[1] === "十" ? 10 : 配[1] === "两" ? 2 : 汉.indexOf(配[1].slice(-1));
+      return Number.isFinite(数) && 数 > 0 ? 数 + (配[2] ? .5 : 0) : 0;
+    }
+    const 净阶级 = 阶 => String(阶 ?? "").replace(/[（(][^（）()]*[）)]/g, "").trim();
     function 读前比(文字) {
       const 字 = String(文字 ?? "");
       const 百分 = Number(字.match(/前\s*(\d+(?:\.\d+)?)\s*[%％]/)?.[1]);
@@ -26400,8 +26416,8 @@ var __webpack_modules__ = {
       const 轮次 = Number(当前.世界?.当前洗牌轮次) || 1;
       const 难度 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取设置"])().难度;
       const 档阶 = String(档案?.阶级 ?? "");
-      const 成 = Number(档阶.match(/最高点数的\s*(\d+(?:\.\d+)?)\s*成/)?.[1]);
-      const 记 = String(短.阶级 ?? "");
+      const 成 = (0, ___WEBPACK_IMPORTED_MODULE_64__["读最高几成"])(档阶);
+      const 记 = (0, ___WEBPACK_IMPORTED_MODULE_64__["净阶级"])(短.阶级);
       const 记着 = 记 && 记 !== "未知" && ((0, ___WEBPACK_IMPORTED_MODULE_64__["阶数"])(记) !== null || /\d|[JQK]|王/.test(记));
       const 算 = 成 > 0 ? null : (0, ___WEBPACK_IMPORTED_MODULE_64__["此刻身手"])(档阶, 轮次, 档案?.身份);
       const 会算 = 成 > 0 || !!算 && ((0, ___WEBPACK_IMPORTED_MODULE_64__["读前比"])(档阶) > 0 || /第\s*\d+\s*轮/.test(档阶));
@@ -26459,12 +26475,16 @@ var __webpack_modules__ = {
       const 回炉中 = 状态.编辑 === `回炉:${名}` && 档案;
       const 回炉表 = 回炉中 ? (() => {
         const 默认 = (0, ___WEBPACK_IMPORTED_MODULE_5__["待补栏目"])(档案, 短._可攻略);
-        return `<div class="xp-物"><div class="xp-小题">勾选要回炉重造的栏（默认勾上空着或太短的）；没勾的一字不动</div>\n          <div class="xp-钮组 xp-回炉">${___WEBPACK_IMPORTED_MODULE_5__["档案栏目"].filter(栏 => 栏 !== "姓名" && 栏 !== "改编说明" && (栏 !== "背景" || 档案.背景)).map(栏 => `<label class="xp-开关"><input type="checkbox" data-回炉栏="${栏}" ${默认.includes(栏) ? "checked" : ""}><span>${栏}<small>${档案[栏] ? `${String(档案[栏]).length} 字` : "空"}</small></span></label>`).join("")}</div>\n          <div class="xp-钮组">${图标钮("魔杖", "重写勾选的栏（其余不动，会调用一次模型）", {
+        const 亲 = 档案.亲密 ?? {};
+        const 亲密组 = 短._可攻略 ? `<div class="xp-小题">亲密设定（成人内容；默认勾上空着的）</div>\n          <div class="xp-钮组 xp-回炉">${___WEBPACK_IMPORTED_MODULE_5__["亲密栏目"].map(栏 => `<label class="xp-开关"><input type="checkbox" data-回炉亲密="${栏}" ${!亲[栏] ? "checked" : ""}><span>${栏}<small>${亲[栏] ? `${String(亲[栏]).length} 字` : "空"}</small></span></label>`).join("")}</div>` : "";
+        return `<div class="xp-大编辑 xp-讯弹" role="dialog" aria-modal="true" aria-label="回炉「${文本(名)}」"><div class="xp-大编辑-框 xp-讯弹框"><div class="xp-讯弹头"><b>回炉「${文本(名)}」</b>${图标钮("关闭", "关掉", {
+          动作: "取消编辑"
+        }, "xp-小")}</div><div class="xp-物"><div class="xp-小题">勾选要回炉重造的栏（默认勾上空着或太短的）；没勾的一字不动</div>\n          <div class="xp-钮组 xp-回炉">${___WEBPACK_IMPORTED_MODULE_5__["档案栏目"].filter(栏 => 栏 !== "姓名" && 栏 !== "改编说明" && (栏 !== "背景" || 档案.背景)).map(栏 => `<label class="xp-开关"><input type="checkbox" data-回炉栏="${栏}" ${默认.includes(栏) ? "checked" : ""}><span>${栏}<small>${档案[栏] ? `${String(档案[栏]).length} 字` : "空"}</small></span></label>`).join("")}</div>\n          ${亲密组}\n          <div class="xp-钮组">${图标钮("魔杖", "重写勾选的栏（其余不动，会调用模型）", {
           动作: "回炉",
           姓名: 名
         }, "xp-主", "回炉")}${图标钮("关闭", "取消", {
           动作: "取消编辑"
-        })}</div></div>`;
+        })}</div></div></div></div>`;
       })() : "";
       return `<div class="xp-物" data-人物="${文本(名)}">\n    ${头}\n    <div class="xp-钮组">\n      ${开关钮("眼睛", "此刻是否在场", 短.在场, {
         动作: "人物开关",
@@ -32168,11 +32188,35 @@ var __webpack_modules__ = {
             const 姓名 = 属性("姓名");
             const 已有 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取档案"])()[姓名];
             const 选的 = $物.find("input[data-回炉栏]:checked").map((_序号, 元素) => String($(元素).attr("data-回炉栏"))).get();
+            const 亲选 = $物.find("input[data-回炉亲密]:checked").map((_序号, 元素) => String($(元素).attr("data-回炉亲密"))).get();
             if (!已有) return 刷新();
-            if (选的.length === 0) return 报错(new Error("至少勾一栏。"));
+            if (选的.length === 0 && 亲选.length === 0) return 报错(new Error("至少勾一栏。"));
             const 关系 = 当前.变量.关系?.[姓名];
             const 说明 = [ 关系?.身份, 已有.身份 ].filter(Boolean).join("；");
+            状态.编辑 = null;
             return 工坊(`回炉「${姓名}」`, async 活 => {
+              const 句们 = [];
+              if (亲选.length) {
+                const 亲回 = await (0, ___WEBPACK_IMPORTED_MODULE_22__["工坊请求"])({
+                  活,
+                  名称: `回炉「${姓名}」的亲密设定 ${亲选.length} 栏`,
+                  条目: _.uniq([ ...___WEBPACK_IMPORTED_MODULE_34__["设定条目"].亲密, "npc扮演逻辑" ]),
+                  任务: (0, ___WEBPACK_IMPORTED_MODULE_34__["亲密任务"])(已有) + (0, ___WEBPACK_IMPORTED_MODULE_34__["亲密回炉说明"])(已有.亲密, 亲选),
+                  用途: "亲密"
+                });
+                const 亲新 = (0, ___WEBPACK_IMPORTED_MODULE_5__["解析亲密"])(亲回, 姓名);
+                const 亲改 = 亲新 ? 亲选.filter(栏 => String(亲新[栏] ?? "").trim()) : [];
+                if (亲改.length) {
+                  await (0, ___WEBPACK_IMPORTED_MODULE_11__["修改档案"])(姓名, 档案 => {
+                    档案.亲密 = {
+                      ...档案.亲密 ?? {},
+                      ..._.pick(亲新, 亲改)
+                    };
+                  });
+                  句们.push(`亲密设定改了 ${亲改.length} 栏：${亲改.join("、")}。`);
+                } else 句们.push("模型没写出勾选的亲密设定，没有改动。");
+              }
+              if (!选的.length) return `「${姓名}」${句们.join("")}`;
               const 回复 = await (0, ___WEBPACK_IMPORTED_MODULE_22__["工坊请求"])({
                 活,
                 名称: `回炉「${姓名}」的 ${选的.length} 栏`,
@@ -32184,11 +32228,11 @@ var __webpack_modules__ = {
               if (!新) throw new Error("模型没有按格式返回档案，档案没有改动。");
               const 改了 = 选的.filter(栏 => String(新[栏] ?? "").trim() && 新[栏] !== 已有[栏]);
               const 没写 = 选的.filter(栏 => !String(新[栏] ?? "").trim());
-              if (改了.length === 0) throw new Error("模型没有写出勾选的栏，档案没有改动。");
+              if (改了.length === 0) throw new Error(`模型没有写出勾选的栏，档案没有改动。${句们.join("")}`);
               await (0, ___WEBPACK_IMPORTED_MODULE_11__["修改档案"])(姓名, 档案 => {
                 for (const 栏 of 改了) 档案[栏] = 新[栏];
               });
-              return `「${姓名}」改了 ${改了.length} 栏：${改了.join("、")}。没勾的栏没动。${没写.length ? `模型没写：${没写.join("、")}（保留原样）。` : ""}`;
+              return `「${姓名}」改了 ${改了.length} 栏：${改了.join("、")}。没勾的栏没动。${没写.length ? `模型没写：${没写.join("、")}（保留原样）。` : ""}${句们.join("")}`;
             });
           }
 
