@@ -3724,7 +3724,12 @@ var __webpack_modules__ = {
       for (const 键 of [ "考官副本", "玩家副本" ]) {
         const 副 = 新[键];
         const 在跑 = 键 === "考官副本" ? 副?.状态 === "运行中" : 新.世界?.当前阶段 === "副本中";
-        if (!_.isPlainObject(副) || !在跑 || 副.编号) continue;
+        if (!_.isPlainObject(副) || !在跑) continue;
+        if (副.编号) {
+          const 全 = (0, ___WEBPACK_IMPORTED_MODULE_2__["补全编号"])(副.编号, 副.模板名);
+          if (全 !== 副.编号) 设(`${键}.编号`, 全, "副本编号（补上模板名）");
+          continue;
+        }
         const 认 = (0, ___WEBPACK_IMPORTED_MODULE_2__["从地点认副本"])(新.世界?.当前地点);
         if (!认) continue;
         设(`${键}.编号`, 认.编号, "副本编号（从当前地点认出）");
@@ -4051,6 +4056,7 @@ var __webpack_modules__ = {
       能叠: () => 能叠,
       花色组文字: () => 花色组文字,
       花色转符号: () => 花色转符号,
+      补全编号: () => 补全编号,
       觉醒费用: () => 觉醒费用,
       解析阵营表: () => 解析阵营表,
       解析骨架: () => 解析骨架,
@@ -5210,6 +5216,13 @@ var __webpack_modules__ = {
         编号: `${配[1]}-${配[3]} ${模板名}${配[2] ?? ""}${配[4] ?? ""}`,
         模板名
       };
+    }
+    function 补全编号(编号, 模板名) {
+      const 号 = String(编号 ?? "").trim();
+      const 名 = String(模板名 ?? "").trim();
+      const 配 = /^([♠♥♣♦]{1,4}(?:\[\+[^\]]*\])?-(?:10|[2-9]|[JQKA]))(\[\+[^\]]*\])?$/.exec(号);
+      if (!配 || !名) return 号;
+      return `${配[1]} ${名}${配[2] ?? ""}`;
     }
   },
   "./src/洗牌/脚本/核心/副本库.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -28725,8 +28738,8 @@ var __webpack_modules__ = {
       const 存活 = Number(副本.存活人数) || 0;
       const 初始 = Number(副本.初始人数) || 0;
       return `\n    <div class="xp-格">\n      <div class="xp-块"><div class="xp-块-名">${(0, 
-      ___WEBPACK_IMPORTED_MODULE_14__["图"])("牌." + String(副本.花色 || "黑桃") + "实心", "xp-牌图")}副本</div><div class="xp-块-值 xp-字">${文本(副本.编号 || 副本.模板名 || (0, 
-      ___WEBPACK_IMPORTED_MODULE_8__["从地点认副本"])(变量.世界?.当前地点)?.编号 || "未命名")}</div><div class="xp-注">${文本(`${(0, 
+      ___WEBPACK_IMPORTED_MODULE_14__["图"])("牌." + String(副本.花色 || "黑桃") + "实心", "xp-牌图")}副本</div><div class="xp-块-值 xp-字">${文本((0, 
+      ___WEBPACK_IMPORTED_MODULE_8__["补全编号"])(副本.编号, 副本.模板名) || 副本.模板名 || (0, ___WEBPACK_IMPORTED_MODULE_8__["从地点认副本"])(变量.世界?.当前地点)?.编号 || "未命名")}</div><div class="xp-注">${文本(`${(0, 
       ___WEBPACK_IMPORTED_MODULE_8__["副本花色组"])(副本).底.join(" + ") || 副本.花色 || ""}${副本.点数 ?? ""} · ${副本.状态}`)}</div></div>\n      <div class="xp-块"><div class="xp-块-名">存活 / 初始</div><div class="xp-块-值">${数字(存活)} / ${数字(初始)}</div>${初始 ? `<div class="xp-条"><i style="width:${(存活 / 初始 * 100).toFixed(1)}%"></i></div>` : ""}</div>\n    </div>\n    ${简行("时间", 副本时间字(副本))}\n    ${副本.异变状态 && 副本.异变状态 !== "无" ? 简行("异变", 副本.异变状态) : ""}\n    <div class="xp-节">这场的账</div>\n    <div class="xp-砖组">\n      ${收("致死收益", 副本.致死收益, "副本.死亡")}${收("人气折算", 副本.人气折算收益, "资源.人气")}${收("灰色收入", 副本.灰色收益, "社会.对赌")}${收("管理税", 副本.频道管理税, "社会.考官内网", true)}${收("维护费", 副本.场景维护费, "牌靴.控制台", true)}\n    </div>\n    <div class="xp-物-头 xp-标题行"><span class="xp-小题">本场净收益</span><span class="xp-物-量">${Number(副本.本场净收益) < 0 ? "-" : ""}${(0, 
       ___WEBPACK_IMPORTED_MODULE_8__["万"])(Math.abs(Number(副本.本场净收益) || 0))}</span></div>\n    ${考绩行(副本, 变量)}\n    ${线}\n    ${养成}\n    ${主持}\n    <div class="xp-节">你设计的规则</div>\n    <div class="xp-格 xp-并排">\n      <div class="xp-并排-列"><div class="xp-小题">表层（开场必须宣读）</div>${可改规则(状态, "表层规则", 副本.规则设计?.表层规则)}</div>\n      <div class="xp-并排-列"><div class="xp-小题">隐层（让玩家自己发现）</div>${可改规则(状态, "隐层规则", 副本.规则设计?.隐层规则)}</div>\n    </div>\n    ${可改通关(状态, String(副本.规则设计?.底层通关条件 ?? ""))}\n    <div class="xp-钮组 xp-红线">${[ "不能暴露自己曾是地球人", "不能隐瞒或篡改通关条件", "不能亲手攻击玩家" ].map(字 => `<span class="xp-签">${(0, 
       ___WEBPACK_IMPORTED_MODULE_14__["图"])("副本.隐层规则", "xp-牌图")}${字}</span>`).join("")}</div>\n    <div class="xp-节">场内玩家</div>\n    ${玩家.length === 0 ? '<div class="xp-提示" data-要紧="是">还没有记录。</div>' : 玩家.map(([名, 评估]) => 简行(名, 评估)).join("")}\n    ${副本.编号 ? 阵营表块((0, 
