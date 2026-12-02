@@ -21141,6 +21141,7 @@ var __webpack_modules__ = {
         for (let 长 = 分段.length - 1; 长 >= 0; 长--) {
           const 上级 = 长 === 0 ? 当前变量 : _.get(当前变量, 分段.slice(0, 长));
           if (上级 === undefined) continue;
+          if (分段.slice(长).some(段 => /^\d+$/.test(段))) return false;
           return _.isPlainObject(上级);
         }
         return false;
