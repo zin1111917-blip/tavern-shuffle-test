@@ -20913,6 +20913,8 @@ var __webpack_modules__ = {
     __webpack_require__.d(__webpack_exports__, {
       修好会跳过的指令: () => 修好会跳过的指令,
       全部模式: () => 全部模式,
+      副本进行中: () => 副本进行中,
+      去掉小节: () => 去掉小节,
       去掉牌靴段: () => 去掉牌靴段,
       受保护块: () => 受保护块,
       受管条目: () => 受管条目,
@@ -20945,6 +20947,7 @@ var __webpack_modules__ = {
       认人物条目: () => 认人物条目,
       读增量: () => 读增量,
       读条目人物: () => 读条目人物,
+      跑团用不上: () => 跑团用不上,
       轮段: () => 轮段,
       轮段们: () => 轮段们,
       轮段条目: () => 轮段条目,
@@ -20956,7 +20959,13 @@ var __webpack_modules__ = {
       return String(内容 ?? "").split("\n").filter(行 => !/^\s*牌靴（/.test(行)).join("\n");
     }
     function 节奏按阶段(内容, 世界阶段) {
-      const 去 = 世界阶段 === "副本中" ? [ "间歇期", "人头牌挑战", "跳过与加场" ] : [ "各组织的人在副本里", "遭遇考官" ];
+      return 去掉小节(内容, 世界阶段 === "副本中" ? [ "间歇期", "人头牌挑战", "跳过与加场" ] : [ "各组织的人在副本里", "遭遇考官" ]);
+    }
+    const 跑团用不上 = {
+      花色特色: [ "各种玩法都能做", "结构参考", "子类型", "这些都是常见做法", "常见写错" ],
+      副本体系: [ "体验类型", "命名" ]
+    };
+    function 去掉小节(内容, 去) {
       const 出 = [];
       let 跳 = false;
       for (const 行 of String(内容 ?? "").split("\n")) {
@@ -37277,10 +37286,19 @@ let __webpack_exports__ = {};
           type: "message",
           message_id: 变量楼层
         }), "stat_data");
-        花色特色 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_58__["应启用花色特色"])((0, ___WEBPACK_IMPORTED_MODULE_58__["花色特色状态"])(当前, 读之前变量(变量楼层), {
+        const 花色输入 = (0, ___WEBPACK_IMPORTED_MODULE_58__["花色特色状态"])(当前, 读之前变量(变量楼层), {
           玩家发言: 最新玩家发言(变量楼层),
           随机事件: 附带.事件
-        }), 附带.本场花色), ...(0, ___WEBPACK_IMPORTED_MODULE_58__["应启用王座条目"])(当前) ];
+        });
+        花色特色 = [ ...(0, ___WEBPACK_IMPORTED_MODULE_58__["应启用花色特色"])(花色输入, 附带.本场花色), ...(0, 
+        ___WEBPACK_IMPORTED_MODULE_58__["应启用王座条目"])(当前) ];
+        if ((0, ___WEBPACK_IMPORTED_MODULE_58__["副本进行中"])(花色输入) && !(0, ___WEBPACK_IMPORTED_MODULE_58__["可能生成副本"])(花色输入)) {
+          for (const 组 of 条目组) for (const 条目 of 组 ?? []) {
+            if (!世界书名.includes(条目.world)) continue;
+            if (String(条目.comment ?? "").startsWith("花色副本特色_")) 条目.content = (0, ___WEBPACK_IMPORTED_MODULE_58__["去掉小节"])(String(条目.content ?? ""), ___WEBPACK_IMPORTED_MODULE_58__["跑团用不上"].花色特色); else if (条目.comment === "副本体系") 条目.content = (0, 
+            ___WEBPACK_IMPORTED_MODULE_58__["去掉小节"])(String(条目.content ?? ""), ___WEBPACK_IMPORTED_MODULE_58__["跑团用不上"].副本体系);
+          }
+        }
       } catch (error) {
         console.warn("[洗牌核心] 读取花色副本特色的开关状态失败, 本回合不发", error);
       }
