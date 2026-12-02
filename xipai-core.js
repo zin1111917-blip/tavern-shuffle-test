@@ -404,6 +404,7 @@ var __webpack_modules__ = {
         _可攻略: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().prefault(false),
         _上次轮次: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().prefault(0),
         _变楼层: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().prefault(0),
+        _手设筹码: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().optional(),
         存活: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().prefault(true),
         代号: 宽松文本.prefault(""),
         组队: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().prefault(false),
@@ -5469,6 +5470,7 @@ var __webpack_modules__ = {
   "./src/洗牌/脚本/核心/名册.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
+      人物改名: () => 人物改名,
       修改对局: () => 修改对局,
       修改档案: () => 修改档案,
       写入事件盘: () => 写入事件盘,
@@ -5539,6 +5541,7 @@ var __webpack_modules__ = {
       档案库上限: () => 档案库上限,
       清新内容: () => 清新内容,
       清空名声: () => 清空名声,
+      清组织资料变更: () => 清组织资料变更,
       清这一世的个人东西: () => 清这一世的个人东西,
       移出副本库: () => 移出副本库,
       移出跨存档: () => 移出跨存档,
@@ -5663,12 +5666,13 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./场景条 */ "./src/洗牌/脚本/核心/场景条.ts");
     var ___WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./通知行 */ "./src/洗牌/脚本/核心/通知行.ts");
     var ___WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./存取 */ "./src/洗牌/脚本/核心/存取.ts");
-    var ___WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./世界人口 */ "./src/洗牌/脚本/核心/世界人口.ts");
-    var ___WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./排行推进 */ "./src/洗牌/脚本/核心/排行推进.ts");
-    var ___WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
-    var ___WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./考官养成 */ "./src/洗牌/脚本/核心/考官养成.ts");
-    var ___WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./人头牌 */ "./src/洗牌/脚本/核心/人头牌.ts");
-    var ___WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
+    var ___WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./改动 */ "./src/洗牌/脚本/核心/改动.ts");
+    var ___WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./世界人口 */ "./src/洗牌/脚本/核心/世界人口.ts");
+    var ___WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./排行推进 */ "./src/洗牌/脚本/核心/排行推进.ts");
+    var ___WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./名声 */ "./src/洗牌/脚本/核心/名声.ts");
+    var ___WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./考官养成 */ "./src/洗牌/脚本/核心/考官养成.ts");
+    var ___WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./人头牌 */ "./src/洗牌/脚本/核心/人头牌.ts");
+    var ___WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
     const 规则引导档列表 = [ "自己摸", "有引导", "手把手" ];
     function 规则引导指示(档, 路线 = "玩家") {
       const 话 = 路线 === "考官" ? {
@@ -5714,7 +5718,7 @@ var __webpack_modules__ = {
         ..._.isPlainObject(原始.题材) ? 原始.题材 : {}
       };
       return {
-        登场频率: ___WEBPACK_IMPORTED_MODULE_18__["登场频率列表"].includes(原始.登场频率) ? 原始.登场频率 : "中",
+        登场频率: ___WEBPACK_IMPORTED_MODULE_19__["登场频率列表"].includes(原始.登场频率) ? 原始.登场频率 : "中",
         规则引导: 规则引导档列表.includes(原始.规则引导) ? 原始.规则引导 : "有引导",
         命运骰: 原始.命运骰 !== false,
         行动检定: 原始.行动检定 !== false,
@@ -5725,7 +5729,7 @@ var __webpack_modules__ = {
         骨架补写: 原始.骨架补写 !== false,
         异变骰: 原始.异变骰 !== false,
         事件骰: 原始.事件骰 !== false,
-        难度: ___WEBPACK_IMPORTED_MODULE_18__["难度列表"].includes(原始.难度) ? 原始.难度 : "普通",
+        难度: ___WEBPACK_IMPORTED_MODULE_19__["难度列表"].includes(原始.难度) ? 原始.难度 : "普通",
         商店自动刷新: 原始.商店自动刷新 === true,
         亲密发送: 原始.亲密发送 === "NSFW 模式时" || 原始.亲密发送 === "NSFW 文风时" ? "NSFW 模式时" : "总是",
         工坊预设条目: 文字清单(原始.工坊预设条目),
@@ -5846,22 +5850,26 @@ var __webpack_modules__ = {
       const 原阶 = String(原档案.阶级 ?? "");
       const 成 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读最高几成"])(原阶);
       const 按成长 = 成 > 0 || (0, ___WEBPACK_IMPORTED_MODULE_1__["读前比"])(原阶) > 0 || /第\s*\d+\s*轮/.test(原阶);
-      const 档案 = !按成长 && 轮次 <= 1 && /玩家/.test(`${原档案.身份 ?? ""}${原阶}`) && !/未觉醒/.test(原阶) ? {
+      const 手写 = 原档案.来源 === "手写";
+      const 档案 = !手写 && !按成长 && 轮次 <= 1 && /玩家/.test(`${原档案.身份 ?? ""}${原阶}`) && !/未觉醒/.test(原阶) ? {
         ...原档案,
         阶级: "未觉醒"
       } : 原档案;
       const 姓名 = 档案.姓名.trim();
-      const 短 = (0, ___WEBPACK_IMPORTED_MODULE_18__["初始短状态"])(档案, 定位, 可攻略, 0, 轮次);
+      const 短 = (0, ___WEBPACK_IMPORTED_MODULE_19__["初始短状态"])(档案, 定位, 可攻略, 0, 轮次);
       const 难度 = 读取设置().难度;
       const 轮 = Math.max(1, 轮次);
-      if (按成长) {
-        const 点 = 成 > 0 ? String((0, ___WEBPACK_IMPORTED_MODULE_13__["按成长算点数"])(成 / 10, 轮)) : "";
+      const 写的筹码 = Number(短.筹码) || 0;
+      if (手写 && 写的筹码 > 0) {
+        短.阶级 = (0, ___WEBPACK_IMPORTED_MODULE_1__["净阶级"])(短.阶级) || 短.阶级;
+      } else if (!手写 && 按成长) {
+        const 点 = 成 > 0 ? String((0, ___WEBPACK_IMPORTED_MODULE_14__["按成长算点数"])(成 / 10, 轮)) : "";
         短.阶级 = 点 ? `${点}点` : (0, ___WEBPACK_IMPORTED_MODULE_1__["此刻身手"])(原阶, 轮, 原档案.身份).阶级;
-        短.筹码 = (0, ___WEBPACK_IMPORTED_MODULE_14__["大概身家"])(点 ? "" : 短.阶级, 轮, 难度, 姓名, 点);
+        短.筹码 = (0, ___WEBPACK_IMPORTED_MODULE_15__["大概身家"])(点 ? "" : 短.阶级, 轮, 难度, 姓名, 点);
       } else {
         短.阶级 = (0, ___WEBPACK_IMPORTED_MODULE_1__["净阶级"])(短.阶级) || 短.阶级;
         const 考官点 = /考官/.test(String(档案.身份 ?? "")) ? String(短.阶级 ?? "").match(/\d+|[JQK]/)?.[0] ?? "" : "";
-        const 估 = (0, ___WEBPACK_IMPORTED_MODULE_14__["大概身家"])(考官点 ? "" : 短.阶级 && 短.阶级 !== "未知" ? 短.阶级 : "未觉醒", 轮, 难度, 姓名, 考官点);
+        const 估 = (0, ___WEBPACK_IMPORTED_MODULE_15__["大概身家"])(考官点 ? "" : 短.阶级 && 短.阶级 !== "未知" ? 短.阶级 : "未觉醒", 轮, 难度, 姓名, 考官点);
         短.筹码 = 轮次 <= 1 ? 0 : Number(短.筹码) > 0 ? Math.min(Number(短.筹码), 估 * 3) : 估;
       }
       const 当前状态 = String(档案.当前状态 ?? "").trim();
@@ -5875,6 +5883,9 @@ var __webpack_modules__ = {
         姓名,
         状态: 短
       }, undefined, 选项);
+      const 校准 = [];
+      if (!手写 && 原阶 && (0, ___WEBPACK_IMPORTED_MODULE_1__["净阶级"])(原阶) !== 短.阶级 && 原阶 !== 短.阶级) 校准.push(`阶级按这一轮记为「${短.阶级}」（档案写的「${原阶}」）`);
+      if (!手写 && 写的筹码 > 0 && 写的筹码 !== Number(短.筹码)) 校准.push(`筹码按这一轮的身家校准为 ${短.筹码}（档案写的 ${写的筹码}）`);
       await 写格(格 => {
         if (!_.isPlainObject(格.人物档案)) 格.人物档案 = {};
         格.人物档案[姓名] = {
@@ -5883,7 +5894,7 @@ var __webpack_modules__ = {
         };
         if (Array.isArray(格.待收录)) 格.待收录 = 格.待收录.filter(项 => 项?.姓名 !== 姓名);
       });
-      return 说明;
+      return 校准.length ? `${说明}（${校准.join("；")}）` : 说明;
     }
     function 读取迁移标记(名) {
       return 读格()[名] === true;
@@ -5936,10 +5947,40 @@ var __webpack_modules__ = {
         if (_.isPlainObject(格.人物档案?.[姓名])) 格.人物档案[姓名].未相识 = 定位;
       });
     }
-    async function 修改档案(姓名, 修改) {
+    async function 修改档案(姓名, 修改, 没有就建 = false) {
       await 写格(格 => {
-        if (_.isPlainObject(格.人物档案?.[姓名])) 修改(格.人物档案[姓名]);
+        if (!_.isPlainObject(格.人物档案?.[姓名])) {
+          if (!没有就建) return;
+          if (!_.isPlainObject(格.人物档案)) 格.人物档案 = {};
+          格.人物档案[姓名] = {
+            ...(0, ___WEBPACK_IMPORTED_MODULE_19__["空档案"])("手写"),
+            姓名
+          };
+        }
+        修改(格.人物档案[姓名]);
       });
+    }
+    async function 清组织资料变更(名) {
+      await 写格(格 => {
+        if (Array.isArray(格.组织资料变更)) 格.组织资料变更 = 格.组织资料变更.filter(项 => 项?.名 !== 名);
+      });
+    }
+    async function 人物改名(旧, 新) {
+      新 = String(新 ?? "").trim();
+      if (!新) throw new Error("新名字不能是空的。");
+      if (新 === 旧) return "名字没变";
+      if (_.isPlainObject(读格().人物档案?.[新])) throw new Error(`已经有「${新}」的档案了，换个名字。`);
+      const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_12__["执行改动"])({
+        类型: "人物改名",
+        旧,
+        新
+      });
+      await 写格(格 => {
+        const 换了 = (0, ___WEBPACK_IMPORTED_MODULE_13__["换名"])(_.cloneDeep(格), 旧, 新);
+        for (const 键 of Object.keys(格)) delete 格[键];
+        Object.assign(格, 换了);
+      });
+      return 说明;
     }
     async function 移除人物(姓名) {
       const 说明 = await (0, ___WEBPACK_IMPORTED_MODULE_12__["执行改动"])({
@@ -5956,13 +5997,13 @@ var __webpack_modules__ = {
       const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取当前"])();
       if (!设置.自动建档 || !当前) return 0;
       const 记录 = 读格().自动建档;
-      const 已用 = 记录?.分段 === (0, ___WEBPACK_IMPORTED_MODULE_18__["建档分段"])(当前.变量) ? Number(记录.次数) || 0 : 0;
+      const 已用 = 记录?.分段 === (0, ___WEBPACK_IMPORTED_MODULE_19__["建档分段"])(当前.变量) ? Number(记录.次数) || 0 : 0;
       return Math.max(0, 设置.自动建档上限 - 已用);
     }
     async function 记一次建档() {
       const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取当前"])();
       if (!当前) return;
-      const 分段 = (0, ___WEBPACK_IMPORTED_MODULE_18__["建档分段"])(当前.变量);
+      const 分段 = (0, ___WEBPACK_IMPORTED_MODULE_19__["建档分段"])(当前.变量);
       await 写格(格 => {
         const 记录 = 格.自动建档;
         格.自动建档 = {
@@ -6172,11 +6213,11 @@ var __webpack_modules__ = {
       return (0, ___WEBPACK_IMPORTED_MODULE_8__["并入旧私信"])(存, 旧, 名册, 读取网名());
     }
     function 读取人头牌() {
-      return (0, ___WEBPACK_IMPORTED_MODULE_17__["整理人头牌"])(读格()[___WEBPACK_IMPORTED_MODULE_17__["人头牌格"]]);
+      return (0, ___WEBPACK_IMPORTED_MODULE_18__["整理人头牌"])(读格()[___WEBPACK_IMPORTED_MODULE_18__["人头牌格"]]);
     }
     async function 改人头牌(改) {
       await 写格(格 => {
-        格[___WEBPACK_IMPORTED_MODULE_17__["人头牌格"]] = 改((0, ___WEBPACK_IMPORTED_MODULE_17__["整理人头牌"])(格[___WEBPACK_IMPORTED_MODULE_17__["人头牌格"]]));
+        格[___WEBPACK_IMPORTED_MODULE_18__["人头牌格"]] = 改((0, ___WEBPACK_IMPORTED_MODULE_18__["整理人头牌"])(格[___WEBPACK_IMPORTED_MODULE_18__["人头牌格"]]));
       });
     }
     const 通讯已改事件 = "洗牌_通讯已改";
@@ -6452,24 +6493,24 @@ var __webpack_modules__ = {
         if (Array.isArray(格.名声记录)) {
           const 这楼 = 格.名声记录.filter(项 => 项.楼层 === 楼层);
           if (这楼.length) {
-            const 值 = (0, ___WEBPACK_IMPORTED_MODULE_15__["整理名声"])(格.名声);
+            const 值 = (0, ___WEBPACK_IMPORTED_MODULE_16__["整理名声"])(格.名声);
             for (const 项 of 这楼) 值[项.方向] = Math.max(0, 值[项.方向] - 项.加);
             格.名声 = 值;
             格.名声记录 = 格.名声记录.filter(项 => 项.楼层 !== 楼层);
             撤了.push(`名声 ${这楼.length} 笔`);
           }
         }
-        const 原样 = (0, ___WEBPACK_IMPORTED_MODULE_16__["整理副本原样"])(格[___WEBPACK_IMPORTED_MODULE_16__["原样格"]]);
+        const 原样 = (0, ___WEBPACK_IMPORTED_MODULE_17__["整理副本原样"])(格[___WEBPACK_IMPORTED_MODULE_17__["原样格"]]);
         if (原样?.楼层 === 楼层) {
-          delete 格[___WEBPACK_IMPORTED_MODULE_16__["原样格"]];
+          delete 格[___WEBPACK_IMPORTED_MODULE_17__["原样格"]];
           撤了.push("副本原样");
         } else if (原样?.还原于 === 楼层) {
-          格[___WEBPACK_IMPORTED_MODULE_16__["原样格"]] = _.omit(原样, "还原于");
+          格[___WEBPACK_IMPORTED_MODULE_17__["原样格"]] = _.omit(原样, "还原于");
           撤了.push("副本原样的还原标记");
         }
-        const 账 = (0, ___WEBPACK_IMPORTED_MODULE_16__["整理改造账"])(格[___WEBPACK_IMPORTED_MODULE_16__["改造账格"]]);
+        const 账 = (0, ___WEBPACK_IMPORTED_MODULE_17__["整理改造账"])(格[___WEBPACK_IMPORTED_MODULE_17__["改造账格"]]);
         if (账.用于楼 === 楼层) {
-          格[___WEBPACK_IMPORTED_MODULE_16__["改造账格"]] = _.omit(账, "用于楼");
+          格[___WEBPACK_IMPORTED_MODULE_17__["改造账格"]] = _.omit(账, "用于楼");
           撤了.push("改造账的用掉标记");
         }
         if (_.isPlainObject(格.本世死亡) && 格.本世死亡.楼层 === 楼层) {
@@ -6492,10 +6533,10 @@ var __webpack_modules__ = {
             }
           }
         }
-        if (_.isPlainObject(格[___WEBPACK_IMPORTED_MODULE_17__["人头牌格"]])) {
-          const 撤 = (0, ___WEBPACK_IMPORTED_MODULE_17__["撤回楼层人头牌"])((0, ___WEBPACK_IMPORTED_MODULE_17__["整理人头牌"])(格[___WEBPACK_IMPORTED_MODULE_17__["人头牌格"]]), 楼层);
+        if (_.isPlainObject(格[___WEBPACK_IMPORTED_MODULE_18__["人头牌格"]])) {
+          const 撤 = (0, ___WEBPACK_IMPORTED_MODULE_18__["撤回楼层人头牌"])((0, ___WEBPACK_IMPORTED_MODULE_18__["整理人头牌"])(格[___WEBPACK_IMPORTED_MODULE_18__["人头牌格"]]), 楼层);
           if (撤.撤了) {
-            格[___WEBPACK_IMPORTED_MODULE_17__["人头牌格"]] = 撤.状态;
+            格[___WEBPACK_IMPORTED_MODULE_18__["人头牌格"]] = 撤.状态;
             撤了.push("人头牌");
           }
         }
@@ -6747,13 +6788,13 @@ var __webpack_modules__ = {
     function 读取名声() {
       const 格 = 读格();
       return {
-        值: (0, ___WEBPACK_IMPORTED_MODULE_15__["整理名声"])(格.名声),
+        值: (0, ___WEBPACK_IMPORTED_MODULE_16__["整理名声"])(格.名声),
         记录: Array.isArray(格.名声记录) ? 格.名声记录 : []
       };
     }
     async function 清空名声() {
       await 写格(格 => {
-        格.名声 = (0, ___WEBPACK_IMPORTED_MODULE_15__["空名声"])();
+        格.名声 = (0, ___WEBPACK_IMPORTED_MODULE_16__["空名声"])();
         格.名声记录 = [];
       });
     }
@@ -6978,19 +7019,19 @@ var __webpack_modules__ = {
       });
     }
     function 读取副本原样() {
-      return (0, ___WEBPACK_IMPORTED_MODULE_16__["整理副本原样"])(读格()[___WEBPACK_IMPORTED_MODULE_16__["原样格"]]);
+      return (0, ___WEBPACK_IMPORTED_MODULE_17__["整理副本原样"])(读格()[___WEBPACK_IMPORTED_MODULE_17__["原样格"]]);
     }
     async function 写入副本原样(原样) {
       await 写格(格 => {
-        if (原样) 格[___WEBPACK_IMPORTED_MODULE_16__["原样格"]] = 原样; else delete 格[___WEBPACK_IMPORTED_MODULE_16__["原样格"]];
+        if (原样) 格[___WEBPACK_IMPORTED_MODULE_17__["原样格"]] = 原样; else delete 格[___WEBPACK_IMPORTED_MODULE_17__["原样格"]];
       });
     }
     function 读取改造账() {
-      return (0, ___WEBPACK_IMPORTED_MODULE_16__["整理改造账"])(读格()[___WEBPACK_IMPORTED_MODULE_16__["改造账格"]]);
+      return (0, ___WEBPACK_IMPORTED_MODULE_17__["整理改造账"])(读格()[___WEBPACK_IMPORTED_MODULE_17__["改造账格"]]);
     }
     async function 写入改造账(账) {
       await 写格(格 => {
-        格[___WEBPACK_IMPORTED_MODULE_16__["改造账格"]] = 账;
+        格[___WEBPACK_IMPORTED_MODULE_17__["改造账格"]] = 账;
       });
     }
     function 读取觉醒过(世) {
@@ -9397,9 +9438,11 @@ var __webpack_modules__ = {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
       全局快照: () => 全局快照,
+      差异路径: () => 差异路径,
       执行改动: () => 执行改动,
       撤销: () => 撤销,
       替换撤销: () => 替换撤销,
+      核对手改: () => 核对手改,
       记筹码流水: () => 记筹码流水,
       读取当前: () => 读取当前,
       读取撤销: () => 读取撤销,
@@ -9412,8 +9455,9 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./考官养成 */ "./src/洗牌/脚本/核心/考官养成.ts");
     var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./人头牌 */ "./src/洗牌/脚本/核心/人头牌.ts");
     var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./组队 */ "./src/洗牌/脚本/核心/组队.ts");
-    var zod__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! zod */ "zod");
-    var zod__WEBPACK_IMPORTED_MODULE_6___default = __webpack_require__.n(zod__WEBPACK_IMPORTED_MODULE_6__);
+    var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./公式校正 */ "./src/洗牌/脚本/核心/公式校正.ts");
+    var zod__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! zod */ "zod");
+    var zod__WEBPACK_IMPORTED_MODULE_7___default = __webpack_require__.n(zod__WEBPACK_IMPORTED_MODULE_7__);
     const 撤销路径 = "洗牌.撤销";
     const 流水路径 = "洗牌.筹码流水";
     const 来源名 = {
@@ -9495,6 +9539,29 @@ var __webpack_modules__ = {
       }
       return null;
     }
+    const 手改类型 = [ "改任意", "设值", "副本记录", "人物设值" ];
+    function 差异路径(甲, 乙, 前缀 = "", 上限 = 50, 出 = []) {
+      if (出.length >= 上限) return 出;
+      const 是表 = 值 => _.isPlainObject(值);
+      if (是表(甲) && 是表(乙)) {
+        for (const 键 of _.union(Object.keys(甲), Object.keys(乙))) {
+          if (键.startsWith("_")) continue;
+          差异路径(甲[键], 乙[键], 前缀 ? `${前缀}.${键}` : 键, 上限, 出);
+        }
+      } else if (!_.isEqual(甲, 乙)) 出.push(前缀);
+      return 出;
+    }
+    const 显示值 = 值 => 值 === undefined ? "（没有）" : typeof 值 === "string" ? `「${值}」` : JSON.stringify(值);
+    function 核对手改(原样, 改后, 存的, 档位 = "普通") {
+      const 你改的 = 差异路径(原样, 改后);
+      if (!你改的.length) return;
+      const 碰到 = 路径 => 你改的.some(改 => 改 === 路径 || 改.startsWith(`${路径}.`) || 路径.startsWith(`${改}.`));
+      const 被规整 = 差异路径(改后, 存的).filter(路 => 碰到(路) && String(_.get(改后, 路)) !== String(_.get(存的, 路)));
+      if (被规整.length) throw new Error(`这几处的值不合规定，存进去会变成别的，所以没有保存：\n${被规整.slice(0, 6).map(路 => `${路}：你写的 ${显示值(_.get(改后, 路))} → 会存成 ${显示值(_.get(存的, 路))}`).join("\n")}`);
+      const 校 = (0, ___WEBPACK_IMPORTED_MODULE_6__["校正公式"])(原样, 存的, 档位).变量;
+      const 被改回 = 差异路径(存的, 校).filter(碰到);
+      if (被改回.length) throw new Error(`这几项由公式算（跟着点数、阶级、轮次、存活人数这些走），改了下一回合会被改回，所以没有保存：\n${被改回.slice(0, 6).map(路 => `${路}：你写的 ${显示值(_.get(存的, 路))}，按公式是 ${显示值(_.get(校, 路))}`).join("\n")}\n要改就改它跟着走的那一项（比如点数、阶级）。`);
+    }
     async function 执行改动(一条, 记对局, 选项 = {}) {
       const 最新 = getLastMessageId();
       if (最新 < 0) throw new Error("当前没有聊天。");
@@ -9530,7 +9597,13 @@ var __webpack_modules__ = {
         const 检查 = _schema__WEBPACK_IMPORTED_MODULE_1__.Schema.safeParse(结果.变量);
         if (!检查.success) {
           if (楼层 !== 最新) continue;
-          throw new Error(`改完以后的内容没通过变量检查，没有保存：\n${zod__WEBPACK_IMPORTED_MODULE_6__.z.prettifyError(检查.error)}`);
+          throw new Error(`改完以后的内容没通过变量检查，没有保存：\n${zod__WEBPACK_IMPORTED_MODULE_7__.z.prettifyError(检查.error)}`);
+        }
+        if (楼层 === 最新 && 手改类型.includes(一条.类型)) {
+          const 难 = String(_.get(getVariables({
+            type: "chat"
+          }), "洗牌.设置.难度") ?? "普通");
+          核对手改(原样, 结果.变量, 检查.data, [ "简单", "普通", "困难", "地狱" ].includes(难) ? 难 : "普通");
         }
         if (楼层 === 最新) {
           说明 = 结果.说明;
@@ -12760,7 +12833,7 @@ var __webpack_modules__ = {
         const 短 = 项.真名 ? 人物?.[项.真名] : undefined;
         if (!短) return 项;
         const 筹 = Number(短.筹码) || 0;
-        if (筹 > 0) return 筹 === 项.数值 ? 项 : {
+        if (筹 > 0 || 短._手设筹码) return 筹 === 项.数值 ? 项 : {
           ...项,
           数值: 筹
         };
@@ -13175,7 +13248,7 @@ var __webpack_modules__ = {
       偏好文字: () => 偏好文字,
       势力文字: () => 势力文字,
       压缩通知: () => 压缩通知,
-      原有势力: () => ___WEBPACK_IMPORTED_MODULE_9__["原有势力"],
+      原有势力: () => ___WEBPACK_IMPORTED_MODULE_10__["原有势力"],
       去掉脚本字段: () => 去掉脚本字段,
       可任意改的板块: () => 可任意改的板块,
       可改字段: () => 可改字段,
@@ -13183,6 +13256,7 @@ var __webpack_modules__ = {
       强化不行: () => 强化不行,
       强化方向说明: () => 强化方向说明,
       打算通知: () => 打算通知,
+      换名: () => 换名,
       有效通知: () => 有效通知,
       检查人物名: () => 检查人物名,
       玩家可改: () => 玩家可改,
@@ -13197,17 +13271,28 @@ var __webpack_modules__ = {
       通知截止楼层: () => 通知截止楼层,
       通知文字: () => 通知文字
     });
-    var _schema__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../schema */ "./src/洗牌/schema.ts");
-    var ___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../界面/开局/开局 */ "./src/洗牌/界面/开局/开局.ts");
-    var ___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./副本 */ "./src/洗牌/脚本/核心/副本.ts");
-    var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./多花色 */ "./src/洗牌/脚本/核心/多花色.ts");
-    var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./晋升 */ "./src/洗牌/脚本/核心/晋升.ts");
-    var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./图纸 */ "./src/洗牌/脚本/核心/图纸.ts");
-    var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
-    var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./经济 */ "./src/洗牌/脚本/核心/经济.ts");
-    var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./考官养成 */ "./src/洗牌/脚本/核心/考官养成.ts");
-    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./势力 */ "./src/洗牌/脚本/核心/势力.ts");
-    var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./物品状态 */ "./src/洗牌/脚本/核心/物品状态.ts");
+    var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./人命 */ "./src/洗牌/脚本/核心/人命.ts");
+    var _schema__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../schema */ "./src/洗牌/schema.ts");
+    var ___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../界面/开局/开局 */ "./src/洗牌/界面/开局/开局.ts");
+    var ___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./副本 */ "./src/洗牌/脚本/核心/副本.ts");
+    var ___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./多花色 */ "./src/洗牌/脚本/核心/多花色.ts");
+    var ___WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./晋升 */ "./src/洗牌/脚本/核心/晋升.ts");
+    var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./图纸 */ "./src/洗牌/脚本/核心/图纸.ts");
+    var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./人物 */ "./src/洗牌/脚本/核心/人物.ts");
+    var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./经济 */ "./src/洗牌/脚本/核心/经济.ts");
+    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./考官养成 */ "./src/洗牌/脚本/核心/考官养成.ts");
+    var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./势力 */ "./src/洗牌/脚本/核心/势力.ts");
+    var ___WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./物品状态 */ "./src/洗牌/脚本/核心/物品状态.ts");
+    function 换名(值, 旧, 新) {
+      if (typeof 值 === "string") return 值 === 旧 ? 新 : 值;
+      if (Array.isArray(值)) return 值.map(项 => 换名(项, 旧, 新));
+      if (_.isPlainObject(值)) {
+        const 出 = {};
+        for (const [键, 项] of Object.entries(值)) 出[键 === 旧 ? 新 : 键] = 换名(项, 旧, 新);
+        return 出;
+      }
+      return 值;
+    }
     const 空值 = 值 => 值 === undefined || 值 === null || String(值).trim() === "";
     function 通知主题(一条) {
       switch (一条.类型) {
@@ -13215,6 +13300,11 @@ var __webpack_modules__ = {
         return {
           主题: `人物|${一条.姓名}|${String(一条.键)}`,
           开关: typeof 一条.值 === "boolean"
+        };
+
+       case "人物改名":
+        return {
+          主题: `改名|${一条.新}`
         };
 
        case "设值":
@@ -13370,12 +13460,12 @@ var __webpack_modules__ = {
       路径: "玩家.阶级",
       名称: "阶级",
       类型: "选项",
-      选项: _schema__WEBPACK_IMPORTED_MODULE_0__["阶级列表"]
+      选项: _schema__WEBPACK_IMPORTED_MODULE_1__["阶级列表"]
     }, {
       路径: "玩家.主序花色",
       名称: "主序花色",
       类型: "选项",
-      选项: [ ..._schema__WEBPACK_IMPORTED_MODULE_0__["花色列表"], "无" ]
+      选项: [ ..._schema__WEBPACK_IMPORTED_MODULE_1__["花色列表"], "无" ]
     }, {
       路径: "玩家.存活轮次",
       名称: "存活轮次",
@@ -13408,12 +13498,12 @@ var __webpack_modules__ = {
       路径: "考官.点数",
       名称: "点数",
       类型: "选项",
-      选项: _schema__WEBPACK_IMPORTED_MODULE_0__["牌面列表"]
+      选项: _schema__WEBPACK_IMPORTED_MODULE_1__["牌面列表"]
     }, {
       路径: "考官.面具融合",
       名称: "面具融合",
       类型: "选项",
-      选项: _schema__WEBPACK_IMPORTED_MODULE_0__["面具融合列表"]
+      选项: _schema__WEBPACK_IMPORTED_MODULE_1__["面具融合列表"]
     }, {
       路径: "考官.累计收入",
       名称: "累计收入",
@@ -13468,6 +13558,7 @@ var __webpack_modules__ = {
       重算维生: false,
       补开局前: false,
       移除人物: false,
+      人物改名: false,
       人物设值: false,
       快进: false,
       意向: false,
@@ -13508,7 +13599,7 @@ var __webpack_modules__ = {
       const 考官 = 变量.考官;
       if (变量.系统?.路线 !== "考官" || !_.isPlainObject(考官)) throw new Error("只有考官线有副本养成。");
       if (考官.已抹杀 === true) throw new Error("考官已经被抹杀，养成等级已经清零。");
-      if (!(0, ___WEBPACK_IMPORTED_MODULE_8__["亲自开副本"])(考官)) throw new Error("人头牌和王不再亲自开副本，没有这套养成。");
+      if (!(0, ___WEBPACK_IMPORTED_MODULE_9__["亲自开副本"])(考官)) throw new Error("人头牌和王不再亲自开副本，没有这套养成。");
       if (!_.isPlainObject(考官._养成)) 考官._养成 = {};
       return 考官;
     }
@@ -13532,8 +13623,8 @@ var __webpack_modules__ = {
       return 名;
     }
     const 系统选项 = {
-      文风: _schema__WEBPACK_IMPORTED_MODULE_0__["文风列表"].filter(项 => 项 !== "未选择"),
-      阶段: _schema__WEBPACK_IMPORTED_MODULE_0__["阶段列表"]
+      文风: _schema__WEBPACK_IMPORTED_MODULE_1__["文风列表"].filter(项 => 项 !== "未选择"),
+      阶段: _schema__WEBPACK_IMPORTED_MODULE_1__["阶段列表"]
     };
     function 身份块(变量) {
       const 名 = 变量.系统?.路线 === "考官" ? "考官" : "玩家";
@@ -13551,9 +13642,9 @@ var __webpack_modules__ = {
     function 牵连修正(变量, 路径, 通知, 原轮次, 档位 = "普通", 原点数) {
       const 玩家 = 变量.玩家;
       if (路径 === "玩家.阶级" && _.isPlainObject(玩家)) {
-        const 药剂 = ___WEBPACK_IMPORTED_MODULE_1__["维生药剂"][玩家.阶级];
+        const 药剂 = ___WEBPACK_IMPORTED_MODULE_2__["维生药剂"][玩家.阶级];
         const 原维生 = 玩家.维生;
-        玩家.维生 = (0, ___WEBPACK_IMPORTED_MODULE_1__["维生状态"])(玩家.阶级, 玩家.筹码, Number(变量.世界?.当前洗牌轮次) || 1, 档位);
+        玩家.维生 = (0, ___WEBPACK_IMPORTED_MODULE_2__["维生状态"])(玩家.阶级, 玩家.筹码, Number(变量.世界?.当前洗牌轮次) || 1, 档位);
         if (!_.isEqual(原维生, 玩家.维生) && (药剂 || _.isPlainObject(原维生))) {
           通知.push(药剂 ? `维生随之变为：${药剂.药剂类型}，每轮药费 ${_.isPlainObject(玩家.维生) ? 玩家.维生.每轮药费 : 药剂.每轮药费}` : "已不需要维生药剂");
         }
@@ -13570,11 +13661,11 @@ var __webpack_modules__ = {
       if (路径 === "世界.当前洗牌轮次" && _.isPlainObject(变量.世界)) {
         const 目标 = Number(变量.世界.当前洗牌轮次) || 1;
         变量.世界.当前洗牌轮次 = 原轮次 ?? 目标;
-        (0, ___WEBPACK_IMPORTED_MODULE_2__["跳到轮次"])(变量.世界, 目标);
+        (0, ___WEBPACK_IMPORTED_MODULE_3__["跳到轮次"])(变量.世界, 目标);
         通知.push(请求(`时间随之来到 ${变量.世界.现实时间}，洗牌间隔 ${变量.世界.洗牌间隔} 天；这中间的轮次算已经过去，请从现在写起，不要重演`));
       }
       if (路径 === "考官.点数" && _.isPlainObject(变量.考官)) {
-        const 改了 = (0, ___WEBPACK_IMPORTED_MODULE_4__["点数牵连"])(变量, Number(变量.世界?.当前洗牌轮次) || 1, 档位, null, 原点数);
+        const 改了 = (0, ___WEBPACK_IMPORTED_MODULE_5__["点数牵连"])(变量, Number(变量.世界?.当前洗牌轮次) || 1, 档位, null, 原点数);
         if (改了.length) 通知.push(`随之改了：${改了.join("；")}`);
       }
     }
@@ -13591,7 +13682,7 @@ var __webpack_modules__ = {
       const 表 = _.isPlainObject(原) ? {
         ...原
       } : {};
-      for (const 字段 of ___WEBPACK_IMPORTED_MODULE_2__["副本类型模板"].find(项 => 项.名 === 类型名)?.字段 ?? []) if (!(字段 in 表)) 表[字段] = "";
+      for (const 字段 of ___WEBPACK_IMPORTED_MODULE_3__["副本类型模板"].find(项 => 项.名 === 类型名)?.字段 ?? []) if (!(字段 in 表)) 表[字段] = "";
       return 表;
     }
     const 强化方向说明 = {
@@ -13606,10 +13697,10 @@ var __webpack_modules__ = {
       if (玩家.阶级 !== "一阶") return "只有一阶能做一阶强化。";
       if (!_.isPlainObject(玩家.异能)) return "异能还没有建立。";
       if (变量.世界?.当前阶段 === "副本中") return "副本里做不了强化，等间歇期再来系统商城。";
-      const 次 = (0, ___WEBPACK_IMPORTED_MODULE_7__["强化次数"])(玩家.异能);
-      if (次 >= ___WEBPACK_IMPORTED_MODULE_7__["强化上限"]) return `一阶强化已经做满 ${___WEBPACK_IMPORTED_MODULE_7__["强化上限"]} 次，基因饱和了。`;
-      if (本间歇已用 >= ___WEBPACK_IMPORTED_MODULE_7__["每间歇期强化次数"]) return `这个间歇期已经强化了 ${___WEBPACK_IMPORTED_MODULE_7__["每间歇期强化次数"]} 次，下个间歇期再来。`;
-      const 价 = (0, ___WEBPACK_IMPORTED_MODULE_7__["强化价"])(次 + 1, Number(变量.世界?.当前洗牌轮次) || 1, 档位);
+      const 次 = (0, ___WEBPACK_IMPORTED_MODULE_8__["强化次数"])(玩家.异能);
+      if (次 >= ___WEBPACK_IMPORTED_MODULE_8__["强化上限"]) return `一阶强化已经做满 ${___WEBPACK_IMPORTED_MODULE_8__["强化上限"]} 次，基因饱和了。`;
+      if (本间歇已用 >= ___WEBPACK_IMPORTED_MODULE_8__["每间歇期强化次数"]) return `这个间歇期已经强化了 ${___WEBPACK_IMPORTED_MODULE_8__["每间歇期强化次数"]} 次，下个间歇期再来。`;
+      const 价 = (0, ___WEBPACK_IMPORTED_MODULE_8__["强化价"])(次 + 1, Number(变量.世界?.当前洗牌轮次) || 1, 档位);
       if ((Number(玩家.筹码) || 0) < 价) return `筹码不够：这次要 ${价}，只有 ${Number(玩家.筹码) || 0}。`;
       return "";
     }
@@ -13657,9 +13748,11 @@ var __webpack_modules__ = {
 
        case "偏好":
         {
+          if (一条.取向.trim().length > 300) throw new Error("取向选得太多了（最多 300 字），删掉几个再存。");
+          if (一条.备注.trim().length > 200) throw new Error("备注最多 200 字。");
           变量.系统._偏好 = {
-            取向: 一条.取向.trim().slice(0, 120),
-            备注: 一条.备注.trim().slice(0, 200)
+            取向: 一条.取向.trim(),
+            备注: 一条.备注.trim()
           };
           return {
             变量,
@@ -13733,6 +13826,27 @@ var __webpack_modules__ = {
           };
         }
 
+       case "人物改名":
+        {
+          const 旧 = String(一条.旧 ?? "").trim();
+          const 新 = String(一条.新 ?? "").trim();
+          if (!新) throw new Error("新名字不能是空的。");
+          if (新 === 旧) return {
+            变量,
+            通知,
+            说明: "名字没变"
+          };
+          if (!_.isPlainObject(变量.人物?.[旧])) throw new Error(`名册里没有「${旧}」。`);
+          if (_.isPlainObject(变量.人物?.[新])) throw new Error(`名册里已经有「${新}」了，换个名字。`);
+          const 换了 = 换名(变量, 旧, 新);
+          通知.push(`玩家把「${旧}」改名为「${新}」：从现在起正文和变量里都叫 TA「${新}」，前文里的「${旧}」就是 TA；剧情里的人照样认得 TA，不用解释为什么改名`);
+          return {
+            变量: 换了,
+            通知,
+            说明: `「${旧}」改名为「${新}」`
+          };
+        }
+
        case "移除人物":
         {
           if (!_.isPlainObject(变量.人物?.[一条.姓名])) throw new Error(`名册里没有「${一条.姓名}」。`);
@@ -13756,7 +13870,7 @@ var __webpack_modules__ = {
           let 值 = 一条.值;
           switch (一条.键) {
            case "_定位":
-            if (!___WEBPACK_IMPORTED_MODULE_6__["定位列表"].includes(String(值))) throw new Error(`定位只能是：${___WEBPACK_IMPORTED_MODULE_6__["定位列表"].join("、")}。`);
+            if (!___WEBPACK_IMPORTED_MODULE_7__["定位列表"].includes(String(值))) throw new Error(`定位只能是：${___WEBPACK_IMPORTED_MODULE_7__["定位列表"].join("、")}。`);
             break;
 
            case "_可攻略":
@@ -13785,6 +13899,10 @@ var __webpack_modules__ = {
               const 数 = Number(String(值).trim());
               if (String(值).trim() === "" || !Number.isFinite(数)) throw new Error(`${一条.键}要填数字。`);
               值 = Math.max(0, Math.round(数));
+              if (一条.键 === "对局次数" && 人.存活 !== false && 人._定位 !== "幕后") {
+                const 场 = Math.max(0, (Number(变量.世界?.当前洗牌轮次) || 1) - (变量.世界?.当前阶段 === "副本中" ? 0 : 1));
+                if (值 < 场) throw new Error(`经历过的副本不能少于这个世界已经过去的 ${场} 场（活着的人每一轮都要进副本），填 ${场} 或更多。`);
+              }
               break;
             }
 
@@ -13803,9 +13921,16 @@ var __webpack_modules__ = {
             说明: "没有变化"
           };
           人[一条.键] = 值;
+          if (一条.键 === "筹码") 人._手设筹码 = true;
+          let 状态改了 = "";
+          if (一条.键 === "存活" && 值 && (0, ___WEBPACK_IMPORTED_MODULE_0__["同化死因"])(人.状态)) {
+            状态改了 = String(人.状态);
+            人.状态 = "正常";
+          }
+          if (一条.键 === "状态" && 人.存活 !== false && (0, ___WEBPACK_IMPORTED_MODULE_0__["同化死因"])(值)) throw new Error(`状态写成「${值}」会被当成已经被同化死亡；人还活着就换个说法，要 TA 死就把“存活”关掉。`);
           if (一条.键 === "存活") {
             if (!值) 人.在场 = false;
-            通知.push(`玩家认定「${一条.姓名}」${值 ? "还活着" : "已经死了"}`);
+            通知.push(`玩家认定「${一条.姓名}」${值 ? "还活着" : "已经死了"}${状态改了 ? `（状态「${状态改了}」改回正常）` : ""}`);
           } else if (一条.键 === "在场") 通知.push(`「${一条.姓名}」现在${值 ? "在场" : "不在场"}`); else if (一条.键 === "组队") 通知.push(`「${一条.姓名}」${值 ? "加入了玩家的队伍，此后与玩家一同行动、进同一个副本" : "离开了玩家的队伍"}`); else if (!一条.键.startsWith("_")) 通知.push(空值(旧值) ? `「${一条.姓名}」的${一条.键}写成「${值}」` : `「${一条.姓名}」的${一条.键}由「${旧值}」改为「${值}」`);
           return {
             变量,
@@ -13819,7 +13944,7 @@ var __webpack_modules__ = {
           const 起 = Number(变量.世界?.当前洗牌轮次) || 1;
           const 人气 = Number(变量.直播?.实时人气) || 0;
           const 关注 = Number(变量.双王?.红小丑?.关注) || 0;
-          const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_2__["快进"])(变量, 一条.输入, (第, 轮次) => (0, ___WEBPACK_IMPORTED_MODULE_3__["快进花色"])({
+          const 结果 = (0, ___WEBPACK_IMPORTED_MODULE_3__["快进"])(变量, 一条.输入, (第, 轮次) => (0, ___WEBPACK_IMPORTED_MODULE_4__["快进花色"])({
             种子: `${一条.输入.种子}|${第}`,
             轮次,
             实时人气: 人气,
@@ -13886,31 +14011,31 @@ var __webpack_modules__ = {
 
        case "一阶强化":
         {
-          if (!___WEBPACK_IMPORTED_MODULE_7__["强化方向"].includes(一条.方向)) throw new Error(`没有「${一条.方向}」这个强化方向。`);
+          if (!___WEBPACK_IMPORTED_MODULE_8__["强化方向"].includes(一条.方向)) throw new Error(`没有「${一条.方向}」这个强化方向。`);
           const 原因 = 强化不行(变量, 一条.本间歇已用, 一条.难度);
           if (原因) throw new Error(原因);
           const 玩家 = 变量.玩家;
-          const 次 = (0, ___WEBPACK_IMPORTED_MODULE_7__["强化次数"])(玩家.异能) + 1;
-          const 价 = (0, ___WEBPACK_IMPORTED_MODULE_7__["强化价"])(次, Number(变量.世界?.当前洗牌轮次) || 1, 一条.难度);
-          const 强 = (0, ___WEBPACK_IMPORTED_MODULE_7__["读强化"])(玩家.异能);
+          const 次 = (0, ___WEBPACK_IMPORTED_MODULE_8__["强化次数"])(玩家.异能) + 1;
+          const 价 = (0, ___WEBPACK_IMPORTED_MODULE_8__["强化价"])(次, Number(变量.世界?.当前洗牌轮次) || 1, 一条.难度);
+          const 强 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读强化"])(玩家.异能);
           强[一条.方向] += 1;
           玩家.异能.强化 = 强;
           玩家.异能.累计投入 = (Number(玩家.异能.累计投入) || 0) + 价;
           玩家.筹码 = Number(玩家.筹码) - 价;
-          玩家.二维化侵蚀度 = Math.min(100, (Number(玩家.二维化侵蚀度) || 0) + ___WEBPACK_IMPORTED_MODULE_7__["强化侵蚀"]);
-          const 现在 = ___WEBPACK_IMPORTED_MODULE_7__["强化方向"].map(向 => `${向} ${强[向]}`).join("、");
-          通知.push(`玩家在系统商城做了一阶强化「${一条.方向}」（第 ${次}/${___WEBPACK_IMPORTED_MODULE_7__["强化上限"]} 次，花 ${价} 筹码，侵蚀 +${___WEBPACK_IMPORTED_MODULE_7__["强化侵蚀"]}）：异能的${强化方向说明[一条.方向]}提升一档，现在 ${现在}。` + `档位、筹码、侵蚀、累计投入已经写进变量，照现在的数往下写；请在这次回复里写出强化的过程和异能的变化` + (次 >= ___WEBPACK_IMPORTED_MODULE_7__["强化上限"] ? `。这是第 ${___WEBPACK_IMPORTED_MODULE_7__["强化上限"]} 次，基因饱和了：48 小时内要一次付清二阶重组费` : ""));
+          玩家.二维化侵蚀度 = Math.min(100, (Number(玩家.二维化侵蚀度) || 0) + ___WEBPACK_IMPORTED_MODULE_8__["强化侵蚀"]);
+          const 现在 = ___WEBPACK_IMPORTED_MODULE_8__["强化方向"].map(向 => `${向} ${强[向]}`).join("、");
+          通知.push(`玩家在系统商城做了一阶强化「${一条.方向}」（第 ${次}/${___WEBPACK_IMPORTED_MODULE_8__["强化上限"]} 次，花 ${价} 筹码，侵蚀 +${___WEBPACK_IMPORTED_MODULE_8__["强化侵蚀"]}）：异能的${强化方向说明[一条.方向]}提升一档，现在 ${现在}。` + `档位、筹码、侵蚀、累计投入已经写进变量，照现在的数往下写；请在这次回复里写出强化的过程和异能的变化` + (次 >= ___WEBPACK_IMPORTED_MODULE_8__["强化上限"] ? `。这是第 ${___WEBPACK_IMPORTED_MODULE_8__["强化上限"]} 次，基因饱和了：48 小时内要一次付清二阶重组费` : ""));
           return {
             变量,
             通知,
-            说明: `一阶强化「${一条.方向}」（第 ${次}/${___WEBPACK_IMPORTED_MODULE_7__["强化上限"]} 次），花 ${价} 筹码，侵蚀 +${___WEBPACK_IMPORTED_MODULE_7__["强化侵蚀"]}`
+            说明: `一阶强化「${一条.方向}」（第 ${次}/${___WEBPACK_IMPORTED_MODULE_8__["强化上限"]} 次），花 ${价} 筹码，侵蚀 +${___WEBPACK_IMPORTED_MODULE_8__["强化侵蚀"]}`
           };
         }
 
        case "改势力":
         {
           const 名 = 一条.势力;
-          if (!___WEBPACK_IMPORTED_MODULE_9__["全部势力"].some(项 => 项.名 === 名)) throw new Error(`没有「${名}」这个势力。`);
+          if (!___WEBPACK_IMPORTED_MODULE_10__["全部势力"].some(项 => 项.名 === 名)) throw new Error(`没有「${名}」这个势力。`);
           if (!_.isPlainObject(变量.系统._势力)) 变量.系统._势力 = {};
           const 旧 = {
             ...变量.系统._势力[名] ?? {}
@@ -13940,8 +14065,9 @@ var __webpack_modules__ = {
           const 名 = 检查人物名(一条.组织);
           if (!_.isPlainObject(变量.组织)) 变量.组织 = {};
           if (_.isPlainObject(变量.组织[名])) throw new Error(`已经有「${名}」这个组织了。`);
+          if (一条.宗旨.trim().length > 200) throw new Error("宗旨最多 200 字。");
           变量.组织[名] = {
-            宗旨: 一条.宗旨.trim().slice(0, 200),
+            宗旨: 一条.宗旨.trim(),
             成员: {}
           };
           通知.push(`玩家建立了自己的组织「${名}」${一条.宗旨.trim() ? `，宗旨：${一条.宗旨.trim()}` : ""}。目前只有玩家一个人`);
@@ -14257,15 +14383,15 @@ var __webpack_modules__ = {
        case "养成升级":
         {
           const 考官 = 养成考官(变量);
-          if ((0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(变量.考官副本)) throw new Error("副本正在运行，设计锁定；结算后再升级。");
-          const 价目 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读价目"])(变量.系统._养成价目);
-          const 等级 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读等级"])(考官);
+          if ((0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(变量.考官副本)) throw new Error("副本正在运行，设计锁定；结算后再升级。");
+          const 价目 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读价目"])(变量.系统._养成价目);
+          const 等级 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读等级"])(考官);
           const 线 = 一条.线;
-          const 基 = (0, ___WEBPACK_IMPORTED_MODULE_8__["升级价"])(价目, 线, 等级[线]);
-          if (基 === null) throw new Error(`${线}已经是 ${___WEBPACK_IMPORTED_MODULE_8__["最高级"]} 级（最高）了。`);
+          const 基 = (0, ___WEBPACK_IMPORTED_MODULE_9__["升级价"])(价目, 线, 等级[线]);
+          if (基 === null) throw new Error(`${线}已经是 ${___WEBPACK_IMPORTED_MODULE_9__["最高级"]} 级（最高）了。`);
           const 卖家 = String(一条.卖家 ?? "").trim() || "同花色的 Queen";
           const 环境 = 卖价环境(一条, 变量, 卖家);
-          const 价 = 环境 ? (0, ___WEBPACK_IMPORTED_MODULE_8__["养成卖价"])(价目, 线, 等级[线], 环境) : Math.round(基 * (一条.倍 ?? 1));
+          const 价 = 环境 ? (0, ___WEBPACK_IMPORTED_MODULE_9__["养成卖价"])(价目, 线, 等级[线], 环境) : Math.round(基 * (一条.倍 ?? 1));
           扣筹码(考官, 价);
           const 从 = 等级[线];
           等级[线] += 1;
@@ -14273,8 +14399,8 @@ var __webpack_modules__ = {
             ...考官._养成,
             ...等级
           };
-          通知.push(`考官花 ${价} 筹码向${卖家}买下副本${线}的升级（筹码已扣），${线}现在 ${等级[线]} 级：${(0, ___WEBPACK_IMPORTED_MODULE_8__["这一级"])(价目, 线, 等级[线], String(考官.花色 ?? ""))}。副本现状：${(0, 
-          ___WEBPACK_IMPORTED_MODULE_8__["养成现状"])(等级, 价目, String(考官.花色 ?? ""))}`);
+          通知.push(`考官花 ${价} 筹码向${卖家}买下副本${线}的升级（筹码已扣），${线}现在 ${等级[线]} 级：${(0, ___WEBPACK_IMPORTED_MODULE_9__["这一级"])(价目, 线, 等级[线], String(考官.花色 ?? ""))}。副本现状：${(0, 
+          ___WEBPACK_IMPORTED_MODULE_9__["养成现状"])(等级, 价目, String(考官.花色 ?? ""))}`);
           return {
             变量,
             通知,
@@ -14290,10 +14416,10 @@ var __webpack_modules__ = {
        case "副本维护":
         {
           const 考官 = 养成考官(变量);
-          if (!(0, ___WEBPACK_IMPORTED_MODULE_8__["有现成副本"])(变量.考官副本)) throw new Error("还没有自己的副本，没有可以维护的。");
-          if ((0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(变量.考官副本)) throw new Error("副本正在运行，设计锁定；结算后的间歇期再维护。");
+          if (!(0, ___WEBPACK_IMPORTED_MODULE_9__["有现成副本"])(变量.考官副本)) throw new Error("还没有自己的副本，没有可以维护的。");
+          if ((0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(变量.考官副本)) throw new Error("副本正在运行，设计锁定；结算后的间歇期再维护。");
           const 副本 = _.isPlainObject(一条.原样) ? _.cloneDeep(一条.原样) : 变量.考官副本;
-          const 栏 = ___WEBPACK_IMPORTED_MODULE_8__["维护栏"].find(项 => 项.键 === 一条.栏);
+          const 栏 = ___WEBPACK_IMPORTED_MODULE_9__["维护栏"].find(项 => 项.键 === 一条.栏);
           if (!栏) throw new Error(`没有「${一条.栏}」这一项维护。`);
           const 键 = String(一条.键 ?? "").trim();
           const 内容 = String(一条.内容 ?? "").trim().slice(0, 300);
@@ -14304,11 +14430,11 @@ var __webpack_modules__ = {
           let 方向 = "";
           let 数量 = 1;
           if (栏.键 === "Ace皮套") {
-            数量 = _.clamp(Math.floor(Number(一条.数量) || 1), 1, ___WEBPACK_IMPORTED_MODULE_8__["皮套上限"]);
-            const 有 = (0, ___WEBPACK_IMPORTED_MODULE_8__["皮套数"])(记录);
-            const 旧注 = String(记录[___WEBPACK_IMPORTED_MODULE_8__["皮套键"]] ?? "").split("：").slice(1).join("：");
+            数量 = _.clamp(Math.floor(Number(一条.数量) || 1), 1, ___WEBPACK_IMPORTED_MODULE_9__["皮套上限"]);
+            const 有 = (0, ___WEBPACK_IMPORTED_MODULE_9__["皮套数"])(记录);
+            const 旧注 = String(记录[___WEBPACK_IMPORTED_MODULE_9__["皮套键"]] ?? "").split("：").slice(1).join("：");
             const 注 = 内容 || 旧注;
-            记录[___WEBPACK_IMPORTED_MODULE_8__["皮套键"]] = `${有 + 数量} 只${注 ? `：${注}` : ""}`;
+            记录[___WEBPACK_IMPORTED_MODULE_9__["皮套键"]] = `${有 + 数量} 只${注 ? `：${注}` : ""}`;
             做了 = `买了 ${数量} 只 Ace 皮套（一共 ${有 + 数量} 只）${内容 ? `：${内容}` : ""}`;
             方向 = `${数量} 只，副本里多 ${数量} 个套着皮套的 Ace，当怪物或角色安排进合适的区域${内容 ? `（${内容}）` : ""}`;
           } else if (栏.键 === "底层通关条件") {
@@ -14327,7 +14453,7 @@ var __webpack_modules__ = {
               表[号] = 内容;
             }
           } else {
-            const 前缀 = ___WEBPACK_IMPORTED_MODULE_8__["记录前缀"][栏.键];
+            const 前缀 = ___WEBPACK_IMPORTED_MODULE_9__["记录前缀"][栏.键];
             const 名 = 前缀 ? `${前缀}${键 || Object.keys(记录).filter(项 => 项.startsWith(前缀)).length + 1}` : 栏.键;
             if (!内容) {
               if (!(名 in 记录)) throw new Error(`没有「${名}」这一项。`);
@@ -14341,10 +14467,10 @@ var __webpack_modules__ = {
               if (栏.键 === "场景组件") 方向 = `加进「${内容}」，放进合适的区域`;
             }
           }
-          const 价目 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读价目"])(变量.系统._养成价目);
+          const 价目 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读价目"])(变量.系统._养成价目);
           const 卖家 = String(一条.卖家 ?? "").trim() || "同花色的 Queen";
           const 环境 = 卖价环境(一条, 变量, 卖家);
-          const 价 = 环境 ? (0, ___WEBPACK_IMPORTED_MODULE_8__["维护卖价"])(价目, 栏.项, 环境, 数量) : Math.round(价目.维护[栏.项] * (一条.倍 ?? 1)) * 数量;
+          const 价 = 环境 ? (0, ___WEBPACK_IMPORTED_MODULE_9__["维护卖价"])(价目, 栏.项, 环境, 数量) : Math.round(价目.维护[栏.项] * (一条.倍 ?? 1)) * 数量;
           扣筹码(考官, 价);
           通知.push(`考官在间歇期维护了副本「${副本.编号}」（维护费 ${价} 筹码已扣）：${做了}。下一场按维护后的设计开`);
           return {
@@ -14365,32 +14491,44 @@ var __webpack_modules__ = {
         {
           if (!_.isPlainObject(变量.考官副本)) throw new Error("还没有自己的副本。");
           const 副本 = 变量.考官副本;
-          const 规则 = _.isPlainObject(副本.规则设计) ? 副本.规则设计 : 副本.规则设计 = {};
+          const 原样 = _.isPlainObject(一条.原样) && !(0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(副本) ? _.cloneDeep(一条.原样) : null;
           const 键 = String(一条.键 ?? "").trim();
-          const 内容 = String(一条.内容 ?? "").trim().slice(0, 300);
+          const 内容 = String(一条.内容 ?? "").trim();
+          if (内容.length > 300) throw new Error("一条最多 300 字。");
           if (/[/~]/.test(键) || 键.length > 24) throw new Error("编号最多 24 个字，不能带 / 和 ~。");
           let 做了 = "";
-          if (一条.栏 === "底层通关条件") {
-            if (!内容) throw new Error("通关条件要写内容。");
-            规则.底层通关条件 = 内容;
-            做了 = `通关条件改为：${内容}`;
-          } else {
+          const 改一份 = (份, 记) => {
+            const 规则 = _.isPlainObject(份.规则设计) ? 份.规则设计 : 份.规则设计 = {};
+            if (一条.栏 === "底层通关条件") {
+              if (!内容) throw new Error("通关条件要写内容。");
+              规则.底层通关条件 = 内容;
+              if (记) 做了 = `通关条件改为：${内容}`;
+              return;
+            }
             const 表 = _.isPlainObject(规则[一条.栏]) ? 规则[一条.栏] : 规则[一条.栏] = {};
             if (!内容) {
-              if (!键 || !(键 in 表)) throw new Error(`${一条.栏}里没有「${键}」这一条。`);
+              if (!键 || !(键 in 表)) {
+                if (记) throw new Error(`${一条.栏}里没有「${键}」这一条。`);
+                return;
+              }
               delete 表[键];
-              做了 = `删掉${一条.栏}「${键}」`;
+              if (记) 做了 = `删掉${一条.栏}「${键}」`;
             } else {
               const 号 = 键 || `${Object.keys(表).length + 1}`;
-              做了 = `${一条.栏}「${号}」${号 in 表 ? "改为" : "新加"}：${内容}`;
+              if (记) 做了 = `${一条.栏}「${号}」${号 in 表 ? "改为" : "新加"}：${内容}`;
               表[号] = 内容;
             }
-          }
-          通知.push(`考官亲手改了自己副本「${副本.编号}」的设计：${做了}。从这一回合起照新的写，已经发生的不改${(0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(副本) ? "；副本正在运行，改动要在剧情里有个说法（比如广播更正、规则牌上的字变了）" : ""}`);
+          };
+          改一份(副本, true);
+          if (原样) 改一份(原样, false);
+          通知.push(`考官亲手改了自己副本「${副本.编号}」的设计：${做了}。从这一回合起照新的写，已经发生的不改${(0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(副本) ? "；副本正在运行，改动要在剧情里有个说法（比如广播更正、规则牌上的字变了）" : ""}`);
           return {
             变量,
             通知,
-            说明: 做了
+            说明: 做了,
+            ...原样 ? {
+              原样副本: 原样
+            } : {}
           };
         }
 
@@ -14398,12 +14536,12 @@ var __webpack_modules__ = {
         {
           const 考官 = 养成考官(变量);
           const 副本 = 变量.考官副本;
-          if (!(0, ___WEBPACK_IMPORTED_MODULE_8__["有现成副本"])(副本)) throw new Error("还没有自己的副本。");
-          if ((0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(副本)) throw new Error("这一场还在运行，散场后再决定留不留。");
-          const 价目 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读价目"])(变量.系统._养成价目);
+          if (!(0, ___WEBPACK_IMPORTED_MODULE_9__["有现成副本"])(副本)) throw new Error("还没有自己的副本。");
+          if ((0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(副本)) throw new Error("这一场还在运行，散场后再决定留不留。");
+          const 价目 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读价目"])(变量.系统._养成价目);
           const 卖家 = String(一条.卖家 ?? "").trim() || "同花色的 Queen";
           const 环境 = 卖价环境(一条, 变量, 卖家);
-          const 价 = 环境 ? (0, ___WEBPACK_IMPORTED_MODULE_8__["维护卖价"])(价目, "保留联合", 环境) : Math.round(价目.维护.保留联合 * (一条.倍 ?? 1));
+          const 价 = 环境 ? (0, ___WEBPACK_IMPORTED_MODULE_9__["维护卖价"])(价目, "保留联合", 环境) : Math.round(价目.维护.保留联合 * (一条.倍 ?? 1));
           扣筹码(考官, 价);
           通知.push(`考官向${卖家}付了 ${价} 筹码（已扣），把上一场联合主持时合办者带来的部分保留下来：「${副本.编号}」照联合后的样子留着，下一场沿用它`);
           return {
@@ -14422,12 +14560,12 @@ var __webpack_modules__ = {
         {
           const 考官 = 养成考官(变量);
           const 副本 = 变量.考官副本;
-          if (!(0, ___WEBPACK_IMPORTED_MODULE_8__["有现成副本"])(副本)) throw new Error("还没有自己的副本，下一场本来就是新设计。");
-          if ((0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(副本)) throw new Error("副本正在运行，结算后再重建。");
+          if (!(0, ___WEBPACK_IMPORTED_MODULE_9__["有现成副本"])(副本)) throw new Error("还没有自己的副本，下一场本来就是新设计。");
+          if ((0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(副本)) throw new Error("副本正在运行，结算后再重建。");
           const 编号 = String(副本.编号);
-          考官._养成 = (0, ___WEBPACK_IMPORTED_MODULE_8__["记重建"])(考官._养成, 一条.开 ? 编号 : "");
-          const 现状 = (0, ___WEBPACK_IMPORTED_MODULE_8__["养成现状"])((0, ___WEBPACK_IMPORTED_MODULE_8__["读等级"])(考官), (0, 
-          ___WEBPACK_IMPORTED_MODULE_8__["读价目"])(变量.系统._养成价目), String(考官.花色 ?? ""));
+          考官._养成 = (0, ___WEBPACK_IMPORTED_MODULE_9__["记重建"])(考官._养成, 一条.开 ? 编号 : "");
+          const 现状 = (0, ___WEBPACK_IMPORTED_MODULE_9__["养成现状"])((0, ___WEBPACK_IMPORTED_MODULE_9__["读等级"])(考官), (0, 
+          ___WEBPACK_IMPORTED_MODULE_9__["读价目"])(变量.系统._养成价目), String(考官.花色 ?? ""));
           通知.push(一条.开 ? `考官决定下一场重建副本：换掉「${编号}」，按生成设定里的新设计开一个新副本；养成等级照旧（${现状}）` : `考官决定下一场继续开现在的副本「${编号}」（${现状}）`);
           return {
             变量,
@@ -14439,13 +14577,14 @@ var __webpack_modules__ = {
        case "养成价目":
         {
           const 作弊 = 变量.系统._作弊 === true;
-          const Queen = _.isPlainObject(变量.考官) && 变量.系统.路线 === "考官" && (0, ___WEBPACK_IMPORTED_MODULE_8__["是Queen"])(变量.考官) && 变量.考官.已抹杀 !== true;
+          const Queen = _.isPlainObject(变量.考官) && 变量.系统.路线 === "考官" && (0, ___WEBPACK_IMPORTED_MODULE_9__["是Queen"])(变量.考官) && 变量.考官.已抹杀 !== true;
           if (!作弊 && !Queen) throw new Error("改养成价目要先打开作弊模式（或者你自己就是 Queen）。");
           const 改 = _.cloneDeep(一条.价目 ?? {});
           if (!作弊) for (const 键 of [ "场地起始", "场地每级", "收容起始", "收容每级" ]) delete 改[键];
-          const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读价目"])(变量.系统._养成价目);
-          变量.系统._养成价目 = (0, ___WEBPACK_IMPORTED_MODULE_8__["合价目"])(变量.系统._养成价目, 改);
-          const 新 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读价目"])(变量.系统._养成价目);
+          for (const 键 of [ "场地起始", "收容起始" ]) if (改[键] !== undefined && String(改[键]).trim() !== "" && !(Number(改[键]) >= 1)) throw new Error(`${键}至少是 1。`);
+          const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读价目"])(变量.系统._养成价目);
+          变量.系统._养成价目 = (0, ___WEBPACK_IMPORTED_MODULE_9__["合价目"])(变量.系统._养成价目, 改);
+          const 新 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读价目"])(变量.系统._养成价目);
           if (_.isEqual(旧, 新)) return {
             变量,
             通知,
@@ -14463,21 +14602,22 @@ var __webpack_modules__ = {
           return {
             变量,
             通知,
-            说明: `养成价目已更新：场地每级 +${新.场地每级} 区，收容 ${(0, ___WEBPACK_IMPORTED_MODULE_8__["收容人数"])(新, 1)}～${(0, 
-            ___WEBPACK_IMPORTED_MODULE_8__["收容人数"])(新, ___WEBPACK_IMPORTED_MODULE_8__["最高级"])} 人，场地 ${(0, 
-            ___WEBPACK_IMPORTED_MODULE_8__["区域数"])(新, 1)}～${(0, ___WEBPACK_IMPORTED_MODULE_8__["区域数"])(新, ___WEBPACK_IMPORTED_MODULE_8__["最高级"])} 区`
+            说明: `养成价目已更新：场地每级 +${新.场地每级} 区，收容 ${(0, ___WEBPACK_IMPORTED_MODULE_9__["收容人数"])(新, 1)}～${(0, 
+            ___WEBPACK_IMPORTED_MODULE_9__["收容人数"])(新, ___WEBPACK_IMPORTED_MODULE_9__["最高级"])} 人，场地 ${(0, 
+            ___WEBPACK_IMPORTED_MODULE_9__["区域数"])(新, 1)}～${(0, ___WEBPACK_IMPORTED_MODULE_9__["区域数"])(新, ___WEBPACK_IMPORTED_MODULE_9__["最高级"])} 区`
           };
         }
 
        case "副本干预":
         {
           const 考官 = 养成考官(变量);
-          if (!(0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(变量.考官副本)) throw new Error("副本运行中才能动用权限干预。");
-          const 权限 = (0, ___WEBPACK_IMPORTED_MODULE_8__["本色权限"])(String(考官.花色 ?? "")).find(项 => 项.名 === 一条.权限);
+          if (!(0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(变量.考官副本)) throw new Error("副本运行中才能动用权限干预。");
+          const 权限 = (0, ___WEBPACK_IMPORTED_MODULE_9__["本色权限"])(String(考官.花色 ?? "")).find(项 => 项.名 === 一条.权限);
           if (!权限) throw new Error(`没有「${一条.权限}」这项权限。`);
-          const 级 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读等级"])(考官).权限;
+          const 级 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读等级"])(考官).权限;
           if (权限.级 > 级) throw new Error(`「${权限.名}」要权限 ${权限.级} 级，现在是 ${级} 级。`);
-          const 内容 = String(一条.内容 ?? "").trim().slice(0, 200);
+          const 内容 = String(一条.内容 ?? "").trim();
+          if (内容.length > 200) throw new Error("补充说明最多 200 字。");
           const 已点 = (Array.isArray(变量.系统._通知) ? 变量.系统._通知 : []).some(项 => 项?.主题 === `干预|${权限.名}`);
           通知.push(请求(`考官动用副本权限「${权限.名}」（${权限.说明}）${内容 ? `：${内容}` : ""}。请在这次回复里按副本规则演出来，守住三条红线`));
           return {
@@ -14491,9 +14631,9 @@ var __webpack_modules__ = {
         {
           const 考官 = 养成考官(变量);
           const 轮次 = Number(变量.世界?.当前洗牌轮次) || 1;
-          if (!(0, ___WEBPACK_IMPORTED_MODULE_5__["规则行会开了"])(轮次)) throw new Error("规则行会第 3 轮才出现，现在还买不到图纸。");
-          const 已购 = (0, ___WEBPACK_IMPORTED_MODULE_5__["读图纸"])(考官);
-          if (!(0, ___WEBPACK_IMPORTED_MODULE_5__["图纸锁"])(一条.类, 一条.名, (0, ___WEBPACK_IMPORTED_MODULE_8__["读等级"])(考官), 已购)) throw new Error(`「${一条.名}」已经能用了，不用买。`);
+          if (!(0, ___WEBPACK_IMPORTED_MODULE_6__["规则行会开了"])(轮次)) throw new Error("规则行会第 3 轮才出现，现在还买不到图纸。");
+          const 已购 = (0, ___WEBPACK_IMPORTED_MODULE_6__["读图纸"])(考官);
+          if (!(0, ___WEBPACK_IMPORTED_MODULE_6__["图纸锁"])(一条.类, 一条.名, (0, ___WEBPACK_IMPORTED_MODULE_9__["读等级"])(考官), 已购)) throw new Error(`「${一条.名}」已经能用了，不用买。`);
           const 价 = Math.max(0, Math.round(Number(一条.价) || 0));
           扣筹码(考官, 价);
           考官._图纸 = {
@@ -14511,7 +14651,7 @@ var __webpack_modules__ = {
        case "定志愿":
         {
           if (变量.系统?.路线 !== "考官" || !_.isPlainObject(变量.考官)) throw new Error("只有考官线能定席位志愿。");
-          if ((0, ___WEBPACK_IMPORTED_MODULE_4__["是人头牌"])(变量.考官.点数) || (0, ___WEBPACK_IMPORTED_MODULE_4__["是王"])(变量.考官.点数)) throw new Error("你已经坐上席位了，志愿不用再定。");
+          if ((0, ___WEBPACK_IMPORTED_MODULE_5__["是人头牌"])(变量.考官.点数) || (0, ___WEBPACK_IMPORTED_MODULE_5__["是王"])(变量.考官.点数)) throw new Error("你已经坐上席位了，志愿不用再定。");
           const 席 = [ "J", "Q", "K" ].find(项 => 项 === 一条.席) ?? "";
           变量.考官._志愿 = 席;
           if (String(变量.考官.点数) === "10" && _.isPlainObject(变量.考官.晋升)) 变量.考官.晋升.下一级 = 席 || "J/Q/K";
@@ -14540,17 +14680,17 @@ var __webpack_modules__ = {
        case "改条款":
         {
           const 考官 = 养成考官(变量);
-          if ((0, ___WEBPACK_IMPORTED_MODULE_8__["运行中"])(变量.考官副本)) throw new Error("副本正在运行，条款锁定；结算后的间歇期再改。");
-          const 级 = (0, ___WEBPACK_IMPORTED_MODULE_8__["读等级"])(考官).权限;
+          if ((0, ___WEBPACK_IMPORTED_MODULE_9__["运行中"])(变量.考官副本)) throw new Error("副本正在运行，条款锁定；结算后的间歇期再改。");
+          const 级 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读等级"])(考官).权限;
           const 缺条件 = (一条.条款 ?? []).findIndex(项 => !String(项?.条件 ?? "").trim() && (String(项?.做法 ?? "").trim() || String(项?.档 ?? "") && String(项?.档) !== "惩戒"));
           if (缺条件 >= 0) throw new Error(`第 ${缺条件 + 1} 条还没写触发条件：写了“玩家做了什么就触发”才算一条，后果和做法配着它用。`);
           const 填了 = (一条.条款 ?? []).filter(项 => String(项?.条件 ?? "").trim());
-          if (!填了.length && !(0, ___WEBPACK_IMPORTED_MODULE_8__["读条款"])(考官).length) throw new Error("还没写触发条件，没有可存的。先在“触发条件”里写玩家做了什么会触发。");
-          const 超档 = 填了.find(项 => (0, ___WEBPACK_IMPORTED_MODULE_8__["档级"])(String(项.档)) > 级);
-          if (超档) throw new Error(`「${超档.档}」要权限 ${(0, ___WEBPACK_IMPORTED_MODULE_8__["档级"])(String(超档.档))} 级，现在是 ${级} 级。`);
-          if (填了.length > (0, ___WEBPACK_IMPORTED_MODULE_8__["条款位数"])(级)) throw new Error(`权限 ${级} 级只能写 ${(0, 
-          ___WEBPACK_IMPORTED_MODULE_8__["条款位数"])(级)} 条。`);
-          const 条款 = (0, ___WEBPACK_IMPORTED_MODULE_8__["整理条款"])(填了, 级);
+          if (!填了.length && !(0, ___WEBPACK_IMPORTED_MODULE_9__["读条款"])(考官).length) throw new Error("还没写触发条件，没有可存的。先在“触发条件”里写玩家做了什么会触发。");
+          const 超档 = 填了.find(项 => (0, ___WEBPACK_IMPORTED_MODULE_9__["档级"])(String(项.档)) > 级);
+          if (超档) throw new Error(`「${超档.档}」要权限 ${(0, ___WEBPACK_IMPORTED_MODULE_9__["档级"])(String(超档.档))} 级，现在是 ${级} 级。`);
+          if (填了.length > (0, ___WEBPACK_IMPORTED_MODULE_9__["条款位数"])(级)) throw new Error(`权限 ${级} 级只能写 ${(0, 
+          ___WEBPACK_IMPORTED_MODULE_9__["条款位数"])(级)} 条。`);
+          const 条款 = (0, ___WEBPACK_IMPORTED_MODULE_9__["整理条款"])(填了, 级);
           考官._养成 = {
             ...考官._养成,
             条款
@@ -14708,10 +14848,10 @@ var __webpack_modules__ = {
           const 背包 = 取背包(变量);
           const 物品 = 背包[一条.物品];
           if (!物品) throw new Error(`背包里没有「${一条.物品}」。`);
-          const 法 = (0, ___WEBPACK_IMPORTED_MODULE_10__["读用法"])(物品, 一条.物品);
+          const 法 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读用法"])(物品, 一条.物品);
           if (法 === "随身生效") throw new Error(`「${一条.物品}」带在身上就起作用，不用特意使用。`);
           if (法 === "线索" || 法 === "纪念") throw new Error(`「${一条.物品}」是${法}，不用“用”；想拿给谁看，直接在对话里说。`);
-          if ((0, ___WEBPACK_IMPORTED_MODULE_10__["读成色"])(物品.成色) === "报废") throw new Error(`「${一条.物品}」已经报废，用不了了。`);
+          if ((0, ___WEBPACK_IMPORTED_MODULE_11__["读成色"])(物品.成色) === "报废") throw new Error(`「${一条.物品}」已经报废，用不了了。`);
           const 持有 = Number(物品.数量 ?? 1);
           const 效果 = [ 物品.效果 ? `效果：${物品.效果}` : "", 物品.生效 ? `生效：${物品.生效}` : "" ].filter(Boolean).join("；");
           if (法 === "消耗品") {
@@ -14724,8 +14864,8 @@ var __webpack_modules__ = {
               说明: `用掉「${一条.物品}」×${用}`
             };
           }
-          if ((0, ___WEBPACK_IMPORTED_MODULE_10__["成色序"])(物品.成色) < (0, ___WEBPACK_IMPORTED_MODULE_10__["成色序"])("用过")) 物品.成色 = "用过";
-          通知.push(请求(`玩家用了一次「${一条.物品}」${效果 ? `（${效果}）` : ""}（已标成${(0, ___WEBPACK_IMPORTED_MODULE_10__["读成色"])(物品.成色)}）。请在这次回复里演出用的过程和效果；用坏了就把成色改成破损或报废`));
+          if ((0, ___WEBPACK_IMPORTED_MODULE_11__["成色序"])(物品.成色) < (0, ___WEBPACK_IMPORTED_MODULE_11__["成色序"])("用过")) 物品.成色 = "用过";
+          通知.push(请求(`玩家用了一次「${一条.物品}」${效果 ? `（${效果}）` : ""}（已标成${(0, ___WEBPACK_IMPORTED_MODULE_11__["读成色"])(物品.成色)}）。请在这次回复里演出用的过程和效果；用坏了就把成色改成破损或报废`));
           return {
             变量,
             通知,
@@ -14757,16 +14897,17 @@ var __webpack_modules__ = {
           const 数量 = Math.floor(Number(一条.数据.数量 ?? 1));
           if (!Number.isFinite(数量) || 数量 < 1) throw new Error("数量至少是 1。");
           const 已有 = 背包[名];
+          const 取 = 键 => String(一条.数据[键] ?? "").trim() || String(已有?.[键] ?? "").trim();
           const 新物品 = {
-            描述: (一条.数据.描述 ?? 已有?.描述 ?? "").trim(),
+            描述: 取("描述"),
             数量: Number(已有?.数量 ?? 0) + 数量
           };
-          const 类型 = (一条.数据.类型 ?? 已有?.类型 ?? "").trim();
-          const 效果 = (一条.数据.效果 ?? 已有?.效果 ?? "").trim();
+          const 类型 = 取("类型");
+          const 效果 = 取("效果");
           if (类型) 新物品.类型 = 类型;
           if (效果) 新物品.效果 = 效果;
           for (const 键 of [ "用法", "成色", "生效" ]) {
-            const 值 = String(一条.数据[键] ?? 已有?.[键] ?? "").trim();
+            const 值 = 取(键);
             if (值) 新物品[键] = 值;
           }
           const 价值 = Math.round(Number(一条.数据.价值) || 0) || Number(已有?.价值) || 0;
@@ -14786,22 +14927,25 @@ var __webpack_modules__ = {
           const 物品 = 背包[一条.物品];
           if (!物品) throw new Error(`背包里没有「${一条.物品}」。`);
           const 原样 = _.cloneDeep(物品);
-          if (一条.数据.成色 !== undefined && (0, ___WEBPACK_IMPORTED_MODULE_10__["成色序"])(一条.数据.成色) < (0, 
-          ___WEBPACK_IMPORTED_MODULE_10__["成色序"])(物品.成色) && 变量.系统._作弊 !== true) throw new Error(`「${一条.物品}」现在是${(0, 
-          ___WEBPACK_IMPORTED_MODULE_10__["读成色"])(物品.成色)}，改回${(0, ___WEBPACK_IMPORTED_MODULE_10__["读成色"])(一条.数据.成色)}需要先打开作弊模式。`);
-          for (const 键 of [ "用法", "生效" ]) {
-            if (一条.数据[键] === undefined) continue;
-            const 值 = 一条.数据[键].trim();
-            if (值 && !(键 === "用法" && !物品.用法 && (0, ___WEBPACK_IMPORTED_MODULE_10__["读用法"])(物品, 一条.物品) === 值)) 物品[键] = 值; else if (!值) delete 物品[键];
-          }
+          if (一条.数据.成色 !== undefined && (0, ___WEBPACK_IMPORTED_MODULE_11__["成色序"])(一条.数据.成色) < (0, 
+          ___WEBPACK_IMPORTED_MODULE_11__["成色序"])(物品.成色) && 变量.系统._作弊 !== true) throw new Error(`「${一条.物品}」现在是${(0, 
+          ___WEBPACK_IMPORTED_MODULE_11__["读成色"])(物品.成色)}，改回${(0, ___WEBPACK_IMPORTED_MODULE_11__["读成色"])(一条.数据.成色)}需要先打开作弊模式。`);
           if (一条.数据.成色 !== undefined) {
-            const 档 = (0, ___WEBPACK_IMPORTED_MODULE_10__["读成色"])(一条.数据.成色);
+            const 档 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读成色"])(一条.数据.成色);
             if (档 === "完好") delete 物品.成色; else 物品.成色 = 档;
           }
           for (const 键 of [ "描述", "类型", "效果" ]) {
             if (一条.数据[键] === undefined) continue;
             const 值 = 一条.数据[键].trim();
             if (值 || 键 === "描述") 物品[键] = 值; else delete 物品[键];
+          }
+          for (const 键 of [ "用法", "生效" ]) {
+            if (一条.数据[键] === undefined) continue;
+            const 值 = 一条.数据[键].trim();
+            if (值 && !(键 === "用法" && (0, ___WEBPACK_IMPORTED_MODULE_11__["读用法"])({
+              ...物品,
+              用法: undefined
+            }, 一条.物品) === 值)) 物品[键] = 值; else if (值 && 键 === "用法") delete 物品.用法; else if (!值) delete 物品[键];
           }
           if (一条.数据.数量 !== undefined) {
             const 数 = Math.floor(Number(一条.数据.数量));
@@ -14861,7 +15005,7 @@ var __webpack_modules__ = {
           if (!已觉醒 && 玩家.主序花色 !== "无") 提醒(`还没觉醒，但主序花色已经写成了${玩家.主序花色}。`);
           if (已觉醒 && !_.isPlainObject(玩家.异能)) 提醒(`阶级是${玩家.阶级}，但异能还没有设定。`);
           if (!已觉醒 && _.isPlainObject(玩家.异能)) 提醒("还没觉醒，但已经有异能了。");
-          const 药剂 = ___WEBPACK_IMPORTED_MODULE_1__["维生药剂"][玩家.阶级];
+          const 药剂 = ___WEBPACK_IMPORTED_MODULE_2__["维生药剂"][玩家.阶级];
           if (药剂 && !_.isPlainObject(玩家.维生)) 问题(`${玩家.阶级}需要每轮 ${药剂.每轮药费} 的维生药费，但维生一栏是空的。`);
           if (!药剂 && 玩家.阶级 !== "空白牌" && _.isPlainObject(玩家.维生)) 提醒(`${玩家.阶级}不需要维生药剂，但维生一栏有内容。`);
           if (_.isPlainObject(玩家.维生) && Number(玩家.维生.每轮药费) > 0) {
@@ -14883,7 +15027,7 @@ var __webpack_modules__ = {
           if (Number(考官.筹码) < 0) 问题(`筹码是负数（${考官.筹码}）。`);
           const 应是高阶 = [ "J", "Q", "K", "红王", "黑王" ].includes(考官.点数);
           if (应是高阶 !== (系统.阶段 === "高阶")) 提醒(`点数是 ${考官.点数}，但阶段是${系统.阶段}：双王对你的态度会按${系统.阶段}来。`);
-          const 下一级 = (0, _schema__WEBPACK_IMPORTED_MODULE_0__["下一级点数"])(考官.点数);
+          const 下一级 = (0, _schema__WEBPACK_IMPORTED_MODULE_1__["下一级点数"])(考官.点数);
           if (_.isPlainObject(考官.晋升) && String(考官.晋升.下一级) !== 下一级) 提醒(`点数是 ${考官.点数}，下一级应该是 ${下一级}，但记录的是 ${考官.晋升.下一级}。`);
         }
       }
@@ -26599,7 +26743,7 @@ var __webpack_modules__ = {
       const 约 = !记着 && 会算 ? "约 " : "";
       const 徽 = `<span class="xp-阶徽" data-档="${档}" ${号 ? `data-花="${花}"` : ""} title="${文本(`${花 ? `${花}，` : ""}${阶}${约 ? "（按 TA 的成长速度算的，剧情里会变）" : ""}`)}">${号 ? `<i>${号}</i>` : ""}${文本(约 + 阶)}</span>`;
       const 筹 = Number(短.筹码) || 0;
-      const 估 = !筹 && 会算 ? (0, ___WEBPACK_IMPORTED_MODULE_23__["大概身家"])(成 > 0 ? "" : 算.阶级, 轮次, 难度, 档案?.姓名 ?? "", 成 > 0 ? String((0, 
+      const 估 = !筹 && !短._手设筹码 && 会算 ? (0, ___WEBPACK_IMPORTED_MODULE_23__["大概身家"])(成 > 0 ? "" : 算.阶级, 轮次, 难度, 档案?.姓名 ?? "", 成 > 0 ? String((0, 
       ___WEBPACK_IMPORTED_MODULE_63__["按成长算点数"])(成 / 10, 轮次)) : "") : 0;
       return {
         徽,
@@ -27129,7 +27273,7 @@ var __webpack_modules__ = {
         目标: "建组织"
       }, "", "建立组织")}\n      ${缺.length ? 图标钮("魔杖", `把 ${缺.join("、")} 合成一次请求补全（会调用一次模型）`, {
         动作: "一键补全组织"
-      }, "", `补全 ${缺.length} 个组织的资料`) : ""}\n    </div>\n    ${状态.编辑 === "建组织" ? `<div class="xp-物"><div class="xp-表单">\n            <label>名称<input class="xp-in" data-输入="组织名" type="text" placeholder="比如：夜班组"></label>\n            <label>宗旨（写给 AI 看：这个组织是干什么的、有什么规矩）<textarea class="xp-in" data-输入="组织宗旨"></textarea></label>\n            <label>标签（几个一眼看懂的词，用顿号隔开；可不填）<input class="xp-in" data-输入="组织标签" type="text" maxlength="40" placeholder="比如：互助、秘密、中立"></label>\n          </div><div class="xp-钮组">${图标钮("对勾", "建立", {
+      }, "", `补全 ${缺.length} 个组织的资料`) : ""}\n    </div>\n    ${状态.编辑 === "建组织" ? `<div class="xp-物"><div class="xp-表单">\n            <label>名称<input class="xp-in" data-输入="组织名" type="text" placeholder="比如：夜班组"></label>\n            <label>宗旨（写给 AI 看：这个组织是干什么的、有什么规矩）<textarea class="xp-in" data-输入="组织宗旨" maxlength="200"></textarea></label>\n            <label>标签（几个一眼看懂的词，用顿号隔开；可不填）<input class="xp-in" data-输入="组织标签" type="text" maxlength="40" placeholder="比如：互助、秘密、中立"></label>\n          </div><div class="xp-钮组">${图标钮("对勾", "建立", {
         动作: "建组织"
       }, "xp-主")}${图标钮("关闭", "取消", {
         动作: "取消编辑"
@@ -30262,6 +30406,15 @@ var __webpack_modules__ = {
               代管: 取输入($块, "席位代管").trim(),
               备注: 取输入($块, "席位备注").trim()
             };
+            const 我 = 当前?.变量?.系统?.路线 === "考官" ? String(当前.变量.考官?.原名 ?? "") : "";
+            if (我) {
+              const 改后 = {
+                ...表,
+                [席]: 新
+              };
+              const 同 = (0, ___WEBPACK_IMPORTED_MODULE_27__["同步自己"])(改后, 我, (0, ___WEBPACK_IMPORTED_MODULE_27__["自己的席位"])(当前.变量.考官, 改后), Number(当前.变量.世界?.当前洗牌轮次) || 1);
+              if (同.记录.length) return 报错(new Error(`${我}坐哪一席跟着点数走，这样改下一回合会被改回（${同.记录.map(记 => 记.内容).join("；")}）。要换席位请改考官的点数。`));
+            }
             状态.编辑 = null;
             return 试(async () => {
               const 轮次 = Number(当前?.变量?.世界?.当前洗牌轮次) || 1;
@@ -30649,7 +30802,10 @@ var __webpack_modules__ = {
                   截止: (0, ___WEBPACK_IMPORTED_MODULE_43__["通知截止楼层"])(最新, getChatMessages(最新)[0]?.role === "assistant")
                 });
                 存 = 改.存;
-                if (改.档案网名 && 档案们[改.档案网名.姓名] && 档案们[改.档案网名.姓名].网名 !== 改.档案网名.网名) await (0, ___WEBPACK_IMPORTED_MODULE_11__["修改档案"])(改.档案网名.姓名, 档 => 档.网名 = 改.档案网名.网名);
+                if (改.档案网名 && 档案们[改.档案网名.姓名]?.网名 !== 改.档案网名.网名) await (0, ___WEBPACK_IMPORTED_MODULE_11__["修改档案"])(改.档案网名.姓名, 档 => {
+                  档.网名 = 改.档案网名.网名;
+                  delete 档.网名楼层;
+                }, true);
               } else if (!栏.网名 && 栏.皮下 && (栏.皮下 in 名册 || 档案们[栏.皮下])) {
                 号 = `人:${栏.皮下}`;
                 if (存.联系人.some(人 => 人.号 === 号)) throw new Error(`「${栏.皮下}」已经在联系人里了。`);
@@ -32138,9 +32294,9 @@ var __webpack_modules__ = {
             const 原名 = 属性("原名");
             const 全部 = (0, ___WEBPACK_IMPORTED_MODULE_17__["全部地点"])(地图缓存);
             const 原 = 全部.find(点 => 点.名 === (原名 || 名) && 点.图 === 状态.地图键);
-            if (!原名 && 全部.some(点 => 点.名 === 名 && 点.图 === 状态.地图键)) return 报错(new Error("这张图上已经有同名的地点了。"));
+            if ((!原名 || 原名 !== 名) && 全部.some(点 => 点.名 === 名 && 点.图 === 状态.地图键)) return 报错(new Error("这张图上已经有同名的地点了。"));
             const 新 = {
-              ...原 ?? {
+              ...原 ? _.omit(原, "楼层") : {
                 ...(0, ___WEBPACK_IMPORTED_MODULE_15__["空地点"])(名, 状态.地图键),
                 出现: Number(当前?.变量?.世界?.当前洗牌轮次) || 1,
                 ...状态.地图键 === "城市" && 当前 && 状态.看城市 && 状态.看城市 !== 开局城自(当前.变量) ? {
@@ -32308,11 +32464,22 @@ var __webpack_modules__ = {
             const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取待收录"])();
             const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_5__["解析档案"])(取输入($物, "档案文字"), 列表[序号]?.来源 ?? "手写");
             if (!列表[序号] || 解析.档案.length === 0) return 报错(new Error("至少要保留“姓名: ”这一栏。"));
+            const 旧名 = 列表[序号].姓名;
             列表[序号] = {
+              ...列表[序号],
               ...解析.档案[0],
               来源: 列表[序号].来源,
               锁定: 列表[序号].锁定
             };
+            const 新名 = 列表[序号].姓名;
+            if (新名 !== 旧名) {
+              if (列表.some((项, 序) => 序 !== 序号 && 项.姓名 === 新名) || (0, ___WEBPACK_IMPORTED_MODULE_11__["读取档案"])()[新名]) return 报错(new Error(`已经有叫「${新名}」的人了，换个名字。`));
+              const 表 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取阶段表现"])()[旧名];
+              if (表) {
+                await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入阶段表现"])(新名, 表);
+                await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入阶段表现"])(旧名, null);
+              }
+            }
             await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入待收录"])(列表);
             状态.编辑 = null;
             return 刷新();
@@ -32382,15 +32549,56 @@ var __webpack_modules__ = {
             if (阶段字 && !阶段) return 报错(new Error("按阶段表现没读出来：每个条件一行 [条件名]，下面每档一行“档位: 表现”。"));
             const 到点 = (0, ___WEBPACK_IMPORTED_MODULE_38__["拆到点关系"])(解析.档案[0].人际关系 ?? "");
             if (到点.时间点.length) 解析.档案[0].人际关系 = 到点.留;
+            const 原姓名行 = /^\s*姓名\s*[:：]\s*(.*)$/m.exec(取输入($物, "档案文字"))?.[1] ?? "";
+            if (/[（(]/.test(原姓名行)) return 报错(new Error("姓名里不能带括号（括号里的会被当成备注去掉）。别名、代号请写在「别名」那一栏。"));
+            const 新名 = String(解析.档案[0].姓名 ?? "").trim();
+            const 在名册 = !!(当前?.变量.人物 && 姓名 in 当前.变量.人物);
+            const 旧档 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取档案"])()[姓名];
+            const 起点对应 = {
+              阶级: "阶级",
+              筹码: "筹码",
+              所属组织: "所属组织",
+              对局次数: "对局次数",
+              当前状态: "状态"
+            };
+            const 起点改了 = 在名册 ? ___WEBPACK_IMPORTED_MODULE_5__["起点栏目"].filter(栏 => String(旧档?.[栏] ?? "").trim() !== String(解析.档案[0][栏] ?? "").trim() && String(解析.档案[0][栏] ?? "").trim() !== "") : [];
             return 试(async () => {
-              if (有阶段框) await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入阶段表现"])(姓名, (0, ___WEBPACK_IMPORTED_MODULE_38__["并入到点"])(阶段, 到点.时间点, 现.轮次)); else if (到点.时间点.length) await (0, 
-              ___WEBPACK_IMPORTED_MODULE_11__["写入阶段表现"])(姓名, (0, ___WEBPACK_IMPORTED_MODULE_38__["并入到点"])((0, 
-              ___WEBPACK_IMPORTED_MODULE_11__["读取阶段表现"])()[姓名], 到点.时间点, 现.轮次));
-              await (0, ___WEBPACK_IMPORTED_MODULE_11__["修改档案"])(姓名, 档案 => {
+              const 同步 = [];
+              for (const 栏 of 起点改了) {
+                let 值 = String(解析.档案[0][栏] ?? "").trim();
+                if (栏 === "筹码" || 栏 === "对局次数") {
+                  const 数 = Number(String(值).replace(/[,，\s]/g, "").match(/^-?\d+(\.\d+)?/)?.[0]);
+                  if (!Number.isFinite(数)) throw new Error(`「${栏}」要写数字（现在写的是「${值}」）。`);
+                  值 = 数;
+                }
+                await (0, ___WEBPACK_IMPORTED_MODULE_11__["执行并记录"])({
+                  类型: "人物设值",
+                  姓名,
+                  键: 起点对应[栏],
+                  值
+                });
+                同步.push(栏);
+              }
+              let 名 = 姓名;
+              let 改名说明 = "";
+              if (新名 && 新名 !== 姓名) {
+                if (!在名册) throw new Error(`「${姓名}」还不在名册里，先收进名册再改名。`);
+                改名说明 = await (0, ___WEBPACK_IMPORTED_MODULE_11__["人物改名"])(姓名, 新名);
+                名 = 新名;
+                状态.展开.add(新名);
+                if (状态.编辑 === `改档案:${姓名}`) 状态.编辑 = null;
+              }
+              if (有阶段框) await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入阶段表现"])(名, (0, ___WEBPACK_IMPORTED_MODULE_38__["并入到点"])(阶段, 到点.时间点, 现.轮次)); else if (到点.时间点.length) await (0, 
+              ___WEBPACK_IMPORTED_MODULE_11__["写入阶段表现"])(名, (0, ___WEBPACK_IMPORTED_MODULE_38__["并入到点"])((0, 
+              ___WEBPACK_IMPORTED_MODULE_11__["读取阶段表现"])()[名], 到点.时间点, 现.轮次));
+              await (0, ___WEBPACK_IMPORTED_MODULE_11__["修改档案"])(名, 档案 => {
                 if (亲密) 档案.亲密 = 亲密; else delete 档案.亲密;
                 for (const 栏 of ___WEBPACK_IMPORTED_MODULE_5__["档案栏目"]) if (栏 !== "姓名") 档案[栏] = 解析.档案[0][栏];
-              });
-              return `「${姓名}」的档案已保存。`;
+                delete 档案.建档楼层;
+                delete 档案.网名楼层;
+              }, true);
+              const 尾 = 同步.length ? `；${同步.join("、")}已同步到名册（下一回合告诉 AI）` : "";
+              return 改名说明 ? `${改名说明}，档案已保存（下一回合告诉 AI）${尾}。` : `「${名}」的档案已保存${尾}。`;
             });
           }
 
@@ -33154,12 +33362,18 @@ var __webpack_modules__ = {
           }
 
          case "副本修正":
-          return 改({
-            类型: "副本修正",
-            栏: 属性("栏"),
-            键: 属性("键"),
-            内容: 取输入($钮.closest(".xp-编辑"), "修正内容")
-          });
+          {
+            const 原 = 在用原样(当前?.变量);
+            return 改({
+              类型: "副本修正",
+              栏: 属性("栏"),
+              键: 属性("键"),
+              内容: 取输入($钮.closest(".xp-编辑"), "修正内容"),
+              ...原 && 当前 ? {
+                原样: (0, ___WEBPACK_IMPORTED_MODULE_58__["我的副本"])(当前.变量.考官副本, 原, String(当前.变量.考官?.花色 ?? ""))
+              } : {}
+            });
+          }
 
          case "删维护":
           {
@@ -33545,9 +33759,11 @@ var __webpack_modules__ = {
             状态.编辑 = null;
             return 试(async () => {
               await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入组织资料"])(名, {
+                ...旧 ?? {},
                 ...资料,
                 成员职位: 旧?.成员职位 ?? {}
               });
+              await (0, ___WEBPACK_IMPORTED_MODULE_11__["清组织资料变更"])(名);
               return `「${名}」的资料存好了。`;
             });
           }
@@ -33642,7 +33858,7 @@ var __webpack_modules__ = {
               await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入本世简介"])(文字);
               const 死 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取本世死亡"])();
               if (死 || 死法) await (0, ___WEBPACK_IMPORTED_MODULE_11__["写入本世死亡"])({
-                ...死 ?? {
+                ...死 ? _.omit(死, "楼层") : {
                   轮次: Number(当前?.变量?.世界?.当前洗牌轮次) || 0,
                   地点: String(当前?.变量?.世界?.当前地点 ?? ""),
                   现实时间: Date.now(),
@@ -34822,8 +35038,12 @@ var __webpack_modules__ = {
             const 上限 = 当前?.变量.系统?.路线 === "考官" && (0, ___WEBPACK_IMPORTED_MODULE_58__["亲自开副本"])(当前.变量.考官) ? (0, 
             ___WEBPACK_IMPORTED_MODULE_58__["收容人数"])((0, ___WEBPACK_IMPORTED_MODULE_58__["读价目"])(当前.变量.系统?._养成价目), (0, 
             ___WEBPACK_IMPORTED_MODULE_58__["读等级"])(当前.变量.考官).收容) : 99;
+            const 人数字 = 取输入($遮罩, "副本人数").trim();
+            const 人数 = Math.floor(Number(人数字) || 0);
+            if (人数字 && !Number.isFinite(Number(人数字))) return 报错(new Error("人数要写数字。"));
+            if (人数 > 上限) return 报错(new Error(`最多放进 ${上限} 人（收容等级的上限），升收容才能放更多。`));
             return 改题材(题材 => {
-              题材.人数 = _.clamp(Math.floor(Number(取输入($遮罩, "副本人数")) || 0), 0, 上限);
+              题材.人数 = Math.max(0, 人数);
               题材.备注 = 取输入($遮罩, "副本备注").trim();
             });
           }
@@ -34847,10 +35067,14 @@ var __webpack_modules__ = {
          case "存对局":
           {
             const $表 = $钮.closest(".xp-行");
+            const 筹码字 = 取输入($表, "对局筹码").trim().replace(/[,，\s]/g, "");
+            if (筹码字 && !Number.isFinite(Number(筹码字))) return 报错(new Error("筹码要写数字。"));
+            if (!取输入($表, "对局副本").trim()) return 报错(new Error("副本名不能是空的。"));
             await (0, ___WEBPACK_IMPORTED_MODULE_11__["修改对局"])(Number(属性("序号")), 一局 => {
+              delete 一局.楼层;
               一局.副本 = 取输入($表, "对局副本").trim() || 一局.副本;
               一局.评级 = 取输入($表, "对局评级");
-              一局.筹码 = Math.round(Number(取输入($表, "对局筹码")) || 0);
+              一局.筹码 = Math.round(Number(筹码字) || 0);
               一局.同行 = 取输入($表, "对局同行").split(/[、，,\s]+/).map(人 => 人.trim()).filter(Boolean);
               一局.备注 = 取输入($表, "对局备注").trim();
             });
