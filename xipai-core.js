@@ -16852,6 +16852,7 @@ var __webpack_modules__ = {
       是异变弹幕: () => 是异变弹幕,
       是打赏弹幕: () => 是打赏弹幕,
       是系统弹幕: () => 是系统弹幕,
+      正文弹幕: () => 正文弹幕,
       记下直播: () => 记下直播
     });
     const 弹幕上限 = 80;
@@ -16859,11 +16860,15 @@ var __webpack_modules__ = {
     function 当前场次(变量) {
       if (变量?.世界?.当前阶段 !== "副本中") return "";
       const 副本 = 变量?.系统?.路线 === "考官" ? 变量?.考官副本 : 变量?.玩家副本;
-      return _.isPlainObject(副本) ? String(副本.编号 ?? "") : "";
+      if (!_.isPlainObject(副本)) return "";
+      return String(副本.编号 || 副本.模板名 || 副本.名 || `第${Number(变量?.世界?.当前洗牌轮次) || 1}轮的副本`);
+    }
+    function 正文弹幕(正文) {
+      return (String(正文 ?? "").match(/^[ \t]*\[[^\]\n]{2,16}\][ \t]*[:：][^\n]+$/gm) ?? []).map(行 => 行.trim().replace(/：/, ":"));
     }
     const 弹幕们 = 变量 => _.isPlainObject(变量?.直播?.弹幕) ? Object.values(变量.直播.弹幕).map(项 => String(项 ?? "").trim()).filter(Boolean) : [];
     const 打赏数 = 变量 => Number(变量?.系统?.路线 === "考官" ? 变量?.直播?.本场打赏总额 : 变量?.直播?.个人打赏收入) || 0;
-    function 记下直播(原记录, 变量, 回合前, 楼层) {
+    function 记下直播(原记录, 变量, 回合前, 楼层, 正文 = "") {
       const 场 = 当前场次(变量);
       if (!场) return null;
       const 记录 = 原记录 && 原记录.场 === 场 ? _.cloneDeep(原记录) : {
@@ -16874,8 +16879,9 @@ var __webpack_modules__ = {
       记录.弹幕 = 记录.弹幕.filter(项 => 项.楼层 < 楼层);
       记录.打赏 = 记录.打赏.filter(项 => 项.楼层 < 楼层);
       const 之前有 = new Set(当前场次(回合前) === 场 ? 弹幕们(回合前) : []);
-      for (const 内容 of 弹幕们(变量)) {
-        if (!之前有.has(内容) && !记录.弹幕.slice(-12).some(项 => 项.内容 === 内容)) 记录.弹幕.push({
+      const 同 = (甲, 乙) => 甲.replace(/\s/g, "") === 乙.replace(/\s/g, "");
+      for (const 内容 of [ ...弹幕们(变量), ...正文弹幕(正文) ]) {
+        if (!之前有.has(内容) && !记录.弹幕.slice(-12).some(项 => 同(项.内容, 内容))) 记录.弹幕.push({
           楼层,
           内容
         });
@@ -28751,7 +28757,16 @@ var __webpack_modules__ = {
       const 考官线 = 变量.系统?.路线 === "考官";
       const 场 = (0, ___WEBPACK_IMPORTED_MODULE_53__["当前场次"])(变量);
       const 记录 = (0, ___WEBPACK_IMPORTED_MODULE_11__["读取直播记录"])();
-      const 本场 = 记录 && (!场 || 记录.场 === 场) ? 记录 : null;
+      const 记着 = 记录 && (!场 || 记录.场 === 场) ? 记录 : null;
+      const 眼下 = _.isPlainObject(变量.直播?.弹幕) ? Object.values(变量.直播.弹幕).map(项 => String(项 ?? "").trim()).filter(Boolean) : [];
+      const 本场 = 记着 ?? (场 && 眼下.length ? {
+        场,
+        弹幕: 眼下.map(内容 => ({
+          楼层: 0,
+          内容
+        })),
+        打赏: []
+      } : null);
       const 全部图 = 场 || 变量.世界?.当前阶段 === "副本中" ? 正文配图() : [];
       const 图们 = 全部图.filter(图 => 图.楼层 === 全部图[0]?.楼层);
       状态.配图序 = Math.min(Math.max(0, 状态.配图序), Math.max(0, 图们.length - 1));
@@ -28783,7 +28798,7 @@ var __webpack_modules__ = {
       return `\n    <div class="xp-播" data-开播="${场 ? "是" : "否"}">\n      ${画面}\n      <div class="xp-播-顶"><span class="xp-播-标">${场 ? "直播中" : "未开播"}</span>${场 ? `<span>${文本(场)}</span>` : ""}<span>${___WEBPACK_IMPORTED_MODULE_45__["图标"].眼睛}${数字(直播.在线观众 ?? 0)}</span></div>\n      <div class="xp-播-幕">${幕}${飘}</div>\n    </div>\n    ${翻页}\n    <div class="xp-格 xp-播-数">${数据}</div>\n    ${盲盒.length ? `<div class="xp-提示">盲盒：${盲盒.map(([人, 数]) => `${文本(人)} ×${数字(数)}`).join("、")}</div>` : ""}\n    <div class="xp-节">弹幕${本场 && !场 ? `（上一场：${文本(本场.场)}）` : ""}</div>\n    ${本场?.弹幕.length ? `<div class="xp-弹幕区">${本场.弹幕.map(项 => `<div class="xp-弹幕${(0, 
       ___WEBPACK_IMPORTED_MODULE_53__["是系统弹幕"])(项.内容) ? " xp-幕-系统" : (0, ___WEBPACK_IMPORTED_MODULE_53__["是异变弹幕"])(项.内容) ? " xp-弹幕-异变" : (0, 
       ___WEBPACK_IMPORTED_MODULE_53__["是打赏弹幕"])(项.内容) ? ` xp-弹幕-赏 xp-赏档${(0, ___WEBPACK_IMPORTED_MODULE_53__["打赏档"])((0, 
-      ___WEBPACK_IMPORTED_MODULE_53__["打赏金额"])(项.内容))}` : ""}"><span class="xp-弹幕-楼">${项.楼层}</span>${文本(项.内容)}</div>`).join("")}</div>` : '<div class="xp-空">这一场还没有弹幕。</div>'}\n    ${本场?.打赏.length ? `<div class="xp-节">打赏</div>${(() => {
+      ___WEBPACK_IMPORTED_MODULE_53__["打赏金额"])(项.内容))}` : ""}">${项.楼层 ? `<span class="xp-弹幕-楼">${项.楼层}</span>` : ""}${文本(项.内容)}</div>`).join("")}</div>` : '<div class="xp-空">这一场还没有弹幕。</div>'}\n    ${本场?.打赏.length ? `<div class="xp-节">打赏</div>${(() => {
         const 块 = 项 => `<div class="xp-赏块"><small>第 ${项.楼层} 楼</small><b>+${数字(项.数额)}</b></div>`;
         const 倒 = 本场.打赏.slice().reverse();
         const 早 = 倒.slice(8);
@@ -38360,7 +38375,7 @@ let __webpack_exports__ = {};
           toastr.info(`收到 ${果.新消息} 条消息${果.新联系人.length ? `（新联系人：${果.新联系人.join("、")}）` : ""}，在面板「社会 → 通讯」里看。`, "洗牌");
         }
       }
-      const 直播 = (0, ___WEBPACK_IMPORTED_MODULE_20__["记下直播"])((0, ___WEBPACK_IMPORTED_MODULE_13__["读取直播记录"])(), 数据, 回合前, 楼层);
+      const 直播 = (0, ___WEBPACK_IMPORTED_MODULE_20__["记下直播"])((0, ___WEBPACK_IMPORTED_MODULE_13__["读取直播记录"])(), 数据, 回合前, 楼层, 正文);
       if (直播) await 写(___WEBPACK_IMPORTED_MODULE_13__["写入直播记录"])(直播);
       {
         const 旧轮 = Number(回合前.世界?.当前洗牌轮次) || 1;
