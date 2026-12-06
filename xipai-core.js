@@ -34323,7 +34323,7 @@ var __webpack_modules__ = {
         值: `${上一步.时间}|${上一步.说明}`
       })}${图标钮("撤销", `撤销上一步：${上一步.说明}`, {
         动作: "撤销"
-      })}</div>` : ""}\n    </div>${生成弹窗(状态)}${约书弹窗(状态) ? `<div class="xp-约书弹外">${约书弹窗(状态)}</div>` : ""}`;
+      })}</div>` : ""}\n    </div>${生成弹窗(状态)}${(约书 => 约书 ? `<div class="xp-约书弹外">${约书}</div>` : "")(约书弹窗(状态))}`;
       return {
         路线,
         内容,
@@ -43418,7 +43418,9 @@ let __webpack_exports__ = {};
   }
   function 注册生成中标记() {
     const 体 = () => $(window.parent.document.body);
-    eventOn(tavern_events.GENERATION_STARTED, () => 体().addClass("xp-生成中"));
+    eventOn(tavern_events.GENERATION_STARTED, (_类型, _选项, 试算) => {
+      if (!试算) 体().addClass("xp-生成中");
+    });
     for (const 事件 of [ tavern_events.GENERATION_ENDED, tavern_events.GENERATION_STOPPED, tavern_events.CHAT_CHANGED ]) eventOn(事件, () => 体().removeClass("xp-生成中"));
     $(window).on("pagehide", () => 体().removeClass("xp-生成中"));
   }
