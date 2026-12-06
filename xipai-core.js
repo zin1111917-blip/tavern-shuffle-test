@@ -520,14 +520,14 @@ var __webpack_modules__ = {
     }
     async function 写入文风提示(文风, 项) {
       await updateVariablesWith(变量 => {
-        const 旧 = _.isPlainObject(变量[文风提示键]) ? 变量[文风提示键] : {};
-        变量[文风提示键] = {
-          ...旧,
-          [文风]: {
-            文字: 项.文字.slice(0, 2e4),
-            方式: 项.方式
-          }
+        const 新 = {
+          ..._.isPlainObject(变量[文风提示键]) ? 变量[文风提示键] : {}
         };
+        新[文风] = {
+          文字: 项.文字.slice(0, 2e4),
+          方式: 项.方式
+        };
+        变量[文风提示键] = 新;
         return 变量;
       }, {
         type: "global"
@@ -969,13 +969,14 @@ var __webpack_modules__ = {
         };
         const 自建名 = 表单.自建组织.名.trim();
         if (玩家.所属组织 === "自己建" && 自建名) {
-          变量.组织 = {
-            ...变量.组织 ?? {},
-            [自建名]: {
-              宗旨: 表单.自建组织.宗旨.trim(),
-              成员: {}
-            }
+          const 组织们 = {
+            ...变量.组织 ?? {}
           };
+          组织们[自建名] = {
+            宗旨: 表单.自建组织.宗旨.trim(),
+            成员: {}
+          };
+          变量.组织 = 组织们;
         }
       } else if (表单.路线 === "考官") {
         const 考官 = 表单.考官;
@@ -13097,6 +13098,16 @@ var __webpack_modules__ = {
       return [ "<异变中>", `这一场已经异变，叠上了「${异变花色.join("」「")}」。下面这些效果在副本剩下的时间里一直有效，正文要写出实际变了什么，不要只说“更危险了”：`, ...异变花色.map(花 => `- ${花}：${异变花色效果[花] ?? "照这个花色的致死方式加一层威胁。"}`), "- 这些是叠在原副本上的临时效果：副本骨架照旧，异变追加的临时规则写进 特殊记录.异变规则（一条一行），副本结束就撤。", "- 死亡率大幅上升：异变后每一回合都要有实打实的致死威胁，剩下的人预计至少再折损一半；两套规则冲突时取对玩家更不利的。", 考官 ? `- 异变不是联合：这一场照旧只有{{user}}一个考官主持，叠上来的花色没有别的考官。${手段.length ? `异变期间{{user}}临时多出这些干预手段：${手段.join("、")}。` : ""}` : "", "</异变中>" ].filter(Boolean).join("\n");
     }
   },
+  "./src/洗牌/脚本/核心/弹幕误伤.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+    __webpack_require__.r(__webpack_exports__);
+    __webpack_require__.d(__webpack_exports__, {
+      修被弹幕改坏的代码: () => 修被弹幕改坏的代码
+    });
+    const 弹幕坏行 = /<span class="xp-弹幕"><span class="xp-弹幕-码">([^<\n]*)<\/span><span class="xp-弹幕-文">([^\n]*?)<\/span><\/span>/g;
+    function 修被弹幕改坏的代码(代码) {
+      return 代码.replace(弹幕坏行, (_整, 名, 文) => `[${名}]: ${文}`);
+    }
+  },
   "./src/洗牌/脚本/核心/悬浮牌.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
@@ -17939,10 +17950,11 @@ var __webpack_modules__ = {
     var ___WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./通讯 */ "./src/洗牌/脚本/核心/通讯.ts");
     var ___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./通讯接入 */ "./src/洗牌/脚本/核心/通讯接入.ts");
     var ___WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./名册 */ "./src/洗牌/脚本/核心/名册.ts");
-    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
-    var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./论坛 */ "./src/洗牌/脚本/核心/论坛.ts");
+    var ___WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./弹幕误伤 */ "./src/洗牌/脚本/核心/弹幕误伤.ts");
+    var ___WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./样式 */ "./src/洗牌/脚本/核心/样式.ts");
+    var ___WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./论坛 */ "./src/洗牌/脚本/核心/论坛.ts");
     const 配色属性 = "data-洗牌正文配色";
-    const 遮罩 = 名 => `url("data:image/svg+xml,${encodeURIComponent(___WEBPACK_IMPORTED_MODULE_9__["图标"][名].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
+    const 遮罩 = 名 => `url("data:image/svg+xml,${encodeURIComponent(___WEBPACK_IMPORTED_MODULE_10__["图标"][名].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
     const 图形 = (名, 大小 = "1em") => `content: ""; display: inline-block; flex: none; width: ${大小}; height: ${大小}; background: currentColor; -webkit-mask: ${遮罩(名)} center / contain no-repeat; mask: ${遮罩(名)} center / contain no-repeat;`;
     const 卡 = "#chat .custom-xp-卡";
     const 帖 = "#chat .custom-xp-帖";
@@ -18016,6 +18028,39 @@ var __webpack_modules__ = {
         卡.insertAdjacentHTML("beforeend", '<span class="custom-xp-播任务-密注" role="button" tabindex="0">任务内容只有 TA 知道，你的角色看不到 · 点开看</span>');
       }
     }
+    function 修一个界面(框) {
+      let 文档 = null;
+      try {
+        文档 = 框.contentDocument;
+      } catch {
+        return;
+      }
+      if (!文档?.body) return;
+      const 画过 = Array.from(文档.body.children).some(子 => ![ "META", "SCRIPT", "STYLE", "LINK" ].includes(子.tagName));
+      if (画过 || 文档.documentElement.className) return;
+      for (const 脚 of Array.from(文档.querySelectorAll('script[type="module"]:not([data-xp-修过])'))) {
+        const 原 = 脚.textContent ?? "";
+        if (!原.includes("xp-弹幕-码")) continue;
+        const 修 = (0, ___WEBPACK_IMPORTED_MODULE_9__["修被弹幕改坏的代码"])(原);
+        脚.setAttribute("data-xp-修过", "是");
+        if (修 === 原) continue;
+        const 新 = 文档.createElement("script");
+        新.type = "module";
+        新.setAttribute("data-xp-修过", "是");
+        新.textContent = 修;
+        脚.after(新);
+        console.info(`[洗牌] ${框.id} 的代码被正文弹幕正则改坏了, 已改回重跑`);
+      }
+    }
+    function 修界面(聊天) {
+      for (const 框 of Array.from(聊天.querySelectorAll("iframe"))) {
+        if (!框.hasAttribute("data-xp-看过")) {
+          框.setAttribute("data-xp-看过", "是");
+          框.addEventListener("load", () => 修一个界面(框));
+        }
+        if (框.contentDocument?.readyState === "complete") 修一个界面(框);
+      }
+    }
     function 补画正文(聊天) {
       收别人任务(聊天);
       画投票(聊天);
@@ -18060,8 +18105,8 @@ var __webpack_modules__ = {
         const 者 = 块.querySelector(".custom-xp-者");
         const 名元素 = 块.querySelector(".custom-xp-名");
         const 名 = 名元素?.textContent?.trim() ?? "";
-        改属性(者, "data-楼名", 楼 === 1 ? "1楼" : (0, ___WEBPACK_IMPORTED_MODULE_10__["楼名"])(楼));
-        if (名) 改属性(者, "data-级", `Lv.${(0, ___WEBPACK_IMPORTED_MODULE_10__["论坛等级"])(名, 帖们, 名 === 我)}`);
+        改属性(者, "data-楼名", 楼 === 1 ? "1楼" : (0, ___WEBPACK_IMPORTED_MODULE_11__["楼名"])(楼));
+        if (名) 改属性(者, "data-级", `Lv.${(0, ___WEBPACK_IMPORTED_MODULE_11__["论坛等级"])(名, 帖们, 名 === 我)}`);
         改属性(名元素, "data-楼主", 名 && 名 === 楼主 ? "是" : "否");
       };
       for (const 主 of Array.from(聊天.querySelectorAll(".custom-xp-帖.custom-xp-论坛帖"))) {
@@ -18084,7 +18129,7 @@ var __webpack_modules__ = {
       return 末;
     }
     function 同步帖子(主, 帖们) {
-      const 帖 = (0, ___WEBPACK_IMPORTED_MODULE_10__["认帖"])(帖们, 帖子认法($(主)), 所在楼($(主)));
+      const 帖 = (0, ___WEBPACK_IMPORTED_MODULE_11__["认帖"])(帖们, 帖子认法($(主)), 所在楼($(主)));
       改属性(主.querySelector(".custom-xp-赞"), "data-我", 帖?.我赞了 ? "是" : "否");
       改属性(主.querySelector(".custom-xp-藏"), "data-我", 帖?.我收藏了 ? "是" : "否");
       for (let 下 = 主.nextElementSibling; 下?.classList.contains("custom-xp-回复"); 下 = 下.nextElementSibling) {
@@ -18314,7 +18359,7 @@ var __webpack_modules__ = {
         const 认法 = 帖子认法($块);
         return {
           认法,
-          帖: (0, ___WEBPACK_IMPORTED_MODULE_10__["认帖"])((0, ___WEBPACK_IMPORTED_MODULE_8__["读取论坛"])(), 认法, 所在楼($块))
+          帖: (0, ___WEBPACK_IMPORTED_MODULE_11__["认帖"])((0, ___WEBPACK_IMPORTED_MODULE_8__["读取论坛"])(), 认法, 所在楼($块))
         };
       };
       $聊天.on(`click${事件名}`, ".custom-xp-论坛帖 .custom-xp-赞, .custom-xp-论坛帖 .custom-xp-藏", function(事件) {
@@ -18322,7 +18367,7 @@ var __webpack_modules__ = {
         const {认法, 帖} = 找帖($(this).closest(".custom-xp-论坛帖"));
         if (!帖) return (0, ___WEBPACK_IMPORTED_MODULE_5__["面板跳到"])("论坛", 认法, 打开);
         const 哪个 = $(this).hasClass("custom-xp-赞") ? "赞" : "收藏";
-        (0, ___WEBPACK_IMPORTED_MODULE_8__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_10__["切换帖子"])((0, 
+        (0, ___WEBPACK_IMPORTED_MODULE_8__["写入论坛"])((0, ___WEBPACK_IMPORTED_MODULE_11__["切换帖子"])((0, 
         ___WEBPACK_IMPORTED_MODULE_8__["读取论坛"])(), 帖.号, 哪个)).then(重画帖子, 出错);
       });
       $聊天.on(`click${事件名}`, ".custom-xp-论坛帖 .custom-xp-转", function(事件) {
@@ -18349,7 +18394,7 @@ var __webpack_modules__ = {
         const $回 = $(this).closest(".custom-xp-回复");
         const {帖} = 找帖($回);
         const 作者 = $回.find(".custom-xp-名").first().text().trim();
-        const 那条 = 帖 ? (0, ___WEBPACK_IMPORTED_MODULE_10__["认评论"])(帖, 作者, $回.find(".custom-xp-帖文").first().text()) : undefined;
+        const 那条 = 帖 ? (0, ___WEBPACK_IMPORTED_MODULE_11__["认评论"])(帖, 作者, $回.find(".custom-xp-帖文").first().text()) : undefined;
         开评论框($回, 那条 ? {
           号: 那条.号,
           作者: 那条.作者
@@ -18425,6 +18470,7 @@ var __webpack_modules__ = {
           标时刻(楼);
           画通讯(楼);
           画正文表情(楼);
+          修界面(楼);
           if (!楼.hasAttribute("data-xp-播过") && !顶.body.classList.contains("xp-生成中")) 待标播过.add(楼);
         }
         if (待标播过.size && !等数) 等数 = setTimeout(() => {
@@ -18445,6 +18491,7 @@ var __webpack_modules__ = {
         标时刻(聊天);
         画通讯(聊天);
         画正文表情(聊天);
+        修界面(聊天);
       }
       $(window).on("pagehide", () => {
         看主题.disconnect();
@@ -26666,6 +26713,7 @@ var __webpack_modules__ = {
       疑似同人: () => 疑似同人,
       监看说明: () => 监看说明,
       看过: () => 看过,
+      短提示表情数: () => 短提示表情数,
       移出所属: () => 移出所属,
       空通讯: () => 空通讯,
       答复好友: () => 答复好友,
@@ -28141,8 +28189,10 @@ var __webpack_modules__ = {
     }
     const 身份说明 = '谁知道了谁的身份，用 <身份/> 标出来；方向说的是“谁知道了谁”，用整句写，网名始终写对方的网名。{{user}}知道了对方是谁（见了面、被人点破、对方自己说了）：<身份 方向="{{user}}知道了对方是谁" 网名="夜猫" 是="林栖"/>（必须写 是="本名"）；对方知道了发消息的是{{user}}：<身份 方向="对方知道了是{{user}}" 网名="夜猫"/>。';
     const 入会说明 = '有人想拉{{user}}进组织，可以在消息里附 <入会邀请 从="网名" 组织="组织名">理由</入会邀请>。';
-    function 通讯短提示(我网名, 熟人 = "") {
-      return `<通讯>别人偶尔会主动找{{user}}（剧情合适时）：<消息 从="网名" 给="${我网名}">内容</消息>，${熟人 ? `${熟人}` : ""}可附 <组队申请 从="网名">理由</组队申请> 或 <入会邀请 从="网名" 组织="组织名">理由</入会邀请>；谁知道了谁的身份附 <身份 方向="谁知道了谁" 网名="对方网名" 是="本名"/>。</通讯>`;
+    const 短提示表情数 = 6;
+    function 通讯短提示(我网名, 熟人 = "", 表情名 = []) {
+      const 表情 = 表情名.slice(0, 短提示表情数);
+      return `<通讯>别人偶尔会主动找{{user}}（剧情合适时）：<消息 从="网名" 给="${我网名}">内容</消息>，${熟人 ? `${熟人}` : ""}可附 <组队申请 从="网名">理由</组队申请> 或 <入会邀请 从="网名" 组织="组织名">理由</入会邀请>；谁知道了谁的身份附 <身份 方向="谁知道了谁" 网名="对方网名" 是="本名"/>。${表情.length ? `消息里能发表情包 [表情：名字]，比如：${表情.join("、")}。` : ""}</通讯>`;
     }
     function 时间行(条, 上) {
       const 字 = [ `第 ${条.轮次} 轮`, 条.阶段 || "", 条.世时 ? 条.世时.replace(/^\d{4}年/, "") : "" ].filter(Boolean).join(" · ");
@@ -43678,7 +43728,7 @@ let __webpack_exports__ = {};
           ...全.环境,
           楼层: 变量楼层
         }, 全.存.消息, 附, (0, ___WEBPACK_IMPORTED_MODULE_16__["提到通讯"])(读最近对话(变量楼层, 1)));
-        附加.push(说明 || (0, ___WEBPACK_IMPORTED_MODULE_16__["通讯短提示"])(全.我网名, 全.环境.熟人));
+        附加.push(说明 || (0, ___WEBPACK_IMPORTED_MODULE_16__["通讯短提示"])(全.我网名, 全.环境.熟人, 全.环境.表情名));
         const 摘 = (0, ___WEBPACK_IMPORTED_MODULE_16__["脚本摘要"])(全.存.消息, 变量楼层, 全.环境);
         if (摘) 附加.push(摘);
         if (改至.length) void (0, ___WEBPACK_IMPORTED_MODULE_13__["改通讯"])(存 => (0, ___WEBPACK_IMPORTED_MODULE_16__["套改至"])(存, 改至)).catch(error => console.warn("[洗牌核心] 记通讯送达楼层失败", error));
