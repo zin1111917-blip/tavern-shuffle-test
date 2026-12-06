@@ -74,6 +74,15 @@ var __webpack_modules__ = {
       类型字段: zod__WEBPACK_IMPORTED_MODULE_0__.z.record(zod__WEBPACK_IMPORTED_MODULE_0__.z.string().describe("字段名"), zod__WEBPACK_IMPORTED_MODULE_0__.z.unknown()).prefault({}),
       特殊记录: zod__WEBPACK_IMPORTED_MODULE_0__.z.record(zod__WEBPACK_IMPORTED_MODULE_0__.z.string().describe("名称"), zod__WEBPACK_IMPORTED_MODULE_0__.z.unknown()).prefault({})
     };
+    function 认人数别名(value) {
+      if (!_.isPlainObject(value)) return value;
+      const 原 = value;
+      if (原.初始人数 !== undefined || 原.入场人数 === undefined) return value;
+      return {
+        ..._.omit(原, "入场人数"),
+        初始人数: 原.入场人数
+      };
+    }
     function 可待初始化(schema) {
       return zod__WEBPACK_IMPORTED_MODULE_0__.z.unknown().transform((value, ctx) => {
         if (value === "待初始化") return value;
@@ -340,7 +349,7 @@ var __webpack_modules__ = {
         翻牌者: zod__WEBPACK_IMPORTED_MODULE_0__.z.string().prefault("未出现")
       })).prefault("待初始化"),
       考官: 可待初始化(考官结构).prefault("待初始化"),
-      考官副本: 可待初始化(zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
+      考官副本: 可待初始化(zod__WEBPACK_IMPORTED_MODULE_0__.z.preprocess(认人数别名, zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
         编号: zod__WEBPACK_IMPORTED_MODULE_0__.z.string().prefault(""),
         加场: zod__WEBPACK_IMPORTED_MODULE_0__.z.boolean().prefault(false),
         花色: 宽松枚举(花色列表, 花色符号).prefault("黑桃"),
@@ -386,7 +395,7 @@ var __webpack_modules__ = {
         本场净收益: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().prefault(0),
         异变状态: zod__WEBPACK_IMPORTED_MODULE_0__.z.string().prefault("无"),
         ...副本类型字段
-      })).prefault("待初始化"),
+      }))).prefault("待初始化"),
       直播: zod__WEBPACK_IMPORTED_MODULE_0__.z.object({
         在线观众: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().prefault(0),
         实时人气: zod__WEBPACK_IMPORTED_MODULE_0__.z.coerce.number().prefault(0),
@@ -28997,6 +29006,21 @@ var __webpack_modules__ = {
       }).find(一条 => 一条.script_name === 发送侧正则名);
       return 正则 ? 正则.min_depth !== null : null;
     }
+    function 读取状态栏() {
+      const 正则 = getTavernRegexes({
+        type: "character"
+      }).find(一条 => 一条.script_name === "状态栏");
+      return 正则 ? 正则.enabled : null;
+    }
+    async function 设置状态栏(开) {
+      await updateTavernRegexesWith(列表 => {
+        const 正则 = 列表.find(一条 => 一条.script_name === "状态栏");
+        if (正则) 正则.enabled = 开;
+        return 列表;
+      }, {
+        type: "character"
+      });
+    }
     async function 设置是否保留(保留) {
       await updateTavernRegexesWith(列表 => {
         const 正则 = 列表.find(一条 => 一条.script_name === 发送侧正则名);
@@ -29027,7 +29051,7 @@ var __webpack_modules__ = {
       });
       const 有 = 名 => 正则.some(一条 => 一条.script_name === 名);
       const 没装 = 本卡正则.filter(名 => !有(名));
-      const 关着 = 本卡正则.filter(名 => 有(名) && !正则.some(一条 => 一条.script_name === 名 && 一条.enabled));
+      const 关着 = 本卡正则.filter(名 => 名 !== "状态栏" && 有(名) && !正则.some(一条 => 一条.script_name === 名 && 一条.enabled));
       if (没装.length > 0 && 旧版正则.some(有)) {
         结果.push({
           级别: "提醒",
@@ -34233,6 +34257,7 @@ var __webpack_modules__ = {
       const 偏好 = (0, ___WEBPACK_IMPORTED_MODULE_2__["读取显示偏好"])();
       const 设置 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取设置"])();
       const 保留 = 读取是否保留();
+      const 状态栏开 = 读取状态栏();
       const 系统 = 变量?.系统 ?? {};
       const 已开局 = 系统.路线 === "玩家" || 系统.路线 === "考官";
       const 调度 = 状态.最近.调度;
@@ -34262,7 +34287,7 @@ var __webpack_modules__ = {
         动作: "预设选开着的"
       }, "", "选上开着的")}${图标钮("关闭", "一条都不带", {
         动作: "预设全不选"
-      }, "", "全不选")}</div>` + 预设条目.map(条 => `<label class="xp-开关" data-条名="${文本(条.名称)}"><input type="checkbox" data-预设条目=""${文本(条.标识)}" ${设置.工坊预设条目.includes(条.标识) ? "checked" : ""}><span>${文本(条.名称)}<small>${数字(条.字数)} 字${条.启用 ? "" : "，预设里是关着的"}</small></span></label>`).join(""), "设置", "预设条目") : '<div class="xp-提示" data-要紧="是">读不到当前预设的条目。</div>'}\n    ${方案块(状态)}\n    `, "工坊")}${分节("提示词（生成人物、副本）", 提示词摘要(), 提示词块(状态.编辑), "提示词")}${分节("显示", `字号${偏好.字号} · 配色${偏好.配色}${偏好.省电 ? " · 省电" : ""}${偏好.悬浮牌 ? "" : " · 不显示悬浮牌"}${偏好.面板按钮 ? "" : " · 不显示面板按钮"}`, `\n    <div class="xp-小题">字号</div>\n    ${选项组("字号", "字号", [ "标准", "大", "特大" ], 偏好.字号)}\n    <div class="xp-提示">整个面板一起放大（字、图标、间距一起），放大后面板宽高按屏幕重新算，不会超出屏幕。</div>\n    <div class="xp-小题">面板配色</div>\n    ${选项组("配色", "配色", [ "跟随", "夜", "日" ], 偏好.配色)}\n    <div class="xp-提示">“跟随”会看酒馆当前的主题是深色还是浅色。状态栏的字体始终跟随酒馆。</div>\n    ${开关("省电", 偏好.省电, "省电档", "关掉状态栏、面板里的循环动画（直播弹幕照常飘）。默认开着，想看全部动效就关掉。")}\n    ${开关("悬浮牌", 偏好.悬浮牌, "显示悬浮的小王牌", "点它打开本面板，可以拖到顺手的位置。")}\n    ${开关("面板按钮", 偏好.面板按钮, "显示输入框上方的「洗牌面板」按钮", "和小王牌是两个打开面板的入口，至少要留一个开着。")}\n    ${开关("场景条", 偏好.场景条, "正文开头的场景条", "每条 AI 回复的正文前面画一行：地点、时间、阶段、倒计时或存活人数、洗牌轮次，和上一条回复比变了的会标出来（存活减少标红、带箭头）。下面再列这一楼新认识的人、新帖子、新地点、组织资料更新、排行榜名次变化、刚进的副本，点一下在面板里看。只是显示，不改消息，也不发给 AI。")}\n    ${开关("显示变量更新", 偏好.显示变量更新, "在楼层里显示变量更新明细", "排错用。平时关着，楼层更干净。")}\n    `, "显示")}${分节("发给 AI 的内容（对这张卡的所有存档生效）", 保留 === null ? "" : 保留 ? "保留最近 1 条改动单" : "不保留改动单", `\n    ${保留 === null ? '<div class="xp-提示" data-要紧="是">没找到「不发送变量更新」这条正则，无法调整。</div>' : 开关("保留改动单", 保留, "历史里保留最近 1 条变量更新", "默认不保留，省字数。AI 写变量的格式不稳定时再打开。")}\n    `, "发送")}${分节("体检", 体检摘要(变量), `\n    ${体检块(变量)}\n    `, "体检", [ ...环境体检(), ...变量 ? (0, 
+      }, "", "全不选")}</div>` + 预设条目.map(条 => `<label class="xp-开关" data-条名="${文本(条.名称)}"><input type="checkbox" data-预设条目=""${文本(条.标识)}" ${设置.工坊预设条目.includes(条.标识) ? "checked" : ""}><span>${文本(条.名称)}<small>${数字(条.字数)} 字${条.启用 ? "" : "，预设里是关着的"}</small></span></label>`).join(""), "设置", "预设条目") : '<div class="xp-提示" data-要紧="是">读不到当前预设的条目。</div>'}\n    ${方案块(状态)}\n    `, "工坊")}${分节("提示词（生成人物、副本）", 提示词摘要(), 提示词块(状态.编辑), "提示词")}${分节("显示", `字号${偏好.字号} · 配色${偏好.配色}${偏好.省电 ? " · 省电" : ""}${偏好.悬浮牌 ? "" : " · 不显示悬浮牌"}${偏好.面板按钮 ? "" : " · 不显示面板按钮"}${状态栏开 === false ? " · 不显示状态栏" : ""}`, `\n    <div class="xp-小题">字号</div>\n    ${选项组("字号", "字号", [ "标准", "大", "特大" ], 偏好.字号)}\n    <div class="xp-提示">整个面板一起放大（字、图标、间距一起），放大后面板宽高按屏幕重新算，不会超出屏幕。</div>\n    <div class="xp-小题">面板配色</div>\n    ${选项组("配色", "配色", [ "跟随", "夜", "日" ], 偏好.配色)}\n    <div class="xp-提示">“跟随”会看酒馆当前的主题是深色还是浅色。状态栏的字体始终跟随酒馆。</div>\n    ${开关("省电", 偏好.省电, "省电档", "关掉状态栏、面板里的循环动画（直播弹幕照常飘）。默认开着，想看全部动效就关掉。")}\n    ${开关("悬浮牌", 偏好.悬浮牌, "显示悬浮的小王牌", "点它打开本面板，可以拖到顺手的位置。")}\n    ${开关("面板按钮", 偏好.面板按钮, "显示输入框上方的「洗牌面板」按钮", "和小王牌是两个打开面板的入口，至少要留一个开着。")}\n    ${开关("场景条", 偏好.场景条, "正文开头的场景条", "每条 AI 回复的正文前面画一行：地点、时间、阶段、倒计时或存活人数、洗牌轮次，和上一条回复比变了的会标出来（存活减少标红、带箭头）。下面再列这一楼新认识的人、新帖子、新地点、组织资料更新、排行榜名次变化、刚进的副本，点一下在面板里看。只是显示，不改消息，也不发给 AI。")}\n    ${状态栏开 === null ? "" : 开关("状态栏", 状态栏开, "在正文里显示状态栏", "状态栏只是把变量显示出来，关掉后变量照常更新，面板里都看得到。关掉后每条回复不再塞进一大段状态栏代码，手机上会顺很多。改的是这张卡的「状态栏」正则（和「扩展 → 正则」里是同一个开关），这张卡的所有存档都跟着变；重新导入卡会变回开着。")}\n    ${开关("显示变量更新", 偏好.显示变量更新, "在楼层里显示变量更新明细", "排错用。平时关着，楼层更干净。")}\n    `, "显示")}${分节("发给 AI 的内容（对这张卡的所有存档生效）", 保留 === null ? "" : 保留 ? "保留最近 1 条改动单" : "不保留改动单", `\n    ${保留 === null ? '<div class="xp-提示" data-要紧="是">没找到「不发送变量更新」这条正则，无法调整。</div>' : 开关("保留改动单", 保留, "历史里保留最近 1 条变量更新", "默认不保留，省字数。AI 写变量的格式不稳定时再打开。")}\n    `, "发送")}${分节("体检", 体检摘要(变量), `\n    ${体检块(变量)}\n    `, "体检", [ ...环境体检(), ...变量 ? (0, 
       ___WEBPACK_IMPORTED_MODULE_52__["体检"])(变量) : [] ].some(项 => 项.级别 === "问题"))}${分节("排错", "", `\n    <div class="xp-码">${调度 ? `上次组装提示词：${文本(调度.时间)}，读第 ${文本(调度.变量楼层)} 楼，${文本(调度.路线)} / ${文本(调度.阶段)} / ${文本(调度.文风)}\n启用的条目（${调度.启用.length}）：${文本(调度.启用.join("、") || "无")}` : "这次打开酒馆后还没有组装过提示词。"}\n下一次回复要告诉 AI 的改动（${待发通知.length}）：${文本(待发通知.join("；").replaceAll(___WEBPACK_IMPORTED_MODULE_52__["请求前缀"], "（要处理）") || "无")}\n${文本((0, 
       ___WEBPACK_IMPORTED_MODULE_0__["版本信息文字"])((0, ___WEBPACK_IMPORTED_MODULE_0__["读加载信息"])()))}</div>\n    ${请求日志块()}`, "排错")}`;
     }
@@ -42356,7 +42381,10 @@ var __webpack_modules__ = {
             return 刷新();
           }
         }
-        if (键 === "保留改动单") {
+        if (键 === "状态栏") {
+          await 设置状态栏(已选);
+          toastr.success(已选 ? "正文里会显示状态栏。" : "正文里不再显示状态栏，变量照常更新。", "洗牌");
+        } else if (键 === "保留改动单") {
           await 设置是否保留(已选);
           toastr.success(已选 ? "历史里将保留最近 1 条变量更新。" : "历史里不再保留变量更新。", "洗牌");
         } else {
