@@ -10603,7 +10603,8 @@ var __webpack_modules__ = {
       立约筹码: () => 立约筹码,
       签约问题: () => 签约问题,
       线别: () => 线别,
-      解析契约提议: () => 解析契约提议
+      解析契约提议: () => 解析契约提议,
+      认主角: () => 认主角
     });
     const 契约类型们 = [ "买卖", "抵债", "雇佣", "自愿" ];
     function 整理契约(值) {
@@ -10647,6 +10648,19 @@ var __webpack_modules__ = {
     }
     function 人的契约行(列, 名, 我, 轮次, 活着) {
       return 列.filter(约 => [ 约.主, 约.从 ].includes(名) && 契约现状(约, 轮次, 活着) === "有效").map(约 => `${契约行(约, 轮次, 我, true)}${约.条款.length ? `；条款：${约.条款.join("；")}` : ""}`);
+    }
+    function 认主角(提, 我, 别名) {
+      if (!我) return 提;
+      const 是我 = new Set([ "{{user}}", "你", ...别名.map(名 => String(名 ?? "").trim()).filter(Boolean) ]);
+      const 换 = 名 => 名 !== undefined && 是我.has(名.trim()) ? 我 : 名;
+      return {
+        ...提,
+        主: 换(提.主),
+        从: 换(提.从),
+        ...提.提议人 !== undefined ? {
+          提议人: 换(提.提议人)
+        } : {}
+      };
     }
     function 解析契约提议(正文) {
       const 读 = (头, 名) => (头.match(new RegExp(`(?:^|\\s)${名}\\s*=\\s*["“]([^"”]*)["”]`))?.[1] ?? "").trim();
@@ -18204,7 +18218,12 @@ var __webpack_modules__ = {
       const 活着 = 名 => 名 === 我 || 变量?.人物?.[名]?.存活 !== false;
       const 列 = (0, ___WEBPACK_IMPORTED_MODULE_9__["读取契约"])();
       for (const 卡 of Array.from(卡们)) {
-        const 名 = (卡.querySelector(".custom-xp-卡名")?.textContent ?? "").split("→").map(段 => 段.trim());
+        const [主名 = "", 从名 = ""] = (卡.querySelector(".custom-xp-卡名")?.textContent ?? "").split("→").map(段 => 段.trim());
+        const 认 = (0, ___WEBPACK_IMPORTED_MODULE_11__["认主角"])({
+          主: 主名,
+          从: 从名
+        }, 我, [ substitudeMacros("{{user}}"), 变量?.玩家?.代号 ]);
+        const 名 = [ 认.主, 认.从 ];
         const 楼 = Number(卡.closest(".mes")?.getAttribute("mesid"));
         const 对上 = 约 => 约.主 === 名[0] && 约.从 === 名[1];
         const 约 = _.findLast(列, 项 => 对上(项) && (项.楼 === 楼 || 项.签楼 === 楼));
@@ -45425,9 +45444,9 @@ let __webpack_exports__ = {};
         }
       }
       if (/<契约提议[\s>]/.test(正文)) {
-        const 提们 = (0, ___WEBPACK_IMPORTED_MODULE_19__["解析契约提议"])(正文);
         const 路 = String(数据.系统?.路线 ?? "");
         const 我 = String((路 === "考官" ? 数据.考官?.原名 : 数据.玩家?.姓名) ?? "");
+        const 提们 = (0, ___WEBPACK_IMPORTED_MODULE_19__["解析契约提议"])(正文).map(提 => (0, ___WEBPACK_IMPORTED_MODULE_19__["认主角"])(提, 我, [ substitudeMacros("{{user}}"), 数据.玩家?.代号 ]));
         const 档们 = (0, ___WEBPACK_IMPORTED_MODULE_13__["读取档案"])();
         const 线 = 名 => 名 === 我 ? 路 : (0, ___WEBPACK_IMPORTED_MODULE_19__["线别"])(档们[名]?.身份);
         const 轮 = Number(数据.世界?.当前洗牌轮次) || 1;
