@@ -39713,30 +39713,37 @@ var __webpack_modules__ = {
               if (我变 > 0) throw new Error(`「${对方}」不在名册里，收不了 TA 的钱：先在人物页给 TA 建档。`);
               return [];
             };
-            const 做 = (说明, 我变, 通知, 号, 对方, 改, 盖章) => 试(async () => {
-              契约忙 = true;
-              try {
-                return await (0, ___WEBPACK_IMPORTED_MODULE_22__["合成一步"])(说明, async () => {
-                  await (0, ___WEBPACK_IMPORTED_MODULE_12__["执行并记录"])({
-                    类型: "人头牌",
-                    变: 我变,
-                    通知,
-                    说明,
-                    主题: `契约|${号}|${动作}`,
-                    退款: 我变 > 0,
-                    给人: 过账(对方, 我变)
-                  });
-                  await (0, ___WEBPACK_IMPORTED_MODULE_12__["记面板改表"])("契约");
-                  if (盖章) (0, ___WEBPACK_IMPORTED_MODULE_46__["记下盖章"])(号, 盖章);
-                  await (0, ___WEBPACK_IMPORTED_MODULE_12__["写入契约"])(改((0, ___WEBPACK_IMPORTED_MODULE_12__["读取契约"])()));
-                  状态.编辑 = `约书:${号}`;
-                  return 说明;
-                }, (0, ___WEBPACK_IMPORTED_MODULE_22__["快照聊天"])([ "洗牌.契约" ]));
-              } finally {
-                契约忙 = false;
-                (0, ___WEBPACK_IMPORTED_MODULE_46__["通知契约变了"])();
-              }
-            });
+            const 做 = (说明, 我变, 通知, 号, 对方, 改, 盖章) => {
+              let 成 = false;
+              return 试(async () => {
+                契约忙 = true;
+                try {
+                  return await (0, ___WEBPACK_IMPORTED_MODULE_22__["合成一步"])(说明, async () => {
+                    await (0, ___WEBPACK_IMPORTED_MODULE_12__["执行并记录"])({
+                      类型: "人头牌",
+                      变: 我变,
+                      通知,
+                      说明,
+                      主题: `契约|${号}|${动作}`,
+                      退款: 我变 > 0,
+                      给人: 过账(对方, 我变)
+                    });
+                    await (0, ___WEBPACK_IMPORTED_MODULE_12__["记面板改表"])("契约");
+                    if (盖章) (0, ___WEBPACK_IMPORTED_MODULE_46__["记下盖章"])(号, 盖章);
+                    await (0, ___WEBPACK_IMPORTED_MODULE_12__["写入契约"])(改((0, ___WEBPACK_IMPORTED_MODULE_12__["读取契约"])()));
+                    成 = true;
+                    return 说明;
+                  }, (0, ___WEBPACK_IMPORTED_MODULE_22__["快照聊天"])([ "洗牌.契约" ]));
+                } finally {
+                  契约忙 = false;
+                  (0, ___WEBPACK_IMPORTED_MODULE_46__["通知契约变了"])();
+                }
+              }).then(() => {
+                if (!成) return;
+                状态.编辑 = `约书:${号}`;
+                刷新();
+              });
+            };
             const 换 = (号, 改) => 旧 => 旧.map(约 => 约.号 === 号 ? 改(约) : 约);
             if (动作 === "立契约") {
               const 名 = 属性("姓名");
