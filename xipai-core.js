@@ -6634,14 +6634,15 @@ var __webpack_modules__ = {
         人际关系: 留
       };
     }
-    async function 收录人物(原档案_, 定位, 可攻略, 选项 = {}, 榜筹码 = 0) {
+    async function 收录人物(原档案_, 定位, 可攻略, 选项 = {}, 特例 = {}) {
+      const 榜筹码 = Number(特例.榜筹码) || 0;
       const 原档案 = await 分出到点关系(原档案_);
       const 当前 = (0, ___WEBPACK_IMPORTED_MODULE_15__["读取当前"])();
       const 轮次 = Number(当前?.变量.世界?.当前洗牌轮次) || 0;
       const 原阶 = String(原档案.阶级 ?? "");
       const 成 = (0, ___WEBPACK_IMPORTED_MODULE_2__["读最高几成"])(原阶);
       const 按成长 = 成 > 0 || (0, ___WEBPACK_IMPORTED_MODULE_2__["读前比"])(原阶) > 0 || /第\s*\d+\s*轮/.test(原阶);
-      const 手写 = 原档案.来源 === "手写";
+      const 手写 = 原档案.来源 === "手写" || 特例.照写 === true;
       const 档案 = !手写 && !按成长 && 轮次 <= 1 && /玩家/.test(`${原档案.身份 ?? ""}${原阶}`) && !/未觉醒/.test(原阶) ? {
         ...原档案,
         阶级: "未觉醒"
@@ -6652,13 +6653,13 @@ var __webpack_modules__ = {
       const 轮 = Math.max(1, 轮次);
       const 写的筹码 = Number(短.筹码) || 0;
       const 人头 = /考官|人头牌|Jack|Queen|King/.test(`${档案.身份 ?? ""}${原阶}`) ? (0, ___WEBPACK_IMPORTED_MODULE_2__["人头牌阶级"])(原阶, 档案.身份) : "";
-      if (手写 && 写的筹码 > 0) {
+      if (手写 && !按成长 && 写的筹码 > 0) {
         短.阶级 = (0, ___WEBPACK_IMPORTED_MODULE_2__["净阶级"])(短.阶级) || 短.阶级;
       } else if (人头) {
         短.阶级 = 人头;
         const 估 = (0, ___WEBPACK_IMPORTED_MODULE_18__["大概身家"])("", 轮, 难度, 姓名, 人头.replace(/^(黑桃|红心|梅花|方块)|考官$/g, ""));
-        短.筹码 = 轮次 <= 1 ? 0 : 写的筹码 > 0 ? 写的筹码 : 估;
-      } else if (!手写 && 按成长) {
+        短.筹码 = 轮次 <= 1 && !(手写 && 写的筹码 > 0) ? 0 : 写的筹码 > 0 ? 写的筹码 : 估;
+      } else if (按成长) {
         const 点 = 成 > 0 ? String((0, ___WEBPACK_IMPORTED_MODULE_17__["按成长算点数"])(成 / 10, 轮)) : "";
         短.阶级 = 点 ? `${点}点` : (0, ___WEBPACK_IMPORTED_MODULE_2__["此刻身手"])(原阶, 轮, 原档案.身份).阶级;
         短.筹码 = (0, ___WEBPACK_IMPORTED_MODULE_18__["大概身家"])(点 ? "" : 短.阶级, 轮, 难度, 姓名, 点);
@@ -30084,6 +30085,7 @@ var __webpack_modules__ = {
     }
     const 表面栏目 = [ "别名", "性别", "年龄", "种族", "国籍", "身份", "所属组织", "对局次数", "外貌" ];
     const 剧透栏目 = ___WEBPACK_IMPORTED_MODULE_5__["档案栏目"].filter(栏 => ![ "姓名", "阶级", "筹码", "当前状态", ...表面栏目 ].includes(栏));
+    const 手写成长档 = [ [ "", "照我写的" ], [ "1", "按成长：顶尖（前 1%）" ], [ "5", "按成长：拔尖（前 5%）" ], [ "20", "按成长：较强（前 20%）" ], [ "50", "按成长：中等（前 50%）" ], [ "85", "按成长：靠后" ] ];
     function 亲密框(已有) {
       const 文字 = ___WEBPACK_IMPORTED_MODULE_5__["亲密栏目"].map(栏 => `${栏}: ${已有?.[栏] ?? ""}`).join("\n");
       return 折叠(已有 && Object.keys(已有).length ? "亲密设定（成人向，已写）" : "亲密设定（成人向，可不写）", `<div class="xp-提示">每行“栏目: 内容”，写了哪栏算哪栏，空着的不算，只在 NSFW 模式或你在设置里选“总是”时、TA 在场或组队时才发给 AI。</div>\n     <textarea class="xp-in xp-高" data-输入="亲密文字">${文本(文字)}</textarea>`, "心", "亲密框");
@@ -30971,7 +30973,7 @@ var __webpack_modules__ = {
         }, "", "收起")}</div></div>`;
       } else if (状态.编辑 === "手写人物") {
         const 模板 = ___WEBPACK_IMPORTED_MODULE_5__["档案栏目"].filter(栏 => ![ "背景", "改编说明" ].includes(栏)).map(栏 => `${栏}: `).join("\n");
-        表单 = `<div class="xp-物"><div class="xp-表单">\n      <label>每行一栏，格式是“栏目: 内容”。只有姓名必填，别的想写多少写多少<textarea class="xp-in xp-高" data-输入="档案文字">${文本(模板)}</textarea></label>\n    </div>${亲密框()}${阶段框()}<div class="xp-钮组">${图标钮("对勾", "写好了", {
+        表单 = `<div class="xp-物"><div class="xp-表单">\n      <label>每行一栏，格式是“栏目: 内容”。只有姓名必填，别的想写多少写多少<textarea class="xp-in xp-高" data-输入="档案文字">${文本(模板)}</textarea></label>\n      <label title="玩家的阶级和筹码：照你写的记；或者选一个成长快慢，按现在的轮次换算">阶级和筹码<select class="xp-in" data-输入="成长档">${手写成长档.map(([值, 字]) => `<option value="${值}">${字}</option>`).join("")}</select></label>\n    </div>${亲密框()}${阶段框()}<div class="xp-钮组">${图标钮("对勾", "写好了", {
           动作: "手写人物"
         }, "xp-主", "完成")}${图标钮("关闭", "取消", {
           动作: "取消编辑"
@@ -37316,7 +37318,11 @@ var __webpack_modules__ = {
               } else {
                 const 榜对象 = (源?.对象 ?? []).find(对象 => 对象.种 === "榜" && 对象.榜 === "玩家榜");
                 const 榜筹码 = 榜对象?.种 === "榜" ? Number((0, ___WEBPACK_IMPORTED_MODULE_12__["读取排行"])()?.玩家榜?.find(项 => 项.名 === 榜对象.名)?.数值) || 0 : 0;
-                说明 = await (0, ___WEBPACK_IMPORTED_MODULE_12__["收录人物"])(档案, 取输入($物, "定位"), $物.find('[data-输入="可攻略"]').prop("checked") === true, {}, 榜筹码);
+                const 照写 = (源?.对象 ?? []).some(对象 => 对象.种 === "榜") || /剧情里出现过/.test(源?.说明 ?? "") || /生成时的要求[\s\S]*(筹码|阶|点|觉醒)/.test(源?.说明 ?? "") || (原档.锁定 ?? []).some(栏 => 栏 === "阶级" || 栏 === "筹码");
+                说明 = await (0, ___WEBPACK_IMPORTED_MODULE_12__["收录人物"])(档案, 取输入($物, "定位"), $物.find('[data-输入="可攻略"]').prop("checked") === true, {}, {
+                  榜筹码,
+                  照写
+                });
               }
               状态.展开.add(姓名);
               const 网 = String(档案.网名 ?? "").trim();
@@ -37550,6 +37556,11 @@ var __webpack_modules__ = {
           {
             const 解析 = (0, ___WEBPACK_IMPORTED_MODULE_5__["解析档案"])(取输入($物, "档案文字"), "手写");
             if (解析.档案.length === 0) return 报错(new Error("至少要写上“姓名: 某某”。"));
+            const 成长档 = Number(取输入($物, "成长档")) || 0;
+            if (成长档 > 0) {
+              const 原阶 = String(解析.档案[0].阶级 ?? "").trim();
+              解析.档案[0].阶级 = `在同一批活着的玩家里大约排在前 ${成长档}%${原阶 ? `；${原阶}` : ""}`;
+            }
             const 亲密 = (0, ___WEBPACK_IMPORTED_MODULE_5__["读亲密文字"])(取输入($物, "亲密文字"));
             if (亲密) 解析.档案[0].亲密 = 亲密;
             const 阶段字 = 取输入($物, "阶段文字").trim();
