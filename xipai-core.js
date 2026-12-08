@@ -3677,7 +3677,7 @@ var __webpack_modules__ = {
         const 短 = 初始短状态(档案, 档案.未相识 ?? "常驻", false, 0, 当前轮次);
         if (点到.includes(名)) 初见.push(完整档案(档案, 短, false, 当前轮次, 此刻[名])); else if (称呼(名, 档案).some(叫法 => 最近文本.includes(叫法))) 提到没见过.push(一行简介(档案, 短, 当前轮次)); else if (属于(档案).length) 组里没见过.push(`${名}（${属于(档案).join("、")}；${String(档案.身份 || "身份未定").replace(/\s+/g, " ").slice(0, 30)}）`);
       }
-      const 人物 = 详细.length + 简介.length + 初见.length + 提到没见过.length + 组里没见过.length === 0 ? "" : [ "<名册人物>", '下面这些人是这个世界里真实存在的人，和具名角色同等对待，按档案扮演。玩家在发言里改了谁的设定（身份、过去、和玩家的关系……），以玩家改的为准，照新设定写，并在正文后附 <人物档案 姓名="这个人" 改="改了的栏目，用顿号隔开">只写改了的那几栏</人物档案>。', "每人的资料分两块。前面的栏目是常驻档案：性格、过去、说话方式、长久的关系（和玩家、和别人）这些不会轻易变的东西，照着扮演，不要改动，也不要附档案块去重写它。最后的【此刻】是会变的：眼下和玩家处在什么关系阶段、态度、好感信任（可攻略的人还有爱意、性欲）、位置、状态（伤、义肢、异化这类外貌上的变化也写在这）、精神、阶级、筹码、所属组织和位置、经历过几场副本、异能现状、和别人眼下的关系、近况、打算。这些记在变量「人物」里（存活/在场/组队/代号/状态/精神/阶级/筹码/所属组织/对局次数/异能/人际/位置/近况/打算/关系/态度/好感/信任/爱意/性欲），剧情里变了就更新变量；阶级、关系、态度还空着或写着“未知”的，第一次出场时按档案和当前轮次填上。剧情里新揭示的事（身世、能力、真实身份、关系变化）也写进变量（近况、状态、人际……），不写回档案。不要新增或删除「人物」里的条目，也不要在「关系」里给他们另建条目。", "这里只列出和眼下有关的人；没列出的人此刻不在场，不要让他们凭空出现。", "标了“可攻略”的人物可以随互动发展出亲密关系线，但仍按其性格行事，不主动倒贴；没标的人物不发展这条线。", 队伍.length > 0 ? `队伍：${队伍.join("、")} 正与玩家组队行动，进入副本时与玩家进同一个副本（除非剧情里已经分开）。` : "", 详细.length > 0 ? `此刻在场或组队的人物：\n${详细.join("\n")}` : "", 简介.length > 0 ? `最近提到、但此刻不在场的人物：\n${简介.join("\n")}` : "", 初见.length > 0 ? `还没和玩家见过面的人（如果这回合登场，就是初次见面：玩家还不认识 TA，除非剧情另有交代 TA 也不认识玩家；名字也要等 TA 报出来或别人介绍。登场后系统会把 TA 收进变量「人物」，不要自己新建）：\n${初见.join("\n")}` : "", 提到没见过.length > 0 ? `最近提到、{{user}}还没见过的人（只是被提起，剧情合适时才出现）：\n${提到没见过.join("\n")}` : "", 组里没见过.length > 0 ? `最近提到的组织里还有这些人（{{user}}还没见过，剧情合适时才出现）：${组里没见过.join("、")}` : "", "</名册人物>" ].filter(Boolean).join("\n");
+      const 人物 = 详细.length + 简介.length + 初见.length + 提到没见过.length + 组里没见过.length === 0 ? "" : [ "<名册人物>", '下面这些人是这个世界里真实存在的人，和具名角色同等对待，按档案扮演。玩家在发言里改了谁的设定（身份、过去、和玩家的关系……），以玩家改的为准，照新设定写，并在正文后附 <人物档案 姓名="这个人" 改="改了的栏目，用顿号隔开">只写改了的那几栏</人物档案>。', "每人的资料分两块。前面的栏目是常驻档案：性格、过去、说话方式、长久的关系（和玩家、和别人）这些不会轻易变的东西，照着扮演，不要改动，也不要附档案块去重写它。最后的【此刻】是会变的：眼下和玩家处在什么关系阶段、态度、好感信任（可攻略的人还有爱意、性欲）、位置、状态（伤、义肢、异化这类外貌上的变化也写在这）、精神、阶级、筹码、所属组织和位置、经历过几场副本、异能现状、和别人眼下的关系、近况、打算。这些记在变量「人物」里（存活/在场/组队/代号/状态/精神/阶级/筹码/所属组织/对局次数/异能/人际/位置/近况/打算/关系/态度/好感/信任/爱意/性欲），剧情里变了就更新变量；阶级、关系、态度还空着或写着“未知”的，第一次出场时按档案和当前轮次填上；已觉醒的阶级带上主序花色，如“一阶（黑桃）”。剧情里新揭示的事（身世、能力、真实身份、关系变化）也写进变量（近况、状态、人际……），不写回档案。不要新增或删除「人物」里的条目，也不要在「关系」里给他们另建条目。", "这里只列出和眼下有关的人；没列出的人此刻不在场，不要让他们凭空出现。", "标了“可攻略”的人物可以随互动发展出亲密关系线，但仍按其性格行事，不主动倒贴；没标的人物不发展这条线。", 队伍.length > 0 ? `队伍：${队伍.join("、")} 正与玩家组队行动，进入副本时与玩家进同一个副本（除非剧情里已经分开）。` : "", 详细.length > 0 ? `此刻在场或组队的人物：\n${详细.join("\n")}` : "", 简介.length > 0 ? `最近提到、但此刻不在场的人物：\n${简介.join("\n")}` : "", 初见.length > 0 ? `还没和玩家见过面的人（如果这回合登场，就是初次见面：玩家还不认识 TA，除非剧情另有交代 TA 也不认识玩家；名字也要等 TA 报出来或别人介绍。登场后系统会把 TA 收进变量「人物」，不要自己新建）：\n${初见.join("\n")}` : "", 提到没见过.length > 0 ? `最近提到、{{user}}还没见过的人（只是被提起，剧情合适时才出现）：\n${提到没见过.join("\n")}` : "", 组里没见过.length > 0 ? `最近提到的组织里还有这些人（{{user}}还没见过，剧情合适时才出现）：${组里没见过.join("、")}` : "", "</名册人物>" ].filter(Boolean).join("\n");
       return {
         同伴: 同伴.join("\n"),
         人物
@@ -6308,6 +6308,7 @@ var __webpack_modules__ = {
       删了的自带键: () => 删了的自带键,
       删除未相识: () => 删除未相识,
       副本库键: () => 副本库键,
+      去存档状态: () => 去存档状态,
       地狱输够: () => 地狱输够,
       存为未相识: () => 存为未相识,
       存进副本库: () => 存进副本库,
@@ -7274,9 +7275,16 @@ var __webpack_modules__ = {
         type: "global"
       });
     }
+    function 去存档状态(档案) {
+      const 净 = _.omit(_.cloneDeep(档案), [ "背包", "锁定", "初识", "未相识", "建档楼层", "网名楼层", "生成来源" ]);
+      净.当前状态 = "";
+      净.对局次数 = "";
+      净.与玩家的关系 = "";
+      return 净;
+    }
     async function 存进跨存档(档案) {
       const 已有 = 读取跨存档().some(项 => 项.姓名 === 档案.姓名);
-      const 列表 = [ ...读取跨存档().filter(项 => 项.姓名 !== 档案.姓名), _.omit(_.cloneDeep(档案), [ "背包", "锁定" ]) ];
+      const 列表 = [ ...读取跨存档().filter(项 => 项.姓名 !== 档案.姓名), 去存档状态(档案) ];
       await 写入跨存档(列表.slice(-档案库上限));
       return `「${档案.姓名}」${已有 ? "在档案库里的那份已更新" : "已存进档案库"}。别的存档可以在人物页的“档案库”里带进来。`;
     }
@@ -15109,7 +15117,7 @@ var __webpack_modules__ = {
       国籍: "（本作的国家都用虚构代号，如甲国、乙国、丙国；非人写来处）",
       身份: "（先写 TA 在这个世界里是哪一类：玩家、考官，或者 Ace、非人存在等别的（写明是什么）；再写洗牌前是做什么的）",
       网名: "（TA 在通讯和论坛上用的网名，2～8 个字，像 TA 自己会起的；性格皮的人可以起得好笑，正经人起得正经。和别人的网名不要重复）",
-      阶级: "（此刻的阶级：玩家写未觉醒/一阶/二阶/三阶，考官写点数；后面再写成长快慢：玩家写“大约是活着的玩家里前 N% 的人”（N 用阿拉伯数字，如“前 12%”），考官写“点数大约是这一轮考官能到的最高点数的 N 成”（N 用阿拉伯数字，如“8 成”），脚本照这个换算 TA 以后每一轮大概的水平；人头牌直接写花色和 J/Q/K（如“方块K”），不写成长快慢）",
+      阶级: "（此刻的阶级：玩家写未觉醒/一阶/二阶/三阶，已觉醒的在括号里写主序花色，如“一阶（黑桃）”，考官写点数；后面再写成长快慢：玩家写“大约是活着的玩家里前 N% 的人”（N 用阿拉伯数字，如“前 12%”），考官写“点数大约是这一轮考官能到的最高点数的 N 成”（N 用阿拉伯数字，如“8 成”），脚本照这个换算 TA 以后每一轮大概的水平；人头牌直接写花色和 J/Q/K（如“方块K”），不写成长快慢）",
       筹码: "（一个数字）",
       所属组织: "（此刻的起点，之后会跟着剧情变。每个组织一行，写成：组织名｜参与（核心、成员、外围、合作、敌对；以前待过的写 主动退出、被驱逐、叛逃）｜一句话。一个都没有就写“无”）",
       对局次数: "（此刻的起点，一个数字：TA 到现在为止经历过多少个副本；一轮一场，不会少于已经过去的场数）",
@@ -18925,8 +18933,10 @@ var __webpack_modules__ = {
       取正文消息: () => 取正文消息,
       拆标签: () => 拆标签,
       整理清洗: () => 整理清洗,
+      正文预览: () => 正文预览,
       洗一楼: () => 洗一楼,
       清洗正文: () => 清洗正文,
+      认正文块: () => 认正文块,
       默认去掉: () => 默认去掉,
       默认清洗: () => 默认清洗
     });
@@ -19012,12 +19022,44 @@ var __webpack_modules__ = {
       }
       return _.sortBy(段, "位").map(项 => 项.内.trim());
     }
+    function 顶层块(文) {
+      const 块们 = [];
+      const 开 = /<([A-Za-z_][\w:.-]*)(?:\s[^>]*)?>/g;
+      let 配;
+      while (配 = 开.exec(文)) {
+        const 名 = 配[1];
+        const 关 = new RegExp(`<\\/${转义(名)}\\s*>`, "i");
+        const 后 = 文.slice(配.index + 配[0].length);
+        const 关配 = 关.exec(后);
+        if (!关配) continue;
+        const 止 = 配.index + 配[0].length + 关配.index + 关配[0].length;
+        块们.push({
+          起: 配.index,
+          止,
+          内: 后.slice(0, 关配.index)
+        });
+        开.lastIndex = 止;
+      }
+      return 块们;
+    }
+    function 认正文块(文) {
+      const 块们 = 顶层块(文);
+      if (!块们.length) return null;
+      const 排 = _.sortBy(块们, 块 => -块.内.trim().length);
+      const 外 = 块们.reduce((剩, 块) => 剩.replace(文.slice(块.起, 块.止), ""), 文).replace(/<[^>]*>/g, "").trim().length;
+      const 首 = 排[0].内.trim();
+      return 首.length >= 2 * Math.max(排[1]?.内.trim().length ?? 0, 外) ? 首 : null;
+    }
+    function 正文预览(文, 设, 字 = 40) {
+      return 清洗正文(文, 设).replace(/<([A-Za-z_][\w:.-]*)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/g, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 字);
+    }
     function 清洗正文(文, 设) {
       const 原 = 去脚本块(事件成句(String(文 ?? "")));
       let 洗 = 原;
       for (const 名 of 设.去掉) 洗 = 去标签(洗, 名);
-      if (设.保留.length) {
-        const 段 = 取标签(洗, 设.保留).filter(Boolean);
+      const 认的 = 设.保留.length ? null : 认正文块(洗);
+      if (设.保留.length || 认的) {
+        const 段 = 认的 ? [ 认的 ] : 取标签(洗, 设.保留).filter(Boolean);
         if (段.length) {
           const 事件 = 洗.split("\n").filter(行 => 事件头.test(行.trim()) && !段.some(项 => 项.includes(行.trim())));
           洗 = [ ...段, ...事件.length ? [ 事件.map(行 => 行.trim()).join("\n") ] : [] ].join("\n\n");
@@ -29393,6 +29435,56 @@ var __webpack_modules__ = {
         });
       });
     }
+    const 重画原样 = new WeakMap;
+    const 重画骨架 = [ ".xp-panel", ".xp-中", ".xp-tabs" ];
+    const 重画可留 = ".xp-head, .xp-作弊条, .xp-队列, .xp-待发, .xp-foot, .xp-tab";
+    function 记重画原样(父) {
+      for (const 子 of Array.from(父.children)) {
+        if (重画骨架.some(选 => 子.matches(选))) {
+          重画原样.set(子, "骨架");
+          记重画原样(子);
+        } else if (子.matches(重画可留)) 重画原样.set(子, {
+          外: 子.outerHTML,
+          内: 子.innerHTML
+        });
+      }
+    }
+    function 同步属性(旧, 新) {
+      for (const {name} of Array.from(旧.attributes)) if (!新.hasAttribute(name)) 旧.removeAttribute(name);
+      for (const {name, value} of Array.from(新.attributes)) if (旧.getAttribute(name) !== value) 旧.setAttribute(name, value);
+    }
+    function 换进(旧父, 新父) {
+      const 旧子 = Array.from(旧父.children);
+      const 新子 = Array.from(新父.children);
+      for (let 序 = 0; 序 < Math.max(旧子.length, 新子.length); 序++) {
+        const 旧 = 旧子[序];
+        const 新 = 新子[序];
+        if (!新) {
+          $(旧).remove();
+          continue;
+        }
+        if (!旧) {
+          旧父.append(新);
+          continue;
+        }
+        const 旧样 = 重画原样.get(旧);
+        const 新样 = 重画原样.get(新);
+        if (旧样 === "骨架" && 新样 === "骨架" && 重画骨架.some(选 => 旧.matches(选) && 新.matches(选))) {
+          同步属性(旧, 新);
+          换进(旧, 新);
+          continue;
+        }
+        if (旧样 && 旧样 !== "骨架" && 新样 && 新样 !== "骨架" && 旧.tagName === 新.tagName) {
+          if (旧样.外 === 新样.外) continue;
+          if (旧样.内 === 新样.内) {
+            同步属性(旧, 新);
+            重画原样.set(旧, 新样);
+            continue;
+          }
+        }
+        $(旧).replaceWith(新);
+      }
+    }
     function 填头像($根) {
       $根.find(".xp-像圈[data-像]").each((_序, 元素) => {
         const 引用 = $(元素).attr("data-像") ?? "";
@@ -30982,6 +31074,13 @@ var __webpack_modules__ = {
       };
       return 资料;
     }
+    function 楼号选(键, 题) {
+      const 末 = getLastMessageId();
+      const 号们 = 末 < 0 ? [] : getChatMessages(`0-${末}`, {
+        role: "assistant"
+      }).map(楼 => 楼.message_id).reverse();
+      return `<select class="xp-in xp-窄" data-输入="${键}" aria-label="${题}"><option value="" selected disabled>${题}</option>${号们.map(号 => `<option value="${号}">#${号}</option>`).join("")}</select>`;
+    }
     function 选楼块(键, 已选) {
       const 末 = getLastMessageId();
       const 楼们 = 末 < 0 ? [] : getChatMessages(`${Math.max(0, 末 - 120)}-${末}`, {
@@ -30991,11 +31090,11 @@ var __webpack_modules__ = {
       const 字数 = _.sumBy(已选, 号 => (0, ___WEBPACK_IMPORTED_MODULE_52__["清洗正文"])(getChatMessages(号)[0]?.message ?? "", (0, 
       ___WEBPACK_IMPORTED_MODULE_12__["读取设置"])().正文清洗).length);
       const 行们 = 楼们.map(楼 => {
-        const 头 = (0, ___WEBPACK_IMPORTED_MODULE_52__["清洗正文"])(楼.message, (0, ___WEBPACK_IMPORTED_MODULE_12__["读取设置"])().正文清洗).replace(/\s+/g, " ").slice(0, 40);
+        const 头 = (0, ___WEBPACK_IMPORTED_MODULE_52__["正文预览"])(楼.message, (0, ___WEBPACK_IMPORTED_MODULE_12__["读取设置"])().正文清洗);
         return `<label class="xp-开关 xp-选楼行"><input type="checkbox" data-选楼="${文本(键)}" data-楼="${楼.message_id}" ${选.has(楼.message_id) ? "checked" : ""}><span><b>#${楼.message_id}</b> ${文本(头)}</span></label>`;
       }).join("");
       const 早 = 已选.filter(号 => !楼们.some(楼 => 楼.message_id === 号));
-      return `<div class="xp-选楼">\n    <div class="xp-注">勾上的楼会作为“TA 已经发生过的事”发给 AI。只列 AI 回复，最近 40 楼；更早的用下面按楼号选一段。${已选.length ? `已选 ${已选.length} 楼，约 ${数字(字数)} 字${字数 > 12e3 ? "，有点多，请求会比较贵，可以少选几楼" : ""}。` : ""}</div>\n    ${早.length ? `<div class="xp-注">另外选了更早的：${早.map(号 => `#${号}`).join("、")}</div>` : ""}\n    <div class="xp-编辑"><input class="xp-in xp-窄" type="number" min="0" data-输入="楼从" placeholder="从第几楼"><input class="xp-in xp-窄" type="number" min="0" data-输入="楼到" placeholder="到第几楼">${图标钮("加号", "这一段里的 AI 回复都选上", {
+      return `<div class="xp-选楼">\n    <div class="xp-注">勾上的楼会作为“TA 已经发生过的事”发给 AI。只列 AI 回复，最近 40 楼；更早的用下面按楼号选一段。${已选.length ? `已选 ${已选.length} 楼，约 ${数字(字数)} 字${字数 > 12e3 ? "，有点多，请求会比较贵，可以少选几楼" : ""}。` : ""}</div>\n    ${早.length ? `<div class="xp-注">另外选了更早的：${早.map(号 => `#${号}`).join("、")}</div>` : ""}\n    <div class="xp-编辑">${楼号选("楼从", "从哪一楼")}${楼号选("楼到", "到哪一楼")}${图标钮("加号", "这一段里的 AI 回复都选上", {
         动作: "选楼段",
         值: 键
       }, "xp-小", "选上这一段")}${已选.length ? 图标钮("关闭", "一楼都不选", {
@@ -31273,7 +31372,11 @@ var __webpack_modules__ = {
       const 算 = 成 > 0 ? null : (0, ___WEBPACK_IMPORTED_MODULE_74__["此刻身手"])(档阶, 轮次, 档案?.身份);
       const 会算 = 成 > 0 || !!算 && ((0, ___WEBPACK_IMPORTED_MODULE_74__["读前比"])(档阶) > 0 || /第\s*\d+\s*轮/.test(档阶));
       const 阶 = 记着 ? 记 : 成 > 0 ? `${(0, ___WEBPACK_IMPORTED_MODULE_73__["按成长算点数"])(成 / 10, 轮次)} 点` : 会算 ? 算.阶级 : 记 || "未知";
-      const 花 = (0, ___WEBPACK_IMPORTED_MODULE_74__["读花色"])(档案?.身份) || (算?.花色 ?? "");
+      const 非觉醒后 = 字 => /^\s*觉醒后/.test(String(字 ?? "")) ? "" : 字;
+      const 已觉醒 = ((0, ___WEBPACK_IMPORTED_MODULE_74__["阶数"])(阶) ?? 0) >= 1 && !/空白牌/.test(阶);
+      const 花 = 已觉醒 ? (0, ___WEBPACK_IMPORTED_MODULE_74__["读花色"])(短.阶级) || (0, ___WEBPACK_IMPORTED_MODULE_74__["读花色"])(档阶) || (0, 
+      ___WEBPACK_IMPORTED_MODULE_74__["读花色"])(档案?.身份) || (算?.花色 ?? "") || (0, ___WEBPACK_IMPORTED_MODULE_74__["读花色"])(非觉醒后(短.异能)) || (0, 
+      ___WEBPACK_IMPORTED_MODULE_74__["读花色"])(非觉醒后(档案?.异能)) : "";
       const 号 = {
         黑桃: "♠",
         红心: "♥",
@@ -31282,7 +31385,7 @@ var __webpack_modules__ = {
       }[花] ?? "";
       const 档 = /空白牌/.test(阶) ? "空白" : /三阶/.test(阶) ? "三" : /二阶/.test(阶) ? "二" : /一阶/.test(阶) ? "一" : /未觉醒/.test(阶) ? "零" : /点|\d|[JQK]|王/.test(阶) ? "考" : "未知";
       const 约 = !记着 && 会算 ? "约 " : "";
-      const 徽 = `<span class="xp-阶徽" data-档="${档}" ${号 ? `data-花="${花}"` : ""} title="${文本(`${花 ? `${花}，` : ""}${阶}${约 ? "（按 TA 的成长速度算的，剧情里会变）" : ""}`)}">${号 ? `<i>${号}</i>` : ""}${文本(约 + 阶)}</span>`;
+      const 徽 = `<span class="xp-阶徽" data-档="${档}" ${号 ? `data-花="${花}"` : ""} title="${文本(`${花 ? `${花}，` : 已觉醒 ? "花色还不知道（在档案的阶级里写上，如“一阶（黑桃）”），" : ""}${阶}${约 ? "（按 TA 的成长速度算的，剧情里会变）" : ""}`)}">${号 ? `<i>${号}</i>` : 已觉醒 ? "<i>?</i>" : ""}${文本(约 + 阶)}</span>`;
       const 筹 = Number(短.筹码) || 0;
       const 估 = !筹 && !短._手设筹码 && 会算 ? (0, ___WEBPACK_IMPORTED_MODULE_26__["大概身家"])(成 > 0 ? "" : 算.阶级, 轮次, 难度, 档案?.姓名 ?? "", 成 > 0 ? String((0, 
       ___WEBPACK_IMPORTED_MODULE_73__["按成长算点数"])(成 / 10, 轮次)) : "") : 0;
@@ -34940,8 +35043,33 @@ var __webpack_modules__ = {
         const 滚动 = $遮罩.find(".xp-body").scrollTop() ?? 0;
         const 展开的折叠 = $遮罩.find("details[open][data-折]").map((_序号, 元素) => $(元素).attr("data-折") ?? "").get();
         const 讯流旧滚 = $遮罩.find(".xp-讯-流").first().scrollTop() ?? 0;
-        const 弹旧滚 = $遮罩.find(".xp-生成弹 .xp-讯弹框").first().scrollTop() ?? 0;
-        const 弹旧选楼滚 = $遮罩.find(".xp-生成弹 .xp-选楼表").map((_序, 元素) => 元素.scrollTop).get();
+        const 条旧滚 = [ ".xp-tabs", ".xp-分页" ].map(选 => {
+          const 元 = $遮罩.find(选).first()[0];
+          return {
+            选,
+            上: 元?.scrollTop ?? 0,
+            左: 元?.scrollLeft ?? 0
+          };
+        });
+        const 还条滚 = () => 条旧滚.forEach(项 => {
+          const 元 = $遮罩.find(项.选).first()[0];
+          if (!元) return;
+          if (元.scrollTop !== 项.上) 元.scrollTop = 项.上;
+          if (元.scrollLeft !== 项.左) 元.scrollLeft = 项.左;
+        });
+        const 弹旧滚 = $遮罩.find(".xp-讯弹").map((_序, 元素) => ({
+          名: $(元素).attr("aria-label") ?? "",
+          框: $(元素).find(".xp-讯弹框").first().scrollTop() ?? 0,
+          表: $(元素).find(".xp-选楼表").map((_s, 表) => 表.scrollTop).get()
+        })).get();
+        const 还弹滚 = () => $遮罩.find(".xp-讯弹").each((_序, 元素) => {
+          const 旧 = 弹旧滚.find(项 => 项.名 === ($(元素).attr("aria-label") ?? ""));
+          if (!旧) return;
+          if (旧.框) $(元素).find(".xp-讯弹框").first().scrollTop(旧.框);
+          $(元素).find(".xp-选楼表").each((序, 表) => {
+            表.scrollTop = 旧.表[序] ?? 0;
+          });
+        });
         const {内容, 牌面} = 面板内容(状态);
         const $浮层 = $遮罩.children(".xp-大编辑").detach();
         const $旧幕 = 状态.页 === "直播" ? $遮罩.find(".xp-播-幕").first().detach() : $();
@@ -34951,15 +35079,17 @@ var __webpack_modules__ = {
           "data-省电": (0, ___WEBPACK_IMPORTED_MODULE_2__["读取显示偏好"])().省电 ? "是" : "否",
           "data-说明": (0, ___WEBPACK_IMPORTED_MODULE_2__["读取显示偏好"])().显示说明 ? "开" : "关",
           "data-字号": (0, ___WEBPACK_IMPORTED_MODULE_2__["读取显示偏好"])().字号
-        }).html(内容);
+        });
+        const 新根 = $遮罩[0].ownerDocument.createElement("div");
+        新根.innerHTML = 内容;
+        记重画原样(新根);
+        换进($遮罩[0], 新根);
         收长说明($遮罩);
         填头像($遮罩);
         表情坏图($遮罩);
         填稿();
-        if (弹旧滚) $遮罩.find(".xp-生成弹 .xp-讯弹框").first().scrollTop(弹旧滚);
-        $遮罩.find(".xp-生成弹 .xp-选楼表").each((序, 元素) => {
-          元素.scrollTop = 弹旧选楼滚[序] ?? 0;
-        });
+        还弹滚();
+        还条滚();
         $遮罩.find(".xp-讯-流").each((_序, 元素) => {
           元素.scrollTop = 状态.通讯滚 === "顶" ? 0 : 状态.通讯滚 === "留" ? 讯流旧滚 : 元素.scrollHeight;
         });
@@ -35005,6 +35135,8 @@ var __webpack_modules__ = {
         }
         requestAnimationFrame(() => {
           if (!保留焦点) $遮罩.find(".xp-body").scrollTop(滚动);
+          还弹滚();
+          还条滚();
           if (回到卡) {
             const 要 = 回到卡;
             回到卡 = null;
@@ -35172,7 +35304,10 @@ var __webpack_modules__ = {
         attributes: true,
         attributeFilter: [ "src" ]
       });
-      const 退订队列 = (0, ___WEBPACK_IMPORTED_MODULE_23__["订阅工坊"])(() => $遮罩.find(".xp-队列").html(队列条()));
+      const 退订队列 = (0, ___WEBPACK_IMPORTED_MODULE_23__["订阅工坊"])(() => {
+        const $条 = $遮罩.find(".xp-队列").html(队列条());
+        $条.each((_序, 元素) => void 重画原样.delete(元素));
+      });
       let 等配色;
       const 看主题 = new window.parent.MutationObserver(() => {
         clearTimeout(等配色);
@@ -36475,7 +36610,7 @@ var __webpack_modules__ = {
               const $区 = $钮.closest(".xp-选楼");
               const 从 = Number(取输入($区, "楼从"));
               const 到 = Number(取输入($区, "楼到"));
-              if (!Number.isFinite(从) || !Number.isFinite(到) || 取输入($区, "楼从") === "" || 取输入($区, "楼到") === "") return 报错(new Error("填上从第几楼到第几楼。"));
+              if (!Number.isFinite(从) || !Number.isFinite(到) || 取输入($区, "楼从") === "" || 取输入($区, "楼到") === "") return 报错(new Error("先在两个下拉里选好从哪一楼到哪一楼。"));
               const [低, 高] = 从 <= 到 ? [ 从, 到 ] : [ 到, 从 ];
               if (高 - 低 > 200) return 报错(new Error("一次最多选 200 楼的范围。"));
               楼们 = getChatMessages(`${Math.max(0, 低)}-${Math.min(高, getLastMessageId())}`, {
@@ -38175,7 +38310,8 @@ var __webpack_modules__ = {
             const 档案 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取跨存档"])().find(项 => 项.姓名 === 属性("姓名"));
             if (!档案) return 刷新();
             return 试(async () => {
-              await (0, ___WEBPACK_IMPORTED_MODULE_12__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_12__["读取待收录"])().filter(项 => 项.姓名 !== 档案.姓名), _.cloneDeep(档案) ]);
+              await (0, ___WEBPACK_IMPORTED_MODULE_12__["写入待收录"])([ ...(0, ___WEBPACK_IMPORTED_MODULE_12__["读取待收录"])().filter(项 => 项.姓名 !== 档案.姓名), (0, 
+              ___WEBPACK_IMPORTED_MODULE_12__["去存档状态"])(档案) ]);
               return `「${档案.姓名}」放进了“等你决定”，选好定位再收录。`;
             });
           }
