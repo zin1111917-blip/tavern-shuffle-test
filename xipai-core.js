@@ -14577,6 +14577,14 @@ var __webpack_modules__ = {
       const 配 = /_(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})\.jsonl$/.exec(文件名);
       return 配 ? `${配[2]}-${配[3]} ${配[4]}:${配[5]}` : 文件名;
     }
+    function 当前酒馆() {
+      try {
+        const 顶 = window.parent.SillyTavern;
+        const 现 = 顶?.getContext?.();
+        if (现 && typeof 现.getRequestHeaders === "function") return 现;
+      } catch {}
+      return SillyTavern;
+    }
     const 栏数 = 档 => Object.values(档).filter(值 => typeof 值 === "string" && 值.trim()).length;
     async function 读首行(回) {
       const 读 = 回.body?.getReader();
@@ -14597,17 +14605,21 @@ var __webpack_modules__ = {
       }
     }
     async function 找丢失档案(现有名, 最多看 = 60) {
-      const 头 = SillyTavern.getRequestHeaders();
+      const 现 = 当前酒馆();
+      const 头 = 现.getRequestHeaders();
       const 回 = await fetch("/api/backups/chat/get", {
         method: "POST",
         headers: 头,
         body: "{}"
       });
       if (!回.ok) throw new Error(`读不到酒馆的聊天备份（${回.status}）。`);
-      const 列 = await 回.json();
-      const 本聊天 = new Set((SillyTavern.chat ?? []).map(条 => String(条?.mes ?? "")).filter(Boolean));
-      const 候选 = (Array.isArray(列) ? 列 : []).filter(项 => 项?.file_name && 项.mes && 本聊天.has(项.mes)).map(项 => String(项.file_name)).sort().reverse().slice(0, 最多看);
-      const 标 = SillyTavern.chatMetadata?.integrity;
+      const 列 = (await 回.json()).filter(项 => 项?.file_name);
+      const 本聊天 = new Set((现.chat ?? []).map(条 => String(条?.mes ?? "")).filter(Boolean));
+      let 认 = 列.filter(项 => 项.mes && 本聊天.has(项.mes));
+      const 片 = String(现.getCurrentChatId?.() ?? "").replace(/[^0-9a-z]/gi, "");
+      if (!认.length && 片.length >= 6) 认 = 列.filter(项 => String(项.file_name).replace(/[^0-9a-z]/gi, "").includes(片));
+      const 候选 = 认.map(项 => String(项.file_name)).sort().reverse().slice(0, 最多看);
+      const 标 = 现.chatMetadata?.integrity;
       const 有 = new Set(现有名);
       const 找到 = new Map;
       for (const 名 of 候选) {
@@ -14634,7 +14646,10 @@ var __webpack_modules__ = {
           if (旧 && 栏数(旧.档案) >= 栏数(档)) continue;
           找到.set(姓名, {
             姓名,
-            档案: 档,
+            档案: {
+              ...档,
+              姓名
+            },
             备份: 备份时间(名)
           });
         }
@@ -31653,38 +31668,64 @@ var __webpack_modules__ = {
     let 找回 = {
       聊天: "",
       忙: false,
-      结果: []
+      结果: [],
+      时: 0
     };
-    function 启动找回() {
+    function 启动找回(名册) {
       const 聊天 = String(SillyTavern.getCurrentChatId?.() ?? "");
-      if (!聊天 || 找回.忙 || 找回.聊天 === 聊天) return;
+      if (!聊天 || 找回.忙) return;
+      if (找回.聊天 === 聊天 && (找回.结果.length || Date.now() - 找回.时 < 6e4)) return;
       找回 = {
         聊天,
         忙: true,
-        结果: []
+        结果: [],
+        时: Date.now()
       };
       const 现有 = [ ...Object.keys((0, ___WEBPACK_IMPORTED_MODULE_12__["读取档案"])()), ...(0, 
       ___WEBPACK_IMPORTED_MODULE_12__["读取待收录"])().map(项 => 项.姓名), ...(0, ___WEBPACK_IMPORTED_MODULE_12__["读取找回不要"])() ];
-      (0, ___WEBPACK_IMPORTED_MODULE_38__["找丢失档案"])(现有).then(结果 => {
-        if (找回.聊天 === 聊天) 找回 = {
+      (0, ___WEBPACK_IMPORTED_MODULE_38__["找丢失档案"])(现有).then(async 结果 => {
+        if (找回.聊天 !== 聊天) return;
+        找回 = {
           聊天,
           忙: false,
-          结果
+          结果,
+          时: Date.now()
         };
-        if (结果.length) console.info(`[洗牌核心] 备份里找到 ${结果.length} 份现在没有的档案`, 结果.map(项 => 项.姓名));
+        if (!结果.length) return;
+        console.info(`[洗牌核心] 备份里找到 ${结果.length} 份现在没有的档案`, 结果.map(项 => 项.姓名));
+        try {
+          const 名们 = 结果.map(项 => 项.姓名);
+          await (0, ___WEBPACK_IMPORTED_MODULE_12__["放回档案"])(结果.map(项 => ({
+            档案: 项.档案,
+            进名册: !名册 || _.isPlainObject(名册[项.姓名])
+          })));
+          await (0, ___WEBPACK_IMPORTED_MODULE_12__["记找回不要"])(名们);
+          找回 = {
+            聊天,
+            忙: false,
+            结果: [],
+            时: Date.now()
+          };
+          toastr.success(`从酒馆的自动备份放回了 ${名们.map(名 => `「${名}」`).join("")}的档案。不想要可以点“撤销上一步”。`, "", {
+            timeOut: 12e3
+          });
+        } catch (error) {
+          console.warn("[洗牌核心] 自动放回档案失败, 改成在人物页提示", error);
+        }
       }).catch(error => {
         找回 = {
           聊天,
           忙: false,
-          结果: []
+          结果: [],
+          时: Date.now()
         };
         console.warn("[洗牌核心] 从备份找档案失败", error);
       }).finally(() => {
-        if (找回.结果.length) 已打开?.刷新();
+        if (找回.聊天 === 聊天) 找回.忙 = false;
+        已打开?.刷新();
       });
     }
     function 找回区() {
-      启动找回();
       const 有 = new Set([ ...Object.keys((0, ___WEBPACK_IMPORTED_MODULE_12__["读取档案"])()), ...(0, 
       ___WEBPACK_IMPORTED_MODULE_12__["读取待收录"])().map(项 => 项.姓名), ...(0, ___WEBPACK_IMPORTED_MODULE_12__["读取找回不要"])() ]);
       const 列 = 找回.结果.filter(项 => !有.has(项.姓名));
@@ -34717,6 +34758,7 @@ var __webpack_modules__ = {
       const 系统 = 变量?.系统 ?? {};
       const 路线 = 系统.路线 === "玩家" || 系统.路线 === "考官" ? 系统.路线 : "无";
       const 已开局 = 路线 !== "无" && _.isPlainObject(变量?.[路线]);
+      if (变量) 启动找回(_.isPlainObject(变量.人物) ? 变量.人物 : {});
       const 名 = 已开局 ? 路线 === "考官" ? 变量.考官.原名 : 变量.玩家.姓名 : "身份未登记";
       const 死了 = 已开局 && (路线 === "考官" ? 变量.考官.已抹杀 === true : 变量.玩家.已死亡 === true);
       const 世 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取前世"])().length + 1;
