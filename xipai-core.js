@@ -39481,7 +39481,7 @@ var __webpack_modules__ = {
 
          case "存文风提示":
           {
-            const $块 = $钮.closest("[data-文风]");
+            const $块 = $钮.closest(".xp-物[data-文风]");
             const 文字 = String($块.find('[data-输入="文风提示"]').val() ?? "");
             const 方式 = $块.find('[data-输入="文风方式"]').val() === "代替" ? "代替" : "补充";
             return 试(async () => {
