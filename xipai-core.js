@@ -10222,6 +10222,11 @@ var __webpack_modules__ = {
       名: "表情包",
       说: "通讯里用的表情包（名字和图片链接）",
       全局: [ "洗牌_表情包" ]
+    }, {
+      键: "工坊",
+      名: "工坊方案和自定义标签",
+      说: "工坊用的预设方案、你加的内容标签（API 档位里有密钥，不导出）",
+      全局: [ "洗牌_工坊方案", "洗牌_标签" ]
     } ];
     const 备份格式 = "洗牌备份";
     const 副本格式 = "洗牌副本";
@@ -13832,12 +13837,12 @@ var __webpack_modules__ = {
     }, {
       键: "凡人神明",
       名: "凡人神明",
-      说明: "没觉醒，登上排行榜玩家榜第一",
+      说明: "第 3 轮起还没觉醒，登上排行榜玩家榜第一",
       路线: "玩家",
       隐藏: true,
       话: "一个没异能的人，站到了所有怪物头上。牌桌的规矩，好像得改改了。",
       再话: "又是你。牌桌开始记仇了。",
-      判定: 上 => 上.榜名次 === 1 && String(玩(上).阶级 ?? "未觉醒") === "未觉醒"
+      判定: 上 => 上.榜名次 === 1 && String(玩(上).阶级 ?? "未觉醒") === "未觉醒" && (Number(上.变量?.世界?.当前洗牌轮次) || 1) >= 3
     }, {
       键: "五十轮",
       名: "窒息之后",
@@ -29779,12 +29784,13 @@ var __webpack_modules__ = {
     function 知道的网名(名) {
       return (0, ___WEBPACK_IMPORTED_MODULE_12__["读取通讯"])().联系人.find(人 => 人.我知道 && 人.皮下 === 名 && 人.网名)?.网名 ?? "";
     }
-    function 备注块(名) {
-      const 注 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取人物备注"])()[名] ?? {
-        文字: "",
-        发给AI: true
-      };
-      return `<div class="xp-短组 xp-备注" data-备注="${文本(名)}"><div class="xp-短组-题" title="只有你写，AI 不会填也不会改">我的备注</div>\n    <textarea class="xp-in" data-输入="人物备注" rows="2" maxlength="1000" placeholder="比如：她怕水；上次在副本里救过我">${文本(注.文字)}</textarea>\n    <div class="xp-钮组"><label class="xp-开关" title="勾上：TA 的档案发给 AI 时，这段备注附在后面，AI 照着写"><input type="checkbox" data-输入="备注发AI" ${注.发给AI ? "checked" : ""}><span>发给 AI</span></label>${图标钮("对勾", "保存备注（能撤销）", {
+    function 备注行(名) {
+      const 注 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取人物备注"])()[名];
+      return 注 ? `<div class="xp-行 xp-备注行"><div class="xp-行-名">我的备注</div><div class="xp-行-值">${文本(注.文字)}</div></div>` : "";
+    }
+    function 备注表(名) {
+      const 注 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取人物备注"])()[名];
+      return `<div class="xp-表单 xp-备注" data-备注="${文本(名)}"><div class="xp-注">只有你写，AI 不会填也不会改。TA 的资料发给 AI 时，这段附在后面，AI 当作设定照着写；清空就不再发。</div>\n    <textarea class="xp-in" data-输入="人物备注" rows="4" maxlength="1000" placeholder="比如：她怕水；上次在副本里救过我">${文本(注?.文字 ?? "")}</textarea>\n    <div class="xp-钮组">${图标钮("对勾", "保存备注（能撤销）", {
         动作: "存人物备注",
         姓名: 名
       }, "xp-主", "保存")}</div></div>`;
@@ -31021,6 +31027,20 @@ var __webpack_modules__ = {
       const 亲密 = 档案.亲密 ? ___WEBPACK_IMPORTED_MODULE_5__["亲密栏目"].map(栏 => 档案.亲密?.[栏] ? 简行(栏, 档案.亲密[栏]) : "").join("") : "";
       return `${栏格(表面栏目.filter(栏 => !在名册 || !___WEBPACK_IMPORTED_MODULE_5__["起点栏目"].includes(栏)))}\n    ${剧透 ? 折叠("完整档案（常驻的，含你的角色还不知道的内容）", 剧透, "眼睛", `档案:${名}`) : ""}\n    ${起点 ? 折叠("建档时的起点（之后以上面会变的那几格为准）", `${起点}<div class="xp-注">这几栏不发给 AI，只在收进名册时抄进上面的变量。</div>`, "档案", `起点:${名}`) : ""}\n    ${可攻略 && 亲密 ? 折叠("亲密设定（成人内容）", 亲密, "心", `亲密:${名}`) : ""}`;
     }
+    function 参考人物说明(名们, 档案库, 名册) {
+      const 截 = (值, 长) => {
+        const 字 = Array.from(String(值 ?? "").trim());
+        return 字.length > 长 ? `${字.slice(0, 长).join("")}…` : 字.join("");
+      };
+      const 行 = 名们.map(名 => {
+        const 档 = 档案库[名];
+        if (!档) return "";
+        const 短 = 名册?.[名] ?? {};
+        const 段 = [ 档.性别, 档.年龄 ? `${档.年龄}岁` : "", 档.国籍, 档.身份 ? 截(档.身份, 40) : "", 档.性格 ? `性格：${截(档.性格, 50)}` : "", 档.与玩家的关系 ? `和主角：${截(档.与玩家的关系, 30)}` : "", 短.关系 ? `眼下：${截(短.关系, 20)}` : "" ].filter(Boolean);
+        return `  - ${名}（${段.join("，")}）`;
+      }).filter(Boolean);
+      return 行.length ? [ "- 新人物和下面这些已有的人有关系（什么关系照用户的要求定；没写就按两人的身份和经历合理安排），关系写进新人物的人际关系；这些人的设定照下面写的保持：", ...行 ].join("\n") : "";
+    }
     let 表单选楼 = [];
     async function 改选楼(键, 改) {
       if (键 === "表单") {
@@ -31282,16 +31302,17 @@ var __webpack_modules__ = {
         })}</div>\n    </div>`;
       }
       const 展开 = 弹窗 || 状态.展开.has(`待:${档案.姓名}`);
+      const 重写中 = (0, ___WEBPACK_IMPORTED_MODULE_23__["工坊队列"])().some(项 => 项.名称 === `重写「${档案.姓名}」`);
       const 并入册 = (档案.生成来源?.对象 ?? []).find(对象 => 对象.种 === "名册");
       const 头 = `<div class="xp-卡头 xp-可点" role="button" tabindex="0" data-动作="展开待定" data-姓名="${文本(档案.姓名)}" data-定位="待:${文本(档案.姓名)}" aria-expanded="${展开}">\n    <div class="xp-物-头"><span class="xp-物-名">${文本(档案.姓名)}</span><span class="xp-签">${来源字}</span>${锁定.length > 0 ? `<span class="xp-签">锁住 ${锁定.length} 栏</span>` : ""}<span class="xp-箭" data-开="${展开 ? "是" : "否"}">${___WEBPACK_IMPORTED_MODULE_55__["图标"].箭头}</span></div>\n    <div class="xp-物-效">${文本([ 档案.性别, 档案.年龄, 档案.身份 ].filter(Boolean).join(" · "))}</div>\n    ${展开 && 档案.当前状态 ? `<div class="xp-物-效">此刻：${文本(档案.当前状态)}</div>` : ""}\n  </div>`;
       if (!展开) return `<div class="xp-物 xp-待" data-序号="${序号}">${头}</div>`;
-      return `<div class="xp-物 xp-待" data-序号="${序号}">\n    ${头}\n    ${___WEBPACK_IMPORTED_MODULE_5__["档案栏目"].filter(栏 => 栏 !== "当前状态").map(一栏).join("")}\n    ${来源栏(档案, 序号)}\n    <div class="xp-贴底">\n    <div class="xp-编辑"><input class="xp-in" data-输入="重写要求" type="text" placeholder="重写时的意见（可不填）">${图标钮("骰子", "锁住的栏目不变，其余重写（会调用一次模型）", {
+      return `<div class="xp-物 xp-待" data-序号="${序号}">\n    ${头}\n    ${___WEBPACK_IMPORTED_MODULE_5__["档案栏目"].filter(栏 => 栏 !== "当前状态").map(一栏).join("")}\n    ${来源栏(档案, 序号)}\n    <div class="xp-贴底">\n    ${重写中 ? `<div class="xp-忙">${___WEBPACK_IMPORTED_MODULE_55__["图标"].魔杖}<span>正在重写「${文本(档案.姓名)}」…锁住的栏不动，好了会提示，可以先去别处</span></div>` : `<div class="xp-编辑"><input class="xp-in" data-输入="重写要求" type="text" placeholder="重写时的意见（可不填；下次重写会带上，可以改或清掉）" value="${文本(档案.重写要求 ?? "")}">${图标钮("骰子", "锁住的栏目不变，其余重写（会调用一次模型）", {
         动作: "重写待收录",
         序号: String(序号)
       }, "", "重写")}${图标钮("铅笔", "自己改", {
         动作: "编辑",
         目标: `改待:${序号}`
-      })}</div>\n    <div class="xp-收录行">\n      <select class="xp-in xp-窄" data-输入="定位" aria-label="定位" title="收进来以后的定位">${___WEBPACK_IMPORTED_MODULE_5__["定位列表"].map(项 => `<option ${默认定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      <label class="xp-勾" title="允许随互动发展出亲密关系线"><input type="checkbox" data-输入="可攻略"><span>可攻略</span></label>\n      ${并入册 ? 图标钮("对勾", `新写的内容更新进「${并入册.名}」的档案（写了的栏覆盖，空着的保留原来的；能撤销）`, {
+      })}</div>`}\n    <div class="xp-收录行">\n      <select class="xp-in xp-窄" data-输入="定位" aria-label="定位" title="收进来以后的定位">${___WEBPACK_IMPORTED_MODULE_5__["定位列表"].map(项 => `<option ${默认定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      <label class="xp-勾" title="允许随互动发展出亲密关系线"><input type="checkbox" data-输入="可攻略"><span>可攻略</span></label>\n      ${并入册 ? 图标钮("对勾", `新写的内容更新进「${并入册.名}」的档案（写了的栏覆盖，空着的保留原来的；能撤销）`, {
         动作: "收录",
         序号: String(序号)
       }, "xp-主", `更新「${并入册.名}」`) : 图标钮("对勾", "收进人物档案", {
@@ -31550,7 +31571,7 @@ var __webpack_modules__ = {
         const 长 = 键 => String(短[键] ?? "").length > 8;
         const 组 = (题, 栏们) => `<div class="xp-短组"><div class="xp-短组-题">${题}</div>${栏们.filter(([键]) => 长(键)).map(([键, 类]) => 短行(键, 类)).join("")}${栏们.some(([键]) => !长(键)) ? `<div class="xp-短格">${栏们.filter(([键]) => !长(键)).map(([键, 类]) => 短行(键, 类)).join("")}</div>` : ""}</div>`;
         return [ 组("基础", [ [ "关系", "文本" ], [ "态度", "文本" ], [ "阶级", "文本" ], [ "所属组织", "文本" ] ]), 组("此刻", [ [ "位置", "文本" ], [ "状态", "文本" ], [ "精神", "文本" ], [ "代号", "文本" ], [ "异能", "文本" ], [ "人际", "文本" ], [ "近况", "文本" ], [ "打算", "文本" ] ]), 组("数值", [ [ "筹码", "数字" ], [ "对局次数", "数字" ], [ "好感", "数字" ], [ "信任", "数字" ], ...短._可攻略 ? [ [ "爱意", "数字" ], [ "性欲", "数字" ] ] : [] ]) ].join("");
-      })()}\n    <div class="xp-注">好感、信任${短._可攻略 ? "、爱意" : ""}在 -100 到 100 之间，可以是负的${短._可攻略 ? "；性欲是 0 到 100 的状态值，会起落" : ""}。上次露面：第 ${数字(短._上次轮次)} 轮。</div>\n    ${备注块(名)}\n    ${回炉表}\n    ${(0, 
+      })()}\n    <div class="xp-注">好感、信任${短._可攻略 ? "、爱意" : ""}在 -100 到 100 之间，可以是负的${短._可攻略 ? "；性欲是 0 到 100 的状态值，会起落" : ""}。上次露面：第 ${数字(短._上次轮次)} 轮。</div>\n    ${回炉表}\n    ${(0, 
       ___WEBPACK_IMPORTED_MODULE_12__["读取自带指纹"])()[名]?.新版 ? `<div class="xp-物 xp-提示" data-要紧="是">世界书里 TA 的设定更新了。你改过 TA 的档案，所以没自动覆盖。用新版会换掉档案里从世界书来的栏（亲密、阶段表现这些不动）。<div class="xp-钮组">${图标钮("对勾", "用世界书新版换掉档案", {
         动作: "自带新版",
         姓名: 名,
@@ -31559,7 +31580,7 @@ var __webpack_modules__ = {
         动作: "自带新版",
         姓名: 名,
         值: "不用"
-      }, "", "不用")}</div></div>` : ""}\n    ${档案 ? 档案正文(档案, 名, 短._可攻略) + 阶段块(名, 短) : '<div class="xp-提示">这个人还没有详细档案。可以手写，或让 AI 按最近的剧情补全。</div>'}\n    ${改档案中 ? 弹框(档案 ? `改「${名}」的档案` : `给「${名}」建档案`, `<div class="xp-表单"><label>\n            档案\n              ? '整份改：框里写什么，存下去档案就是什么，删掉的栏会变空。每行一栏，格式是“栏目: 内容”；内容可以换行接着写'\n              : '建档案：TA 还没有档案，名册里已知的先填好了，其余想写多少写多少。每行一栏，格式是“栏目: 内容”'\n          }<textarea class="xp-in xp-高" data-输入="档案文字">${文本(档案转文字(档案 ?? {
+      }, "", "不用")}</div></div>` : ""}\n    ${档案 ? 档案正文(档案, 名, 短._可攻略) + 阶段块(名, 短) : '<div class="xp-提示">这个人还没有详细档案。可以手写，或让 AI 按最近的剧情补全。</div>'}\n    ${备注行(名)}\n    ${改档案中 ? 弹框(档案 ? `改「${名}」的档案` : `给「${名}」建档案`, `<div class="xp-表单"><label>\n            档案\n              ? '整份改：框里写什么，存下去档案就是什么，删掉的栏会变空。每行一栏，格式是“栏目: 内容”；内容可以换行接着写'\n              : '建档案：TA 还没有档案，名册里已知的先填好了，其余想写多少写多少。每行一栏，格式是“栏目: 内容”'\n          }<textarea class="xp-in xp-高" data-输入="档案文字">${文本(档案转文字(档案 ?? {
         ...(0, ___WEBPACK_IMPORTED_MODULE_5__["空档案"])("手写"),
         姓名: 名,
         阶级: 短.阶级 && 短.阶级 !== "未知" ? String(短.阶级) : "",
@@ -31570,9 +31591,12 @@ var __webpack_modules__ = {
       ___WEBPACK_IMPORTED_MODULE_12__["读取阶段表现"])()[名]))}\n           <div class="xp-钮组">${图标钮("对勾", "保存档案", {
         动作: "存档案",
         姓名: 名
-      }, "xp-主", "保存")}</div>`) : ""}\n    ${状态.编辑 === `补充:${名}` && 档案 ? 弹框(`给「${名}」补充`, 补充表(名, 短)) : ""}\n    <div class="xp-钮组 xp-贴底">\n      <select class="xp-in xp-窄" data-动作变更="人物定位" data-姓名="${文本(名)}" aria-label="定位">${___WEBPACK_IMPORTED_MODULE_5__["定位列表"].map(项 => `<option ${短._定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      ${图标钮("铅笔", 档案 ? "手改档案（整份改）" : "TA 还没有档案：自己写一份", {
+      }, "xp-主", "保存")}</div>`) : ""}\n    ${状态.编辑 === `补充:${名}` && 档案 ? 弹框(`给「${名}」补充`, 补充表(名, 短)) : ""}\n    ${状态.编辑 === `备注:${名}` ? 弹框(`「${名}」的备注`, 备注表(名)) : ""}\n    <div class="xp-钮组 xp-贴底">\n      <select class="xp-in xp-窄" data-动作变更="人物定位" data-姓名="${文本(名)}" aria-label="定位">${___WEBPACK_IMPORTED_MODULE_5__["定位列表"].map(项 => `<option ${短._定位 === 项 ? "selected" : ""}>${项}</option>`).join("")}</select>\n      ${图标钮("铅笔", 档案 ? "手改档案（整份改）" : "TA 还没有档案：自己写一份", {
         动作: "编辑",
         目标: `改档案:${名}`
+      })}\n      ${图标钮("旗", (0, ___WEBPACK_IMPORTED_MODULE_12__["读取人物备注"])()[名] ? "改我的备注（只有你写；AI 会看到，照着写）" : "写备注：只有你写，AI 会看到，照着写", {
+        动作: "编辑",
+        目标: `备注:${名}`
       })}\n      ${档案 ? 图标钮("魔杖", "选几栏让 AI 回炉重造（没选的不动）", {
         动作: "编辑",
         目标: `回炉:${名}`
@@ -31951,7 +31975,11 @@ var __webpack_modules__ = {
           动作: "生成栏预设",
           值: "路人"
         }, "", "路人")}</div>\n       <div class="xp-钮组 xp-回炉">${可选栏.map(栏 => `<label class="xp-开关"><input type="checkbox" data-生成栏="${栏}" checked><span>${(0, 
-        ___WEBPACK_IMPORTED_MODULE_5__["显示栏名"])(栏)}</span></label>`).join("")}</div>`, "档案", "生成栏")}\n    <label class="xp-勾" title="一次请求里顺带写"><input type="checkbox" data-输入="带亲密"><span>顺带写亲密设定（成人向）</span></label>\n    ${顺带阶段区()}\n    ${折叠(`参考正文（喜欢正文里的谁，勾上 TA 出场的楼）${表单选楼.length ? ` · 已选 ${表单选楼.length} 楼` : ""}`, 选楼块("表单", 表单选楼), "档案", "生成选楼")}\n    ${标签区(状态)}<div class="xp-钮组">${图标钮("魔杖", "开始生成（会调用一次模型）", {
+        ___WEBPACK_IMPORTED_MODULE_5__["显示栏名"])(栏)}</span></label>`).join("")}</div>`, "档案", "生成栏")}\n    <label class="xp-勾" title="一次请求里顺带写"><input type="checkbox" data-输入="带亲密"><span>顺带写亲密设定（成人向）</span></label>\n    ${顺带阶段区()}\n    ${(() => {
+          const 可带 = Object.keys((0, ___WEBPACK_IMPORTED_MODULE_12__["读取档案"])()).filter(名 => 名 in 名册);
+          const 带人 = 可带.length ? `<div class="xp-短组-题">已有的人（新人物和 TA 有关系就勾上，可以多个；TA 的身份、性格、和你的关系会一起告诉 AI）</div><div class="xp-钮组 xp-回炉">${可带.map(名 => `<label class="xp-开关"><input type="checkbox" data-输入="带人" value="${文本(名)}"><span>${文本(名)}</span></label>`).join("")}</div>` : "";
+          return 折叠(`参考：正文里的楼、已有的人${表单选楼.length ? ` · 已选 ${表单选楼.length} 楼` : ""}`, `${带人}<div class="xp-短组-题">参考正文（喜欢正文里的谁，勾上 TA 出场的楼）</div>${选楼块("表单", 表单选楼)}`, "档案", "生成选楼");
+        })()}\n    ${标签区(状态)}<div class="xp-钮组">${图标钮("魔杖", "开始生成（会调用一次模型）", {
           动作: "生成人物"
         }, "xp-主", "生成")}</div></div>`;
       } else if (状态.编辑 === "带入同伴") {
@@ -33580,11 +33608,13 @@ var __webpack_modules__ = {
         栏,
         键
       })}</div>`).join("");
-      const 记一项 = (栏, 名) => `<div class="xp-小题">${名}</div><div class="xp-编辑"><input class="xp-in xp-窄" data-输入="记录名" type="text" maxlength="24" placeholder="名称"><input class="xp-in" data-输入="记录值" type="text" maxlength="200" placeholder="内容（同名的会改掉）">${图标钮("对勾", "记下这一项", {
+      const 已有键 = 栏 => _.isPlainObject(副本[栏]) ? Object.keys(副本[栏]) : [];
+      const 类型栏们 = _.uniq([ ...___WEBPACK_IMPORTED_MODULE_9__["副本类型模板"].find(项 => 项.名 === 类型)?.字段 ?? [], ...已有键("类型字段") ]);
+      const 记一项 = (栏, 题) => `<div class="xp-小题">${题}</div><div class="xp-编辑">${栏 === "类型字段" ? `<select class="xp-in xp-窄" data-输入="记录名" aria-label="记哪一栏">${类型栏们.map(名 => `<option>${文本(名)}</option>`).join("")}</select>` : `<input class="xp-in xp-窄" data-输入="记录名" type="text" maxlength="24" placeholder="名称，比如：投票结果" list="xp-特记名"><datalist id="xp-特记名">${已有键("特殊记录").map(名 => `<option value="${文本(名)}">`).join("")}</datalist>`}<input class="xp-in" data-输入="记录值" type="text" maxlength="200" placeholder="${栏 === "类型字段" ? "内容，比如：陆川、赵莽" : "内容，比如：赵莽 3 票，出局"}">${图标钮("对勾", "记下这一条（名称和已有的一样就是改那一条；能撤销）", {
         动作: "存副本记录",
         栏
       }, "xp-主")}</div>`;
-      return `<div class="xp-节">副本类型与特殊记录</div>\n    <label class="xp-选行"><span class="xp-选行-名">类型</span><select class="xp-in" data-动作变更="副本类型" aria-label="副本类型"><option value="">还没定</option>${选项们.map(名 => `<option ${名 === 类型 ? "selected" : ""}>${文本(名)}</option>`).join("")}</select></label>\n    ${行们("类型字段")}\n    <div class="xp-小题">特殊记录</div>\n    ${行们("特殊记录") || '<div class="xp-提示">还没有。这一场特有、别处放不下的东西（投票结果、诅咒传到了谁……）AI 会记在这里，你也可以自己记。</div>'}\n    ${折叠("自己记一项", `${记一项("类型字段", "类型字段")}${记一项("特殊记录", "特殊记录")}`, "铅笔", "记副本记录")}`;
+      return `<div class="xp-节">副本类型与特殊记录</div>\n    <label class="xp-选行"><span class="xp-选行-名">类型</span><select class="xp-in" data-动作变更="副本类型" aria-label="副本类型"><option value="">还没定</option>${选项们.map(名 => `<option ${名 === 类型 ? "selected" : ""}>${文本(名)}</option>`).join("")}</select></label>\n    ${行们("类型字段")}\n    <div class="xp-小题">特殊记录</div>\n    ${行们("特殊记录") || '<div class="xp-提示">还没有。这一场特有、别处放不下的东西（投票结果、诅咒传到了谁……）AI 会记在这里，你也可以自己记。</div>'}\n    ${折叠("补记或改正一条", `<div class="xp-注">AI 记漏了或记错了，在这里补一条或改一条，下一次回复起 AI 照着往下写。名称和上面已有的一样，就是改那一条。</div>${类型栏们.length ? 记一项("类型字段", `${文本(类型)}的进度`) : ""}${记一项("特殊记录", "特殊记录（这一场特有的东西）")}`, "铅笔", "记副本记录")}`;
     }
     function 养成价目表单(价目, 作弊) {
       const 格 = (名, 值, 说) => `<label class="xp-选行"><span class="xp-选行-名">${文本(说)}</span><input class="xp-in xp-数" data-输入="${名}" type="number" inputmode="numeric" min="0" value="${值}" aria-label="${文本(说)}"></label>`;
@@ -34273,6 +34303,14 @@ var __webpack_modules__ = {
         return `${进行.length ? `<div class="xp-悬赏组">${进行.map(项 => 悬赏卡(项, 变量, false)).join("")}</div>` : '<div class="xp-空">眼下没有进行中的任务。</div>'}${结束.length ? 折叠(`已结束的任务（${结束.length}）`, `<div class="xp-悬赏组">${结束.map(项 => 悬赏卡(项, 变量, false)).join("")}</div>`, "对勾", "结束的直播任务") : ""}`;
       })()}`;
     }
+    const 库选附 = 项 => `${项.骨架 ? 图标钮("导出", `把「${项.名}」单独存成文件`, {
+      动作: "导出副本",
+      号: 项.号
+    }) : ""}${图标钮("垃圾桶", "从副本库删掉（能撤销）", {
+      动作: "删副本设计",
+      号: 项.号
+    })}`;
+    const 库选全文 = 项 => 折叠("完整内容（含剧透）", `<div class="xp-小题">玩家能看到的</div><div class="xp-物-述" style="white-space:pre-wrap">${文本(项.简介)}</div><div class="xp-小题">幕后骨架（严重剧透）</div><div class="xp-码">${文本(项.骨架)}</div>`, "眼睛", `库选:${项.号}`);
     function 设计卡(设计, 按钮, 标识, 考官线 = false, 编辑中 = false) {
       const 花色 = !设计.花色 || 设计.花色 === "不限" ? "花色不限" : 设计.花色;
       if (编辑中) return `<div class="xp-物" data-副本标识="${文本(标识)}"><div class="xp-表单">\n      <label>名字<input class="xp-in" data-输入="副本名" type="text" maxlength="40" value="${文本(设计.名)}"></label>\n      <label>${考官线 ? "玩家进场能看到的" : "玩家能看到的"}<textarea class="xp-in" data-输入="副本简介" rows="6">${文本(设计.简介)}</textarea></label>\n      <label>${考官线 ? "幕后设计（隐层、路线、彩蛋）" : "幕后骨架"}<textarea class="xp-in" data-输入="副本骨架" rows="12">${文本(设计.骨架)}</textarea></label>\n    </div><div class="xp-钮组">${图标钮("对勾", "保存改动", {
@@ -34521,7 +34559,7 @@ var __webpack_modules__ = {
         }, "", "不用了")}</div>` : 库列.length ? `<div class="xp-库选">${库列.slice(0, 12).map(项 => `<div class="xp-行"><div class="xp-行-值">${文本(项.名)}<div class="xp-注">${文本(!项.花色 || 项.花色 === "不限" ? "花色不限" : 项.花色)}${文本(项.点数)}${项.升级自 ? ` · 在「${文本(项.升级自)}」上升级的` : ""}${项.题材.length ? ` · ${项.题材.map(文本).join("、")}` : ""}</div></div>${图标钮("对勾", "下一场就用它", {
           动作: "用副本",
           号: 项.号
-        }, "xp-主", "用这个")}</div>`).join("")}</div><div class="xp-提示">${库列.length > 12 ? "只列最新的 12 个；" : ""}刚升级、刚设计好的草稿在最底下的“副本库”里，点它的“下次用这个”。</div>` : '<div class="xp-空">副本库还是空的。刚升级、刚设计好的草稿在最底下的“副本库”里。</div>' : `${多选三行}\n             <div class="xp-钮组">${图标钮("骰子", "题材、恐怖元素、模式各随便掷一组（会换掉现在选的）", {
+        }, "xp-主", "用这个")}${库选附(项)}</div>${库选全文(项)}`).join("")}</div><div class="xp-提示">${库列.length > 12 ? "只列最新的 12 个；" : ""}刚升级、刚设计好的草稿在最底下的“副本库”里，点它的“下次用这个”。</div>` : '<div class="xp-空">副本库还是空的。刚升级、刚设计好的草稿在最底下的“副本库”里。</div>' : `${多选三行}\n             <div class="xp-钮组">${图标钮("骰子", "题材、恐怖元素、模式各随便掷一组（会换掉现在选的）", {
           动作: "指定掷",
           键: "全"
         }, "", "随便掷一组")}</div>\n             <div class="xp-提示">${另开 ? "这一场另开" : `换一个新副本，「${文本(原副本号)}」不再用，养成等级保留`}。哪一行空着，开场那一回合就由骰子在你解锁了的里面掷，事先不显示。</div>`;
@@ -34547,7 +34585,7 @@ var __webpack_modules__ = {
         }, "", "不用了")}</div>` : 库.length ? `<div class="xp-库选">${库.slice(0, 12).map(项 => `<div class="xp-行"><div class="xp-行-值">${文本(项.名)}<div class="xp-注">${文本(!项.花色 || 项.花色 === "不限" ? "花色不限" : 项.花色)}${文本(项.点数)}${项.题材.length ? ` · ${项.题材.map(文本).join("、")}` : ""}</div></div>${图标钮("对勾", "下一个副本就用它", {
           动作: "用副本",
           号: 项.号
-        }, "xp-主", "用这个")}</div>`).join("")}</div><div class="xp-提示">${库.length > 12 ? `只列最新的 12 个；` : ""}全部副本、筛选和设计新副本在「生成副本」页。</div>` : '<div class="xp-空">副本库还是空的。去「生成副本」页设计一个，或者等剧情里生成的副本自动收进来。</div>' : `<div class="xp-提示 xp-带图">${___WEBPACK_IMPORTED_MODULE_55__["图标"].骰子}<span>进副本的那一刻才由骰子决定：题材、恐怖元素、模式、点数、会不会叠花色、会不会被补员调走、会不会被联合狩猎，事先都不显示。不满意就在进副本那一楼重新生成，整套会换掉。</span></div>`;
+        }, "xp-主", "用这个")}${库选附(项)}</div>${库选全文(项)}`).join("")}</div><div class="xp-提示">${库.length > 12 ? `只列最新的 12 个；` : ""}全部副本、筛选和设计新副本在「生成副本」页。</div>` : '<div class="xp-空">副本库还是空的。去「生成副本」页设计一个，或者等剧情里生成的副本自动收进来。</div>' : `<div class="xp-提示 xp-带图">${___WEBPACK_IMPORTED_MODULE_55__["图标"].骰子}<span>进副本的那一刻才由骰子决定：题材、恐怖元素、模式、点数、会不会叠花色、会不会被补员调走、会不会被联合狩猎，事先都不显示。不满意就在进副本那一楼重新生成，整套会换掉。</span></div>`;
         return `${导航}\n    <div class="xp-小题">下一个副本怎么来</div>\n    <div class="xp-钮组 xp-分页">${钮("留空", "留空，进副本时骰子定", "骰子")}${钮("自己选", "自己选题材", "铅笔")}${钮("副本库", "用副本库里的", "档案库")}</div>\n    ${内容}\n    ${方式 === "副本库" ? "" : `<div class="xp-小题">花色（${设置.题材.花色 === "跟随" ? `跟随你的花色：${文本((0, 
         ___WEBPACK_IMPORTED_MODULE_9__["玩家花色"])(变量) || "还没定")}` : 文本(设置.题材.花色)}）</div>\n    ${选项组("副本设定", "花色", [ "跟随", "随机", "黑桃", "红心", "梅花", "方块" ], 设置.题材.花色)}\n    ${备注行}${人数行}`}`;
       }
@@ -34570,7 +34608,7 @@ var __webpack_modules__ = {
         }, "", "不用了")}</div>` : 库列.length ? `<div class="xp-库选">${库列.slice(0, 12).map(项 => `<div class="xp-行"><div class="xp-行-值">${文本(项.名)}<div class="xp-注">${文本(!项.花色 || 项.花色 === "不限" ? "花色不限" : 项.花色)}${文本(项.点数)}${项.题材.length ? ` · ${项.题材.map(文本).join("、")}` : ""}</div></div>${图标钮("对勾", "下一场就用它", {
           动作: "用副本",
           号: 项.号
-        }, "xp-主", "用这个")}</div>`).join("")}</div><div class="xp-提示">${库列.length > 12 ? "只列最新的 12 个；" : ""}全部副本在下面的副本库里。</div>` : '<div class="xp-空">副本库还是空的。在下面“设计一个副本”，或者等剧情里生成的副本自动收进来。</div>' : `<div class="xp-提示 xp-带图">${___WEBPACK_IMPORTED_MODULE_55__["图标"].骰子}<span>开场那一回合才由骰子定：题材、恐怖元素、模式都在你解锁了的里面掷，事先不显示。想先看看、自己挑，点“先看灵感、自己选”。</span></div>`;
+        }, "xp-主", "用这个")}${库选附(项)}</div>${库选全文(项)}`).join("")}</div><div class="xp-提示">${库列.length > 12 ? "只列最新的 12 个；" : ""}全部副本在下面的副本库里。</div>` : '<div class="xp-空">副本库还是空的。在下面“设计一个副本”，或者等剧情里生成的副本自动收进来。</div>' : `<div class="xp-提示 xp-带图">${___WEBPACK_IMPORTED_MODULE_55__["图标"].骰子}<span>开场那一回合才由骰子定：题材、恐怖元素、模式都在你解锁了的里面掷，事先不显示。想先看看、自己挑，点“先看灵感、自己选”。</span></div>`;
         return `${导航}${重建条}${考官选法}\n    ${该提示 && 玩家线 ? `<div class="xp-提示 xp-带图" data-要紧="是">${___WEBPACK_IMPORTED_MODULE_55__["图标"].骰子}<span>下一个副本在进副本的那一刻才由骰子决定：题材、恐怖元素、模式、点数、会不会叠花色、会不会被补员调走、会不会被联合狩猎，事先都不显示。不满意就在进副本那一楼重新生成，整套会换掉。${设置.题材.指定 ? `题材已指定：${文本(String(设置.题材.指定))}。` : ""}</span></div>` : 该提示 && 考官线 && 考官方式 !== "自己选" ? 考官别的 : 该提示 ? `<div class="xp-小题">${考官线 ? `给这一场的灵感（${设置.题材.指定 ? "题材是你指定的" : "骰子抽的，点重抽会整套换掉"}）` : `这次抽中的（${设置.题材.指定 ? "题材是你指定的" : "点重抽会整套换掉"}）`}</div>\n           ${三行}\n           ${多花色 ? 简行("多花色", (0, 
         ___WEBPACK_IMPORTED_MODULE_19__["多花色文字"])(多花色)) : ""}\n           ${玩家线 ? (() => {
           const 点 = (0, ___WEBPACK_IMPORTED_MODULE_59__["掷点数"])(种子, Number(变量.世界?.当前洗牌轮次) || 1, 设置.题材.重抽, String(变量.玩家?.阶级 ?? ""), 设置.难度);
@@ -35299,6 +35337,9 @@ var __webpack_modules__ = {
       const 贴合 = () => {
         if (!可见区) return;
         const 比 = 可见区.scale && 可见区.scale > 0 ? 可见区.scale : 1;
+        const 现 = $遮罩[0]?.style;
+        const 差 = (值, 目标) => Math.abs((parseFloat(值 ?? "") || 0) - 目标);
+        if (现 && 现.top && 差(现.top, 可见区.offsetTop) <= 2 && 差(现.left, 可见区.offsetLeft) <= 2 && 差(现.width, 可见区.width * 比) <= 2 && 差(现.height, 可见区.height * 比) <= 2) return;
         $遮罩.css({
           top: 可见区.offsetTop,
           left: 可见区.offsetLeft,
@@ -38709,7 +38750,8 @@ var __webpack_modules__ = {
             const 旧 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取待收录"])()[序号];
             if (!旧) return 刷新();
             const 源 = 旧.生成来源;
-            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_39__["重写任务"])(旧, 世界现状(当前.变量), 取输入($物, "重写要求"), (0, 
+            const 要求 = 取输入($物, "重写要求");
+            const 任务 = (0, ___WEBPACK_IMPORTED_MODULE_39__["重写任务"])(旧, 世界现状(当前.变量), 要求, (0, 
             ___WEBPACK_IMPORTED_MODULE_6__["来源任务"])(源));
             return 工坊(`重写「${旧.姓名}」`, async 活 => {
               const 结果 = await (0, ___WEBPACK_IMPORTED_MODULE_23__["请求档案"])({
@@ -38723,7 +38765,10 @@ var __webpack_modules__ = {
                 活
               }, 旧.来源);
               if (结果.档案.length === 0) throw new Error("模型没有按格式返回档案。");
-              const 新 = (0, ___WEBPACK_IMPORTED_MODULE_5__["合并重写"])(旧, 结果.档案[0]);
+              const 新 = {
+                ...(0, ___WEBPACK_IMPORTED_MODULE_5__["合并重写"])(旧, 结果.档案[0]),
+                重写要求: 要求.trim()
+              };
               const 列表 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取待收录"])();
               const 位 = 列表.findIndex(项 => 项.姓名 === 旧.姓名);
               if (位 >= 0) 列表[位] = 新; else 列表.push(新);
@@ -39310,14 +39355,16 @@ var __webpack_modules__ = {
               ...阶段现状(当前.变量)
             } : undefined;
             const 要求字 = 取输入($物, "要求").trim();
+            const 带的人 = $物.find('[data-输入="带人"]:checked').map((_序, 元素) => String($(元素).val() ?? "")).get().filter(Boolean);
+            const 参考人 = 参考人物说明(带的人, (0, ___WEBPACK_IMPORTED_MODULE_12__["读取档案"])(), 当前.变量.人物 ?? {});
             const 楼层 = [ ...表单选楼 ];
             表单选楼 = [];
-            return 生成档案(`生成 ${数量} 个人物`, 阶段 ? 任务 + "\n" + (0, ___WEBPACK_IMPORTED_MODULE_43__["顺带阶段任务"])(阶段.选, 阶段) : 任务, 身份 === "考官", "生成", 0, 档案 => `生成了 ${档案.length} 个人物，在“等你决定”里。${带亲密 ? `其中 ${档案.filter(项 => 项.亲密).length} 个写了亲密设定。` : ""}`, 取输入($物, "要求"), {
+            return 生成档案(`生成 ${数量} 个人物`, [ 任务, 参考人, 阶段 ? (0, ___WEBPACK_IMPORTED_MODULE_43__["顺带阶段任务"])(阶段.选, 阶段) : "" ].filter(Boolean).join("\n"), 身份 === "考官", "生成", 0, 档案 => `生成了 ${档案.length} 个人物，在“等你决定”里。${带亲密 ? `其中 ${档案.filter(项 => 项.亲密).length} 个写了亲密设定。` : ""}`, 取输入($物, "要求"), {
               只看: 栏,
               带亲密,
               阶段,
               来源: {
-                说明: [ 身份 !== "不限" ? `身份：${身份}。` : "", 要求字 ? `生成时的要求：${要求字}` : "" ].filter(Boolean).join("\n"),
+                说明: [ 身份 !== "不限" ? `身份：${身份}。` : "", 要求字 ? `生成时的要求：${要求字}` : "", 参考人 ].filter(Boolean).join("\n"),
                 ...楼层.length ? {
                   楼层
                 } : {}
@@ -39529,15 +39576,14 @@ var __webpack_modules__ = {
          case "存人物备注":
           {
             const 名 = 属性("姓名");
-            const $块 = $钮.closest(".xp-备注[data-备注]");
-            const 文字 = String($块.find('[data-输入="人物备注"]').val() ?? "");
-            const 发给AI = $块.find('[data-输入="备注发AI"]').prop("checked") === true;
+            const 文字 = String($钮.closest(".xp-备注[data-备注]").find('[data-输入="人物备注"]').val() ?? "");
+            状态.编辑 = null;
             return 试(() => (0, ___WEBPACK_IMPORTED_MODULE_22__["合成一步"])(`存「${名}」的备注`, async () => {
               await (0, ___WEBPACK_IMPORTED_MODULE_12__["写入人物备注"])(名, {
                 文字,
-                发给AI
+                发给AI: true
               });
-              return 文字.trim() ? `「${名}」的备注存好了${发给AI ? "，从下一次回复起发给 AI" : "（只你自己看，不发给 AI）"}。` : `「${名}」的备注清空了。`;
+              return 文字.trim() ? `「${名}」的备注存好了，从下一次回复起发给 AI。` : `「${名}」的备注清空了。`;
             }, (0, ___WEBPACK_IMPORTED_MODULE_22__["快照聊天"])([ "洗牌.人物备注" ])));
           }
 
@@ -45143,7 +45189,7 @@ let __webpack_exports__ = {};
       ...此刻[名],
       刚改: true
     };
-    for (const [名, 注] of Object.entries((0, ___WEBPACK_IMPORTED_MODULE_13__["读取人物备注"])())) if (注.发给AI && 名 in 名册) 此刻[名] = {
+    for (const [名, 注] of Object.entries((0, ___WEBPACK_IMPORTED_MODULE_13__["读取人物备注"])())) if (名 in 名册) 此刻[名] = {
       ...此刻[名],
       备注: 注.文字.trim()
     };
