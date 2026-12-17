@@ -1255,6 +1255,7 @@ var __webpack_modules__ = {
       事件盘指示: () => 事件盘指示,
       事件转生还题: () => 事件转生还题,
       并入事件盘: () => 并入事件盘,
+      楼前事件盘: () => 楼前事件盘,
       解析事件盘: () => 解析事件盘,
       解析正文押注: () => 解析正文押注,
       读截止: () => 读截止,
@@ -1307,8 +1308,11 @@ var __webpack_modules__ = {
         结
       };
     }
+    function 楼前事件盘(列表, 楼层) {
+      return 列表.filter(题 => 题.楼层 < 楼层).map(题 => 题.结果 && (题.结楼 ?? -1) >= 楼层 ? _.omit(题, [ "结果", "结楼", "到期" ]) : 题);
+    }
     function 并入事件盘(列表, 正文, 轮次, 楼层) {
-      const 留 = 列表.filter(题 => 题.楼层 < 楼层).map(题 => 题.结果 && (题.结楼 ?? -1) >= 楼层 ? _.omit(题, [ "结果", "结楼", "到期" ]) : 题);
+      const 留 = 楼前事件盘(列表, 楼层);
       const {开, 结} = 解析事件盘(正文, 轮次, 楼层);
       const 结了 = [];
       const 合 = [ ...留, ...开 ].map(题 => {
@@ -13572,6 +13576,7 @@ var __webpack_modules__ = {
       收场过期: () => 收场过期,
       时限截止楼层: () => 时限截止楼层,
       标结楼: () => 标结楼,
+      楼前悬赏: () => 楼前悬赏,
       结前状态: () => 结前状态,
       能接: () => 能接,
       解析悬赏标签: () => 解析悬赏标签,
@@ -13723,11 +13728,14 @@ var __webpack_modules__ = {
         状态: /完成/.test(项.结) ? "已完成" : "过期"
       }));
     }
-    function 并入正文悬赏(列表, 正文, 轮次, 楼层, 场 = "") {
-      const 留 = 列表.filter(项 => 项.楼层 === undefined || 项.楼层 < 楼层).map(项 => 项.结楼 !== undefined && 项.结楼 >= 楼层 && 项.状态 !== "已撤销" ? _.omit({
+    function 楼前悬赏(列表, 楼层) {
+      return 列表.filter(项 => 项.楼层 === undefined || 项.楼层 < 楼层).map(项 => 项.结楼 !== undefined && 项.结楼 >= 楼层 && 项.状态 !== "已撤销" ? _.omit({
         ...项,
         状态: "悬赏中"
       }, "结楼") : 项);
+    }
+    function 并入正文悬赏(列表, 正文, 轮次, 楼层, 场 = "") {
+      const 留 = 楼前悬赏(列表, 楼层);
       const 新 = 解析悬赏标签(正文, 轮次, 楼层).filter(项 => 项.目标 && !留.some(旧 => 旧.号 === 项.号)).map(项 => 项.渠道 === "直播" ? {
         ...项,
         场,
@@ -44843,7 +44851,7 @@ let __webpack_exports__ = {};
       const 指示 = (0, ___WEBPACK_IMPORTED_MODULE_28__["登场指示"])(结果.登场, 重逢);
       if (指示) 附加.push(指示);
       const 主角名 = String(路线 === "考官" ? 数据.考官?.原名 ?? "" : 数据.玩家?.姓名 ?? "");
-      const 悬赏们 = (0, ___WEBPACK_IMPORTED_MODULE_13__["读取悬赏"])();
+      const 悬赏们 = (0, ___WEBPACK_IMPORTED_MODULE_41__["楼前悬赏"])((0, ___WEBPACK_IMPORTED_MODULE_13__["读取悬赏"])(), 变量楼层 + 1);
       const 降临到 = 路线 === "考官" ? (0, ___WEBPACK_IMPORTED_MODULE_13__["读取人头牌"])().监管?.副本 ?? null : null;
       if ((0, ___WEBPACK_IMPORTED_MODULE_66__["在副本里"])({
         ...(0, ___WEBPACK_IMPORTED_MODULE_66__["规则状态"])(数据),
@@ -44924,8 +44932,8 @@ let __webpack_exports__ = {};
       if (榜) 附加.push(榜);
       if (路线 === "玩家" || 路线 === "考官") 附加.push((0, ___WEBPACK_IMPORTED_MODULE_39__["收支指示"])());
       {
-        const 盘 = (0, ___WEBPACK_IMPORTED_MODULE_36__["事件盘指示"])((0, ___WEBPACK_IMPORTED_MODULE_13__["读取事件盘"])(), !(0, 
-        ___WEBPACK_IMPORTED_MODULE_40__["赌场开不开"])(数据));
+        const 盘 = (0, ___WEBPACK_IMPORTED_MODULE_36__["事件盘指示"])((0, ___WEBPACK_IMPORTED_MODULE_36__["楼前事件盘"])((0, 
+        ___WEBPACK_IMPORTED_MODULE_13__["读取事件盘"])(), 变量楼层 + 1), !(0, ___WEBPACK_IMPORTED_MODULE_40__["赌场开不开"])(数据));
         if (盘) 附加.push(盘);
       }
       if (设置.行动检定) {
