@@ -7187,7 +7187,11 @@ var __webpack_modules__ = {
     }
     function 读取悬赏() {
       const 表 = 读格().悬赏;
-      return Array.isArray(表) ? 表 : [];
+      return Array.isArray(表) ? 表.map(项 => /^直播-/.test(String(项?.号 ?? "")) && 项.要求 !== "任务" ? {
+        ...项,
+        要求: "任务",
+        渠道: "直播"
+      } : 项) : [];
     }
     async function 写入悬赏(列表) {
       const 进行 = 列表.filter(项 => 项.状态 === "悬赏中");
@@ -13648,7 +13652,7 @@ var __webpack_modules__ = {
         const 头 = 配[1];
         const 目标 = 属性(头, "目标");
         if (!目标) return null;
-        const 写的要求 = 属性(头, "要求") === "直播任务" ? "任务" : 属性(头, "要求");
+        const 写的要求 = /^直播-/.test(属性(头, "号")) || /任务/.test(属性(头, "要求")) ? "任务" : 属性(头, "要求");
         const 要求 = [ "击杀", "活捉", "情报", "引其违规", "任务" ].includes(写的要求) ? 写的要求 : "击杀";
         const 目标类 = 属性(头, "目标类") === "考官" ? "考官" : "玩家";
         const 渠道 = 要求 === "任务" ? "直播" : 目标类 === "考官" ? "黑页" : [ "清算所", "黑页", "小丑" ].includes(属性(头, "渠道")) ? 属性(头, "渠道") : "清算所";
@@ -13759,7 +13763,7 @@ var __webpack_modules__ = {
       if (!我接的.length && !悬赏我.length && !我挂的.length) return "";
       return [ "<悬赏>", ...我接的.map(项 => `主角接了（单号 ${项.号}）：${项.发布者}悬赏「${项.目标}」（${项.要求}，赏金 ${项.赏金}，第 ${项.截止轮次} 轮前）`), ...我接的.length ? [ '主角接的单在剧情里做成了，在正文后附 <悬赏 号="单号" 状态="完成"/>（击杀单附了 <击杀/> 就算做成）。赏金由清算所担保、脚本直接加进筹码，正文写到账就好，筹码交给脚本改。' ] : [], ...我挂的.map(项 => `主角经${项.渠道}挂着悬赏「${项.目标}」（${项.要求}，赏金 ${项.赏金}，第 ${项.截止轮次} 轮前）${项.接单.length ? `，接单的有${项.接单.join("、")}` : ""}`), ...悬赏我.map(项 => `有人在悬赏主角：${项.发布者}经${项.渠道}挂出（${项.要求}，赏金 ${项.赏金}）。接单的人可能找上门`), "</悬赏>" ].join("\n");
     }
-    const 悬赏挂单说明 = '剧情里有人经清算所、黑页或小丑挂出悬赏时，在正文后附 <悬赏 目标="被悬赏的人" 发布者="谁挂的" 赏金="多少" 要求="击杀、活捉、情报或引其违规" 截止轮次="第几轮前">一句说明</悬赏>，它会进清算所的悬赏榜。{{user}}自己要挂悬赏、接单，在系统界面的悬赏榜上办（赏金由清算所扣下担保），正文照场面写，筹码交给系统界面改。';
+    const 悬赏挂单说明 = '剧情里有人经清算所、黑页或小丑挂出悬赏时（直播间里观众发的悬赏任务另有写法，照直播间那一段写），在正文后附 <悬赏 目标="被悬赏的人" 发布者="谁挂的" 赏金="多少" 要求="击杀、活捉、情报或引其违规" 截止轮次="第几轮前">一句说明</悬赏>，它会进清算所的悬赏榜。{{user}}自己要挂悬赏、接单，在系统界面的悬赏榜上办（赏金由清算所扣下担保），正文照场面写，筹码交给系统界面改。';
     function 解析悬赏结果(正文) {
       return [ ...String(正文 ?? "").matchAll(/<悬赏\s+([^>]*?)\/?>/g) ].map(配 => ({
         号: 属性(配[1], "号"),
@@ -44452,15 +44456,17 @@ let __webpack_exports__ = {};
     });
   }
   function 重掷序号(变量楼层) {
+    const 重生 = 重新生成次数.get(`${SillyTavern.getCurrentChatId()}|${变量楼层 + 1}`) ?? 0;
     try {
       const 下一楼 = getChatMessages(变量楼层 + 1, {
         include_swipes: true
       })[0];
-      return Number(下一楼?.swipe_id ?? 0) || 0;
+      return (Number(下一楼?.swipe_id ?? 0) || 0) + 重生 * 100;
     } catch {
-      return 0;
+      return 重生 * 100;
     }
   }
+  const 重新生成次数 = new Map;
   function 考官直播阶段(数据, 说法轮次) {
     const 副 = 数据.考官副本;
     if (_.isPlainObject(副) && 副.状态 === "运行中") return ___WEBPACK_IMPORTED_MODULE_23__["直播阶段名"][说法轮次 === undefined ? (0, 
@@ -44802,7 +44808,7 @@ let __webpack_exports__ = {};
       }
       if (数据.世界?.当前阶段 === "副本中" && (0, ___WEBPACK_IMPORTED_MODULE_14__["筹码流通了"])(数据)) 附加.push(___WEBPACK_IMPORTED_MODULE_14__["排行刷新说明"]);
     }
-    if (已开局 && /悬赏|赏金|挂单|接单/.test(读最近对话(变量楼层, 1))) 附加.push(___WEBPACK_IMPORTED_MODULE_41__["悬赏挂单说明"]);
+    if (已开局 && /悬赏|赏金|挂单|接单/.test(最新玩家发言(变量楼层))) 附加.push(___WEBPACK_IMPORTED_MODULE_41__["悬赏挂单说明"]);
     if (已开局 && (0, ___WEBPACK_IMPORTED_MODULE_27__["提到购买"])(读最近对话(变量楼层, 1))) {
       const 身份 = 路线 === "考官" ? 数据.考官 : 数据.玩家;
       const 价目 = 路线 === "玩家" ? (0, ___WEBPACK_IMPORTED_MODULE_32__["商城价目"])(数据.玩家?.阶级, Number(数据.世界?.当前洗牌轮次) || 1, (0, 
@@ -47118,6 +47124,12 @@ let __webpack_exports__ = {};
       }
       生成中 = true;
       翻回 = false;
+      if (类型 === "regenerate") {
+        const 末 = getLastMessageId();
+        const 楼号 = getChatMessages(末)[0]?.role === "assistant" ? 末 : 末 + 1;
+        const 键 = `${SillyTavern.getCurrentChatId()}|${楼号}`;
+        重新生成次数.set(键, (重新生成次数.get(键) ?? 0) + 1);
+      }
       if (类型 !== "swipe" && 类型 !== "regenerate") return;
       const 楼 = getLastMessageId();
       if (楼 <= 0 || getChatMessages(楼)[0]?.role !== "assistant") return;
