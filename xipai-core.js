@@ -6346,6 +6346,7 @@ var __webpack_modules__ = {
       写入王座: () => 写入王座,
       写入生还盘口: () => 写入生还盘口,
       写入直播记录: () => 写入直播记录,
+      写入直播骰记: () => 写入直播骰记,
       写入组织资料: () => 写入组织资料,
       写入终局: () => 写入终局,
       写入网名: () => 写入网名,
@@ -6394,6 +6395,7 @@ var __webpack_modules__ = {
       清空名声: () => 清空名声,
       清组织资料变更: () => 清组织资料变更,
       清这一世的个人东西: () => 清这一世的个人东西,
+      称呼反查表: () => 称呼反查表,
       移出副本库: () => 移出副本库,
       移出跨存档: () => 移出跨存档,
       移除人物: () => 移除人物,
@@ -6486,6 +6488,7 @@ var __webpack_modules__ = {
       读取王座: () => 读取王座,
       读取生还盘口: () => 读取生还盘口,
       读取直播记录: () => 读取直播记录,
+      读取直播骰记: () => 读取直播骰记,
       读取组织记录: () => 读取组织记录,
       读取组织资料: () => 读取组织资料,
       读取组织资料变更: () => 读取组织资料变更,
@@ -7379,6 +7382,21 @@ var __webpack_modules__ = {
       });
       await eventEmit(___WEBPACK_IMPORTED_MODULE_3__["记账已改事件"]);
     }
+    function 称呼反查表() {
+      const 候选 = {};
+      const 记 = (叫, 名) => {
+        const 字 = String(叫 ?? "").trim();
+        if (字.length >= 2 && 字 !== "无" && 字 !== 名) (候选[字] ??= []).push(名);
+      };
+      for (const [名, 档] of Object.entries(读取档案())) {
+        for (const 叫 of String(档?.别名 ?? "").split(/[、,，;；\s]+/)) 记(叫, 名);
+        记(String(档?.网名 ?? ""), 名);
+      }
+      for (const [名, 号] of Object.entries(读取榜上代号表())) 记(号, 名);
+      const 排 = 读取排行();
+      for (const 项 of [ ...排?.玩家榜 ?? [], ...排?.考官榜 ?? [] ]) if (项?.真名 && 项.名) 记(String(项.名), String(项.真名));
+      return Object.fromEntries(Object.entries(候选).filter(([, 人们]) => _.uniq(人们).length === 1).map(([叫, 人们]) => [ 叫, 人们[0] ]));
+    }
     function 读取排行公布() {
       const 列 = 读格().排行公布;
       return Array.isArray(列) ? 列.filter(项 => _.isPlainObject(项) && typeof 项.楼层 === "number") : [];
@@ -8080,6 +8098,19 @@ var __webpack_modules__ = {
     async function 写入头一回(值) {
       await 写格(格 => {
         格.头一回 = 值;
+      });
+    }
+    function 读取直播骰记(楼层) {
+      const 表 = 读格().直播骰记;
+      const 记 = _.isPlainObject(表) ? 表[String(楼层)] : undefined;
+      return _.isPlainObject(记) ? 记 : null;
+    }
+    async function 写入直播骰记(楼层, 记) {
+      if (_.isEqual(读取直播骰记(楼层), 记)) return;
+      await 写格(格 => {
+        const 表 = _.isPlainObject(格.直播骰记) ? 格.直播骰记 : {};
+        表[String(楼层)] = 记;
+        格.直播骰记 = _.pickBy(表, (_记, 键) => Number(键) >= 楼层 - 10);
       });
     }
     function 读取据点() {
@@ -11577,6 +11608,7 @@ var __webpack_modules__ = {
       生成新回复: () => 生成新回复,
       生成星球: () => 生成星球,
       生成背包: () => 生成背包,
+      留旧首领: () => 留旧首领,
       系统估价: () => 系统估价,
       补全多个组织: () => 补全多个组织,
       补全组织资料: () => 补全组织资料,
@@ -12164,10 +12196,25 @@ var __webpack_modules__ = {
       });
       const 资料 = (0, ___WEBPACK_IMPORTED_MODULE_13__["解析资料"])(回复, 现状.轮次);
       if (!资料) throw new Error("模型没有按格式写出组织资料。可以再试一次。");
-      return {
+      return 留旧首领({
         ...留着的栏(旧),
         ...(0, ___WEBPACK_IMPORTED_MODULE_13__["夹组织资产"])(资料, 现状.轮次, 现状.难度 ?? "普通"),
         成员职位: 旧?.成员职位 ?? {}
+      }, 旧, 变量);
+    }
+    function 留旧首领(新, 旧, 变量) {
+      if (!旧) return 新;
+      const 死了 = 名 => {
+        const 人 = 变量?.人物?.[String(名 ?? "").split(/[（(]/)[0].trim()];
+        return 人?.存活 === false;
+      };
+      const 首领 = 旧.首领 && !死了(旧.首领) ? 旧.首领 : 新.首领;
+      const 旧高层 = (旧.高层 ?? []).filter(人 => 人 && !死了(人.名));
+      const 高层 = 旧高层.length ? [ ...旧高层, ...(新.高层 ?? []).filter(人 => !旧高层.some(旧人 => 旧人.名 === 人.名)) ].slice(0, Math.max(旧高层.length, (新.高层 ?? []).length)) : 新.高层;
+      return {
+        ...新,
+        首领,
+        高层
       };
     }
     function 留着的栏(旧) {
@@ -12215,11 +12262,11 @@ var __webpack_modules__ = {
       const 结果 = {};
       项们.forEach((项, 序) => {
         const 资料 = (0, ___WEBPACK_IMPORTED_MODULE_13__["解析资料"])(段们[序] ?? "", 现状.轮次);
-        if (资料) 结果[项.名] = {
+        if (资料) 结果[项.名] = 留旧首领({
           ...留着的栏(项.旧),
           ...(0, ___WEBPACK_IMPORTED_MODULE_13__["夹组织资产"])(资料, 现状.轮次, 现状.难度 ?? "普通"),
           成员职位: 项.旧?.成员职位 ?? {}
-        };
+        }, 项.旧, 变量);
       });
       return 结果;
     }
@@ -13664,6 +13711,7 @@ var __webpack_modules__ = {
       楼前悬赏: () => 楼前悬赏,
       结前状态: () => 结前状态,
       能接: () => 能接,
+      补记直播任务: () => 补记直播任务,
       解析悬赏标签: () => 解析悬赏标签,
       解析悬赏结果: () => 解析悬赏结果,
       该付主角: () => 该付主角,
@@ -13875,6 +13923,62 @@ var __webpack_modules__ = {
         ...项,
         状态: "过期"
       } : 项);
+    }
+    function 补记直播任务(列表, 任务, 正文, 轮次, 楼层, 场) {
+      const 照骰子 = 项 => ({
+        ...项,
+        号: 任务.号,
+        要求: "任务",
+        渠道: "直播",
+        赏金: 任务.赏金,
+        场: 项.场 || 场,
+        截止楼层: 时限截止楼层(楼层, 任务.时限)
+      });
+      const 同号 = 列表.findIndex(项 => 项.号 === 任务.号);
+      if (同号 >= 0) {
+        const 项 = 列表[同号];
+        if (项.楼层 !== 楼层) return {
+          列表,
+          补了: null
+        };
+        return {
+          列表: 列表.map((一, 序) => 序 === 同号 ? 照骰子(一) : 一),
+          补了: null
+        };
+      }
+      const 没号的 = 列表.findIndex(项 => 项.楼层 === 楼层 && 项.渠道 === "直播" && !/^直播-/.test(项.号));
+      if (没号的 >= 0) {
+        const 改 = 照骰子(列表[没号的]);
+        const 结 = 解析悬赏结果(正文).find(一 => 一.号 === 任务.号);
+        return {
+          列表: 列表.map((一, 序) => 序 === 没号的 ? 结 && 改.状态 === "悬赏中" ? {
+            ...改,
+            状态: 结.状态
+          } : 改 : 一),
+          补了: null
+        };
+      }
+      const 新单 = {
+        号: 任务.号,
+        目标: 任务.对象,
+        目标类: "玩家",
+        发布者: 任务.发布者,
+        赏金: 任务.赏金,
+        要求: "任务",
+        渠道: "直播",
+        截止轮次: 轮次,
+        接单: [],
+        状态: "悬赏中",
+        说明: "",
+        轮次,
+        楼层,
+        场,
+        截止楼层: 时限截止楼层(楼层, 任务.时限)
+      };
+      return {
+        列表: [ ...列表, 新单 ],
+        补了: 新单
+      };
     }
   },
   "./src/洗牌/脚本/核心/成就.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -15044,6 +15148,7 @@ var __webpack_modules__ = {
   "./src/洗牌/脚本/核心/排行推进.ts"(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
     __webpack_require__.r(__webpack_exports__);
     __webpack_require__.d(__webpack_exports__, {
+      同步身份: () => 同步身份,
       名册上榜说明: () => 名册上榜说明,
       大概身家: () => 大概身家,
       套名册筹码: () => 套名册筹码,
@@ -15165,11 +15270,26 @@ var __webpack_modules__ = {
         考官榜: `名册里的人如果是考官，身份和实力够得上的也可以上这个榜：${写}。上榜的在块头写 <上榜 名="名号" 真名="真名">，${规矩}。`
       };
     }
+    const 阶级词 = /未觉醒|空白牌|[一二三]阶/;
+    const 花色词 = /黑桃|红心|红桃|梅花|方块/;
+    function 同步身份(身份, 阶级) {
+      const 阶 = 阶级.match(阶级词)?.[0];
+      const 花 = 阶级.match(花色词)?.[0];
+      let 字 = String(身份 ?? "");
+      if (阶) 字 = 阶级词.test(字) ? 字.replace(阶级词, 阶) : `${阶}${字 ? `·${字}` : ""}`;
+      if (花 && 花色词.test(字)) 字 = 字.replace(花色词, 花);
+      if (阶 === "未觉醒") 字 = 字.replace(/[·・\s]*(?:黑桃|红心|红桃|梅花|方块)/, "");
+      return 字;
+    }
     function 套名册筹码(状态, 人物) {
       const 回写 = [];
       const 榜 = 状态.玩家榜.map(项 => {
         const 短 = 项.真名 ? 人物?.[项.真名] : undefined;
         if (!短) return 项;
+        项 = {
+          ...项,
+          身份: 同步身份(项.身份, String(短.阶级 ?? ""))
+        };
         const 筹 = Number(短.筹码) || 0;
         if (筹 > 0 || 短._手设筹码) return 筹 === 项.数值 ? 项 : {
           ...项,
@@ -24764,10 +24884,13 @@ var __webpack_modules__ = {
       const 代管 = _.uniq(空.map(([, 位]) => 位.代管).filter(Boolean));
       return 坐着.length ? `席位：${坐着.join("、")}有人坐；其余 ${空.length} 个空缺${代管.length ? `由${代管.join("、")}代管` : ""}，空着的位子没有人在任。` : `席位：J、Q、K 和王座全部空缺${代管.length ? `，由${代管.join("、")}代管` : ""}，帖子里不会有人在任这些位子。`;
     }
-    function 论坛此刻(变量, 席位表, 大事们 = [], 人口 = "", 势力们 = [], 悬赏们 = []) {
+    function 论坛此刻(变量, 席位表, 大事们 = [], 人口 = "", 势力们 = [], 悬赏们 = [], 名号 = {
+      熟人: [],
+      榜上: []
+    }) {
       const 轮次 = Number(变量?.世界?.当前洗牌轮次) || 1;
       const 阶段 = String(变量?.世界?.当前阶段 ?? "");
-      return [ "<论坛此刻>", `现在是第 ${轮次} 轮洗牌，${阶段 || "阶段未知"}${变量?.世界?.现实时间 ? `，现实时间 ${变量.世界.现实时间}` : ""}。`, 阶段背景(轮次), 席位一句(席位表), 人口, 大事们.length ? `这一轮大家都知道的大事：${大事们.join("；")}` : "", 势力们.length ? `各势力眼下的情况：\n${势力们.map(行 => `- ${行}`).join("\n")}` : "", 悬赏们.length ? `悬赏板上正在进行的悬赏（谁都看得到）：\n${悬赏们.map(行 => `- ${行}`).join("\n")}` : "", "帖子主要聊正在发生的事：前面几层正文里刚发生的、这一轮的大事和眼下的处境；世界背景只当底色，不要拿背景设定当新闻。", "</论坛此刻>" ].filter(Boolean).join("\n");
+      return [ "<论坛此刻>", `现在是第 ${轮次} 轮洗牌，${阶段 || "阶段未知"}${变量?.世界?.现实时间 ? `，现实时间 ${变量.世界.现实时间}` : ""}。`, 阶段背景(轮次), 席位一句(席位表), 人口, 大事们.length ? `这一轮大家都知道的大事：${大事们.join("；")}` : "", 势力们.length ? `各势力眼下的情况：\n${势力们.map(行 => `- ${行}`).join("\n")}` : "", 悬赏们.length ? `悬赏板上正在进行的悬赏（谁都看得到）：\n${悬赏们.map(行 => `- ${行}`).join("\n")}` : "", 名号.榜上.length ? `排行榜上现在的名号（论坛上提到这些人就用这个名号）：${名号.榜上.join("、")}。` : "", 名号.熟人.length ? `主角认识的人在论坛上的网名（这些人发帖、回帖、被人提到都用这个网名；网名背后是谁，论坛上的人不知道）：${名号.熟人.join("、")}。` : "", "帖子主要聊正在发生的事：前面几层正文里刚发生的、这一轮的大事和眼下的处境；世界背景只当底色，不要拿背景设定当新闻。", "</论坛此刻>" ].filter(Boolean).join("\n");
     }
     function 压热度(帖们, 轮次) {
       const 上限 = Math.round(60 * Math.max(1, 轮次) ** 1.3);
@@ -28952,18 +29075,7 @@ var __webpack_modules__ = {
         未知名: 档?.未知名 === true,
         身份: String(档?.身份 ?? "")
       }));
-      const 别名表 = {};
-      for (const [名, 档] of Object.entries(档案)) {
-        for (const 叫 of String(档?.别名 ?? "").split(/[、,，;；\s]+/)) {
-          const 字 = 叫.trim();
-          if (字.length >= 2 && 字 !== "无" && 字 !== 名) (别名表[字] ??= []).push(名);
-        }
-      }
-      const 代号表 = Object.fromEntries(Object.entries(别名表).filter(([, 人们]) => _.uniq(人们).length === 1).map(([叫, 人们]) => [ 叫, 人们[0] ]));
-      const 排 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读取排行"])();
-      for (const 项 of [ ...排?.玩家榜 ?? [], ...排?.考官榜 ?? [] ]) {
-        if (项?.真名 && 项.名 && 项.名 !== 项.真名 && !代号表[项.名]) 代号表[String(项.名)] = String(项.真名);
-      }
+      const 代号表 = (0, ___WEBPACK_IMPORTED_MODULE_1__["称呼反查表"])();
       const 视图们 = (0, ___WEBPACK_IMPORTED_MODULE_2__["联系人们"])(存, Object.keys(名册), 摘, 代号表);
       const 资料表 = (0, ___WEBPACK_IMPORTED_MODULE_1__["读取组织资料"])();
       const 自建表 = _.isPlainObject(变量?.组织) ? 变量.组织 : {};
@@ -32653,9 +32765,17 @@ var __webpack_modules__ = {
       const 势力们 = (0, ___WEBPACK_IMPORTED_MODULE_11__["路线势力"])(变量.系统?.路线).filter(势 => (0, 
       ___WEBPACK_IMPORTED_MODULE_11__["出现轮次"])(势.出现) <= 轮次 && 资料[势.名]).map(势 => [ 势.名, 资料[势.名].规模, 资料[势.名].近况 ].filter(Boolean).join("："));
       const 悬赏们 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取悬赏"])().filter(项 => 项.状态 === "悬赏中" && 项.渠道 !== "直播" && 项.渠道 !== "黑页").slice(-6).map(项 => `${项.发布者 === "你" ? "有人" : 项.发布者}经${项.渠道}悬赏${项.要求}「${项.目标}」，赏金 ${项.赏金}${项.接单.length ? `，已有人接单` : ""}`);
+      const 档们 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取档案"])();
+      const 活着 = 名 => 变量.人物?.[名]?.存活 !== false;
+      const 熟人 = Object.entries(档们).filter(([名, 档]) => String(档?.网名 ?? "").trim() && 活着(名)).slice(0, 12).map(([名, 档]) => `${String(档.网名).trim()}（${名}）`);
+      const 排 = (0, ___WEBPACK_IMPORTED_MODULE_12__["读取排行"])();
+      const 榜上 = [ ...(排?.玩家榜 ?? []).filter(项 => !项.是你).slice(0, 5).map(项 => `${项.名}（玩家榜，${项.身份}）`), ...(排?.考官榜 ?? []).filter(项 => !项.是你).slice(0, 3).map(项 => `${项.名}（考官榜，${项.身份}）`) ];
       return (0, ___WEBPACK_IMPORTED_MODULE_69__["论坛此刻"])(变量, 席, (0, ___WEBPACK_IMPORTED_MODULE_58__["本轮大事"])((0, 
       ___WEBPACK_IMPORTED_MODULE_58__["大事表"])(), 轮次, String(变量.系统?.路线 ?? "")), (0, ___WEBPACK_IMPORTED_MODULE_73__["人口一句"])((0, 
-      ___WEBPACK_IMPORTED_MODULE_73__["世界概况自"])(轮次, (0, ___WEBPACK_IMPORTED_MODULE_12__["读取设置"])().难度), 人头在任(席), String(变量.系统?.路线 ?? "")), 势力们, 悬赏们);
+      ___WEBPACK_IMPORTED_MODULE_73__["世界概况自"])(轮次, (0, ___WEBPACK_IMPORTED_MODULE_12__["读取设置"])().难度), 人头在任(席), String(变量.系统?.路线 ?? "")), 势力们, 悬赏们, {
+        熟人,
+        榜上
+      });
     }
     const 论坛像 = (名, 网名, 类) => 头像圈(名 === 网名 ? "你" : 名, 类, 名);
     function 论坛名片(名, 环, 楼主) {
@@ -45013,6 +45133,19 @@ let __webpack_exports__ = {};
           色情: (0, ___WEBPACK_IMPORTED_MODULE_66__["全部模式"])(数据.系统.文风, 数据.系统._叠加模式).includes("NSFW"),
           考官主持: 路线 === "考官" && !降临到
         });
+        {
+          const 任 = 骰.任务;
+          void (0, ___WEBPACK_IMPORTED_MODULE_13__["写入直播骰记"])(变量楼层 + 1, {
+            重掷,
+            任务: 任 ? {
+              号: 任.号,
+              发布者: 任.发布者,
+              对象: 任.对象,
+              赏金: 任.赏金,
+              时限: 任.时限
+            } : null
+          }).catch(error => console.warn("[洗牌核心] 记直播骰失败", error));
+        }
         const 副阶 = 路线 === "考官" ? 考官直播阶段(数据, 轮次) : String(数据.玩家副本?.阶段 ?? "");
         const 已跑 = (0, ___WEBPACK_IMPORTED_MODULE_28__["时长分钟"])(副本块?.已运行时长) ?? 0;
         const 时限 = (0, ___WEBPACK_IMPORTED_MODULE_28__["时长分钟"])(副本块?.时限);
@@ -45061,7 +45194,11 @@ let __webpack_exports__ = {};
         if (提醒) 附加.push(提醒);
       }
       const 悬赏最近 = 读最近对话(变量楼层, 2);
-      const 榜 = (0, ___WEBPACK_IMPORTED_MODULE_41__["悬赏指示"])(悬赏们.filter(项 => 项.渠道 !== "直播"), 主角名, 名 => 数据.人物?.[名]?.在场 === true || !!名 && 悬赏最近.includes(名));
+      const 我的叫法 = _.compact([ (0, ___WEBPACK_IMPORTED_MODULE_13__["读取榜上代号"])(), (0, ___WEBPACK_IMPORTED_MODULE_13__["读取网名"])() ]).filter(叫 => 叫 !== 主角名);
+      const 榜 = (0, ___WEBPACK_IMPORTED_MODULE_41__["悬赏指示"])(悬赏们.filter(项 => 项.渠道 !== "直播").map(项 => 我的叫法.includes(项.目标) ? {
+        ...项,
+        目标: 主角名 || "你"
+      } : 项), 主角名, 名 => 数据.人物?.[名]?.在场 === true || !!名 && 悬赏最近.includes(名));
       if (榜) 附加.push(榜);
       if (路线 === "玩家" || 路线 === "考官") 附加.push((0, ___WEBPACK_IMPORTED_MODULE_39__["收支指示"])());
       {
@@ -45166,6 +45303,10 @@ let __webpack_exports__ = {};
           附加.push((0, ___WEBPACK_IMPORTED_MODULE_64__["已指定进场指示"])(待用, 进场, (0, ___WEBPACK_IMPORTED_MODULE_3__["副本类型指示"])()));
         } else 附加.push((0, ___WEBPACK_IMPORTED_MODULE_45__["指定副本指示"])(待用, [ 主持(待用.花色), (0, 
         ___WEBPACK_IMPORTED_MODULE_3__["副本类型指示"])(true) ].filter(Boolean).join("\n")));
+        {
+          const 模要 = (0, ___WEBPACK_IMPORTED_MODULE_45__["模式设计要求"])(String(数据.系统.文风 ?? ""), 数据.系统._叠加模式).字;
+          if (模要) 附加.push(`<副本与叙事模式>\n${模要}\n</副本与叙事模式>`);
+        }
       } else if (路线 === "考官" && (0, ___WEBPACK_IMPORTED_MODULE_63__["沿用现有"])(数据, 原样) && (0, 
       ___WEBPACK_IMPORTED_MODULE_63__["亲自开副本"])(数据.考官) && !(0, ___WEBPACK_IMPORTED_MODULE_63__["另开一场"])(设置.题材)) {
         const 价目 = (0, ___WEBPACK_IMPORTED_MODULE_63__["读价目"])(数据.系统._养成价目);
@@ -45546,6 +45687,14 @@ let __webpack_exports__ = {};
         进场: 进场中
       }), ...花色特色, ...轮段, ...主题 ];
       const 变化 = (0, ___WEBPACK_IMPORTED_MODULE_66__["套用调度"])(条目组, 世界书名, 启用);
+      for (const 组 of 条目组) for (const 条目 of 组 ?? []) {
+        if (!世界书名.includes(条目.world)) continue;
+        const 名 = String(条目.comment ?? "");
+        if (/^模式_/.test(名)) 条目.ignoreBudget = true; else if (/^模式要点_/.test(名)) {
+          条目.ignoreBudget = true;
+          条目.order = 205;
+        }
+      }
       if ((系统.路线 === "考官" || 系统.路线 === "玩家") && (0, ___WEBPACK_IMPORTED_MODULE_44__["在异星"])((0, 
       ___WEBPACK_IMPORTED_MODULE_13__["读取终局"])())) for (const 组 of 条目组) for (const 条目 of 组 ?? []) if (世界书名.includes(条目.world) && ___WEBPACK_IMPORTED_MODULE_44__["地球条目"].includes(String(条目.comment ?? ""))) 条目.disable = true;
       最近登场 = 附带.登场;
@@ -46625,6 +46774,14 @@ let __webpack_exports__ = {};
         const 场 = (0, ___WEBPACK_IMPORTED_MODULE_25__["当前场次"])(数据, 降临名) || (数据.世界?.当前阶段 === "副本中" ? String((数据.系统?.路线 === "考官" ? 数据.考官副本 : 数据.玩家副本)?.名 ?? "副本") : "");
         const 原 = (0, ___WEBPACK_IMPORTED_MODULE_13__["读取悬赏"])();
         let {列表, 新, 结了} = (0, ___WEBPACK_IMPORTED_MODULE_41__["并入正文悬赏"])(原, 正文, 轮次, 楼层, 场);
+        {
+          const 记 = (0, ___WEBPACK_IMPORTED_MODULE_13__["读取直播骰记"])(楼层);
+          if (场 && 记?.任务 && 记.重掷 === 重掷序号(楼层 - 1)) {
+            const 骰补 = (0, ___WEBPACK_IMPORTED_MODULE_41__["补记直播任务"])(列表, 记.任务, 正文, 轮次, 楼层, 场);
+            列表 = 骰补.列表;
+            if (骰补.补了) 新 = [ ...新, 骰补.补了 ];
+          }
+        }
         const 这楼击杀 = (0, ___WEBPACK_IMPORTED_MODULE_77__["解析击杀"])(正文);
         const 主角名 = String((数据.系统?.路线 === "考官" ? 数据.考官?.原名 : 数据.玩家?.姓名) ?? "");
         const 名册 = {
@@ -46633,8 +46790,14 @@ let __webpack_exports__ = {};
             存活: false
           } ]))
         };
-        const 杀 = (0, ___WEBPACK_IMPORTED_MODULE_41__["处理击杀"])(列表, 名册);
-        const 主角杀了 = 这楼击杀.filter(一 => 一.凶手 === "主角" || !!主角名 && 一.凶手 === 主角名).map(一 => 一.死者);
+        const 反查 = (0, ___WEBPACK_IMPORTED_MODULE_13__["称呼反查表"])();
+        const 认人 = {
+          ...Object.fromEntries(Object.entries(反查).flatMap(([叫, 真]) => 名册[真] ? [ [ 叫, 名册[真] ] ] : [])),
+          ...名册
+        };
+        const 杀 = (0, ___WEBPACK_IMPORTED_MODULE_41__["处理击杀"])(列表, 认人);
+        const 主角杀的 = 这楼击杀.filter(一 => 一.凶手 === "主角" || !!主角名 && 一.凶手 === 主角名).map(一 => 反查[一.死者] ?? 一.死者);
+        const 主角杀了 = [ ...主角杀的, ...Object.entries(反查).filter(([, 真]) => 主角杀的.includes(真)).map(([叫]) => 叫) ];
         for (const 项 of (0, ___WEBPACK_IMPORTED_MODULE_41__["该付主角"])(结了, 杀.完成, 主角杀了, String(数据.系统?.路线 ?? ""))) {
           await 记改动({
             类型: "赌局",
